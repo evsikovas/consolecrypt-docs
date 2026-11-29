@@ -1,6 +1,6 @@
 # Справочник ConsoleCrypt
 
-[Руководство со скриншотами](../../guide/ru.md) · [Скачать ConsoleCrypt 1.2.5](https://consolecrypt.dev/download?lang=ru)
+[Руководство со скриншотами](../../guide/ru.md) · [Скачать ConsoleCrypt 1.3.1](https://consolecrypt.dev/download?lang=ru)
 
 ## Работа в приложении
 
@@ -40,6 +40,7 @@
 
 ## Архив выпусков
 
+- [ConsoleCrypt 1.3.1](RELEASE_1_3_1.md)
 - [ConsoleCrypt 1.2.5](RELEASE_1_2_5.md)
 - [ConsoleCrypt 1.2.3](RELEASE_1_2_3.md)
 - [ConsoleCrypt 1.2.1](RELEASE_1_2_1.md)

@@ -1,6 +1,6 @@
 # ConsoleCrypt 技术参考
 
-[图文使用指南](../../../guide/zh.md) · [下载 ConsoleCrypt 1.2.5](https://consolecrypt.dev/download?lang=zh)
+[图文使用指南](../../../guide/zh.md) · [下载 ConsoleCrypt 1.3.1](https://consolecrypt.dev/download?lang=zh)
 
 ## 使用客户端
 
@@ -40,6 +40,7 @@
 
 ## 版本记录
 
+- [ConsoleCrypt 1.3.1](../RELEASE_1_3_1.md#简体中文)
 - [ConsoleCrypt 1.2.5](../RELEASE_1_2_5.md#简体中文)
 - [ConsoleCrypt 1.2.3](../RELEASE_1_2_3.md#简体中文)
 - [ConsoleCrypt 1.2.1](../RELEASE_1_2_1.md)
