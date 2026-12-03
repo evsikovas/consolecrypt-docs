@@ -1,6 +1,6 @@
 # Referencia de ConsoleCrypt
 
-[Guía con capturas de pantalla](../../../guide/es.md) · [Descargar ConsoleCrypt 1.3.1](https://consolecrypt.dev/download?lang=es)
+[Guía con capturas de pantalla](../../../guide/es.md) · [Descargar ConsoleCrypt 1.3.5](https://consolecrypt.dev/download?lang=es)
 
 ## Uso de la aplicación
 
@@ -40,6 +40,7 @@
 
 ## Historial de versiones
 
+- [ConsoleCrypt 1.3.5](../RELEASE_1_3_5.md#español)
 - [ConsoleCrypt 1.3.1](../RELEASE_1_3_1.md#español)
 - [ConsoleCrypt 1.2.5](../RELEASE_1_2_5.md#español)
 - [ConsoleCrypt 1.2.3](../RELEASE_1_2_3.md#español)

@@ -1,6 +1,6 @@
 # ConsoleCrypt reference
 
-[Illustrated guide](../../../guide/en.md) · [Download ConsoleCrypt 1.3.1](https://consolecrypt.dev/download?lang=en)
+[Illustrated guide](../../../guide/en.md) · [Download ConsoleCrypt 1.3.5](https://consolecrypt.dev/download?lang=en)
 
 ## Using the app
 
@@ -40,6 +40,7 @@
 
 ## Release archive
 
+- [ConsoleCrypt 1.3.5](../RELEASE_1_3_5.md#english)
 - [ConsoleCrypt 1.3.1](../RELEASE_1_3_1.md#english)
 - [ConsoleCrypt 1.2.5](../RELEASE_1_2_5.md#english)
 - [ConsoleCrypt 1.2.3](../RELEASE_1_2_3.md#english)
