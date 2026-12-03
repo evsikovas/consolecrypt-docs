@@ -41,6 +41,9 @@ Instrucciones paso a paso con capturas de la aplicación y datos de demostració
 - [Terminales locales: zsh, PowerShell y WSL](#local-terminals)
 - [Atajos de teclado](#shortcuts)
 - [SFTP : transferencias y vista previa del archivo](#sftp)
+- [Colas de mensajes](#queues)
+- [Almacenamiento y carpetas compartidas](#storage)
+- [Editor con terminal](#editor)
 - [SFTP : editor por defecto](#sftp-editor)
 - [SSH túneles](#tunnels)
 - [Snippets, variables y conjuntos de arranque](#snippets)
@@ -892,6 +895,14 @@ Las credenciales están separadas de los anfitriones: se puede asignar una crede
 
 5. Un secreto copiado se mantiene fuera de la historia del portapapeles y otros dispositivos y se aclara después de la salida en “Configuraciones → Seguridad” si el portapapeles no ha sido reemplazado por otro valor. Cambiar el ajuste afecta a copias futuras; si la aplicación se cierra antes del plazo, el claro se completa al siguiente comienzo. Vea “Screenshots, protección de pantalla y portapapeles” para más detalles.
 
+**En este capítulo** [Conexiones guardadas de colas y almacenamiento](#credentials-services)
+
+<a id="credentials-services"></a>
+
+### Conexiones guardadas de colas y almacenamiento
+
+Cree la conexión en Colas o en Almacenamiento. Abra Credenciales y busque la entrada por su nombre. La bóveda cifrada del perfil guarda los ajustes y, si los ha guardado, la contraseña o la clave secreta. Para utilizar la entrada en otro dispositivo, abra allí el mismo perfil sincronizado y espere a que termine la sincronización. Después abra la sección correspondiente y conéctese.
+
 > **Ten en cuenta**
 >
 > No ponga una contraseña o clave privada en un nombre de host, nota o snippet. Utilice el flujo de trabajo compartido protegido separado para compartir un secreto con un colega, en lugar de chat AI.
@@ -952,7 +963,7 @@ Una pestaña tiene una sesión terminal SSH , más conchas locales en macOS y Wi
 
 11. “Configuración → Terminal → Colocación de la pestaña”: Parte superior o izquierda. Izquierda es una columna de pestañas con nombres y direcciones; arrastre su borde para cambiar el ancho o doblarlo a iconos. Mientras que la columna se muestra, la barra lateral de la aplicación permanece doblada hasta que la despliega. La elección se mantiene en este dispositivo.
 
-**En este capítulo** [Supervisar la carga del host durante una sesión SSH](#terminal-ssh-monitoring) · [Gestionar sesiones tmux por SSH](#terminal-tmux) · [Búsqueda, codificación y barra de estado](#terminal-session-tools) · [Tabletas Android y pantallas externas](#terminal-android-wide)
+**En este capítulo** [Supervisar la carga del host durante una sesión SSH](#terminal-ssh-monitoring) · [Gestionar sesiones tmux por SSH](#terminal-tmux) · [Búsqueda, codificación y barra de estado](#terminal-session-tools) · [Tabletas Android y pantallas externas](#terminal-android-wide) · [Consultar cron en un servidor SSH](#terminal-cron)
 
 <a id="terminal-ssh-monitoring"></a>
 
@@ -995,6 +1006,14 @@ Maximiza ConsoleCrypt en una tableta o ábrelo en una pantalla externa con el mo
 ![Ventana ancha de Android con navegación lateral y un terminal SSH activo.](../assets/guide/android-wide-terminal-es.png)
 
 Ventana ancha de Android con navegación lateral y un terminal SSH activo.
+
+<a id="terminal-cron"></a>
+
+### Consultar cron en un servidor SSH
+
+Conéctese a un servidor Linux por SSH y abra Programador en las herramientas de la sesión. En Crontab del usuario, seleccione una entrada o pulse el signo más para añadirla. Introduzca la expresión cron y el comando. Por ejemplo, `30 9 * * 1-5` significa a las 09:30 de lunes a viernes. Compruebe las próximas ejecuciones en la zona horaria del servidor y guarde la entrada. Puede pausar una tarea de usuario y volver a activarla.
+
+En Tareas del sistema, abra una entrada para ver el archivo de origen, el horario y el comando. Estas entradas son de solo lectura. Para `@reboot`, la próxima ejecución depende del siguiente arranque del servidor.
 
 [Pegar varias líneas en PowerShell](#local-terminals-powershell-paste)
 
@@ -1181,9 +1200,91 @@ El panel local a la izquierda y el host remoto a la derecha; se muestra un demo 
 
 El panel Transferencias: descargas y una carga se realizan, y una transferencia fallida tiene un botón de reingreso.
 
+<a name="queues"></a>
+
+## 24. Colas de mensajes
+
+En Colas puede averiguar en qué partición se está retrasando un consumidor, cuántos mensajes esperan su entrega o por qué falló una tarea. Cada conexión abierta tiene su propia pestaña.
+
+1. Abra Colas → Nueva conexión. Elija el tipo de servidor, introduzca un nombre, el host y el puerto, y configure TLS según el servidor. Guarde la conexión y pulse Conectar en su fila.
+
+2. Para abrir otro servidor, pulse el signo más junto a las pestañas y elija una conexión guardada. Vuelva a la primera pestaña para retomar la cola o la partición que estaba consultando.
+
+**En este capítulo** [Kafka y Redpanda](#queues-kafka) · [Mensajes y permisos de RabbitMQ](#queues-rabbitmq) · [Localizar tareas de BullMQ](#queues-bullmq)
+
+<a id="queues-kafka"></a>
+
+### Kafka y Redpanda
+
+Si el servidor usa SASL, seleccione el mismo mecanismo e introduzca el usuario y la contraseña. Abra un tema y elija Particiones. Pulse una partición para leer sus primeros registros disponibles. Expanda un registro para ver la clave, el desplazamiento y el contenido.
+
+Para localizar un consumidor retrasado, abra Grupos de consumidores y elija un grupo. Compare el desplazamiento confirmado con el desplazamiento final de cada partición. La diferencia es el retraso (lag).
+
+<a id="queues-rabbitmq"></a>
+
+### Mensajes y permisos de RabbitMQ
+
+Conéctese a la API HTTP del complemento de administración de RabbitMQ, normalmente en el puerto `15672` para HTTP o `15671` para HTTPS. Introduzca sus credenciales. En el resumen, compare los mensajes listos para entregar con los ya entregados que esperan confirmación. Elija una cola para consultar un mensaje. El servidor lo devuelve a la cola al terminar la consulta.
+
+En Topología puede ver colas, intercambiadores y enlaces. En Administración puede elegir un usuario para editarlo o crear uno nuevo. Los permisos se asignan por host virtual. Los cambios en usuarios, permisos y políticas se aplican en el servidor y requieren los privilegios correspondientes.
+
+Para conceder acceso, abra Permisos, indique el usuario y el host virtual y defina los patrones de configuración, escritura y lectura. Para una política, especifique el host virtual, el patrón de nombres de recursos, el ámbito, la prioridad y la definición en JSON.
+
+<a id="queues-bullmq"></a>
+
+### Localizar tareas de BullMQ
+
+Introduzca el host de Redis, el número de la base y el prefijo que utiliza la aplicación BullMQ. El prefijo predeterminado es `bull`. Si conecta pero no aparecen colas, compruebe la base y el prefijo en la configuración de la aplicación. Abra una cola y seleccione un estado, como en espera, en ejecución o fallido, para consultar sus tareas.
+
+<a name="storage"></a>
+
+## 25. Almacenamiento y carpetas compartidas
+
+Desde Almacenamiento puede abrir un bucket S3 o una carpeta compartida de un NAS. Cada conexión conserva su carpeta y su búsqueda en una pestaña independiente.
+
+1. Elija Nueva conexión, seleccione el tipo de almacenamiento y rellene los campos del servicio. Guarde la entrada y pulse Conectar. Para abrir otro almacenamiento, pulse el signo más junto a las pestañas y elija otra entrada.
+
+**En este capítulo** [Amazon S3, RustFS, MinIO y Ceph RGW](#storage-s3) · [Elegir entre SMB y NFSv3 para un NAS](#storage-nas) · [Subir, descargar y previsualizar archivos](#storage-files)
+
+<a id="storage-s3"></a>
+
+### Amazon S3, RustFS, MinIO y Ceph RGW
+
+Introduzca la URL del servicio, el nombre del bucket y la región. Para RustFS, MinIO y Ceph RGW, utilice el punto de acceso de la API S3. Introduzca el ID de la clave de acceso y la clave secreta en sus campos correspondientes. Al editar la misma conexión, deje el secreto en blanco para conservar la clave guardada o introduzca una nueva para sustituirla. Si cambia los datos de acceso, deberá volver a introducir la clave secreta.
+
+<a id="storage-nas"></a>
+
+### Elegir entre SMB y NFSv3 para un NAS
+
+Para una carpeta compartida con usuario y contraseña, elija SMB. Introduzca el host, el nombre del recurso compartido y las credenciales. Indique el dominio si utiliza una cuenta de dominio.
+
+Para una exportación NFSv3, introduzca el host, la ruta exportada y los valores numéricos de UID y GID. En este modo, el NAS comprueba la dirección del cliente y los permisos de esos identificadores. Si se deniega el acceso, compruebe que el NAS exporta esa ruta a su dispositivo. Puede especificar los puertos de NFS y mountd si es necesario.
+
+<a id="storage-files"></a>
+
+### Subir, descargar y previsualizar archivos
+
+Abra la carpeta de destino y pulse Subir. En el escritorio también puede arrastrar archivos desde el gestor de archivos del sistema hasta la carpeta abierta. Para subirlos a una carpeta nueva, créela y ábrala primero.
+
+Haga clic con el botón derecho en un archivo o abra su menú de tres puntos para previsualizarlo o descargarlo. El botón de vista de la barra superior alterna entre lista e iconos.
+
+<a name="editor"></a>
+
+## 26. Editor con terminal
+
+Abre una carpeta en tu equipo o en un servidor SSH. Cambia de archivo, edita código con resaltado de sintaxis y previsualiza Markdown. El terminal bajo el editor se abre en el directorio del proyecto.
+
+1. En el editor, abre una carpeta local. Para un proyecto remoto, elige la opción de abrir una carpeta por SSH y selecciona un servidor guardado y un directorio.
+
+2. Selecciona un archivo en el árbol del proyecto. Para ejecutar un comando, pulsa el icono del terminal debajo del archivo. En un proyecto local puedes elegir la shell. En uno remoto, el terminal se abre en el mismo servidor SSH.
+
+![compose.yaml y el terminal en el directorio del proyecto](../assets/guide/editor-workspace-es.png)
+
+compose.yaml y el terminal en el directorio del proyecto
+
 <a name="sftp-editor"></a>
 
-## 24. SFTP : editor por defecto
+## 27. SFTP : editor por defecto
 
 En un ordenador, los archivos pueden abrirse en un editor externo. ConsoleCrypt recuerda la aplicación elegida en ese dispositivo.
 
@@ -1211,7 +1312,7 @@ Abra un script: el archivo se abre como texto y nunca se ejecuta.
 
 <a name="tunnels"></a>
 
-## 25. SSH túneles
+## 28. SSH túneles
 
 Un túnel utiliza una conexión SSH con el anfitrión elegido. Se dispone de reenvío local, reenvío remoto y SOCKS5 dinámico.
 
@@ -1257,7 +1358,7 @@ Reenvío remoto en 0.0.0.0: la advertencia y el reconocimiento requerido.
 
 <a name="snippets"></a>
 
-## 26. Snippets, variables y conjuntos de arranque
+## 29. Snippets, variables y conjuntos de arranque
 
 Un snippet es un comando o plantilla guardado. Abra la herramienta con el icono &lt;/&gt; en la derecha o su acceso directo.
 
@@ -1299,7 +1400,7 @@ Filtrar y gestionar conjuntos de snippet.
 
 <a name="ai"></a>
 
-## 27. chat AI y el contexto que envía
+## 30. chat AI y el contexto que envía
 
 Elija el proveedor, el contexto y la acción posterior. La respuesta de un modelo no ejecuta comandos.
 
@@ -1335,7 +1436,7 @@ Añadiendo un proveedor: dirección, modelo, una clave API guardada en la bóved
 
 <a name="local-ai"></a>
 
-## 28. AI local: modelos, su propio GGUF y actualizaciones
+## 31. AI local: modelos, su propio GGUF y actualizaciones
 
 En macOS , Windows y Linux x64, el modelo responde en su computadora. Elija Light Qwen2.5-Coder 1.5B, Medium Qwen3.5 4B o Strong Qwen3.5 9B y preserva los modelos descargados a través de las actualizaciones. También puedes añadir tu propio modelo GGUF.
 
@@ -1385,7 +1486,7 @@ El modelo seleccionado está listo para detener y eliminar acciones; el estado d
 
 <a name="notes"></a>
 
-## 29. Notas, tareas y recordatorios
+## 32. Notas, tareas y recordatorios
 
 Notas es una herramienta de panel derecho junto a Snippets y AI. Ábrelo con el icono de la nota, desde la paleta de comandos o desde el encabezado del teléfono. Las notas se encriptan en el dispositivo y se sincronizan con la bóveda.
 
@@ -1439,7 +1540,7 @@ Menú de una nota: pin, recordar en una hora, desprender del objeto y eliminar.
 
 <a name="automation"></a>
 
-## 30. Automatización con Ansible
+## 33. Automatización con Ansible
 
 Crea un proyecto a partir de un playbook o un rol, añade archivos y revisa las propuestas de la IA antes de ejecutarlas.
 
@@ -1452,6 +1553,8 @@ Crea un proyecto a partir de un playbook o un rol, añade archivos y revisa las 
 4. Abre Ajustes → Entornos de Runner, elige un entorno y pulsa Buscar entorno. Usa WSL2 en Windows, Python local en los Mac compatibles y un host SSH guardado para la ejecución remota.
 
 5. En el teléfono, usa un Runner remoto accesible. Para ejecutar tareas con la aplicación cerrada, conecta un Runner de servidor permanente y crea una programación en la pestaña correspondiente.
+
+6. En Biblioteca, la barra superior reúne las acciones de ejecución, importación y configuración del proyecto. Después de iniciar un playbook, abra Tareas para consultar el resultado o Programaciones para configurar una ejecución periódica.
 
 > **Ten en cuenta**
 >
@@ -1467,7 +1570,7 @@ En los ajustes de la tarea, elige un Runner y los destinos y pulsa Validar proye
 
 <a name="terminal-only"></a>
 
-## 31. Modo Solo terminal
+## 34. Modo Solo terminal
 
 Abre una ventana independiente con una consola local y coloca las pestañas a la izquierda o arriba.
 
@@ -1481,7 +1584,7 @@ Abre una ventana independiente con una consola local y coloca las pestañas a la
 
 <a name="teams"></a>
 
-## 32. Equipos
+## 35. Equipos
 
 Un equipo es una bóveda compartida por varias cuentas en el mismo servidor. Todos los miembros ven a sus anfitriones, grupos, credenciales y francotiradores; los roles deciden quién puede cambiarlos. Los nombres, configuraciones y recursos del equipo están cifrados de extremo a extremo: el servidor sólo ve quién es un miembro. Los equipos están disponibles en un perfil sincronizado en el servidor 0,2.1 o posterior (sinc.consolecrypt.dev público los soporta); un perfil local no tiene sección Equipos.
 
@@ -1572,7 +1675,7 @@ La política de “Preguntar antes de ejecutar comandos arriesgados”: incluso 
 
 <a name="sharing-start"></a>
 
-## 33. Compartir: empezar
+## 36. Compartir: empezar
 
 Compartir artículos individuales con dispositivos verificados de personas en el mismo servidor. Su bóveda privada y su llave no son compartidas.
 
@@ -1620,7 +1723,7 @@ La lista única de receptores secretos vale la pena verificar y la marca “Owne
 
 <a name="sharing-items"></a>
 
-## 34. Hosts, grupos y secretos compartidos
+## 37. Hosts, grupos y secretos compartidos
 
 Cada artículo tiene sus propios derechos de acceso. Un grupo no concede automáticamente el acceso a todos sus hijos.
 
@@ -1646,7 +1749,7 @@ El diálogo separado de publicación secreta: el valor está enmascarado y no se
 
 <a name="databases-sharing"></a>
 
-## 35. Conexiones de bases de datos compartidas
+## 38. Conexiones de bases de datos compartidas
 
 Una conexión de base de datos guardada se puede compartir con el dispositivo verificado de un colega, al igual que un host o un contexto Kubernetes. Necesita servidor de sincronización 0.1.15 o posterior con la función activada; sync.consolecrypt.dev lo tiene encendido. Con un servidor mayor, la acción está oculta. En su propio servidor la bandera CC\_SHARED\_DB\_CONNECTIONS\_ENABLED la enciende (ver “Su propio servidor: características, banderas y límites”).
 
@@ -1680,7 +1783,7 @@ Compartiendo una conexión: lo que recibe el colega; la ruta no es compartida, y
 
 <a name="shared-notes"></a>
 
-## 36. Notas compartidas sobre objetos compartidos
+## 39. Notas compartidas sobre objetos compartidos
 
 Un host compartido, conexión de bases de datos o Kubernetes contexto ha compartido notas que cada miembro ve. Esto necesita servidor de sincronización 0.2.0 o posterior con notas compartidas habilitadas por el administrador CC\_SHARED\_NOTES\_ENABLED . Un objeto contiene hasta 500 notas de hasta 288 KiB cada una, cifrado.
 
@@ -1704,7 +1807,7 @@ El bloque de notas compartido de un host compartido: la nota de un miembro y su 
 
 <a name="sharing-devices"></a>
 
-## 37. Nuevos dispositivos personales de un colega
+## 40. Nuevos dispositivos personales de un colega
 
 Una subvención se aplica únicamente a nuevos dispositivos pertenecientes a un colega ya verificado. No invita a otras personas ni eleva los permisos.
 
@@ -1730,7 +1833,7 @@ Configuración de una subvención de nuevo dispositivo: La aprobación manual si
 
 <a name="sharing-revoke"></a>
 
-## 38. Revocación, colas y recuperación de confianza
+## 41. Revocación, colas y recuperación de confianza
 
 El propietario administra a los participantes. Un editor cambia el contenido; el acceso de los participantes permanece bajo el control del propietario.
 
@@ -1762,7 +1865,7 @@ Eliminado recientemente: los artículos compartidos pueden ser restaurados duran
 
 <a name="settings-overview"></a>
 
-## 39. Ajustes: ¿qué es dónde
+## 42. Ajustes: ¿qué es dónde
 
 Ajustes abiertos desde la barra lateral o con soluble, / Ctrl+,. Es una página de desplazamiento de tarjetas; algunas tarjetas aparecen sólo donde está disponible la función. Las preferencias de aparición, terminal, atajo y editor permanecen en el dispositivo, mientras que los datos de bóveda viven en el perfil cifrado.
 
@@ -1800,7 +1903,7 @@ Proveedores de seguridad e IA: limpieza de portapapeles, proveedores locales y r
 
 <a name="cli"></a>
 
-## 40. Línea de comandos: consolacrypt-cli
+## 43. Línea de comandos: consolacrypt-cli
 
 consolacrypt-cli es el cliente ConsoleCrypt de línea de comandos. Nave con los macOS , Windows y Linux instaladores y trabaja con los mismos perfiles que la aplicación.
 
@@ -1822,7 +1925,7 @@ consolacrypt-cli es el cliente ConsoleCrypt de línea de comandos. Nave con los 
 
 <a name="appearance"></a>
 
-## 41. Colores, tamaño de texto y efectos de vidrio
+## 44. Colores, tamaño de texto y efectos de vidrio
 
 Las preferencias de apariencia se almacenan en este dispositivo. El tamaño del texto de la interfaz y el tamaño de la fuente terminal se ajustan por separado.
 
@@ -1836,6 +1939,16 @@ Las preferencias de apariencia se almacenan en este dispositivo. El tamaño del 
 
 5. Las listas desplegables en toda la aplicación utilizan el mismo estilo de vidrio con tipo compacto. Menús, puntas de herramientas y diálogos toman el color de fondo que elija.
 
+**En este capítulo** [Agrupar secciones de la barra lateral en carpetas](#appearance-sidebar-folders)
+
+<a id="appearance-sidebar-folders"></a>
+
+### Agrupar secciones de la barra lateral en carpetas
+
+Abra Personalizar la barra lateral desde la paleta de comandos. Pulse Nueva carpeta, escriba un nombre y elija un icono. En cada sección, seleccione Mover a carpeta y elija la carpeta creada. Por ejemplo, puede agrupar Docker y Kubernetes bajo «Contenedores». Pulse el nombre del grupo en la barra lateral para contraerlo o expandirlo.
+
+Elija Fuera de las carpetas para devolver una sección al nivel superior. La visibilidad se ajusta por separado. Si el perfil utiliza un servidor de sincronización, sus carpetas y la distribución de las secciones se trasladan a los demás dispositivos con ese perfil.
+
 > **Ten en cuenta**
 >
 > Los diálogos de seguridad permanecen opacos. La reducción de la transparencia del sistema y el modo de rendimiento pueden limitar los efectos de vidrio; la selección de paletas terminales es independiente de la interfaz.
@@ -1846,7 +1959,7 @@ Ajustes de tema, escala y vidrio en la interfaz de demostración.
 
 <a name="right-panel"></a>
 
-## 42. Panel derecho: burbujas o un espacio de trabajo
+## 45. Panel derecho: burbujas o un espacio de trabajo
 
 Snippets, notas, IA y puertos de avance están en el panel de herramientas de la derecha. Elija su comportamiento en la configuración de la apariencia.
 
@@ -1872,7 +1985,7 @@ El panel AI ampliado junto con una terminal demo.
 
 <a name="screenshots"></a>
 
-## 43. Capturas de pantalla, protección de pantalla y portapapeles
+## 46. Capturas de pantalla, protección de pantalla y portapapeles
 
 Si una aplicación puede bloquear la captura de pantalla depende del sistema operativo. Las preferencias de captura son locales del dispositivo actual. Los secretos copiados se mantienen fuera de la historia del portapapeles y se eliminan después de un timeout.
 
@@ -1913,7 +2026,7 @@ Windows : “Estírese ventana de captura de pantalla” — Nunca, Mientras que
 
 <a name="backups"></a>
 
-## 44. Respaldos y restauración
+## 47. Respaldos y restauración
 
 Sync no reemplaza una copia de seguridad. Mantenga el archivo cifrado aparte de su dispositivo y el kit de recuperación aparte de ese archivo.
 
@@ -1937,7 +2050,7 @@ Restaurar desde la pantalla de bienvenida: un archivo .ccbackup se abre a un nue
 
 <a name="about"></a>
 
-## 45. Versión, autor y licencias
+## 48. Versión, autor y licencias
 
 Acerca muestra detalles de la aplicación instalada: su versión, número de construcción, autor y licencias.
 
@@ -1955,7 +2068,7 @@ Acerca de: versión, autor y etiquetas de licencia cliente y servidor.
 
 <a name="updates"></a>
 
-## 46. Actualizaciones del cliente
+## 49. Actualizaciones del cliente
 
 En Windows , macOS , Android y Linux (una copia DEB o RPM, de 0.9.14), “Settings → Updates” ofrece cheques de inicio y un cheque manual. Un cheque no instala una actualización por sí mismo.
 
@@ -1987,7 +2100,7 @@ Actualizar la comprobación con una preferencia de arranque independiente.
 
 <a name="server-account"></a>
 
-## 47. Cuenta: contraseña, desconexión y cuenta del sitio web
+## 50. Cuenta: contraseña, desconexión y cuenta del sitio web
 
 La cuenta del sitio web gestiona su cuenta de servicio público. Los anfitriones, llaves y snippets descifrados permanecen en la aplicación.
 
@@ -2015,7 +2128,7 @@ Ajustes: perfiles, “Continuación de cuentas” con las acciones de la cuenta,
 
 <a name="kubernetes-connections"></a>
 
-## 48. Kubernetes : conexiones y acceso
+## 51. Kubernetes : conexiones y acceso
 
 Importar contextos existentes y mantener credenciales en su bóveda cifrada. Las solicitudes de racimo se originan desde el dispositivo.
 
@@ -2051,7 +2164,7 @@ kubeconfig importación: contextos de un archivo demo, su autenticación, el int
 
 <a name="kubernetes-resources"></a>
 
-## 49. Kubernetes : recursos y cambios
+## 52. Kubernetes : recursos y cambios
 
 Las listas y detalles en vivo muestran objetos de las API disponibles, incluyendo CRDs instalados.
 
@@ -2093,7 +2206,7 @@ Historial del despliegue: dos revisiones del despliegue comparadas campo por cam
 
 <a name="kubernetes-logs-shell"></a>
 
-## 50. Kubernetes : troncos, conchas y túneles
+## 53. Kubernetes : troncos, conchas y túneles
 
 Logs, shell and port forwarding are built into the client and require no external kubectl.
 
@@ -2139,7 +2252,7 @@ Un puerto Pod hacia adelante: la dirección en este dispositivo y la lista de lo
 
 <a name="kubernetes-gitops"></a>
 
-## 51. Kubernetes : GitOps y problemas
+## 54. Kubernetes : GitOps y problemas
 
 Flux y Argo CD son descubiertos de CRDs disponibles. La visión general combina el estado, las dependencias y los vínculos con los objetos problemáticos.
 
@@ -2171,7 +2284,7 @@ GitOps en un teléfono con datos de demostración. El panel de filtro está desp
 
 <a name="kubernetes-helm"></a>
 
-## 52. Kubernetes : Helm
+## 55. Kubernetes : Helm
 
 Inspeccionar las liberaciones de Helm almacenadas y compararlas con el clúster actual.
 
@@ -2199,7 +2312,7 @@ Kubernetes interfaz con datos de demostración.
 
 <a name="kubernetes-terminal-ai"></a>
 
-## 53. Kubernetes : context terminal and AI
+## 56. Kubernetes : context terminal and AI
 
 El contexto sigue siendo explícito tanto para los comandos locales como para la asistencia de inteligencia artificial.
 
@@ -2225,7 +2338,7 @@ AI in Kubernetes : una pregunta sobre un Pod fallante, los registros y eventos q
 
 <a name="databases-connections"></a>
 
-## 54. Bases de datos: conexiones y rutas
+## 57. Bases de datos: conexiones y rutas
 
 La sección Bases de Datos funciona con PostgreSQL , MySQL y MariaDB, ClickHouse, Redis, MongoDB, Cassandra y ScyllaDB, y con archivos SQLite. Los controladores están integrados en la aplicación, las conexiones viven en la bóveda cifrada, y las consultas van desde el dispositivo directamente a la base de datos.
 
@@ -2249,6 +2362,8 @@ La sección Bases de Datos funciona con PostgreSQL , MySQL y MariaDB, ClickHouse
 
 10. El toggle junto a los interruptores de búsqueda entre tarjetas y una lista compacta, como en Hosts; la elección se recuerda en este dispositivo. El icono junto a un nombre muestra la ruta, y el menú “...” conecta, edita o elimina.
 
+11. Pulse el botón de vista de la barra superior para alternar entre tarjetas y una lista compacta de bases de datos. Colas, Almacenamiento, Docker, Kubernetes y Monitorización tienen el selector en el mismo sitio.
+
 [Instrucciones completas de las bases de datos](../docs/public/es/DATABASES.md)
 
 > **Ten en cuenta**
@@ -2269,7 +2384,7 @@ Elegir la ruta en el formulario de conexión: SSH host, perfil de salto, Kuberne
 
 <a name="databases-sqlite-cassandra"></a>
 
-## 55. Bases de datos: SQLite, Cassandra y ScyllaDB
+## 58. Bases de datos: SQLite, Cassandra y ScyllaDB
 
 SQLite es un archivo, no un servidor; Cassandra y ScyllaDB hablan CQL. Ambos motores llegaron en 0.9.2. Desde 0.9.14, Cassandra / ScyllaDB y conexiones SQLite-through-a-host pueden entrar en la bóveda, mientras que un archivo SQLite en este equipo se queda aquí.
 
@@ -2307,7 +2422,7 @@ Cassandra / ScyllaDB: puntos de contacto, el centro de datos local, niveles de c
 
 <a name="databases-queries"></a>
 
-## 56. Bases de datos: estructura, consultas y resultados
+## 59. Bases de datos: estructura, consultas y resultados
 
 Haga clic en una conexión para abrir su espacio de trabajo: la estructura de bases de datos de la izquierda, pestañas de consulta, el editor y la red de resultados de la derecha. Arrastre las fronteras del panel para redimensionarlos. El modificador principal es soluble en macOS y Ctrl en Windows y Linux .
 
@@ -2395,7 +2510,7 @@ Tres filas seleccionadas: la línea de estado dice “Seleccionado: 3 filas”.
 
 <a name="databases-changes"></a>
 
-## 57. Bases de datos: producción, cambios, historia y exportación
+## 60. Bases de datos: producción, cambios, historia y exportación
 
 Una conexión de producción es sólo lectura, y cualquier cambio se muestra a usted antes de que funcione. Los escritos se activan explícitamente en una sesión de no producción, y en la producción sólo dentro de una ventana temporal.
 
@@ -2437,7 +2552,7 @@ Revisión de ediciones: las declaraciones UPDATE con los valores reales y el cam
 
 <a name="databases-production"></a>
 
-## 58. Bases de datos: escritura a la producción
+## 61. Bases de datos: escritura a la producción
 
 Una conexión de producción abre solo lectura. Cuando la producción debe cambiarse, abra una ventana de escritura temporal: dura unos minutos y se aplica solamente a esta sesión.
 
@@ -2463,7 +2578,7 @@ Una ventana de escritura abierta: la placa roja con su tiempo final, la cuenta a
 
 <a name="databases-designer"></a>
 
-## 59. Bases de datos: diseñador de tablas e importación de CSV
+## 62. Bases de datos: diseñador de tablas e importación de CSV
 
 Crear o cambiar una tabla sin escribir SQL, y cargar datos CSV en una tabla. En ambos casos nada funciona en el servidor hasta que lo confirme.
 
@@ -2511,7 +2626,7 @@ Paso 3 de 5: columnas de archivos mapeados por nombre, manager\_note saltado, y 
 
 <a name="databases-ai"></a>
 
-## 60. Bases de datos: Asistente de inteligencia artificial
+## 63. Bases de datos: Asistente de inteligencia artificial
 
 El asistente escribe, explica, arregla y acelera las consultas. Utiliza al proveedor de Ajustes → AI y nunca funciona nada por su cuenta.
 
@@ -2533,7 +2648,7 @@ The AI Assistant: a draft query from a description; only two table names were sh
 
 <a name="docker-containers"></a>
 
-## 61. Docker : anfitriones y contenedores
+## 64. Docker : anfitriones y contenedores
 
 La sección Docker se conecta al motor en este ordenador o en un host guardado SSH. Se alcanza un motor remoto a través de la conexión del host SSH.
 
@@ -2596,7 +2711,7 @@ Contenedores de demostración agrupados por proyecto compuesto, con el filtro de
 
 <a name="docker-details"></a>
 
-## 62. Docker : detalles, registros, volúmenes y avances
+## 65. Docker : detalles, registros, volúmenes y avances
 
 Haga clic en un contenedor para abrir sus detalles a la derecha mientras mantiene la lista en la vista.
 
@@ -2653,7 +2768,7 @@ Un puerto de contenedores hacia adelante en el panel derecho compartido.
 
 <a name="docker-compose"></a>
 
-## 63. Docker : proyectos de compostura
+## 66. Docker : proyectos de compostura
 
 El menú de un encabezado de grupo compuesto controla todo el proyecto y abre sus archivos.
 
@@ -2683,7 +2798,7 @@ Componga archivos como fichas con números de línea: las contraseñas están en
 
 <a name="server-setup"></a>
 
-## 64. Su propio servidor: Kubernetes
+## 67. Su propio servidor: Kubernetes
 
 Un servidor permite sincronización y colaboración de dispositivos. El cliente no necesita uno para uso local. Ni el sitio web del producto ni el análisis se requiere para ejecutar su propio servidor.
 
@@ -2781,7 +2896,7 @@ Sincronización: el perfil conectado, estado y acciones para verificar el interc
 
 <a name="server-docker"></a>
 
-## 65. Su propio servidor: Docker
+## 68. Su propio servidor: Docker
 
 Ejecutar ConsoleCrypt en un solo servidor Linux sin Kubernetes : una imagen preconstruida del servidor, PostgreSQL 16 y Caddy para HTTPS . Los datos y certificados de base se mantienen en volúmenes persistentes Docker.
 
@@ -2854,7 +2969,7 @@ Elija su propio servidor en el cliente y introduzca su dirección HTTPS.
 
 <a name="server-settings"></a>
 
-## 66. Su propio servidor: instalación y parámetros por método
+## 69. Su propio servidor: instalación y parámetros por método
 
 Cada configuración de servidor es una variable CC\_\*; la lista completa con las rutas de Helm, los valores predeterminados y permitidos está en “Tu propio servidor: referencia de configuración”. Este capítulo muestra dónde poner una clave para cada método de instalación Docker Compose, docker run, Helm, a JSON archivo y sistematizado), cómo aplicar y verificar un cambio, y ejemplos trabajados: notas y equipos compartidos, registrarse con el ID de entrada y Active Directory, conmutando límites para hacer cumplir, elevando cuotas.
 
@@ -3311,7 +3426,7 @@ cuentas.
 
 <a name="server-enterprise"></a>
 
-## 67. Su propio servidor: firma corporativa y notas compartidas
+## 70. Su propio servidor: firma corporativa y notas compartidas
 
 Desde el servidor 0.2.0 (protocol 1.9) el servidor puede funcionar en modo de empresa: las cuentas se registran sólo a través de un OpenID Connect IdP o Active Directory / LDAP. Es parte del servidor de código abierto, sin construcción ni licencia separada. Encriptación, bóvedas, dispositivos, compartir y equipos (servidor 0.2.1) funcionan en ambos modos.
 
@@ -3399,7 +3514,7 @@ Cómo el cliente ve un servidor en modo de empresa con Active Directory.
 
 <a name="server-idp"></a>
 
-## 68. Su propio servidor: recetas corporativas de inscripción
+## 71. Su propio servidor: recetas corporativas de inscripción
 
 La guía completa del movimiento empresarial: lo que el servidor necesita del IdP, recetas paso a paso para Microsoft Entra ID, AD FS 2016+, Keycloak, Google Workspace, Okta y cualquier proveedor de OIDC, Active Directory over LDAPS o STARTTLS, cuenta que conecta al primer inicio de sesión, comandos, implementación, una tabla de solución de problemas y conmutación de nuevo al registro estándar. En los ejemplos el servidor es https://sync.acme.com y los corchetes de ángulo marcan sus propios valores; guardan secretos sólo en archivos y Secretos.
 
@@ -3935,7 +4050,7 @@ la tabla en la sección rusa y [PROTOCOL_CHANGELOG.md] https://github.com/evsiko
 
 <a name="server-config"></a>
 
-## 69. Su propio servidor: características, banderas y límites
+## 72. Su propio servidor: características, banderas y límites
 
 Las funciones de su propio servidor se activan con variables CC\_\*. Con Docker Componga que van al servidor privado.env (para las variables compose.yaml lists) o un compose separado.override.yaml; con Helm en el config, auth y bloques de correo de su archivo de valores; sin contenedores en el entorno de servicio o un archivo privado JSON ( ( --config ). Los valores a continuación son los defectos del servidor.
 
@@ -4105,7 +4220,7 @@ El cliente muestra a los Equipos sólo cuando el servidor los soporta.
 
 <a name="server-reference"></a>
 
-## 70. Su propio servidor: referencia de configuración
+## 73. Su propio servidor: referencia de configuración
 
 Cada parámetro servidor de sincronización: cada tecla CC\_\* con su ruta Helm, por defecto, valores permitidos, bandera secreta y propósito, agrupado como en la referencia fuente; el orden de fuentes de configuración y cheques de puesta en marcha; todos los 18 límites de solicitud y los comandos de administración. La referencia se verifica contra el código del servidor en cada versión. Dónde poner una clave para cada método de instalación está en “Su propio servidor: instalación y parámetros por método”.
 
@@ -4526,7 +4641,7 @@ admin ... ` or ` kubectl exec deployment/... -- /usr/local/bin/consolecrypt-serv
 
 <a name="server-maintenance"></a>
 
-## 71. Su propio servidor: respaldos, actualizaciones y comandos
+## 74. Su propio servidor: respaldos, actualizaciones y comandos
 
 Todos los datos del servidor persistentes viven en PostgreSQL . Una copia de seguridad de bases de datos más la configuración privada es lo que una restauración necesita. Los comandos de Admin administran cuentas y sesiones pero nunca dan acceso a contenidos de bóveda.
 

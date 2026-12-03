@@ -2589,6 +2589,23 @@ export const guideSections = [
         "width": 1440,
         "height": 900
       }
+    ],
+    "parts": [
+      {
+        "id": "services",
+        "title": {
+          "ru": "Сохранённые подключения к очередям и хранилищам",
+          "en": "Saved broker and storage connections",
+          "es": "Conexiones guardadas de colas y almacenamiento",
+          "zh": "已保存的队列和存储连接"
+        },
+        "body": {
+          "ru": "Создайте подключение в «Очередях» или «Хранилищах». Затем откройте «Учётные данные» и найдите запись по имени подключения. Параметры подключения и сохранённый пароль или ключ хранятся в зашифрованном хранилище профиля. Чтобы пользоваться этой записью на другом устройстве, откройте там тот же синхронизируемый профиль и дождитесь завершения синхронизации. Затем откройте соответствующий раздел и подключитесь.",
+          "en": "Create the connection in Queues or Storage. Open Credentials and look up the entry by its connection name. The profile’s encrypted vault stores the settings and any saved password or secret key. To use the entry on another device, open the same synced profile there and let sync finish. Then open Queues or Storage and connect.",
+          "es": "Cree la conexión en Colas o en Almacenamiento. Abra Credenciales y busque la entrada por su nombre. La bóveda cifrada del perfil guarda los ajustes y, si los ha guardado, la contraseña o la clave secreta. Para utilizar la entrada en otro dispositivo, abra allí el mismo perfil sincronizado y espere a que termine la sincronización. Después abra la sección correspondiente y conéctese.",
+          "zh": "在“队列”或“存储”中创建连接，然后打开凭据页面，按连接名称查找。连接设置以及保存的密码或秘密密钥存放在该配置的加密保管库中。如需在另一台设备上使用同一条记录，请在该设备上打开相同的同步配置并等待同步完成，然后进入队列或存储页面进行连接。"
+        }
+      }
     ]
   },
   {
@@ -2953,6 +2970,21 @@ export const guideSections = [
           "en": "Maximize ConsoleCrypt on a tablet or open it on an external display using Android windowing, Samsung DeX or Pixel Desktop. When the window is wide enough, the sidebar and workspace panes appear. Narrow it to return to the compact view. The active SSH terminal stays open.",
           "es": "Maximiza ConsoleCrypt en una tableta o ábrelo en una pantalla externa con el modo de ventanas de Android, Samsung DeX o Pixel Desktop. Cuando hay suficiente anchura, aparecen la navegación lateral y los paneles de trabajo. Reduce la ventana para volver a la vista compacta. El terminal SSH activo sigue abierto.",
           "zh": "在平板上最大化 ConsoleCrypt，或通过 Android 窗口模式、Samsung DeX、Pixel Desktop 在外接屏幕上打开应用。窗口足够宽时会显示侧栏和工作窗格。缩窄窗口即可恢复紧凑布局，当前 SSH 终端会保持打开。"
+        }
+      },
+      {
+        "id": "cron",
+        "title": {
+          "ru": "Расписание cron на SSH-сервере",
+          "en": "Inspect a remote crontab over SSH",
+          "es": "Consultar cron en un servidor SSH",
+          "zh": "通过 SSH 查看服务器的 cron 计划"
+        },
+        "body": {
+          "ru": "Подключитесь к Linux-серверу по SSH и откройте «Планировщик» в панели инструментов сессии. В «Задачах пользователя» выберите существующую запись или нажмите плюс. Введите cron-выражение и команду. Например, `30 9 * * 1-5` означает 09:30 с понедельника по пятницу. Сверьте ближайшие запуски с часовым поясом сервера и сохраните запись. Пользовательскую задачу можно поставить на паузу и включить снова.\n\nВ «Системных задачах» откройте строку, чтобы увидеть исходный файл, расписание и команду. Эти записи доступны только для просмотра. Для `@reboot` время следующего запуска зависит от перезагрузки сервера.",
+          "en": "Connect to a Linux host over SSH and open Scheduler in the session tools. In User crontab, select an entry or use the plus to add one. Enter a cron expression and command. For example, `30 9 * * 1-5` means 09:30 Monday through Friday. Check Upcoming runs against the server’s time zone, then save. You can pause a user job and enable it again.\n\nIn System tasks, select an entry to see its source file, schedule and command. System entries are read-only. For `@reboot`, the next run depends on when the server restarts.",
+          "es": "Conéctese a un servidor Linux por SSH y abra Programador en las herramientas de la sesión. En Crontab del usuario, seleccione una entrada o pulse el signo más para añadirla. Introduzca la expresión cron y el comando. Por ejemplo, `30 9 * * 1-5` significa a las 09:30 de lunes a viernes. Compruebe las próximas ejecuciones en la zona horaria del servidor y guarde la entrada. Puede pausar una tarea de usuario y volver a activarla.\n\nEn Tareas del sistema, abra una entrada para ver el archivo de origen, el horario y el comando. Estas entradas son de solo lectura. Para `@reboot`, la próxima ejecución depende del siguiente arranque del servidor.",
+          "zh": "通过 SSH 连接 Linux 主机，在会话工具中打开“计划任务”。在“用户任务”中选择已有条目，或点击加号新建。填写 cron 表达式和命令。例如，`30 9 * * 1-5` 表示周一至周五的 09:30。按服务器时区核对“下次运行”后保存。用户任务可以暂停，也可以重新启用。\n\n在“系统任务”中点击条目，可查看来源文件、计划和命令。这些条目为只读。对于 `@reboot`，下次运行取决于服务器何时重启。"
         }
       }
     ],
@@ -3594,6 +3626,203 @@ export const guideSections = [
       "width": 1440,
       "height": 900
     }
+  },
+  {
+    "id": "queues",
+    "group": "workspace",
+    "title": {
+      "ru": "Очереди сообщений",
+      "en": "Message queues",
+      "es": "Colas de mensajes",
+      "zh": "消息队列"
+    },
+    "intro": {
+      "ru": "В разделе «Очереди» можно выяснить, в какой партиции растёт отставание, сколько сообщений ждёт обработки и какие задания завершились ошибкой. Каждый открытый брокер получает свою вкладку.",
+      "en": "Use Queues to find the partition where a consumer is falling behind, check how many messages await delivery, or inspect a failed job. Each open broker has its own tab.",
+      "es": "En Colas puede averiguar en qué partición se está retrasando un consumidor, cuántos mensajes esperan su entrega o por qué falló una tarea. Cada conexión abierta tiene su propia pestaña.",
+      "zh": "在“队列”中，可以查找消费进度落后的分区、查看待投递的消息数量，或检查失败的任务。每个打开的连接都有独立的标签页。"
+    },
+    "steps": [
+      {
+        "ru": "Откройте «Очереди» → «Новое подключение». Выберите брокер, укажите имя, адрес и порт. Настройте TLS в соответствии с сервером. Сохраните подключение и нажмите «Подключиться» в его строке.",
+        "en": "Open Queues → New connection. Choose the broker, enter a name, host and port, and set TLS to match the server. Save the connection and select Connect on its row.",
+        "es": "Abra Colas → Nueva conexión. Elija el tipo de servidor, introduzca un nombre, el host y el puerto, y configure TLS según el servidor. Guarde la conexión y pulse Conectar en su fila.",
+        "zh": "打开“队列”→“新连接”。选择服务类型，填写名称、主机和端口，并按服务端配置设置 TLS。保存后，在连接列表中点击“连接”。"
+      },
+      {
+        "ru": "Чтобы открыть второй брокер, нажмите плюс у вкладок и выберите сохранённое подключение. Нажмите первую вкладку, чтобы вернуться к выбранной очереди или партиции.",
+        "en": "To open another broker, use the plus beside the tabs and select a saved connection. Switch back to the first tab to return to the queue or partition you were viewing.",
+        "es": "Para abrir otro servidor, pulse el signo más junto a las pestañas y elija una conexión guardada. Vuelva a la primera pestaña para retomar la cola o la partición que estaba consultando.",
+        "zh": "要打开另一个服务，点击标签栏旁的加号，选择已保存的连接。切回原标签页即可继续查看之前的队列或分区。"
+      }
+    ],
+    "parts": [
+      {
+        "id": "kafka",
+        "title": {
+          "ru": "Kafka и Redpanda",
+          "en": "Kafka and Redpanda",
+          "es": "Kafka y Redpanda",
+          "zh": "Kafka 和 Redpanda"
+        },
+        "body": {
+          "ru": "Если брокер использует SASL, выберите тот же механизм и введите имя пользователя и пароль. Откройте топик, затем «Партиции». Нажмите строку партиции, чтобы прочитать первые доступные сообщения. Разверните сообщение, чтобы увидеть его ключ, смещение и тело.\n\nЧтобы найти отстающего потребителя, откройте «Группы потребителей» и выберите группу. Сравните зафиксированное смещение с концом каждой партиции. Отставание (lag) показывает, сколько смещений отделяет потребителя от конца партиции.",
+          "en": "If the broker uses SASL, select the matching mechanism and enter the username and password. Open a topic and select Partitions. Select a partition row to read its first available records. Expand a record to see its key, offset and body.\n\nTo investigate a slow consumer, open Consumer groups and select a group. Compare its committed offset with each partition’s end offset. Lag is the distance between the two offsets.",
+          "es": "Si el servidor usa SASL, seleccione el mismo mecanismo e introduzca el usuario y la contraseña. Abra un tema y elija Particiones. Pulse una partición para leer sus primeros registros disponibles. Expanda un registro para ver la clave, el desplazamiento y el contenido.\n\nPara localizar un consumidor retrasado, abra Grupos de consumidores y elija un grupo. Compare el desplazamiento confirmado con el desplazamiento final de cada partición. La diferencia es el retraso (lag).",
+          "zh": "如果服务端启用了 SASL，请选择对应机制并输入用户名和密码。打开主题，选择“分区”，点击分区行读取最早可用的记录。展开记录即可查看键、偏移量和消息体。\n\n要定位消费延迟，请打开“消费组”并选择一个组。逐个分区比较已提交的偏移量与末端偏移量，两者的差距就是消费延迟（lag）。"
+        }
+      },
+      {
+        "id": "rabbitmq",
+        "title": {
+          "ru": "RabbitMQ: сообщения и права",
+          "en": "RabbitMQ messages and permissions",
+          "es": "Mensajes y permisos de RabbitMQ",
+          "zh": "RabbitMQ 消息与权限"
+        },
+        "body": {
+          "ru": "Для подключения нужен HTTP API плагина управления RabbitMQ. Обычно это порт `15672` для HTTP или `15671` для HTTPS. Введите учётные данные RabbitMQ. В обзоре сравните сообщения, готовые к доставке, с доставленными, но ещё не подтверждёнными. Выберите очередь и откройте просмотр одного сообщения. Брокер возвращает его в очередь после просмотра.\n\nВ «Топологии» доступны очереди, обменники и привязки. В «Администрировании» выберите пользователя для редактирования или создайте нового. Разрешения задаются для конкретного виртуального хоста. Изменения пользователей, прав и политик применяются на брокере и требуют соответствующих прав.\n\nЧтобы выдать доступ, откройте «Права», выберите имя пользователя и виртуальный хост, затем задайте шаблоны для configure, write и read. Для политики укажите виртуальный хост, шаблон имён ресурсов, область применения, приоритет и определение в формате JSON.",
+          "en": "Connect to the RabbitMQ management plugin’s HTTP API, usually on port `15672` for HTTP or `15671` for HTTPS. Enter your RabbitMQ credentials. In Overview, compare messages ready for delivery with messages already delivered but awaiting acknowledgement. Select a queue to preview one message. The broker requeues it after the preview.\n\nTopology lists queues, exchanges and bindings. In Administration, select a user to edit or create a new one. Permissions apply to a specific virtual host. Changes to users, permissions and policies take effect on the broker and require the appropriate privileges.\n\nTo grant access, open Permissions, specify the user and virtual host, and set the configure, write and read patterns. For a policy, enter the virtual host, resource name pattern, scope, priority and JSON definition.",
+          "es": "Conéctese a la API HTTP del complemento de administración de RabbitMQ, normalmente en el puerto `15672` para HTTP o `15671` para HTTPS. Introduzca sus credenciales. En el resumen, compare los mensajes listos para entregar con los ya entregados que esperan confirmación. Elija una cola para consultar un mensaje. El servidor lo devuelve a la cola al terminar la consulta.\n\nEn Topología puede ver colas, intercambiadores y enlaces. En Administración puede elegir un usuario para editarlo o crear uno nuevo. Los permisos se asignan por host virtual. Los cambios en usuarios, permisos y políticas se aplican en el servidor y requieren los privilegios correspondientes.\n\nPara conceder acceso, abra Permisos, indique el usuario y el host virtual y defina los patrones de configuración, escritura y lectura. Para una política, especifique el host virtual, el patrón de nombres de recursos, el ámbito, la prioridad y la definición en JSON.",
+          "zh": "连接 RabbitMQ 管理插件的 HTTP API。HTTP 通常使用 `15672` 端口，HTTPS 通常使用 `15671`。输入 RabbitMQ 的用户名和密码。在概览中比较待投递和已投递但尚未确认的消息数。选择队列可预览一条消息，代理随后会将其重新入队。\n\n在“拓扑”中可查看队列、交换机和绑定。在管理页中可选择现有用户进行编辑，也可以创建用户。权限按虚拟主机分配。用户、权限和策略的修改直接在服务端生效，需要相应的管理权限。\n\n要授权，请打开权限页，指定用户和虚拟主机，然后设置 configure、write 和 read 的匹配模式。配置策略时，填写虚拟主机、资源名称匹配模式、适用范围、优先级以及 JSON 格式的策略定义。"
+        }
+      },
+      {
+        "id": "bullmq",
+        "title": {
+          "ru": "BullMQ: где искать задания",
+          "en": "Find BullMQ jobs",
+          "es": "Localizar tareas de BullMQ",
+          "zh": "查找 BullMQ 任务"
+        },
+        "body": {
+          "ru": "Укажите адрес Redis, номер базы и префикс, настроенные в приложении BullMQ. По умолчанию префикс — `bull`. Если подключение работает, а список пуст, сверьте базу и префикс с настройками приложения. Откройте очередь и выберите состояние, например ожидание, выполнение или ошибку, чтобы увидеть соответствующие задания.",
+          "en": "Enter the Redis host, database number and key prefix used by the BullMQ application. The default prefix is `bull`. If the connection succeeds but no queues appear, check the database number and prefix against the application settings. Open a queue and choose a state such as waiting, active or failed to inspect its jobs.",
+          "es": "Introduzca el host de Redis, el número de la base y el prefijo que utiliza la aplicación BullMQ. El prefijo predeterminado es `bull`. Si conecta pero no aparecen colas, compruebe la base y el prefijo en la configuración de la aplicación. Abra una cola y seleccione un estado, como en espera, en ejecución o fallido, para consultar sus tareas.",
+          "zh": "填写 BullMQ 应用使用的 Redis 主机、数据库编号和键前缀。默认前缀为 `bull`。如果连接成功但看不到队列，请核对应用的数据库编号和前缀。打开队列，选择等待中、执行中或失败等状态，即可查看相应任务。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "storage",
+    "group": "workspace",
+    "title": {
+      "ru": "Хранилища и общие папки",
+      "en": "Storage and network shares",
+      "es": "Almacenamiento y carpetas compartidas",
+      "zh": "存储与网络共享"
+    },
+    "intro": {
+      "ru": "Откройте бакет S3 или общую папку NAS в разделе «Хранилища». У каждого подключения своя вкладка с текущей папкой и поиском.",
+      "en": "Open an S3 bucket or a NAS share from Storage. Each connection has its own tab with its current folder and search.",
+      "es": "Desde Almacenamiento puede abrir un bucket S3 o una carpeta compartida de un NAS. Cada conexión conserva su carpeta y su búsqueda en una pestaña independiente.",
+      "zh": "在“存储”中可以打开 S3 存储桶或 NAS 共享目录。每个连接单独占用一个标签页，各自保留当前目录和搜索条件。"
+    },
+    "steps": [
+      {
+        "ru": "Выберите «Новое подключение», укажите тип и заполните поля для вашего сервиса. Сохраните запись и нажмите «Подключиться». Чтобы открыть ещё одно хранилище, нажмите плюс у вкладок и выберите другую запись.",
+        "en": "Select New connection, choose a storage type and enter the details for that service. Save the entry and select Connect. To open another storage connection, use the plus beside the tabs and choose another entry.",
+        "es": "Elija Nueva conexión, seleccione el tipo de almacenamiento y rellene los campos del servicio. Guarde la entrada y pulse Conectar. Para abrir otro almacenamiento, pulse el signo más junto a las pestañas y elija otra entrada.",
+        "zh": "选择“新连接”，指定存储类型并填入该服务的信息。保存后点击“连接”。要打开其他存储，点击标签栏旁的加号，选择另一条记录。"
+      }
+    ],
+    "parts": [
+      {
+        "id": "s3",
+        "title": {
+          "ru": "Amazon S3, RustFS, MinIO и Ceph RGW",
+          "en": "Amazon S3, RustFS, MinIO and Ceph RGW",
+          "es": "Amazon S3, RustFS, MinIO y Ceph RGW",
+          "zh": "Amazon S3、RustFS、MinIO 和 Ceph RGW"
+        },
+        "body": {
+          "ru": "Укажите URL сервиса, имя бакета и регион. Для RustFS, MinIO и Ceph RGW используйте адрес S3 API. Отдельно введите ID ключа доступа и секретный ключ. При редактировании того же подключения оставьте поле секрета пустым, чтобы сохранить действующий ключ, или введите новый, чтобы заменить его. При изменении параметров доступа приложение попросит ввести секретный ключ заново.",
+          "en": "Enter the service endpoint URL, bucket name and region. For RustFS, MinIO and Ceph RGW, use the S3 API endpoint. Enter the access key ID and the secret access key in their separate fields. When editing the same connection, leave the secret field blank to keep the stored key or enter a new secret to replace it. If you change the access settings, enter the secret key again.",
+          "es": "Introduzca la URL del servicio, el nombre del bucket y la región. Para RustFS, MinIO y Ceph RGW, utilice el punto de acceso de la API S3. Introduzca el ID de la clave de acceso y la clave secreta en sus campos correspondientes. Al editar la misma conexión, deje el secreto en blanco para conservar la clave guardada o introduzca una nueva para sustituirla. Si cambia los datos de acceso, deberá volver a introducir la clave secreta.",
+          "zh": "输入服务端点 URL、存储桶名称和区域。对于 RustFS、MinIO 和 Ceph RGW，请使用 S3 API 的端点。在各自的字段中填入访问密钥 ID 和秘密访问密钥。编辑同一连接时，将秘密密钥字段留空可保留原密钥，输入新密钥可将其替换。如果修改了访问配置，需要重新输入秘密密钥。"
+        }
+      },
+      {
+        "id": "nas",
+        "title": {
+          "ru": "Как выбрать между SMB и NFSv3",
+          "en": "Choose SMB or NFSv3 for a NAS",
+          "es": "Elegir entre SMB y NFSv3 para un NAS",
+          "zh": "为 NAS 选择 SMB 或 NFSv3"
+        },
+        "body": {
+          "ru": "Для общей папки с именем пользователя и паролем выберите SMB. Заполните хост, имя общей папки и учётные данные. Если используется доменная учётная запись, укажите домен.\n\nДля экспорта NFSv3 укажите хост, путь экспорта и числовые UID и GID. В этом режиме NAS проверяет адрес клиента и права этих идентификаторов. При отказе в доступе проверьте, экспортирован ли этот путь для вашего устройства. Явные порты NFS и mountd можно задать при необходимости.",
+          "en": "For a share that asks for a username and password, choose SMB. Enter the host, share name and credentials. Supply the domain if you use a domain account.\n\nFor an NFSv3 export, enter the host, export path and numeric UID and GID. In this mode the NAS checks the client address and the access granted to those IDs. If access is denied, check that the path is exported to your device. You can specify NFS and mountd ports when required.",
+          "es": "Para una carpeta compartida con usuario y contraseña, elija SMB. Introduzca el host, el nombre del recurso compartido y las credenciales. Indique el dominio si utiliza una cuenta de dominio.\n\nPara una exportación NFSv3, introduzca el host, la ruta exportada y los valores numéricos de UID y GID. En este modo, el NAS comprueba la dirección del cliente y los permisos de esos identificadores. Si se deniega el acceso, compruebe que el NAS exporta esa ruta a su dispositivo. Puede especificar los puertos de NFS y mountd si es necesario.",
+          "zh": "如果共享目录要求使用用户名和密码，请选择 SMB。填写主机、共享名称和凭据。如果使用域账号，还需填写域名。\n\n对于 NFSv3 导出，请填写主机、导出路径以及数字形式的 UID 和 GID。NAS 会检查客户端地址和这些标识对应的权限。如果访问被拒绝，请确认该路径已导出给当前设备。也可按服务端要求指定 NFS 和 mountd 端口。"
+        }
+      },
+      {
+        "id": "files",
+        "title": {
+          "ru": "Загрузка, скачивание и просмотр файлов",
+          "en": "Upload, download and preview files",
+          "es": "Subir, descargar y previsualizar archivos",
+          "zh": "上传、下载与预览文件"
+        },
+        "body": {
+          "ru": "Откройте нужную папку и нажмите кнопку загрузки. На компьютере можно перетащить файлы из Проводника или Finder в открытую папку. Для загрузки в новую папку сначала создайте и откройте её.\n\nОткройте меню файла правой кнопкой мыши или кнопкой с тремя точками и выберите просмотр или скачивание. Кнопка вида вверху переключает список и значки.",
+          "en": "Open the destination folder and select Upload. On desktop you can also drag files from your system file manager into the open folder. To upload into a new folder, create it and open it first.\n\nRight-click a file or open its three-dot menu to preview or download it. Use the view button in the toolbar to switch between list and icon views.",
+          "es": "Abra la carpeta de destino y pulse Subir. En el escritorio también puede arrastrar archivos desde el gestor de archivos del sistema hasta la carpeta abierta. Para subirlos a una carpeta nueva, créela y ábrala primero.\n\nHaga clic con el botón derecho en un archivo o abra su menú de tres puntos para previsualizarlo o descargarlo. El botón de vista de la barra superior alterna entre lista e iconos.",
+          "zh": "进入目标目录并点击上传。在桌面端，也可以将文件从系统文件管理器拖入当前目录。如需上传到新目录，请先创建并打开它。\n\n右键点击文件，或打开文件旁的三点菜单，即可预览或下载。点击工具栏中的视图按钮可在列表与图标视图之间切换。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "editor",
+    "group": "workspace",
+    "title": {
+      "ru": "Редактор с терминалом",
+      "en": "Editor with a terminal",
+      "es": "Editor con terminal",
+      "zh": "内置终端的编辑器"
+    },
+    "intro": {
+      "ru": "Откройте папку на компьютере или SSH-сервере. Переключайтесь между файлами, редактируйте код с подсветкой синтаксиса и просматривайте Markdown. Терминал под редактором открывается в каталоге проекта.",
+      "en": "Open a folder on your computer or an SSH server. Switch between files, edit code with syntax highlighting, and preview Markdown. The terminal below the editor starts in the project directory.",
+      "es": "Abre una carpeta en tu equipo o en un servidor SSH. Cambia de archivo, edita código con resaltado de sintaxis y previsualiza Markdown. El terminal bajo el editor se abre en el directorio del proyecto.",
+      "zh": "打开本机或 SSH 服务器上的文件夹，在文件之间切换，使用语法高亮编辑代码，也可以预览 Markdown。编辑器下方的终端会在项目目录中打开。"
+    },
+    "steps": [
+      {
+        "ru": "В разделе «Редактор» выберите «Открыть папку». Для удалённого проекта выберите «Открыть папку по SSH», укажите сохранённый хост и каталог.",
+        "en": "In the Editor, choose Open folder for a local project. For a remote project, choose Open SSH folder and select a saved host and directory.",
+        "es": "En el editor, abre una carpeta local. Para un proyecto remoto, elige la opción de abrir una carpeta por SSH y selecciona un servidor guardado y un directorio.",
+        "zh": "在编辑器中打开本地文件夹。要打开远程项目，请选择通过 SSH 打开文件夹，然后选择已保存的主机和目录。"
+      },
+      {
+        "ru": "Выберите файл в дереве проекта. Чтобы выполнить команду, нажмите значок терминала под файлом. Для локального проекта выберите оболочку, а для SSH-проекта терминал откроется на том же сервере.",
+        "en": "Select a file in the project tree. To run a command, click the terminal icon below the file. Choose a shell for a local project. For an SSH project, the terminal opens on the same server.",
+        "es": "Selecciona un archivo en el árbol del proyecto. Para ejecutar un comando, pulsa el icono del terminal debajo del archivo. En un proyecto local puedes elegir la shell. En uno remoto, el terminal se abre en el mismo servidor SSH.",
+        "zh": "在项目文件树中选择文件。要运行命令，请点击文件下方的终端图标。本地项目可以选择 shell，SSH 项目的终端会连接到同一台服务器。"
+      }
+    ],
+    "images": [
+      {
+        "name": "editor-workspace",
+        "caption": {
+          "ru": "Файл compose.yaml и терминал в каталоге проекта",
+          "en": "compose.yaml and a terminal in the project directory",
+          "es": "compose.yaml y el terminal en el directorio del proyecto",
+          "zh": "项目目录中的 compose.yaml 文件和终端"
+        },
+        "width": 1250,
+        "height": 800,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ]
+      }
+    ]
   },
   {
     "id": "sftp-editor",
@@ -4447,6 +4676,12 @@ export const guideSections = [
         "en": "On a phone, use a reachable remote Runner. For schedules that continue after the app closes, connect a persistent server Runner and create a schedule on the Schedules tab.",
         "es": "En el teléfono, usa un Runner remoto accesible. Para ejecutar tareas con la aplicación cerrada, conecta un Runner de servidor permanente y crea una programación en la pestaña correspondiente.",
         "zh": "在手机上使用可访问的远程 Runner。若希望应用关闭后仍按时运行，请连接常驻服务器 Runner，并在「计划」选项卡中创建计划。"
+      },
+      {
+        "ru": "В «Библиотеке» действия запуска, импорта и настройки проекта собраны в верхней панели. После запуска откройте «Задания», чтобы проверить результат, или «Расписания», чтобы настроить повторный запуск плейбука.",
+        "en": "In Library, the header groups the run, import and project settings actions. After starting a playbook, open Jobs to check the result, or open Schedules to set up a recurring run.",
+        "es": "En Biblioteca, la barra superior reúne las acciones de ejecución, importación y configuración del proyecto. Después de iniciar un playbook, abra Tareas para consultar el resultado o Programaciones para configurar una ejecución periódica.",
+        "zh": "在资料库中，运行、导入和项目设置都位于顶部工具栏。启动剧本后，在任务页查看结果，或打开调度页设置周期性运行。"
       }
     ],
     "note": {
@@ -5840,7 +6075,24 @@ export const guideSections = [
       },
       "width": 1440,
       "height": 900
-    }
+    },
+    "parts": [
+      {
+        "id": "sidebar-folders",
+        "title": {
+          "ru": "Собрать разделы боковой панели в папки",
+          "en": "Group sidebar sections into folders",
+          "es": "Agrupar secciones de la barra lateral en carpetas",
+          "zh": "将侧边栏栏目归入文件夹"
+        },
+        "body": {
+          "ru": "Откройте «Настроить панель» через палитру команд. Нажмите «Новая папка», задайте название и выберите значок. У нужного раздела нажмите «Переместить в папку» и выберите созданную папку. Так можно, например, собрать Docker и Kubernetes под заголовком «Контейнеры». В боковой панели нажмите заголовок группы, чтобы свернуть или раскрыть её.\n\nЧтобы вернуть раздел на верхний уровень, выберите «Вне папок». Видимость разделов задаётся отдельно. Если профиль подключён к серверу синхронизации, раскладка папок и разделов переносится на другие устройства этого профиля.",
+          "en": "Open Customize sidebar from the command palette. Select New folder, name it and pick an icon. For each section, select Move to folder and choose the folder you created. For example, put Docker and Kubernetes under “Containers”. Select the group heading in the sidebar to collapse or expand it.\n\nChoose Outside folders to return a section to the top level. Section visibility is a separate setting. When the profile uses a sync server, its folder layout and section assignments carry over to other devices using the same profile.",
+          "es": "Abra Personalizar la barra lateral desde la paleta de comandos. Pulse Nueva carpeta, escriba un nombre y elija un icono. En cada sección, seleccione Mover a carpeta y elija la carpeta creada. Por ejemplo, puede agrupar Docker y Kubernetes bajo «Contenedores». Pulse el nombre del grupo en la barra lateral para contraerlo o expandirlo.\n\nElija Fuera de las carpetas para devolver una sección al nivel superior. La visibilidad se ajusta por separado. Si el perfil utiliza un servidor de sincronización, sus carpetas y la distribución de las secciones se trasladan a los demás dispositivos con ese perfil.",
+          "zh": "在命令面板中打开“自定义侧边栏”。点击“新建文件夹”，输入名称并选取图标。在要归类的栏目旁选择“移至文件夹”，然后选择新建的文件夹。例如，可以把 Docker 和 Kubernetes 放入“容器”组。点击侧边栏中的组名即可折叠或展开。\n\n如需将栏目移回顶层，选择“文件夹外”。栏目是否显示可以单独设置。如果该配置使用同步服务器，文件夹及栏目分组会同步到使用同一配置的其他设备。"
+        }
+      }
+    ]
   },
   {
     "id": "right-panel",
@@ -7157,6 +7409,12 @@ export const guideSections = [
         "en": "The toggle next to search switches between cards and a compact list, as in Hosts; the choice is remembered on this device. The icon next to a name shows the route, and the “…” menu connects, edits or deletes.",
         "es": "El toggle junto a los interruptores de búsqueda entre tarjetas y una lista compacta, como en Hosts; la elección se recuerda en este dispositivo. El icono junto a un nombre muestra la ruta, y el menú “...” conecta, edita o elimina.",
         "zh": "切换到在卡片和紧凑列表之间搜索开关,如Hosts;此设备上记住选择 。 名称旁边的图标显示路线,“...”菜单连接、编辑或删除。"
+      },
+      {
+        "ru": "В верхней панели списка баз данных нажмите кнопку вида, чтобы переключаться между карточками и компактным списком. В «Очередях», «Хранилищах», Docker, Kubernetes и мониторинге переключатель находится там же.",
+        "en": "Use the view button in the database connection header to switch between cards and a compact list. Queues, Storage, Docker, Kubernetes and Monitoring have a view switch in the same place.",
+        "es": "Pulse el botón de vista de la barra superior para alternar entre tarjetas y una lista compacta de bases de datos. Colas, Almacenamiento, Docker, Kubernetes y Monitorización tienen el selector en el mismo sitio.",
+        "zh": "点击数据库连接列表顶部的视图按钮可在卡片与紧凑列表之间切换。队列、存储、Docker、Kubernetes 和监控的视图按钮也在相同位置。"
       }
     ],
     "note": {

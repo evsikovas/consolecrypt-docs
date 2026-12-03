@@ -41,6 +41,9 @@ Step-by-step instructions with screenshots of the app and demonstration data. Th
 - [Local terminals: zsh, PowerShell and WSL](#local-terminals)
 - [Keyboard shortcuts](#shortcuts)
 - [SFTP: transfers and file preview](#sftp)
+- [Message queues](#queues)
+- [Storage and network shares](#storage)
+- [Editor with a terminal](#editor)
 - [SFTP: default editor](#sftp-editor)
 - [SSH tunnels](#tunnels)
 - [Snippets, variables and starter sets](#snippets)
@@ -892,6 +895,14 @@ Credentials are separate from hosts: one credential can be assigned to multiple 
 
 5. A copied secret stays out of clipboard history and other devices and is cleared after the timeout in “Settings → Security” if the clipboard has not been replaced with another value. Changing the setting affects future copies; if the app closed before the deadline, the clear completes at the next start. See “Screenshots, screen protection and clipboard” for details.
 
+**In this chapter** [Saved broker and storage connections](#credentials-services)
+
+<a id="credentials-services"></a>
+
+### Saved broker and storage connections
+
+Create the connection in Queues or Storage. Open Credentials and look up the entry by its connection name. The profile’s encrypted vault stores the settings and any saved password or secret key. To use the entry on another device, open the same synced profile there and let sync finish. Then open Queues or Storage and connect.
+
 > **Keep in mind**
 >
 > Do not put a password or private key into a host name, note or snippet. Use the separate protected sharing workflow to share a secret with a colleague, rather than AI chat.
@@ -952,7 +963,7 @@ A tab holds a terminal session (SSH, plus local shells on macOS and Windows), or
 
 11. “Settings → Terminal → Tab placement”: Top or Left. Left is a column of tabs with names and addresses; drag its edge to change the width or fold it to icons. While the column is shown, the app sidebar stays folded until you unfold it. The choice is kept on this device.
 
-**In this chapter** [Monitor host load in an SSH session](#terminal-ssh-monitoring) · [Manage tmux sessions over SSH](#terminal-tmux) · [Search, encoding and status bar](#terminal-session-tools) · [Android tablets and external displays](#terminal-android-wide)
+**In this chapter** [Monitor host load in an SSH session](#terminal-ssh-monitoring) · [Manage tmux sessions over SSH](#terminal-tmux) · [Search, encoding and status bar](#terminal-session-tools) · [Android tablets and external displays](#terminal-android-wide) · [Inspect a remote crontab over SSH](#terminal-cron)
 
 <a id="terminal-ssh-monitoring"></a>
 
@@ -995,6 +1006,14 @@ Maximize ConsoleCrypt on a tablet or open it on an external display using Androi
 ![A wide Android window with sidebar navigation and an active SSH terminal.](../assets/guide/android-wide-terminal-en.png)
 
 A wide Android window with sidebar navigation and an active SSH terminal.
+
+<a id="terminal-cron"></a>
+
+### Inspect a remote crontab over SSH
+
+Connect to a Linux host over SSH and open Scheduler in the session tools. In User crontab, select an entry or use the plus to add one. Enter a cron expression and command. For example, `30 9 * * 1-5` means 09:30 Monday through Friday. Check Upcoming runs against the server’s time zone, then save. You can pause a user job and enable it again.
+
+In System tasks, select an entry to see its source file, schedule and command. System entries are read-only. For `@reboot`, the next run depends on when the server restarts.
 
 [Paste multiple lines in PowerShell](#local-terminals-powershell-paste)
 
@@ -1181,9 +1200,91 @@ The local pane on the left and the remote host on the right; a demo “disk” /
 
 The Transfers panel: downloads and an upload are done, and a failed transfer has a retry button.
 
+<a name="queues"></a>
+
+## 24. Message queues
+
+Use Queues to find the partition where a consumer is falling behind, check how many messages await delivery, or inspect a failed job. Each open broker has its own tab.
+
+1. Open Queues → New connection. Choose the broker, enter a name, host and port, and set TLS to match the server. Save the connection and select Connect on its row.
+
+2. To open another broker, use the plus beside the tabs and select a saved connection. Switch back to the first tab to return to the queue or partition you were viewing.
+
+**In this chapter** [Kafka and Redpanda](#queues-kafka) · [RabbitMQ messages and permissions](#queues-rabbitmq) · [Find BullMQ jobs](#queues-bullmq)
+
+<a id="queues-kafka"></a>
+
+### Kafka and Redpanda
+
+If the broker uses SASL, select the matching mechanism and enter the username and password. Open a topic and select Partitions. Select a partition row to read its first available records. Expand a record to see its key, offset and body.
+
+To investigate a slow consumer, open Consumer groups and select a group. Compare its committed offset with each partition’s end offset. Lag is the distance between the two offsets.
+
+<a id="queues-rabbitmq"></a>
+
+### RabbitMQ messages and permissions
+
+Connect to the RabbitMQ management plugin’s HTTP API, usually on port `15672` for HTTP or `15671` for HTTPS. Enter your RabbitMQ credentials. In Overview, compare messages ready for delivery with messages already delivered but awaiting acknowledgement. Select a queue to preview one message. The broker requeues it after the preview.
+
+Topology lists queues, exchanges and bindings. In Administration, select a user to edit or create a new one. Permissions apply to a specific virtual host. Changes to users, permissions and policies take effect on the broker and require the appropriate privileges.
+
+To grant access, open Permissions, specify the user and virtual host, and set the configure, write and read patterns. For a policy, enter the virtual host, resource name pattern, scope, priority and JSON definition.
+
+<a id="queues-bullmq"></a>
+
+### Find BullMQ jobs
+
+Enter the Redis host, database number and key prefix used by the BullMQ application. The default prefix is `bull`. If the connection succeeds but no queues appear, check the database number and prefix against the application settings. Open a queue and choose a state such as waiting, active or failed to inspect its jobs.
+
+<a name="storage"></a>
+
+## 25. Storage and network shares
+
+Open an S3 bucket or a NAS share from Storage. Each connection has its own tab with its current folder and search.
+
+1. Select New connection, choose a storage type and enter the details for that service. Save the entry and select Connect. To open another storage connection, use the plus beside the tabs and choose another entry.
+
+**In this chapter** [Amazon S3, RustFS, MinIO and Ceph RGW](#storage-s3) · [Choose SMB or NFSv3 for a NAS](#storage-nas) · [Upload, download and preview files](#storage-files)
+
+<a id="storage-s3"></a>
+
+### Amazon S3, RustFS, MinIO and Ceph RGW
+
+Enter the service endpoint URL, bucket name and region. For RustFS, MinIO and Ceph RGW, use the S3 API endpoint. Enter the access key ID and the secret access key in their separate fields. When editing the same connection, leave the secret field blank to keep the stored key or enter a new secret to replace it. If you change the access settings, enter the secret key again.
+
+<a id="storage-nas"></a>
+
+### Choose SMB or NFSv3 for a NAS
+
+For a share that asks for a username and password, choose SMB. Enter the host, share name and credentials. Supply the domain if you use a domain account.
+
+For an NFSv3 export, enter the host, export path and numeric UID and GID. In this mode the NAS checks the client address and the access granted to those IDs. If access is denied, check that the path is exported to your device. You can specify NFS and mountd ports when required.
+
+<a id="storage-files"></a>
+
+### Upload, download and preview files
+
+Open the destination folder and select Upload. On desktop you can also drag files from your system file manager into the open folder. To upload into a new folder, create it and open it first.
+
+Right-click a file or open its three-dot menu to preview or download it. Use the view button in the toolbar to switch between list and icon views.
+
+<a name="editor"></a>
+
+## 26. Editor with a terminal
+
+Open a folder on your computer or an SSH server. Switch between files, edit code with syntax highlighting, and preview Markdown. The terminal below the editor starts in the project directory.
+
+1. In the Editor, choose Open folder for a local project. For a remote project, choose Open SSH folder and select a saved host and directory.
+
+2. Select a file in the project tree. To run a command, click the terminal icon below the file. Choose a shell for a local project. For an SSH project, the terminal opens on the same server.
+
+![compose.yaml and a terminal in the project directory](../assets/guide/editor-workspace-en.png)
+
+compose.yaml and a terminal in the project directory
+
 <a name="sftp-editor"></a>
 
-## 24. SFTP: default editor
+## 27. SFTP: default editor
 
 On a computer, files can open in an external editor. ConsoleCrypt remembers the chosen application on that device.
 
@@ -1211,7 +1312,7 @@ Open on a script: the file opens as text and never runs.
 
 <a name="tunnels"></a>
 
-## 25. SSH tunnels
+## 28. SSH tunnels
 
 A tunnel uses an SSH connection to the chosen host. Local forwarding, remote forwarding and dynamic SOCKS5 are available.
 
@@ -1257,7 +1358,7 @@ Remote forwarding on 0.0.0.0: the warning and the required acknowledgement.
 
 <a name="snippets"></a>
 
-## 26. Snippets, variables and starter sets
+## 29. Snippets, variables and starter sets
 
 A snippet is a saved command or template. Open the tool with the &lt;/&gt; icon on the right or its shortcut.
 
@@ -1299,7 +1400,7 @@ Filtering and managing snippet sets.
 
 <a name="ai"></a>
 
-## 27. AI chat and the context you send
+## 30. AI chat and the context you send
 
 You choose the provider, context and subsequent action. A model’s answer does not execute commands.
 
@@ -1335,7 +1436,7 @@ Adding a provider: address, model, an API key kept in the vault and the privacy 
 
 <a name="local-ai"></a>
 
-## 28. Local AI: models, your own GGUF and upgrades
+## 31. Local AI: models, your own GGUF and upgrades
 
 On macOS, Windows and Linux x64, the model answers on your computer. Choose Light Qwen2.5-Coder 1.5B, Medium Qwen3.5 4B or Strong Qwen3.5 9B and preserves downloaded models across updates. You can add your own GGUF model too.
 
@@ -1385,7 +1486,7 @@ The selected model is ready with stop and remove actions; the process state is s
 
 <a name="notes"></a>
 
-## 29. Notes, tasks and reminders
+## 32. Notes, tasks and reminders
 
 Notes is a right-panel tool next to Snippets and AI. Open it with the note icon, from the command palette or from the phone header. Notes are encrypted on the device and sync with the vault.
 
@@ -1439,7 +1540,7 @@ A note’s menu: pin, remind in an hour, detach from the object and delete.
 
 <a name="automation"></a>
 
-## 30. Ansible automation
+## 33. Ansible automation
 
 Start a project from a playbook or a role, add files and review AI suggestions before running them.
 
@@ -1452,6 +1553,8 @@ Start a project from a playbook or a role, add files and review AI suggestions b
 4. Open Settings → Runner environments, choose an environment and select Find environment. Use WSL2 on Windows, local Python on supported Macs and a saved SSH host for remote execution.
 
 5. On a phone, use a reachable remote Runner. For schedules that continue after the app closes, connect a persistent server Runner and create a schedule on the Schedules tab.
+
+6. In Library, the header groups the run, import and project settings actions. After starting a playbook, open Jobs to check the result, or open Schedules to set up a recurring run.
 
 > **Keep in mind**
 >
@@ -1467,7 +1570,7 @@ In Job settings, select a Runner and targets, then choose Validate project and t
 
 <a name="terminal-only"></a>
 
-## 31. Terminal Only
+## 34. Terminal Only
 
 Open a separate window with a local shell and put the tabs on the left or at the top.
 
@@ -1481,7 +1584,7 @@ Open a separate window with a local shell and put the tabs on the left or at the
 
 <a name="teams"></a>
 
-## 32. Teams
+## 35. Teams
 
 A team is a vault shared by several accounts on the same server. All members see its hosts, groups, credentials and snippets; roles decide who may change them. Team names, settings and resources are end-to-end encrypted: the server only sees who is a member. Teams are available in a synced profile on server 0.2.1 or later (public sync.consolecrypt.dev supports them); a local profile has no Teams section.
 
@@ -1572,7 +1675,7 @@ The “Ask before running risky commands” policy: even a harmless snippet on a
 
 <a name="sharing-start"></a>
 
-## 33. Sharing: getting started
+## 36. Sharing: getting started
 
 Share individual items with verified devices of people on the same server. Your private vault and its key are not shared.
 
@@ -1620,7 +1723,7 @@ The one-time list of secret recipients worth verifying and the “Owner not veri
 
 <a name="sharing-items"></a>
 
-## 34. Shared hosts, groups and secrets
+## 37. Shared hosts, groups and secrets
 
 Each item has its own access rights. A group does not automatically grant access to all its children.
 
@@ -1646,7 +1749,7 @@ The separate secret-publishing dialog: the value is masked and consent has not b
 
 <a name="databases-sharing"></a>
 
-## 35. Shared database connections
+## 38. Shared database connections
 
 A saved database connection can be shared with a colleague’s verified device, just like a host or a Kubernetes context. It needs sync server 0.1.15 or later with the feature enabled; sync.consolecrypt.dev has it on. With an older server the action is hidden. On your own server the CC\_SHARED\_DB\_CONNECTIONS\_ENABLED flag turns it on (see “Your own server: features, flags and limits”).
 
@@ -1680,7 +1783,7 @@ Sharing a connection: what the colleague receives; the route is not shared, and 
 
 <a name="shared-notes"></a>
 
-## 36. Shared notes on shared objects
+## 39. Shared notes on shared objects
 
 A shared host, database connection or Kubernetes context has shared notes that every member sees. This needs sync server 0.2.0 or later with shared notes enabled by the administrator (CC\_SHARED\_NOTES\_ENABLED). An object holds up to 500 notes of up to 288 KiB each, encrypted.
 
@@ -1704,7 +1807,7 @@ The Shared notes block of a shared host: a member’s note and your own note wit
 
 <a name="sharing-devices"></a>
 
-## 37. A colleague’s new personal devices
+## 40. A colleague’s new personal devices
 
 A grant applies only to new devices belonging to an already verified colleague. It does not invite other people or elevate permissions.
 
@@ -1730,7 +1833,7 @@ Configuring a new-device grant: Manual approval remains the initial choice.
 
 <a name="sharing-revoke"></a>
 
-## 38. Revocation, queues and trust recovery
+## 41. Revocation, queues and trust recovery
 
 The owner manages participants. An editor changes content; participant access remains under the owner’s control.
 
@@ -1762,7 +1865,7 @@ Recently deleted: shared items can be restored for 30 days.
 
 <a name="settings-overview"></a>
 
-## 39. Settings: what is where
+## 42. Settings: what is where
 
 Settings open from the sidebar or with ⌘, / Ctrl+,. It is one scrolling page of cards; some cards appear only where the feature is available. Appearance, terminal, shortcut and editor preferences stay on the device, while vault data lives in the encrypted profile.
 
@@ -1800,7 +1903,7 @@ Security and AI providers: clipboard clearing, local and remote providers, defau
 
 <a name="cli"></a>
 
-## 40. Command line: consolecrypt-cli
+## 43. Command line: consolecrypt-cli
 
 consolecrypt-cli is the ConsoleCrypt command-line client. It ships with the macOS, Windows and Linux installers and works with the same profiles as the app.
 
@@ -1822,7 +1925,7 @@ consolecrypt-cli is the ConsoleCrypt command-line client. It ships with the macO
 
 <a name="appearance"></a>
 
-## 41. Colors, text size and glass effects
+## 44. Colors, text size and glass effects
 
 Appearance preferences are stored on this device. Interface text size and terminal font size are adjusted separately.
 
@@ -1836,6 +1939,16 @@ Appearance preferences are stored on this device. Interface text size and termin
 
 5. Drop-down lists across the app use the same glass style with compact type. Menus, tooltips and dialogs take the background colour you choose.
 
+**In this chapter** [Group sidebar sections into folders](#appearance-sidebar-folders)
+
+<a id="appearance-sidebar-folders"></a>
+
+### Group sidebar sections into folders
+
+Open Customize sidebar from the command palette. Select New folder, name it and pick an icon. For each section, select Move to folder and choose the folder you created. For example, put Docker and Kubernetes under “Containers”. Select the group heading in the sidebar to collapse or expand it.
+
+Choose Outside folders to return a section to the top level. Section visibility is a separate setting. When the profile uses a sync server, its folder layout and section assignments carry over to other devices using the same profile.
+
 > **Keep in mind**
 >
 > Security dialogs stay opaque. System transparency reduction and performance mode can limit glass effects; terminal palette selection is independent of the interface.
@@ -1846,7 +1959,7 @@ Theme, scale and glass settings in the demo interface.
 
 <a name="right-panel"></a>
 
-## 42. Right panel: bubbles or one workspace
+## 45. Right panel: bubbles or one workspace
 
 Snippets, notes, AI and port forwards are in the right-side tool panel. Choose its behavior in appearance settings.
 
@@ -1872,7 +1985,7 @@ The expanded AI panel alongside a demo terminal.
 
 <a name="screenshots"></a>
 
-## 43. Screenshots, screen protection and clipboard
+## 46. Screenshots, screen protection and clipboard
 
 Whether an app can block screen capture depends on the OS. Capture preferences are local to the current device. Copied secrets stay out of clipboard history and are removed after a timeout.
 
@@ -1913,7 +2026,7 @@ Windows: “Hide window from screen capture” — Never, While secrets are show
 
 <a name="backups"></a>
 
-## 44. Backups and restore
+## 47. Backups and restore
 
 Sync does not replace a backup. Keep the encrypted file apart from your device and the Recovery Kit apart from that file.
 
@@ -1937,7 +2050,7 @@ Restoring from the welcome screen: a .ccbackup file opens into a new local profi
 
 <a name="about"></a>
 
-## 45. Version, author and licenses
+## 48. Version, author and licenses
 
 About shows details of the installed app: its version, build number, author and licenses.
 
@@ -1955,7 +2068,7 @@ About: version, author and the client and server license labels.
 
 <a name="updates"></a>
 
-## 46. Client updates
+## 49. Client updates
 
 On Windows, macOS, Android and Linux (a DEB or RPM copy, from 0.9.14), “Settings → Updates” offers startup checks and a manual check. A check does not install an update by itself.
 
@@ -1987,7 +2100,7 @@ Update checking with a separate startup-check preference.
 
 <a name="server-account"></a>
 
-## 47. Account: password, disconnecting and the website account
+## 50. Account: password, disconnecting and the website account
 
 The website account manages your public-server account. Decrypted hosts, keys and snippets remain in the application.
 
@@ -2015,7 +2128,7 @@ Settings: profiles, “Account &amp; sync” with the account actions, and the v
 
 <a name="kubernetes-connections"></a>
 
-## 48. Kubernetes: connections and access
+## 51. Kubernetes: connections and access
 
 Import existing contexts and keep credentials in your encrypted vault. Cluster requests originate from your device.
 
@@ -2051,7 +2164,7 @@ kubeconfig import: contexts of a demo file, their authentication, the Production
 
 <a name="kubernetes-resources"></a>
 
-## 49. Kubernetes: resources and changes
+## 52. Kubernetes: resources and changes
 
 Live lists and details show objects from available APIs, including installed CRDs.
 
@@ -2093,7 +2206,7 @@ Rollout history: two Deployment revisions compared field by field.
 
 <a name="kubernetes-logs-shell"></a>
 
-## 50. Kubernetes: logs, shell and tunnels
+## 53. Kubernetes: logs, shell and tunnels
 
 Logs, shell and port forwarding are built into the client and require no external kubectl.
 
@@ -2139,7 +2252,7 @@ A Pod port forward: the address on this device and the list of active forwards o
 
 <a name="kubernetes-gitops"></a>
 
-## 51. Kubernetes: GitOps and problems
+## 54. Kubernetes: GitOps and problems
 
 Flux and Argo CD are discovered from available CRDs. Overview combines status, dependencies and links to problematic objects.
 
@@ -2171,7 +2284,7 @@ GitOps on a phone with demonstration data. The filter panel is scrolled; scroll 
 
 <a name="kubernetes-helm"></a>
 
-## 52. Kubernetes: Helm
+## 55. Kubernetes: Helm
 
 Inspect stored Helm releases and compare them with the current cluster.
 
@@ -2199,7 +2312,7 @@ Kubernetes interface with demonstration data.
 
 <a name="kubernetes-terminal-ai"></a>
 
-## 53. Kubernetes: context terminal and AI
+## 56. Kubernetes: context terminal and AI
 
 The context remains explicit for both local commands and AI assistance.
 
@@ -2225,7 +2338,7 @@ AI in Kubernetes: a question about a failing Pod, the logs and events it read an
 
 <a name="databases-connections"></a>
 
-## 54. Databases: connections and routes
+## 57. Databases: connections and routes
 
 The Databases section works with PostgreSQL, MySQL and MariaDB, ClickHouse, Redis, MongoDB, Cassandra and ScyllaDB, and with SQLite files. Drivers are built into the app, connections live in the encrypted vault, and queries go from your device straight to the database.
 
@@ -2249,6 +2362,8 @@ The Databases section works with PostgreSQL, MySQL and MariaDB, ClickHouse, Redi
 
 10. The toggle next to search switches between cards and a compact list, as in Hosts; the choice is remembered on this device. The icon next to a name shows the route, and the “…” menu connects, edits or deletes.
 
+11. Use the view button in the database connection header to switch between cards and a compact list. Queues, Storage, Docker, Kubernetes and Monitoring have a view switch in the same place.
+
 [Full Databases instructions ↗](../docs/public/en/DATABASES.md)
 
 > **Keep in mind**
@@ -2269,7 +2384,7 @@ Choosing the route in the connection form: SSH host, jump profile, Kubernetes, t
 
 <a name="databases-sqlite-cassandra"></a>
 
-## 55. Databases: SQLite, Cassandra and ScyllaDB
+## 58. Databases: SQLite, Cassandra and ScyllaDB
 
 SQLite is a file, not a server; Cassandra and ScyllaDB speak CQL. Both engines arrived in 0.9.2. From 0.9.14, Cassandra / ScyllaDB and SQLite-through-a-host connections can move into the vault, while an SQLite file on this computer stays here.
 
@@ -2307,7 +2422,7 @@ Cassandra / ScyllaDB: contact points, the local data center, consistency levels 
 
 <a name="databases-queries"></a>
 
-## 56. Databases: structure, queries and results
+## 59. Databases: structure, queries and results
 
 Click a connection to open its workspace: the database structure on the left, query tabs, the editor and the result grid on the right. Drag the panel borders to resize them. The main modifier is ⌘ on macOS and Ctrl on Windows and Linux.
 
@@ -2395,7 +2510,7 @@ Three rows selected: the status line reads “Selected: 3 rows”.
 
 <a name="databases-changes"></a>
 
-## 57. Databases: production, changes, history and export
+## 60. Databases: production, changes, history and export
 
 A production connection is read-only, and any change is shown to you before it runs. Writes are turned on explicitly in a non-production session, and in production only within a temporary window.
 
@@ -2437,7 +2552,7 @@ Reviewing edits: the UPDATE statements with the actual values and the vault pass
 
 <a name="databases-production"></a>
 
-## 58. Databases: writing to production
+## 61. Databases: writing to production
 
 A production connection opens read-only. When production must be changed, open a temporary write window: it lasts a few minutes and applies to this session only.
 
@@ -2463,7 +2578,7 @@ An open write window: the red badge with its end time, the countdown and the Loc
 
 <a name="databases-designer"></a>
 
-## 59. Databases: table designer and CSV import
+## 62. Databases: table designer and CSV import
 
 Create or change a table without writing SQL, and load CSV data into a table. In both cases nothing runs on the server until you confirm.
 
@@ -2511,7 +2626,7 @@ Step 3 of 5: file columns mapped by name, manager\_note skipped, and total value
 
 <a name="databases-ai"></a>
 
-## 60. Databases: AI assistant
+## 63. Databases: AI assistant
 
 The assistant writes, explains, fixes and speeds up queries. It uses the provider from Settings → AI and never runs anything on its own.
 
@@ -2533,7 +2648,7 @@ The AI assistant: a draft query from a description; only two table names were sh
 
 <a name="docker-containers"></a>
 
-## 61. Docker: hosts and containers
+## 64. Docker: hosts and containers
 
 The Docker section connects to the engine on this computer or on a saved SSH host. A remote engine is reached through the host’s SSH connection.
 
@@ -2596,7 +2711,7 @@ Demo containers grouped by compose project, with the state filter.
 
 <a name="docker-details"></a>
 
-## 62. Docker: details, logs, volumes and forwards
+## 65. Docker: details, logs, volumes and forwards
 
 Click a container to open its details on the right while keeping the list in view.
 
@@ -2653,7 +2768,7 @@ A container port forward in the shared right panel.
 
 <a name="docker-compose"></a>
 
-## 63. Docker: compose projects
+## 66. Docker: compose projects
 
 The menu on a compose group header controls the whole project and opens its files.
 
@@ -2683,7 +2798,7 @@ Compose files as tabs with line numbers: passwords are masked; “Show in full�
 
 <a name="server-setup"></a>
 
-## 64. Your own server: Kubernetes
+## 67. Your own server: Kubernetes
 
 A server enables device sync and collaboration. The client does not need one for local use. Neither the product website nor analytics is required to run your own server.
 
@@ -2781,7 +2896,7 @@ Sync: the connected profile, status and actions for checking data exchange.
 
 <a name="server-docker"></a>
 
-## 65. Your own server: Docker Compose
+## 68. Your own server: Docker Compose
 
 Run ConsoleCrypt on a single Linux server without Kubernetes: a prebuilt server image, PostgreSQL 16 and Caddy for HTTPS. Database data and certificates are kept in persistent Docker volumes.
 
@@ -2854,7 +2969,7 @@ Choose your own server in the client and enter its HTTPS address.
 
 <a name="server-settings"></a>
 
-## 66. Your own server: installation and parameters by method
+## 69. Your own server: installation and parameters by method
 
 Every server setting is a CC\_\* variable; the full list with Helm paths, defaults and allowed values is in “Your own server: configuration reference”. This chapter shows where to put a key for each installation method (Docker Compose, docker run, Helm, a JSON file and systemd), how to apply and verify a change, and worked examples: shared notes and teams, sign-in with Entra ID and Active Directory, switching limits to enforce, raising quotas.
 
@@ -3311,7 +3426,7 @@ accounts.
 
 <a name="server-enterprise"></a>
 
-## 67. Your own server: corporate sign-in and shared notes
+## 70. Your own server: corporate sign-in and shared notes
 
 Since server 0.2.0 (protocol 1.9) the server can run in enterprise mode: accounts sign in only through an OpenID Connect IdP or Active Directory / LDAP. It is part of the open-source server, with no separate build or licence. Encryption, vaults, devices, sharing and teams (server 0.2.1) work in both modes.
 
@@ -3399,7 +3514,7 @@ How the client sees a server in enterprise mode with Active Directory.
 
 <a name="server-idp"></a>
 
-## 68. Your own server: corporate sign-in recipes
+## 71. Your own server: corporate sign-in recipes
 
 The complete enterprise-mode guide: what the server needs from the IdP, step-by-step recipes for Microsoft Entra ID, AD FS 2016+, Keycloak, Google Workspace, Okta and any OIDC provider, Active Directory over LDAPS or STARTTLS, account linking at first sign-in, commands, deployment, a troubleshooting table and switching back to standard sign-in. In the examples the server is https://sync.acme.com and angle brackets mark your own values; keep secrets only in files and Secrets.
 
@@ -3935,7 +4050,7 @@ the table in the Russian section and [PROTOCOL_CHANGELOG.md](https://github.com/
 
 <a name="server-config"></a>
 
-## 69. Your own server: features, flags and limits
+## 72. Your own server: features, flags and limits
 
 Your own server’s features are turned on with CC\_\* variables. With Docker Compose they go into the private server.env (for the variables compose.yaml lists) or a separate compose.override.yaml; with Helm into the config, auth and mail blocks of your values file; without containers into the service environment or a private JSON file (--config). The values below are the server defaults.
 
@@ -4105,7 +4220,7 @@ The client shows Teams only when the server supports them.
 
 <a name="server-reference"></a>
 
-## 70. Your own server: configuration reference
+## 73. Your own server: configuration reference
 
 Every sync server parameter: each CC\_\* key with its Helm path, default, allowed values, secret flag and purpose, grouped as in the source reference; the order of configuration sources and start-up checks; all 18 request limits and the admin commands. The reference is checked against the server code at every release. Where to put a key for each installation method is in “Your own server: installation and parameters by method”.
 
@@ -4526,7 +4641,7 @@ admin …` or `kubectl exec deployment/… -- /usr/local/bin/consolecrypt-server
 
 <a name="server-maintenance"></a>
 
-## 71. Your own server: backups, upgrades and commands
+## 74. Your own server: backups, upgrades and commands
 
 All persistent server data lives in PostgreSQL. A database backup plus the private configuration is what a restore needs. Admin commands manage accounts and sessions but never give access to vault contents.
 

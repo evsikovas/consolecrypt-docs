@@ -19,7 +19,8 @@
     "fd21173e806dbd47f049c1e896351e6a7d080a70",
     "f36847850da453eed0ba5c17fbb7d3763bb5c4ff",
     "4cb781aac5b230a0eaecda24364a63605379fc46",
-    "a07bb598c133ddbc826e0f30acce27bac7948482"
+    "a07bb598c133ddbc826e0f30acce27bac7948482",
+    "b6dd01931b87c51d3e1534763761aa6a7e1656ae"
   ],
   "generatorCommits": [
     "153f5858191e630185cb18891644cc17d07fa9cf",
@@ -8358,9 +8359,69 @@
       "generator": "client/flutter/tool/release_1_2_5_capture.dart",
       "generatorCommit": "1183bedcaff3fdb66f7e4062d54b38cd6f062af8",
       "sha256": "ee4e8d3231f9742d41ae5826a7c135de033629447793f6abedc894ef647ff164"
+    },
+    {
+      "name": "editor-workspace-ru",
+      "case": "editor-workspace",
+      "locale": "ru",
+      "width": 1250,
+      "height": 800,
+      "reviewed": true,
+      "sourceCommit": "b6dd01931b87c51d3e1534763761aa6a7e1656ae",
+      "sourceVersion": "1.3.1+67041",
+      "sourceRelease": "1.3.1",
+      "generator": "scripts/capture-editor-test.dart",
+      "generatorSha256": "1030219633a3dc0d3caf14cb7dcc66f2f6e128568b1c9d2e0188c8ce36062cc3",
+      "captureNote": "Production Editor and terminal widgets with synthetic project files and shell output.",
+      "sha256": "c3b217ffb589ca70c1cecdcc7a1edb8fd7df585b76528db8072bb00ba935c3af"
+    },
+    {
+      "name": "editor-workspace-en",
+      "case": "editor-workspace",
+      "locale": "en",
+      "width": 1250,
+      "height": 800,
+      "reviewed": true,
+      "sourceCommit": "b6dd01931b87c51d3e1534763761aa6a7e1656ae",
+      "sourceVersion": "1.3.1+67041",
+      "sourceRelease": "1.3.1",
+      "generator": "scripts/capture-editor-test.dart",
+      "generatorSha256": "1030219633a3dc0d3caf14cb7dcc66f2f6e128568b1c9d2e0188c8ce36062cc3",
+      "captureNote": "Production Editor and terminal widgets with synthetic project files and shell output.",
+      "sha256": "c9eb8ad8f39f7fd8703898b96637c0626b5501b6b0bcb57f41bd5b0e9cbc962f"
+    },
+    {
+      "name": "editor-workspace-es",
+      "case": "editor-workspace",
+      "locale": "es",
+      "width": 1250,
+      "height": 800,
+      "reviewed": true,
+      "sourceCommit": "b6dd01931b87c51d3e1534763761aa6a7e1656ae",
+      "sourceVersion": "1.3.1+67041",
+      "sourceRelease": "1.3.1",
+      "generator": "scripts/capture-editor-test.dart",
+      "generatorSha256": "1030219633a3dc0d3caf14cb7dcc66f2f6e128568b1c9d2e0188c8ce36062cc3",
+      "captureNote": "Production Editor and terminal widgets with synthetic project files and shell output.",
+      "sha256": "c24358f64770b2eb38b50b2eee479f82435ab46d9204d63df0306d11c8097051"
+    },
+    {
+      "name": "editor-workspace-zh",
+      "case": "editor-workspace",
+      "locale": "zh",
+      "width": 1250,
+      "height": 800,
+      "reviewed": true,
+      "sourceCommit": "b6dd01931b87c51d3e1534763761aa6a7e1656ae",
+      "sourceVersion": "1.3.1+67041",
+      "sourceRelease": "1.3.1",
+      "generator": "scripts/capture-editor-test.dart",
+      "generatorSha256": "1030219633a3dc0d3caf14cb7dcc66f2f6e128568b1c9d2e0188c8ce36062cc3",
+      "captureNote": "Production Editor and terminal widgets with synthetic project files and shell output.",
+      "sha256": "b3c199157c1f802c8c18afd345833f4a182cf700cab07e86dbc440ab676246e7"
     }
   ],
-  "releaseSeries": "1.2",
+  "releaseSeries": "1.3",
   "sourceReleases": [
     "0.5.0",
     "0.5.6",
@@ -8376,7 +8437,8 @@
     "1.1.0",
     "1.2.0",
     "1.2.1",
-    "1.2.5"
+    "1.2.5",
+    "1.3.1"
   ],
   "sourceVersions": [
     "0.5.0+18016",
@@ -8394,7 +8456,8 @@
     "1.2.0+67035",
     "1.2.1+67036",
     "1.2.1+86012",
-    "1.2.5+67039"
+    "1.2.5+67039",
+    "1.3.1+67041"
   ],
-  "updatedAt": "2026-11-24T22:25:42.642Z"
+  "updatedAt": "2026-11-30T05:56:14Z"
 }
