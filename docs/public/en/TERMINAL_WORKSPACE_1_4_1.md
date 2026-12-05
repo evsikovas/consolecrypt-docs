@@ -20,7 +20,7 @@ The prompt returns below the image. Pressing Enter keeps the picture in the term
 
 ## Find a setting
 
-Open Settings. On Mac you can press ⌘,. Type part of a name in Search settings, for example “font”. Each result shows its section so you can distinguish Terminal from Editor. Click a result or use the arrow keys and Enter.
+Open Settings. On Mac you can press Command + comma. Type part of a name in Search settings, for example “font”. Each result shows its section so you can distinguish Terminal from Editor. Click a result or use the arrow keys and Enter.
 
 The matching section opens and scrolls to the control. In standalone Terminal the search also covers the other settings tabs. Search for “background transparency” to adjust the terminal background up to 75% while keeping text opaque.
 

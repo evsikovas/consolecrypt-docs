@@ -20,7 +20,7 @@ El cursor vuelve a aparecer debajo de la imagen. Al pulsar Intro, la imagen perm
 
 ## Buscar un ajuste
 
-Abre Ajustes. En Mac puedes usar ⌘,. Escribe parte de un nombre, por ejemplo «fuente». Cada resultado indica su sección para que puedas distinguir el terminal del editor. Haz clic o usa las flechas y pulsa Intro.
+Abre Ajustes. En Mac puedes usar Comando + coma. Escribe parte de un nombre, por ejemplo «fuente». Cada resultado indica su sección para que puedas distinguir el terminal del editor. Haz clic o usa las flechas y pulsa Intro.
 
 La sección se abre y muestra el control elegido. En ConsoleCrypt Terminal también se buscan las demás pestañas de ajustes. Busca la transparencia del fondo para ajustarla hasta el 75 % y mantener el texto opaco.
 
