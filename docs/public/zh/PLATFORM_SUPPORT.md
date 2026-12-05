@@ -28,6 +28,7 @@
 - Windows x64:EXE安装器和便携式ZIP.
 - macOS 苹果硅/英特尔:通用DMG.
 - Linux×64:DEB和RPM;与特勤局的桌面环境.
+- [Linux ARM64 · DEB / RPM · glibc 2.39+](https://consolecrypt.dev/download?lang=zh#linux-arm64)
 - AndroidARM64:由APK签署,Android11+.
 - iOS:Mac上的模拟器通用ZIP应用,iOS15+.
   它不是IPA、TestFlight或物理的iPhone应用。

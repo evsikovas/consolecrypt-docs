@@ -1,11 +1,12 @@
 # Справочник ConsoleCrypt
 
-[Руководство со скриншотами](../../guide/ru.md) · [Скачать ConsoleCrypt 1.3.5](https://consolecrypt.dev/download?lang=ru)
+[Руководство со скриншотами](../../guide/ru.md) · [Скачать ConsoleCrypt 1.4.2](https://consolecrypt.dev/download?lang=ru)
 
 ## Работа в приложении
 
 - [Пароли в KeePass, Vault и OpenBao](KEEPASS.md)
 - [Локальные терминалы](LOCAL_TERMINALS.md)
+- [ConsoleCrypt Terminal 1.4.2](TERMINAL_WORKSPACE_1_4_2.md)
 - [Удалённый рабочий стол (RDP)](RDP.md)
 - [Docker](DOCKER.md)
 - [Kubernetes](KUBERNETES.md)
@@ -40,6 +41,7 @@
 
 ## Архив выпусков
 
+- [ConsoleCrypt 1.4.2](RELEASE_1_4_2.md)
 - [ConsoleCrypt 1.3.5](RELEASE_1_3_5.md)
 - [ConsoleCrypt 1.3.1](RELEASE_1_3_1.md)
 - [ConsoleCrypt 1.2.5](RELEASE_1_2_5.md)

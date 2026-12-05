@@ -28,6 +28,7 @@ Un escáner de huellas dactilares real o una llave USB. A continuación se muest
 - Windows x64: EXE instalador y ZIP portátil.
 - macOS Apple Silicon/Intel: Universal DMG.
 - Linux x64: DEB y RPM; entorno de escritorio con Servicio Secreto.
+- [Linux ARM64 · DEB / RPM · glibc 2.39+](https://consolecrypt.dev/download?lang=es#linux-arm64)
 - Android ARM64: firmado por APK, Android 11+.
 - iOS : Aplicaciones ZIP universales para Simulador en Mac, iOS 15+.
   No es una aplicación IPA, TestFlight o un iPhone físico.

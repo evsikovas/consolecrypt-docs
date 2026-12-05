@@ -147,7 +147,7 @@ The profile switcher at the top of the sidebar: the active profile, “Add profi
 
 ## 2. Linux installation: DEB, RPM and keyring
 
-The client targets x86-64 (x64) graphical desktops: Ubuntu 22.04, Debian 12 and Fedora 43. Choose the package for your distribution; the package manager checks dependencies.
+Choose Linux x64 or Linux ARM64 to match your system architecture. Linux x64 targets Ubuntu 22.04, Debian 12 and Fedora 43 graphical desktops.
 
 1. On Downloads, choose DEB for Ubuntu/Debian or RPM for Fedora. Check the supported system versions and architecture in the release notes, then compare the file’s SHA-256 with the published checksum.
 
@@ -157,7 +157,7 @@ The client targets x86-64 (x64) graphical desktops: Ubuntu 22.04, Debian 12 and 
 
 4. Device keys require a running, unlocked system keyring with Secret Service, such as GNOME Keyring. Create and unlock the default keyring using your desktop tools before starting the client. The keyring password is separate from your ConsoleCrypt account password and vault passphrase.
 
-5. From 0.9.14, a DEB or RPM copy updates from the app: Settings → Updates → Download and install, the administrator password, then Restart. Update 0.9.14 itself and a copy not installed from the package manually: download the new DEB or RPM from Downloads and install it in the same way. Before updating, save an encrypted backup and finish important SSH sessions; keep your vault and keyring.
+5. For Linux x64: From 0.9.14, a DEB or RPM copy updates from the app: Settings → Updates → Download and install, the administrator password, then Restart. Update 0.9.14 itself and a copy not installed from the package manually: download the new DEB or RPM from Downloads and install it in the same way. Before updating, save an encrypted backup and finish important SSH sessions; keep your vault and keyring.
 
 ### Ubuntu / Debian — DEB package
 
@@ -174,6 +174,14 @@ The filename is an example. dnf installs the local package and checks dependenci
 ```text
 sudo dnf install ./consolecrypt.rpm
 ```
+
+**In this chapter** [Linux ARM64 on Raspberry Pi](#linux-install-linux-arm64-install)
+
+<a id="linux-install-linux-arm64-install"></a>
+
+### Linux ARM64 on Raspberry Pi
+
+For 64-bit ARM (aarch64), choose the Linux ARM64 card on Downloads. Use the DEB on Ubuntu 24.04 or Debian 13, or the RPM on a compatible RPM-based system. You need glibc 2.39 or later, a graphical desktop and an unlocked Secret Service keyring. On Raspberry Pi, check the architecture with `uname -m` and the glibc version with `getconf GNU_LIBC_VERSION`. Install ARM64 updates from the downloaded package.
 
 > **Keep in mind**
 >
@@ -903,6 +911,10 @@ Credentials are separate from hosts: one credential can be assigned to multiple 
 
 Create the connection in Queues or Storage. Open Credentials and look up the entry by its connection name. The profile’s encrypted vault stores the settings and any saved password or secret key. To use the entry on another device, open the same synced profile there and let sync finish. Then open Queues or Storage and connect.
 
+![Find saved queue and storage connections by name in Credentials.](../assets/guide/credentials-services-en.png)
+
+Find saved queue and storage connections by name in Credentials.
+
 > **Keep in mind**
 >
 > Do not put a password or private key into a host name, note or snippet. Use the separate protected sharing workflow to share a secret with a colleague, rather than AI chat.
@@ -1015,6 +1027,10 @@ Connect to a Linux host over SSH and open Scheduler in the session tools. In Use
 
 In System tasks, select an entry to see its source file, schedule and command. System entries are read-only. For `@reboot`, the next run depends on when the server restarts.
 
+![The reports-sync task runs at 09:30 UTC on weekdays. The SSH panel shows the command and its next runs.](../assets/guide/terminal-cron-en.png)
+
+The reports-sync task runs at 09:30 UTC on weekdays. The SSH panel shows the command and its next runs.
+
 [Paste multiple lines in PowerShell](#local-terminals-powershell-paste)
 
 > **Keep in mind**
@@ -1087,7 +1103,7 @@ A selected GET /health packet with its endpoints, port 8080 and captured request
 
 ## 21. Local terminals: zsh, PowerShell and WSL
 
-On macOS and Windows you can open a shell on this computer alongside SSH tabs. It runs as your ordinary OS user and does not require a sync server.
+On macOS, Windows and Linux, open a local shell alongside SSH tabs. The shell runs as your OS user.
 
 1. In the Cmd+K / Ctrl+K palette, choose New local terminal. macOS opens zsh immediately; Windows offers PowerShell, cmd and individual WSL distributions.
 
@@ -1101,7 +1117,7 @@ On macOS and Windows you can open a shell on this computer alongside SSH tabs. I
 
 6. Closing a tab ends its process. Restart shell starts a new session. Profile switch and quit close the shell and its current foreground process group. Locking the vault (also automatically) keeps terminals open: local and SSH tabs carry on after unlocking. Detached/background processes such as nohup are not searched for, and the entire WSL distribution is not stopped.
 
-**In this chapter** [Paste multiple lines in PowerShell](#local-terminals-powershell-paste)
+**In this chapter** [Paste multiple lines in PowerShell](#local-terminals-powershell-paste) · [Display an image in a local shell](#local-terminals-workspace-terminal-images)
 
 <a id="local-terminals-powershell-paste"></a>
 
@@ -1109,9 +1125,23 @@ On macOS and Windows you can open a shell on this computer alongside SSH tabs. I
 
 On Windows, open a local PowerShell tab. Use terminal paste to insert several lines at an empty prompt. To check the result, try two Write-Output lines with different words and review their order before executing.
 
+<a id="local-terminals-workspace-terminal-images"></a>
+
+### Display an image in a local shell
+
+On macOS or Linux, open a local shell, change to the directory containing the image and run `imgcat ./logo.png`. With Kitty’s utility installed, `kitten icat ./logo.png` also works. The regular imgcat command needs no shell alias.
+
+The prompt returns below the image. Pressing Enter keeps the picture in the terminal history, where it scrolls with the surrounding text.
+
+On Windows, open a local PowerShell or Command Prompt in either app and run `imgcat ".\photo.png"`. The command ships with the installer and portable ZIP and accepts files up to 16 MiB each.
+
+![Display an image in a local shell](../assets/guide/workspace-terminal-images-en.png)
+
+Display an image in a local shell
+
 > **Keep in mind**
 >
-> Local shells in 0.5 support macOS and Windows. The macOS package runs without App Sandbox and reuses existing storage in place; keep the 0.4.1 container, models, vault and Keychain. Conflicting or unreadable storage stops startup before creating a new profile. The screenshots below use widgets with synthetic profiles, not a native WSL run.
+> On Windows the local shell picker includes installed WSL distributions.
 
 ![New local terminal in the command palette.](../assets/guide/local-terminal-palette-en.png)
 
@@ -1133,7 +1163,7 @@ Windows-style picker for PowerShell, cmd and two WSL distributions in a macOS-ho
 
 ## 22. Keyboard shortcuts
 
-The main modifier is ⌘ on macOS and Ctrl on Windows/Linux. Copy on Windows does not use Ctrl+C, which interrupts a command. App shortcuts can be remapped in Settings → Keyboard shortcuts: choose Change and press a new combination with ⌘/Ctrl or Alt. If another command has it, that command loses it; if the system or terminal uses it, you are warned. Restore defaults brings back the table below.
+The main modifier is ⌘ on macOS and Ctrl on Windows/Linux. Copy on Windows does not use Ctrl+C, which interrupts a command. App shortcuts can be remapped in Settings → Keyboard shortcuts: choose Change and press a new combination with ⌘/Ctrl or Alt. If another command has it, that command loses it; if the system or terminal uses it, you are warned. Restore defaults brings back the table below. Hold ⌘ on Mac or Ctrl on Windows and Linux to see the digits assigned to sidebar sections in shortcut settings.
 
 | Action | macOS | Windows / Linux |
 | --- | --- | --- |
@@ -1220,6 +1250,14 @@ If the broker uses SASL, select the matching mechanism and enter the username an
 
 To investigate a slow consumer, open Consumer groups and select a group. Compare its committed offset with each partition’s end offset. Lag is the distance between the two offsets.
 
+![The first record in partition 0 of orders.events, with its key, offset and expanded order.created payload.](../assets/guide/queues-kafka-message-en.png)
+
+The first record in partition 0 of orders.events, with its key, offset and expanded order.created payload.
+
+![The billing-worker group is 16 records behind in partition 0 and caught up in the other two partitions.](../assets/guide/queues-consumer-lag-en.png)
+
+The billing-worker group is 16 records behind in partition 0 and caught up in the other two partitions.
+
 <a id="queues-rabbitmq"></a>
 
 ### RabbitMQ messages and permissions
@@ -1230,11 +1268,19 @@ Topology lists queues, exchanges and bindings. In Administration, select a user 
 
 To grant access, open Permissions, specify the user and virtual host, and set the configure, write and read patterns. For a policy, enter the virtual host, resource name pattern, scope, priority and JSON definition.
 
+![In orders.delivery, 24 messages are ready for delivery and 3 are awaiting acknowledgement.](../assets/guide/queues-rabbit-delivery-en.png)
+
+In orders.delivery, 24 messages are ready for delivery and 3 are awaiting acknowledgement.
+
 <a id="queues-bullmq"></a>
 
 ### Find BullMQ jobs
 
 Enter the Redis host, database number and key prefix used by the BullMQ application. The default prefix is `bull`. If the connection succeeds but no queues appear, check the database number and prefix against the application settings. Open a queue and choose a state such as waiting, active or failed to inspect its jobs.
+
+![With invoice-export filtered to failed jobs, each entry shows the failure reason and number of attempts.](../assets/guide/queues-bull-jobs-en.png)
+
+With invoice-export filtered to failed jobs, each entry shows the failure reason and number of attempts.
 
 <a name="storage"></a>
 
@@ -1252,6 +1298,10 @@ Open an S3 bucket or a NAS share from Storage. Each connection has its own tab w
 
 Enter the service endpoint URL, bucket name and region. For RustFS, MinIO and Ceph RGW, use the S3 API endpoint. Enter the access key ID and the secret access key in their separate fields. When editing the same connection, leave the secret field blank to keep the stored key or enter a new secret to replace it. If you change the access settings, enter the secret key again.
 
+![S3 Reports connection settings. The team-reports bucket, region and access key ID have separate fields from the secret key.](../assets/guide/storage-s3-connection-en.png)
+
+S3 Reports connection settings. The team-reports bucket, region and access key ID have separate fields from the secret key.
+
 <a id="storage-nas"></a>
 
 ### Choose SMB or NFSv3 for a NAS
@@ -1260,6 +1310,14 @@ For a share that asks for a username and password, choose SMB. Enter the host, s
 
 For an NFSv3 export, enter the host, export path and numeric UID and GID. In this mode the NAS checks the client address and the access granted to those IDs. If access is denied, check that the path is exported to your device. You can specify NFS and mountd ports when required.
 
+![An SMB connection to the projects share on nas.example.net using the reader account in the LAB domain.](../assets/guide/storage-smb-connection-en.png)
+
+An SMB connection to the projects share on nas.example.net using the reader account in the LAB domain.
+
+![The NFSv3 export /exports/archive uses numeric UID 1000 and GID 1000.](../assets/guide/storage-nfs-connection-en.png)
+
+The NFSv3 export /exports/archive uses numeric UID 1000 and GID 1000.
+
 <a id="storage-files"></a>
 
 ### Upload, download and preview files
@@ -1267,6 +1325,10 @@ For an NFSv3 export, enter the host, export path and numeric UID and GID. In thi
 Open the destination folder and select Upload. On desktop you can also drag files from your system file manager into the open folder. To upload into a new folder, create it and open it first.
 
 Right-click a file or open its three-dot menu to preview or download it. Use the view button in the toolbar to switch between list and icon views.
+
+![The file menu for monthly-report.pdf in the reports folder. Team NAS stays open in the other tab.](../assets/guide/storage-file-actions-en.png)
+
+The file menu for monthly-report.pdf in the reports folder. Team NAS stays open in the other tab.
 
 <a name="editor"></a>
 
@@ -1277,6 +1339,18 @@ Open a folder on your computer or an SSH server. Switch between files, edit code
 1. In the Editor, choose Open folder for a local project. For a remote project, choose Open SSH folder and select a saved host and directory.
 
 2. Select a file in the project tree. To run a command, click the terminal icon below the file. Choose a shell for a local project. For an SSH project, the terminal opens on the same server.
+
+**In this chapter** [File autosave](#editor-editor-autosave)
+
+<a id="editor-editor-autosave"></a>
+
+### File autosave
+
+Open Settings → Editor, turn on autosave and select how long to wait after the last edit. The initial interval is five minutes. If the file changed on disk or on the server, review the conflict before saving.
+
+![File autosave](../assets/guide/editor-autosave-en.png)
+
+File autosave
 
 ![compose.yaml and a terminal in the project directory](../assets/guide/editor-workspace-en.png)
 
@@ -1548,13 +1622,25 @@ Start a project from a playbook or a role, add files and review AI suggestions b
 
 2. In Settings → Inventory sources, choose ConsoleCrypt hosts, an inventory file (YAML or INI), or Hybrid to combine both sources.
 
-3. Choose Validate and run. Pick a Runner and playbook, mark specific targets or use Select all, then review the parameters and confirm. Look in Jobs for status and results.
+3. Open Job settings, choose the targets and check or apply, then validate the parameters. Open Jobs for status and results.
 
 4. Open Settings → Runner environments, choose an environment and select Find environment. Use WSL2 on Windows, local Python on supported Macs and a saved SSH host for remote execution.
 
 5. On a phone, use a reachable remote Runner. For schedules that continue after the app closes, connect a persistent server Runner and create a schedule on the Schedules tab.
 
 6. In Library, the header groups the run, import and project settings actions. After starting a playbook, open Jobs to check the result, or open Schedules to set up a recurring run.
+
+**In this chapter** [Targets and run mode](#automation-automation-targets)
+
+<a id="automation-automation-targets"></a>
+
+### Targets and run mode
+
+In Job settings, select a Runner and a playbook. Select individual hosts or add hosts from a folder to include its nested groups. Use Hosts from INI/YAML for an external inventory. Select check or apply before validating the parameters. After a successful check, choose Apply in the result pane and confirm the parameters. If a submission loses its reply, check Jobs first.
+
+![Targets and run mode](../assets/guide/automation-targets-en.png)
+
+Targets and run mode
 
 > **Keep in mind**
 >
@@ -1579,6 +1665,20 @@ Open a separate window with a local shell and put the tabs on the left or at the
 2. Choose + or press Ctrl+K (⌘K on macOS) to open the palette and select an installed shell. The terminal toolbar controls tab placement.
 
 3. Open new window appears below the available shells. The magnifier searches the active pane.
+
+**In this chapter** [Split the active terminal](#terminal-only-workspace-terminal-panes)
+
+<a id="terminal-only-workspace-terminal-panes"></a>
+
+### Split the active terminal
+
+On desktop, open a session in ConsoleCrypt or ConsoleCrypt Terminal. Click a pane and choose Split right or Split down in the toolbar. A new session takes half of the selected pane. Each tab supports up to nine panes.
+
+Drag a divider to resize. On Mac, use ⌘[ and ⌘] to split, and ⌘W to close the active pane. On Windows and Linux use Ctrl with the same keys. Each split pane has its own close button and a scrollbar below it.
+
+![Split the active terminal](../assets/guide/workspace-terminal-panes-en.png)
+
+Split the active terminal
 
 [Install the apps on macOS](#first-start-macos-install)
 
@@ -1889,6 +1989,32 @@ Settings open from the sidebar or with ⌘, / Ctrl+,. It is one scrolling page o
 
 3. Terminal scrollback stays on this device and never syncs. The Remote desktop card appears on phones only.
 
+**In this chapter** [Find a setting](#settings-overview-workspace-settings-search) · [Open the project links](#settings-overview-workspace-about)
+
+<a id="settings-overview-workspace-settings-search"></a>
+
+### Find a setting
+
+Open Settings. On Mac you can press Command + comma. Type part of a name in Search settings, for example “font”. Each result shows its section so you can distinguish Terminal from Editor. Click a result or use the arrow keys and Enter.
+
+The matching section opens and scrolls to the control. In standalone Terminal the search also covers the other settings tabs. Search for “background transparency” to adjust the terminal background up to 75% while keeping text opaque.
+
+![Find a setting](../assets/guide/workspace-settings-search-en.png)
+
+Find a setting
+
+<a id="settings-overview-workspace-about"></a>
+
+### Open the project links
+
+In Settings, open About. Follow the links to the website, client source code or Telegram channel, or click the author’s email address to open your mail app.
+
+Synced profiles also show the source code link supplied by their sync server, when available.
+
+![Open the project links](../assets/guide/workspace-about-en.png)
+
+Open the project links
+
 ![The top of Settings: profiles, account and sync, the vault.](../assets/guide/settings-overview-en.png)
 
 The top of Settings: profiles, account and sync, the vault.
@@ -1948,6 +2074,10 @@ Appearance preferences are stored on this device. Interface text size and termin
 Open Customize sidebar from the command palette. Select New folder, name it and pick an icon. For each section, select Move to folder and choose the folder you created. For example, put Docker and Kubernetes under “Containers”. Select the group heading in the sidebar to collapse or expand it.
 
 Choose Outside folders to return a section to the top level. Section visibility is a separate setting. When the profile uses a sync server, its folder layout and section assignments carry over to other devices using the same profile.
+
+![Docker and Kubernetes share a Containers folder. Its contents are visible in the sidebar settings.](../assets/guide/sidebar-section-folders-en.png)
+
+Docker and Kubernetes share a Containers folder. Its contents are visible in the sidebar settings.
 
 > **Keep in mind**
 >
@@ -2060,7 +2190,7 @@ About shows details of the installed app: its version, build number, author and 
 
 3. In a synced profile the dialog also shows “Source code of your sync server:”, the link the server reports about itself (an AGPL-3.0 requirement for network services).
 
-4. Client and server licenses are listed separately; both are labelled AGPL-3.0 in the interface. Check for new versions in Updates.
+4. Client and server licenses are listed separately; both are labelled AGPL-3.0 in the interface. Check for new versions in Updates. The website, Telegram, author email and source code links open when selected.
 
 ![About: version, author and the client and server license labels.](../assets/guide/about-license-en.png)
 
@@ -2089,10 +2219,6 @@ On Windows, macOS, Android and Linux (a DEB or RPM copy, from 0.9.14), “Settin
 8. Cancelling the dialog keeps the verified download ready for retry. Choose a new filename when saving: an existing file is never overwritten.
 
 [Full client update instructions ↗](../docs/public/en/UPDATES.md)
-
-> **Keep in mind**
->
-> If ConsoleCrypt cannot open on macOS after an update from the old app, download the latest DMG once through your browser. Quit ConsoleCrypt and replace it in Applications. Downloading again through the old button will not clear the block. Keep your vault and Keychain. After the replaced app starts, later updates use the system “Save and open” dialog.
 
 ![Update checking with a separate startup-check preference.](../assets/guide/updates-en.png)
 

@@ -2,13 +2,13 @@
 
 参考文档译文 · [俄文原文](../BUILD_LINUX.md)
 
-Linux - 版本用于**x86-64**和图形桌面.
-该包件`.deb`用于Debian/Ubuntu,`.rpm`用于Fedora.
-软件包包含客户端,Rust桥,Flustter引擎,图标和应用程序菜单项.
-基本建筑为**Ubuntu 22.04**. 单独安装和发射检查
-** Debian 12** 和** Fedora 43** 配有X11 和软件渲染
-关于历史版本0.2.5,现将当前CI的结果介绍如下.
-目前发布 -- --**0.5.6**:DEB和RPM在[вложениях GitHub-релиза](https://github.com/evsikovas/consolecrypt-client/releases/tag/v0.5.6)中。
+根据系统架构选择 Linux x64 或 Linux ARM64。Linux x64 面向 Ubuntu 22.04、Debian 12 和 Fedora 43 图形桌面。
+
+## 在 Raspberry Pi 上使用 Linux ARM64
+
+对于 64 位 ARM（aarch64），请在下载页面选择 Linux ARM64。在 Ubuntu 24.04 或 Debian 13 上使用 DEB，在兼容的 RPM 系统上使用 RPM。需要 glibc 2.39 或更高版本、图形桌面和已解锁的 Secret Service 密钥环。在 Raspberry Pi 上使用 `uname -m` 检查架构，使用 `getconf GNU_LIBC_VERSION` 检查 glibc 版本。ARM64 更新通过下载的软件包安装。
+
+[Linux ARM64 · DEB / RPM](https://consolecrypt.dev/download?lang=zh#linux-arm64)
 
 ## 系统办事员
 

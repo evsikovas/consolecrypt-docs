@@ -147,7 +147,7 @@
 
 ## 2. Linux 安装: DEB、RPM和密钥环
 
-客户端的目标为x86-64(x64)图形桌面:Ubuntu 22.04,Debian 12和Fedora 43. 选择您分发的软件包; 软件包管理器检查依赖性 。
+根据系统架构选择 Linux x64 或 Linux ARM64。Linux x64 面向 Ubuntu 22.04、Debian 12 和 Fedora 43 图形桌面。
 
 1. 在下载时,选择Ubuntu/Debian的DEB或Fedora的RPM. 检查发行注释中支持的系统版本和架构,然后将文件的SHA-256与已公布的校验和进行比较.
 
@@ -157,7 +157,7 @@
 
 4. 设备密钥需要使用特勤局运行,解锁的系统密钥环,如GNOME密钥环. 启动客户端前, 使用您的桌面工具创建并解锁默认密钥环 。 密钥环密码与您的ConsoleCrypt 账户密码和金库密码隔开 。
 
-5. 从 0.9.14 开始,一个 DEB 或 RPM 复制的应用程序更新: 设置 → 更新 → 下载和安装,管理员密码,然后重新启动. 更新0.9.14本身和没有从包中手动安装的复制品:从下载器中下载新的DEB或RPM,并以同样的方式安装. 更新前, 保存加密备份并完成重要会话SSH ; 保留您的金库和密钥环 。
+5. 对于 Linux x64，从 0.9.14 开始,一个 DEB 或 RPM 复制的应用程序更新: 设置 → 更新 → 下载和安装,管理员密码,然后重新启动. 更新0.9.14本身和没有从包中手动安装的复制品:从下载器中下载新的DEB或RPM,并以同样的方式安装. 更新前, 保存加密备份并完成重要会话SSH ; 保留您的金库和密钥环 。
 
 ### Ubuntu / Debian – DEB 软件包
 
@@ -174,6 +174,14 @@ sudo apt install ./consolecrypt.deb
 ```text
 sudo dnf install ./consolecrypt.rpm
 ```
+
+**本章内容** [在 Raspberry Pi 上使用 Linux ARM64](#linux-install-linux-arm64-install)
+
+<a id="linux-install-linux-arm64-install"></a>
+
+### 在 Raspberry Pi 上使用 Linux ARM64
+
+对于 64 位 ARM（aarch64），请在下载页面选择 Linux ARM64。在 Ubuntu 24.04 或 Debian 13 上使用 DEB，在兼容的 RPM 系统上使用 RPM。需要 glibc 2.39 或更高版本、图形桌面和已解锁的 Secret Service 密钥环。在 Raspberry Pi 上使用 `uname -m` 检查架构，使用 `getconf GNU_LIBC_VERSION` 检查 glibc 版本。ARM64 更新通过下载的软件包安装。
 
 > **注意**
 >
@@ -903,6 +911,10 @@ KDBX欢迎:创建,开放或连接WebDAV.
 
 在“队列”或“存储”中创建连接，然后打开凭据页面，按连接名称查找。连接设置以及保存的密码或秘密密钥存放在该配置的加密保管库中。如需在另一台设备上使用同一条记录，请在该设备上打开相同的同步配置并等待同步完成，然后进入队列或存储页面进行连接。
 
+![在“凭据”中可按名称查找已保存的队列和存储连接。](../assets/guide/credentials-services-zh.png)
+
+在“凭据”中可按名称查找已保存的队列和存储连接。
+
 > **注意**
 >
 > 不要将密码或私钥放入主机名称,注释或片段. 使用单独的受保护共享工作流程与同事共享一个秘密,而不是AI聊天.
@@ -1015,6 +1027,10 @@ KDBX欢迎:创建,开放或连接WebDAV.
 
 在“系统任务”中点击条目，可查看来源文件、计划和命令。这些条目为只读。对于 `@reboot`，下次运行取决于服务器何时重启。
 
+![reports-sync 在工作日 UTC 09:30 运行。SSH 面板中可查看命令和接下来的运行时间。](../assets/guide/terminal-cron-zh.png)
+
+reports-sync 在工作日 UTC 09:30 运行。SSH 面板中可查看命令和接下来的运行时间。
+
 [在 PowerShell 中粘贴多行文本](#local-terminals-powershell-paste)
 
 > **注意**
@@ -1087,7 +1103,7 @@ Ctrl+K命令调色板在最小终端上仍然可用.
 
 ## 21. 本地终端: zsh、 PowerShell 和 WSL
 
-在macOS和Windows上,您可以在这个计算机上打开一个外壳,同时打开SSH标签. 它作为普通OS用户运行,不需要同步服务器.
+在 macOS、Windows 和 Linux 上，你可以在 SSH 标签页旁打开本地终端。终端使用当前系统用户的权限。
 
 1. 在Cmd+K / Ctrl+K调色板中,选择新的本地终端. macOS立即打开zsh; Windows提供PowerShell,cmd和单个WSL分布.
 
@@ -1101,7 +1117,7 @@ Ctrl+K命令调色板在最小终端上仍然可用.
 
 6. 关闭标签结束其进程 。 重新启动 shell 启动新会话 。 配置切换并退出关闭 shell 及其当前前景处理组 。 锁定金库(也自动)保持终端开放:本地和SSH标签解锁后继续. 不搜索断层/ 背面进程,如 nohup 等, 并且不停止整个 WSL 分布 。
 
-**本章内容** [在 PowerShell 中粘贴多行文本](#local-terminals-powershell-paste)
+**本章内容** [在 PowerShell 中粘贴多行文本](#local-terminals-powershell-paste) · [在本地终端中显示图片](#local-terminals-workspace-terminal-images)
 
 <a id="local-terminals-powershell-paste"></a>
 
@@ -1109,9 +1125,23 @@ Ctrl+K命令调色板在最小终端上仍然可用.
 
 在 Windows 上打开本地 PowerShell 标签页，在空提示符处用终端的粘贴功能插入多行文本。可以用两行内容不同的 Write-Output 命令进行测试，执行前核对顺序。
 
+<a id="local-terminals-workspace-terminal-images"></a>
+
+### 在本地终端中显示图片
+
+在 macOS 或 Linux 上打开本地终端，进入图片所在目录并运行 `imgcat ./logo.png`。安装 Kitty 工具后也可以运行 `kitten icat ./logo.png`。使用 imgcat 无需设置别名。
+
+命令提示符会出现在图片下方。按回车后，图片会保留在终端历史记录中，随文本一起滚动。
+
+在 Windows 上，在任一应用中打开本地 PowerShell 或命令提示符并运行 `imgcat ".\photo.png"`。安装包和便携 ZIP 均自带此命令，每个文件最多 16 MiB。
+
+![在本地终端中显示图片](../assets/guide/workspace-terminal-images-zh.png)
+
+在本地终端中显示图片
+
 > **注意**
 >
-> 当地炮弹在0.5支援macOS和Windows中. macOS 包件运行时没有App Sandbox,并重新使用现有的存储器;保留0.4.1 容器,型号,金库和键链. 冲突或不可读存储在创建新配置文件前停止启动 。 下面的截图使用带有合成配置图的部件,而不是本地的 WSL 运行 。
+> 在 Windows 上，本地终端选择器还会列出已安装的 WSL 发行版。
 
 ![命令调色板中新建本地终端 。](../assets/guide/local-terminal-palette-en.png)
 
@@ -1133,7 +1163,7 @@ Windows - PowerShell, cmd和两个WSL分布在一个macOS中的样式拾取器 -
 
 ## 22. 键盘快捷键
 
-macOS 的主要修饰键是 ⌘，Windows 和 Linux 使用 Ctrl。在 Windows 的终端中，Ctrl+C 用于中断命令。要更改应用快捷键，打开“设置 → 键盘快捷键”，选择“更改”，再按下包含 ⌘、Ctrl 或 Alt 的组合键。如果组合键已分配给其他命令，原命令将失去该快捷键；如果系统或终端占用它，应用会给出提示。“恢复默认值”可恢复下表中的设置。
+macOS 的主要修饰键是 ⌘，Windows 和 Linux 使用 Ctrl。在 Windows 的终端中，Ctrl+C 用于中断命令。要更改应用快捷键，打开“设置 → 键盘快捷键”，选择“更改”，再按下包含 ⌘、Ctrl 或 Alt 的组合键。如果组合键已分配给其他命令，原命令将失去该快捷键；如果系统或终端占用它，应用会给出提示。“恢复默认值”可恢复下表中的设置。 在 Mac 上按住 ⌘，在 Windows 或 Linux 上按住 Ctrl，即可查看快捷键设置中分配给侧栏各项的数字。
 
 | 行动 | macOS | Windows/Linux |
 | --- | --- | --- |
@@ -1220,6 +1250,14 @@ macOS 的主要修饰键是 ⌘，Windows 和 Linux 使用 Ctrl。在 Windows �
 
 要定位消费延迟，请打开“消费组”并选择一个组。逐个分区比较已提交的偏移量与末端偏移量，两者的差距就是消费延迟（lag）。
 
+![orders.events 分区 0 中的第一条记录。展开后可查看键、偏移量和 order.created 消息体。](../assets/guide/queues-kafka-message-zh.png)
+
+orders.events 分区 0 中的第一条记录。展开后可查看键、偏移量和 order.created 消息体。
+
+![billing-worker 消费组在分区 0 落后 16 条记录，另外两个分区已追平。](../assets/guide/queues-consumer-lag-zh.png)
+
+billing-worker 消费组在分区 0 落后 16 条记录，另外两个分区已追平。
+
 <a id="queues-rabbitmq"></a>
 
 ### RabbitMQ 消息与权限
@@ -1230,11 +1268,19 @@ macOS 的主要修饰键是 ⌘，Windows 和 Linux 使用 Ctrl。在 Windows �
 
 要授权，请打开权限页，指定用户和虚拟主机，然后设置 configure、write 和 read 的匹配模式。配置策略时，填写虚拟主机、资源名称匹配模式、适用范围、优先级以及 JSON 格式的策略定义。
 
+![orders.delivery 队列中有 24 条消息等待投递，另有 3 条等待确认。](../assets/guide/queues-rabbit-delivery-zh.png)
+
+orders.delivery 队列中有 24 条消息等待投递，另有 3 条等待确认。
+
 <a id="queues-bullmq"></a>
 
 ### 查找 BullMQ 任务
 
 填写 BullMQ 应用使用的 Redis 主机、数据库编号和键前缀。默认前缀为 `bull`。如果连接成功但看不到队列，请核对应用的数据库编号和前缀。打开队列，选择等待中、执行中或失败等状态，即可查看相应任务。
+
+![在 invoice-export 中选择 failed，可查看每项任务的失败原因和尝试次数。](../assets/guide/queues-bull-jobs-zh.png)
+
+在 invoice-export 中选择 failed，可查看每项任务的失败原因和尝试次数。
 
 <a name="storage"></a>
 
@@ -1252,6 +1298,10 @@ macOS 的主要修饰键是 ⌘，Windows 和 Linux 使用 Ctrl。在 Windows �
 
 输入服务端点 URL、存储桶名称和区域。对于 RustFS、MinIO 和 Ceph RGW，请使用 S3 API 的端点。在各自的字段中填入访问密钥 ID 和秘密访问密钥。编辑同一连接时，将秘密密钥字段留空可保留原密钥，输入新密钥可将其替换。如果修改了访问配置，需要重新输入秘密密钥。
 
+![S3 Reports 连接设置。team-reports 存储桶、区域、访问密钥 ID 和秘密访问密钥分别填写。](../assets/guide/storage-s3-connection-zh.png)
+
+S3 Reports 连接设置。team-reports 存储桶、区域、访问密钥 ID 和秘密访问密钥分别填写。
+
 <a id="storage-nas"></a>
 
 ### 为 NAS 选择 SMB 或 NFSv3
@@ -1260,6 +1310,14 @@ macOS 的主要修饰键是 ⌘，Windows 和 Linux 使用 Ctrl。在 Windows �
 
 对于 NFSv3 导出，请填写主机、导出路径以及数字形式的 UID 和 GID。NAS 会检查客户端地址和这些标识对应的权限。如果访问被拒绝，请确认该路径已导出给当前设备。也可按服务端要求指定 NFS 和 mountd 端口。
 
+![通过 LAB 域的 reader 用户连接 nas.example.net 的 SMB 共享文件夹 projects。](../assets/guide/storage-smb-connection-zh.png)
+
+通过 LAB 域的 reader 用户连接 nas.example.net 的 SMB 共享文件夹 projects。
+
+![NFSv3 导出路径 /exports/archive 使用数值 UID 1000 和 GID 1000。](../assets/guide/storage-nfs-connection-zh.png)
+
+NFSv3 导出路径 /exports/archive 使用数值 UID 1000 和 GID 1000。
+
 <a id="storage-files"></a>
 
 ### 上传、下载与预览文件
@@ -1267,6 +1325,10 @@ macOS 的主要修饰键是 ⌘，Windows 和 Linux 使用 Ctrl。在 Windows �
 进入目标目录并点击上传。在桌面端，也可以将文件从系统文件管理器拖入当前目录。如需上传到新目录，请先创建并打开它。
 
 右键点击文件，或打开文件旁的三点菜单，即可预览或下载。点击工具栏中的视图按钮可在列表与图标视图之间切换。
+
+![reports 文件夹中 monthly-report.pdf 的文件菜单。旁边的 Team NAS 标签页保持打开。](../assets/guide/storage-file-actions-zh.png)
+
+reports 文件夹中 monthly-report.pdf 的文件菜单。旁边的 Team NAS 标签页保持打开。
 
 <a name="editor"></a>
 
@@ -1277,6 +1339,18 @@ macOS 的主要修饰键是 ⌘，Windows 和 Linux 使用 Ctrl。在 Windows �
 1. 在编辑器中打开本地文件夹。要打开远程项目，请选择通过 SSH 打开文件夹，然后选择已保存的主机和目录。
 
 2. 在项目文件树中选择文件。要运行命令，请点击文件下方的终端图标。本地项目可以选择 shell，SSH 项目的终端会连接到同一台服务器。
+
+**本章内容** [文件自动保存](#editor-editor-autosave)
+
+<a id="editor-editor-autosave"></a>
+
+### 文件自动保存
+
+打开设置 → 编辑器，启用自动保存并选择最后一次编辑后等待的时间。初始间隔为五分钟。如果磁盘或服务器上的文件已更改，请在保存前检查冲突。
+
+![文件自动保存](../assets/guide/editor-autosave-zh.png)
+
+文件自动保存
 
 ![项目目录中的 compose.yaml 文件和终端](../assets/guide/editor-workspace-zh.png)
 
@@ -1548,13 +1622,25 @@ Linuxx64:选择并安装本地CPU模型. 下载前合成状态.
 
 2. 在「设置 → 清单来源」中选择 ConsoleCrypt 主机、清单文件（YAML 或 INI），或使用混合模式合并两种来源。
 
-3. 点击运行按钮。选择 Runner 和剧本，手动勾选目标或使用「全选」，检查参数并确认运行。可在「任务」中查看状态和结果。
+3. 打开任务设置，选择目标和 check 或 apply，然后验证参数。在任务列表中查看状态和结果。
 
 4. 打开「设置 → Runner 环境」，选择环境并点击查找。Windows 使用 WSL2，受支持的 Mac 使用本地 Python，远程执行则选择已保存的 SSH 主机。
 
 5. 在手机上使用可访问的远程 Runner。若希望应用关闭后仍按时运行，请连接常驻服务器 Runner，并在「计划」选项卡中创建计划。
 
 6. 在资料库中，运行、导入和项目设置都位于顶部工具栏。启动剧本后，在任务页查看结果，或打开调度页设置周期性运行。
+
+**本章内容** [运行目标和模式](#automation-automation-targets)
+
+<a id="automation-automation-targets"></a>
+
+### 运行目标和模式
+
+在任务设置中选择 Runner 和 playbook。勾选单个主机，或从文件夹一次添加主机及其子组。外部清单可通过“从 INI/YAML 选择主机”打开。先选择 check 或 apply，再验证参数。检查成功后，在结果面板中选择执行并确认参数。若提交任务后未收到响应，请先查看任务列表。
+
+![运行目标和模式](../assets/guide/automation-targets-zh.png)
+
+运行目标和模式
 
 > **注意**
 >
@@ -1579,6 +1665,20 @@ Linuxx64:选择并安装本地CPU模型. 下载前合成状态.
 2. 点击「+」或按 Ctrl+K（macOS 上为 ⌘K）打开命令面板，再选择已安装的 Shell。通过终端工具栏可更改选项卡位置。
 
 3. 打开新窗口位于 shell 列表末尾。放大镜可在当前窗格内搜索。
+
+**本章内容** [拆分当前终端](#terminal-only-workspace-terminal-panes)
+
+<a id="terminal-only-workspace-terminal-panes"></a>
+
+### 拆分当前终端
+
+在桌面版 ConsoleCrypt 或 ConsoleCrypt Terminal 中打开会话。点选一个窗格，然后在顶部工具栏选择向右拆分或向下拆分。新会话占用所选窗格的一半。每个标签页最多可有九个窗格。
+
+拖动分隔线可调整大小。Mac 使用 ⌘[ 和 ⌘] 拆分，按 ⌘W 关闭当前窗格。Windows 和 Linux 使用 Ctrl 配合同样的键。各窗格右上角都有关闭按钮，滚动条位于按钮下方。
+
+![拆分当前终端](../assets/guide/workspace-terminal-panes-zh.png)
+
+拆分当前终端
 
 [在 macOS 上安装应用](#first-start-macos-install)
 
@@ -1889,6 +1989,32 @@ History标签:签名的添加日志,角色更改,删除和密钥旋转.
 
 3. 终端回滚停留在此设备上, 永远不同步 。 远程桌面卡只出现在手机上 。
 
+**本章内容** [查找设置项](#settings-overview-workspace-settings-search) · [打开项目链接](#settings-overview-workspace-about)
+
+<a id="settings-overview-workspace-settings-search"></a>
+
+### 查找设置项
+
+打开设置。Mac 也可按 Command + 逗号键。在搜索框中输入名称的一部分，例如“字体”。每个结果下方都有所属分区，可区分终端和编辑器的同名设置。点击结果，或用方向键选择后按回车。
+
+应用会展开对应分区并滚动到控件。在独立终端中也可搜索其他设置标签页。搜索背景透明度可将终端背景透明度调至最高 75%，文字仍然不透明。
+
+![查找设置项](../assets/guide/workspace-settings-search-zh.png)
+
+查找设置项
+
+<a id="settings-overview-workspace-about"></a>
+
+### 打开项目链接
+
+在设置中打开“关于”。点击链接可访问官网、客户端源代码或 Telegram 频道。点击作者邮箱会打开邮件应用。
+
+如果同步服务器提供了源代码链接，使用同步配置文件时也可以在这里查看。
+
+![打开项目链接](../assets/guide/workspace-about-zh.png)
+
+打开项目链接
+
 ![设置的顶部:配置文件,账户和同步,金库.](../assets/guide/settings-overview-en.png)
 
 设置的顶部:配置文件,账户和同步,金库.
@@ -1948,6 +2074,10 @@ History标签:签名的添加日志,角色更改,删除和密钥旋转.
 在命令面板中打开“自定义侧边栏”。点击“新建文件夹”，输入名称并选取图标。在要归类的栏目旁选择“移至文件夹”，然后选择新建的文件夹。例如，可以把 Docker 和 Kubernetes 放入“容器”组。点击侧边栏中的组名即可折叠或展开。
 
 如需将栏目移回顶层，选择“文件夹外”。栏目是否显示可以单独设置。如果该配置使用同步服务器，文件夹及栏目分组会同步到使用同一配置的其他设备。
+
+![Docker 和 Kubernetes 已归入“容器”文件夹。侧栏设置中可查看文件夹的内容。](../assets/guide/sidebar-section-folders-zh.png)
+
+Docker 和 Kubernetes 已归入“容器”文件夹。侧栏设置中可查看文件夹的内容。
 
 > **注意**
 >
@@ -2060,7 +2190,7 @@ Windows:“从屏幕捕捉中隐藏窗口”——永远不要,尽管秘密被�
 
 3. 在同步配置中,对话框还显示“您同步服务器的源代码 :” , 连接服务器报告本身( 网络服务的 AGPL-3. 0 要求) 。
 
-4. 客户端和服务器许可证分别列出;两者在界面中都标注为AGPL-3.0. 检查更新中的新版本 。
+4. 客户端和服务器许可证分别列出;两者在界面中都标注为AGPL-3.0. 检查更新中的新版本 。 点击相应链接即可打开官网、Telegram、作者邮箱和源代码。
 
 ![关于:版本,作者和客户端及服务器许可证标签.](../assets/guide/about-license-en.png)
 
@@ -2089,10 +2219,6 @@ Windows:“从屏幕捕捉中隐藏窗口”——永远不要,尽管秘密被�
 8. 取消对话框可以让已核实的下载准备进行重试 。 保存时选择新文件名: 已经存在的文件永远不会被覆盖 。
 
 [客户端更新说明 ↗](../docs/public/zh/UPDATES.md)
-
-> **注意**
->
-> 如果ConsoleCrypt在旧应用程序更新后无法打开macOS,则通过您的浏览器下载一次最新的DMG. 退出ConsoleCrypt,并在应用程序中替换. 通过旧按钮再次下载不会清除块 。 保持你的金库和钥匙链。 在被替换的应用程序启动后, 稍后的更新会使用系统“ 保存和打开” 对话框 。
 
 ![以单独的启动检查偏好更新检查 。](../assets/guide/updates-en.png)
 

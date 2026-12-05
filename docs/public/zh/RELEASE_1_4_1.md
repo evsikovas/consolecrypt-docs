@@ -1,5 +1,7 @@
 # ConsoleCrypt 1.4.1
 
+这是 1.4.1 测试版的说明。这些功能已收录在 [1.4.2 正式版](RELEASE_1_4_2.md) 中。
+
 ConsoleCrypt 1.4.1 支持在一个终端标签页中打开多个会话。保留上一条命令的输出，同时在相邻窗格中查看日志或运行下一条命令。
 
 ### ConsoleCrypt Terminal

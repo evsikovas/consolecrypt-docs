@@ -167,10 +167,10 @@ export const guideSections = [
       "zh": "Linux 安装: DEB、RPM和密钥环"
     },
     "intro": {
-      "ru": "Клиент предназначен для x86-64 (x64) с графическим рабочим столом: Ubuntu 22.04, Debian 12 и Fedora 43. Выберите пакет своего дистрибутива; пакетный менеджер проверит зависимости.",
-      "en": "The client targets x86-64 (x64) graphical desktops: Ubuntu 22.04, Debian 12 and Fedora 43. Choose the package for your distribution; the package manager checks dependencies.",
-      "es": "El cliente se dirige a los escritorios gráficos x86-64 (x64): Ubuntu 22.04, Debian 12 y Fedora 43. Elija el paquete para su distribución; el administrador del paquete comprueba las dependencias.",
-      "zh": "客户端的目标为x86-64(x64)图形桌面:Ubuntu 22.04,Debian 12和Fedora 43. 选择您分发的软件包; 软件包管理器检查依赖性 。"
+      "ru": "Выберите Linux x64 или Linux ARM64 по архитектуре системы. Для Linux x64 поддерживаются графические рабочие столы Ubuntu 22.04, Debian 12 и Fedora 43.",
+      "en": "Choose Linux x64 or Linux ARM64 to match your system architecture. Linux x64 targets Ubuntu 22.04, Debian 12 and Fedora 43 graphical desktops.",
+      "es": "Elige Linux x64 o Linux ARM64 según la arquitectura del sistema. Linux x64 admite los escritorios gráficos de Ubuntu 22.04, Debian 12 y Fedora 43.",
+      "zh": "根据系统架构选择 Linux x64 或 Linux ARM64。Linux x64 面向 Ubuntu 22.04、Debian 12 和 Fedora 43 图形桌面。"
     },
     "keywords": [
       "Linux",
@@ -213,10 +213,10 @@ export const guideSections = [
         "zh": "设备密钥需要使用特勤局运行,解锁的系统密钥环,如GNOME密钥环. 启动客户端前, 使用您的桌面工具创建并解锁默认密钥环 。 密钥环密码与您的ConsoleCrypt 账户密码和金库密码隔开 。"
       },
       {
-        "ru": "Начиная с 0.9.14 копия из DEB или RPM обновляется из приложения: «Настройки → Обновления» → «Скачать и установить», пароль администратора и «Перезапустить». Саму 0.9.14 и копию не из пакета обновляйте вручную: скачайте новый DEB или RPM со страницы «Скачать» и установите тем же способом. Перед обновлением сохраните зашифрованную резервную копию и завершите важные SSH-сессии; хранилище и связку ключей сохраняйте.",
-        "en": "From 0.9.14, a DEB or RPM copy updates from the app: Settings → Updates → Download and install, the administrator password, then Restart. Update 0.9.14 itself and a copy not installed from the package manually: download the new DEB or RPM from Downloads and install it in the same way. Before updating, save an encrypted backup and finish important SSH sessions; keep your vault and keyring.",
-        "es": "A partir de 0.9.14, un DEB o RPM copian actualizaciones de la aplicación: Ajustes → Actualizaciones → Descarga e instalación, la contraseña del administrador, luego reiniciar. Actualizar 0.9.14 en sí mismo y una copia no instalada del paquete manualmente: descargar el nuevo DEB o RPM de Descargas e instalarlo de la misma manera. Antes de actualizar, guardar una copia de seguridad cifrada y terminar importantes SSH sesiones; mantener su bóveda y llavero.",
-        "zh": "从 0.9.14 开始,一个 DEB 或 RPM 复制的应用程序更新: 设置 → 更新 → 下载和安装,管理员密码,然后重新启动. 更新0.9.14本身和没有从包中手动安装的复制品:从下载器中下载新的DEB或RPM,并以同样的方式安装. 更新前, 保存加密备份并完成重要会话SSH ; 保留您的金库和密钥环 。"
+        "ru": "Для Linux x64: Начиная с 0.9.14 копия из DEB или RPM обновляется из приложения: «Настройки → Обновления» → «Скачать и установить», пароль администратора и «Перезапустить». Саму 0.9.14 и копию не из пакета обновляйте вручную: скачайте новый DEB или RPM со страницы «Скачать» и установите тем же способом. Перед обновлением сохраните зашифрованную резервную копию и завершите важные SSH-сессии; хранилище и связку ключей сохраняйте.",
+        "en": "For Linux x64: From 0.9.14, a DEB or RPM copy updates from the app: Settings → Updates → Download and install, the administrator password, then Restart. Update 0.9.14 itself and a copy not installed from the package manually: download the new DEB or RPM from Downloads and install it in the same way. Before updating, save an encrypted backup and finish important SSH sessions; keep your vault and keyring.",
+        "es": "Para Linux x64: A partir de 0.9.14, un DEB o RPM copian actualizaciones de la aplicación: Ajustes → Actualizaciones → Descarga e instalación, la contraseña del administrador, luego reiniciar. Actualizar 0.9.14 en sí mismo y una copia no instalada del paquete manualmente: descargar el nuevo DEB o RPM de Descargas e instalarlo de la misma manera. Antes de actualizar, guardar una copia de seguridad cifrada y terminar importantes SSH sesiones; mantener su bóveda y llavero.",
+        "zh": "对于 Linux x64，从 0.9.14 开始,一个 DEB 或 RPM 复制的应用程序更新: 设置 → 更新 → 下载和安装,管理员密码,然后重新启动. 更新0.9.14本身和没有从包中手动安装的复制品:从下载器中下载新的DEB或RPM,并以同样的方式安装. 更新前, 保存加密备份并完成重要会话SSH ; 保留您的金库和密钥环 。"
       }
     ],
     "blocks": [
@@ -256,7 +256,24 @@ export const guideSections = [
       "en": "If Secret Service is unavailable or the keyring is locked, resolve its state in your desktop settings and retry. The client does not fall back to storing keys in a plain file. Do not delete your keyring to clear an error: doing so can remove this device’s access.",
       "es": "Si el Servicio Secreto no está disponible o el llavero está bloqueado, resuelva su estado en la configuración de escritorio y reingrese. El cliente no se cae de vuelta a almacenar las llaves en un archivo plano. No borre su llavero para aclarar un error: hacerlo puede eliminar el acceso de este dispositivo.",
       "zh": "如果无法提供特勤服务或密钥环被锁定,请在桌面设置中解析其状态并重试 。 客户端不会掉回到普通文件中存储密钥 。 不要删除要清除错误的密钥环: 这样做可以删除设备的访问权限 。"
-    }
+    },
+    "parts": [
+      {
+        "id": "linux-arm64-install",
+        "title": {
+          "ru": "Linux ARM64 на Raspberry Pi",
+          "en": "Linux ARM64 on Raspberry Pi",
+          "es": "Linux ARM64 en Raspberry Pi",
+          "zh": "在 Raspberry Pi 上使用 Linux ARM64"
+        },
+        "body": {
+          "ru": "Для 64-битного ARM (aarch64) выберите плашку Linux ARM64 на странице загрузок. Для Ubuntu 24.04 или Debian 13 используйте DEB. Для совместимого RPM-дистрибутива выберите RPM. Нужны glibc 2.39 или новее, графический рабочий стол и разблокированная связка ключей Secret Service. На Raspberry Pi проверьте архитектуру командой `uname -m`, а версию glibc — `getconf GNU_LIBC_VERSION`. Обновления ARM64 устанавливайте скачанным пакетом.",
+          "en": "For 64-bit ARM (aarch64), choose the Linux ARM64 card on Downloads. Use the DEB on Ubuntu 24.04 or Debian 13, or the RPM on a compatible RPM-based system. You need glibc 2.39 or later, a graphical desktop and an unlocked Secret Service keyring. On Raspberry Pi, check the architecture with `uname -m` and the glibc version with `getconf GNU_LIBC_VERSION`. Install ARM64 updates from the downloaded package.",
+          "es": "Para ARM de 64 bits (aarch64), elige Linux ARM64 en Descargas. Instala el DEB en Ubuntu 24.04 o Debian 13, o el RPM en un sistema compatible. Se necesitan glibc 2.39 o posterior, escritorio gráfico y un llavero Secret Service desbloqueado. En Raspberry Pi comprueba la arquitectura con `uname -m` y la versión de glibc con `getconf GNU_LIBC_VERSION`. Actualiza ARM64 con el paquete descargado.",
+          "zh": "对于 64 位 ARM（aarch64），请在下载页面选择 Linux ARM64。在 Ubuntu 24.04 或 Debian 13 上使用 DEB，在兼容的 RPM 系统上使用 RPM。需要 glibc 2.39 或更高版本、图形桌面和已解锁的 Secret Service 密钥环。在 Raspberry Pi 上使用 `uname -m` 检查架构，使用 `getconf GNU_LIBC_VERSION` 检查 glibc 版本。ARM64 更新通过下载的软件包安装。"
+        }
+      }
+    ]
   },
   {
     "id": "passwords",
@@ -2588,6 +2605,24 @@ export const guideSections = [
         },
         "width": 1440,
         "height": 900
+      },
+      {
+        "name": "credentials-services",
+        "part": "services",
+        "caption": {
+          "ru": "Сохранённые подключения к очередям и хранилищам можно найти в «Учётных данных» по имени.",
+          "en": "Find saved queue and storage connections by name in Credentials.",
+          "es": "En Credenciales puede localizar por nombre las conexiones guardadas a colas y almacenamiento.",
+          "zh": "在“凭据”中可按名称查找已保存的队列和存储连接。"
+        },
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "width": 1280,
+        "height": 820
       }
     ],
     "parts": [
@@ -2898,6 +2933,24 @@ export const guideSections = [
           "zh"
         ],
         "part": "android-wide"
+      },
+      {
+        "name": "terminal-cron",
+        "part": "cron",
+        "caption": {
+          "ru": "Задача reports-sync запускается в 09:30 UTC по будням. В панели SSH видны команда и ближайшие запуски.",
+          "en": "The reports-sync task runs at 09:30 UTC on weekdays. The SSH panel shows the command and its next runs.",
+          "es": "La tarea reports-sync se ejecuta a las 09:30 UTC de lunes a viernes. El panel SSH muestra el comando y las próximas ejecuciones.",
+          "zh": "reports-sync 在工作日 UTC 09:30 运行。SSH 面板中可查看命令和接下来的运行时间。"
+        },
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "width": 1280,
+        "height": 820
       }
     ],
     "image": {
@@ -3094,10 +3147,10 @@ export const guideSections = [
       "zh": "本地终端: zsh、 PowerShell 和 WSL"
     },
     "intro": {
-      "ru": "На macOS и Windows можно открыть оболочку своего компьютера рядом с SSH-вкладками. Она запускается с вашими обычными правами пользователя и не требует сервера синхронизации.",
-      "en": "On macOS and Windows you can open a shell on this computer alongside SSH tabs. It runs as your ordinary OS user and does not require a sync server.",
-      "es": "En macOS y Windows se puede abrir una cáscara en esta computadora junto con SSH pestañas. Se ejecuta como su usuario ordinario del sistema operativo y no requiere un servidor de sincronización.",
-      "zh": "在macOS和Windows上,您可以在这个计算机上打开一个外壳,同时打开SSH标签. 它作为普通OS用户运行,不需要同步服务器."
+      "ru": "На macOS, Windows и Linux локальную оболочку можно открыть рядом с SSH-вкладками. Она работает с вашими правами пользователя.",
+      "en": "On macOS, Windows and Linux, open a local shell alongside SSH tabs. The shell runs as your OS user.",
+      "es": "En macOS, Windows y Linux puedes abrir una shell local junto a las pestañas SSH. La shell utiliza tu cuenta del sistema.",
+      "zh": "在 macOS、Windows 和 Linux 上，你可以在 SSH 标签页旁打开本地终端。终端使用当前系统用户的权限。"
     },
     "steps": [
       {
@@ -3138,10 +3191,10 @@ export const guideSections = [
       }
     ],
     "note": {
-      "ru": "Локальные оболочки 0.5 доступны на macOS и Windows. Пакет macOS работает без App Sandbox и сохраняет прежние каталоги данных на месте; не удаляйте контейнер 0.4.1, модели, vault или Keychain. При конфликте двух каталогов или ошибке доступа запуск останавливается до создания нового профиля. Снимки ниже — виджеты с синтетическими профилями, не доказательство нативного запуска WSL.",
-      "en": "Local shells in 0.5 support macOS and Windows. The macOS package runs without App Sandbox and reuses existing storage in place; keep the 0.4.1 container, models, vault and Keychain. Conflicting or unreadable storage stops startup before creating a new profile. The screenshots below use widgets with synthetic profiles, not a native WSL run.",
-      "es": "Conchas locales en 0,5 soporte macOS y Windows . El paquete macOS funciona sin App Sandbox y reutiliza el almacenamiento existente en su lugar; mantener el contenedor 0.4.1, modelos, bóveda y Keychain. El almacenamiento conflictivo o no legible detiene el inicio antes de crear un nuevo perfil. Las imágenes de abajo usan widgets con perfiles sintéticos, no una carrera nativa WSL.",
-      "zh": "当地炮弹在0.5支援macOS和Windows中. macOS 包件运行时没有App Sandbox,并重新使用现有的存储器;保留0.4.1 容器,型号,金库和键链. 冲突或不可读存储在创建新配置文件前停止启动 。 下面的截图使用带有合成配置图的部件,而不是本地的 WSL 运行 。"
+      "ru": "В Windows список локальных оболочек включает установленные дистрибутивы WSL.",
+      "en": "On Windows the local shell picker includes installed WSL distributions.",
+      "es": "En Windows, el selector de shells también muestra las distribuciones WSL instaladas.",
+      "zh": "在 Windows 上，本地终端选择器还会列出已安装的 WSL 发行版。"
     },
     "images": [
       {
@@ -3187,6 +3240,24 @@ export const guideSections = [
         },
         "width": 1440,
         "height": 900
+      },
+      {
+        "name": "workspace-terminal-images",
+        "part": "workspace-terminal-images",
+        "caption": {
+          "ru": "Изображение в локальном терминале",
+          "en": "Display an image in a local shell",
+          "es": "Mostrar una imagen en el terminal local",
+          "zh": "在本地终端中显示图片"
+        },
+        "width": 1280,
+        "height": 720,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ]
       }
     ],
     "parts": [
@@ -3204,6 +3275,21 @@ export const guideSections = [
           "es": "En Windows, abre una pestaña de PowerShell local. Pega varias líneas con la acción de pegado del terminal en una línea de órdenes vacía. Para comprobarlo, usa dos líneas con Write-Output y palabras distintas y revisa su orden antes de ejecutar.",
           "zh": "在 Windows 上打开本地 PowerShell 标签页，在空提示符处用终端的粘贴功能插入多行文本。可以用两行内容不同的 Write-Output 命令进行测试，执行前核对顺序。"
         }
+      },
+      {
+        "id": "workspace-terminal-images",
+        "title": {
+          "ru": "Изображение в локальном терминале",
+          "en": "Display an image in a local shell",
+          "es": "Mostrar una imagen en el terminal local",
+          "zh": "在本地终端中显示图片"
+        },
+        "body": {
+          "ru": "На macOS или Linux откройте локальную оболочку, перейдите в каталог с картинкой и выполните `imgcat ./logo.png`. Подойдёт и `kitten icat ./logo.png` с установленной утилитой Kitty. Обычный вызов imgcat работает без алиаса в .zshrc.\n\nПосле изображения появится приглашение к вводу. Нажатие Enter оставляет картинку в истории вывода. Прокручивайте её вместе с текстом.\n\nВ Windows откройте локальный PowerShell или cmd в любом из двух приложений и выполните `imgcat \".\\photo.png\"`. Команда входит в установщик и переносимый архив и принимает файлы до 16 МиБ каждый.",
+          "en": "On macOS or Linux, open a local shell, change to the directory containing the image and run `imgcat ./logo.png`. With Kitty’s utility installed, `kitten icat ./logo.png` also works. The regular imgcat command needs no shell alias.\n\nThe prompt returns below the image. Pressing Enter keeps the picture in the terminal history, where it scrolls with the surrounding text.\n\nOn Windows, open a local PowerShell or Command Prompt in either app and run `imgcat \".\\photo.png\"`. The command ships with the installer and portable ZIP and accepts files up to 16 MiB each.",
+          "es": "En macOS o Linux, abre un terminal local, entra en la carpeta de la imagen y ejecuta `imgcat ./logo.png`. Si tienes la utilidad de Kitty, también puedes usar `kitten icat ./logo.png`. No hace falta configurar un alias para imgcat.\n\nEl cursor vuelve a aparecer debajo de la imagen. Al pulsar Intro, la imagen permanece en el historial y se desplaza junto con el texto.\n\nEn Windows, abre una consola local de PowerShell o cmd en cualquiera de las aplicaciones y ejecuta `imgcat \".\\photo.png\"`. El instalador y el ZIP portátil incluyen el comando. El límite es de 16 MiB por archivo.",
+          "zh": "在 macOS 或 Linux 上打开本地终端，进入图片所在目录并运行 `imgcat ./logo.png`。安装 Kitty 工具后也可以运行 `kitten icat ./logo.png`。使用 imgcat 无需设置别名。\n\n命令提示符会出现在图片下方。按回车后，图片会保留在终端历史记录中，随文本一起滚动。\n\n在 Windows 上，在任一应用中打开本地 PowerShell 或命令提示符并运行 `imgcat \".\\photo.png\"`。安装包和便携 ZIP 均自带此命令，每个文件最多 16 MiB。"
+        }
       }
     ]
   },
@@ -3217,10 +3303,10 @@ export const guideSections = [
       "zh": "键盘快捷键"
     },
     "intro": {
-      "ru": "Основной модификатор — ⌘ на macOS и Ctrl на Windows/Linux. Копирование на Windows не занимает Ctrl+C: эта комбинация прерывает команду. Сочетания приложения можно переназначить в «Настройки → Горячие клавиши»: нажмите «Изменить» и новую комбинацию с ⌘/Ctrl или Alt. Если она занята другой командой, у той сочетание снимется; если её использует система или терминал, появится предупреждение. «Восстановить по умолчанию» возвращает таблицу ниже.",
-      "en": "The main modifier is ⌘ on macOS and Ctrl on Windows/Linux. Copy on Windows does not use Ctrl+C, which interrupts a command. App shortcuts can be remapped in Settings → Keyboard shortcuts: choose Change and press a new combination with ⌘/Ctrl or Alt. If another command has it, that command loses it; if the system or terminal uses it, you are warned. Restore defaults brings back the table below.",
-      "es": "El modificador principal es soluble en macOS y Ctrl en Windows / Linux . Copiado en Windows no utiliza Ctrl+C, que interrumpe un comando. Los atajos de la aplicación se pueden remapped en Ajustes → Atajos de teclado: elegir Cambiar y presionar una nueva combinación con χ/Ctrl o Alt. Si otro comando lo tiene, ese comando lo pierde; si el sistema o terminal lo usa, se le advierte. Restaurar defectos trae de nuevo la tabla abajo.",
-      "zh": "macOS 的主要修饰键是 ⌘，Windows 和 Linux 使用 Ctrl。在 Windows 的终端中，Ctrl+C 用于中断命令。要更改应用快捷键，打开“设置 → 键盘快捷键”，选择“更改”，再按下包含 ⌘、Ctrl 或 Alt 的组合键。如果组合键已分配给其他命令，原命令将失去该快捷键；如果系统或终端占用它，应用会给出提示。“恢复默认值”可恢复下表中的设置。"
+      "ru": "Основной модификатор — ⌘ на macOS и Ctrl на Windows/Linux. Копирование на Windows не занимает Ctrl+C: эта комбинация прерывает команду. Сочетания приложения можно переназначить в «Настройки → Горячие клавиши»: нажмите «Изменить» и новую комбинацию с ⌘/Ctrl или Alt. Если она занята другой командой, у той сочетание снимется; если её использует система или терминал, появится предупреждение. «Восстановить по умолчанию» возвращает таблицу ниже. На Mac удерживайте ⌘, на Windows или Linux — Ctrl. Рядом с разделами бокового меню появятся цифры, назначенные в настройках горячих клавиш.",
+      "en": "The main modifier is ⌘ on macOS and Ctrl on Windows/Linux. Copy on Windows does not use Ctrl+C, which interrupts a command. App shortcuts can be remapped in Settings → Keyboard shortcuts: choose Change and press a new combination with ⌘/Ctrl or Alt. If another command has it, that command loses it; if the system or terminal uses it, you are warned. Restore defaults brings back the table below. Hold ⌘ on Mac or Ctrl on Windows and Linux to see the digits assigned to sidebar sections in shortcut settings.",
+      "es": "El modificador principal es soluble en macOS y Ctrl en Windows / Linux . Copiado en Windows no utiliza Ctrl+C, que interrumpe un comando. Los atajos de la aplicación se pueden remapped en Ajustes → Atajos de teclado: elegir Cambiar y presionar una nueva combinación con χ/Ctrl o Alt. Si otro comando lo tiene, ese comando lo pierde; si el sistema o terminal lo usa, se le advierte. Restaurar defectos trae de nuevo la tabla abajo. Mantén pulsada ⌘ en Mac o Ctrl en Windows y Linux para ver los números asignados a las secciones del menú en los ajustes de atajos.",
+      "zh": "macOS 的主要修饰键是 ⌘，Windows 和 Linux 使用 Ctrl。在 Windows 的终端中，Ctrl+C 用于中断命令。要更改应用快捷键，打开“设置 → 键盘快捷键”，选择“更改”，再按下包含 ⌘、Ctrl 或 Alt 的组合键。如果组合键已分配给其他命令，原命令将失去该快捷键；如果系统或终端占用它，应用会给出提示。“恢复默认值”可恢复下表中的设置。 在 Mac 上按住 ⌘，在 Windows 或 Linux 上按住 Ctrl，即可查看快捷键设置中分配给侧栏各项的数字。"
     },
     "table": {
       "headings": [
@@ -3702,6 +3788,80 @@ export const guideSections = [
           "zh": "填写 BullMQ 应用使用的 Redis 主机、数据库编号和键前缀。默认前缀为 `bull`。如果连接成功但看不到队列，请核对应用的数据库编号和前缀。打开队列，选择等待中、执行中或失败等状态，即可查看相应任务。"
         }
       }
+    ],
+    "images": [
+      {
+        "name": "queues-kafka-message",
+        "part": "kafka",
+        "caption": {
+          "ru": "Первая запись партиции 0 в orders.events. Под ключом и смещением раскрыто тело события order.created.",
+          "en": "The first record in partition 0 of orders.events, with its key, offset and expanded order.created payload.",
+          "es": "Primer registro de la partición 0 de orders.events, con su clave, su desplazamiento y el contenido de order.created desplegado.",
+          "zh": "orders.events 分区 0 中的第一条记录。展开后可查看键、偏移量和 order.created 消息体。"
+        },
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "width": 1280,
+        "height": 820
+      },
+      {
+        "name": "queues-consumer-lag",
+        "part": "kafka",
+        "caption": {
+          "ru": "Группа billing-worker отстаёт на 16 записей в партиции 0. В двух других партициях отставание равно нулю.",
+          "en": "The billing-worker group is 16 records behind in partition 0 and caught up in the other two partitions.",
+          "es": "El grupo billing-worker lleva un retraso de 16 registros en la partición 0 y está al día en las otras dos.",
+          "zh": "billing-worker 消费组在分区 0 落后 16 条记录，另外两个分区已追平。"
+        },
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "width": 1280,
+        "height": 820
+      },
+      {
+        "name": "queues-rabbit-delivery",
+        "part": "rabbitmq",
+        "caption": {
+          "ru": "В очереди orders.delivery 24 сообщения готовы к доставке, ещё 3 ожидают подтверждения.",
+          "en": "In orders.delivery, 24 messages are ready for delivery and 3 are awaiting acknowledgement.",
+          "es": "En orders.delivery hay 24 mensajes listos para entregar y 3 pendientes de confirmación.",
+          "zh": "orders.delivery 队列中有 24 条消息等待投递，另有 3 条等待确认。"
+        },
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "width": 1280,
+        "height": 820
+      },
+      {
+        "name": "queues-bull-jobs",
+        "part": "bullmq",
+        "caption": {
+          "ru": "В очереди invoice-export выбран статус failed. Для каждого задания видны причина ошибки и число попыток.",
+          "en": "With invoice-export filtered to failed jobs, each entry shows the failure reason and number of attempts.",
+          "es": "En invoice-export, el filtro failed muestra el motivo del fallo y el número de intentos de cada tarea.",
+          "zh": "在 invoice-export 中选择 failed，可查看每项任务的失败原因和尝试次数。"
+        },
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "width": 1280,
+        "height": 820
+      }
     ]
   },
   {
@@ -3773,6 +3933,80 @@ export const guideSections = [
           "zh": "进入目标目录并点击上传。在桌面端，也可以将文件从系统文件管理器拖入当前目录。如需上传到新目录，请先创建并打开它。\n\n右键点击文件，或打开文件旁的三点菜单，即可预览或下载。点击工具栏中的视图按钮可在列表与图标视图之间切换。"
         }
       }
+    ],
+    "images": [
+      {
+        "name": "storage-s3-connection",
+        "part": "s3",
+        "caption": {
+          "ru": "Параметры S3 Reports. Бакет team-reports, регион и ID ключа указаны отдельно от секретного ключа.",
+          "en": "S3 Reports connection settings. The team-reports bucket, region and access key ID have separate fields from the secret key.",
+          "es": "Configuración de S3 Reports. El bucket team-reports, la región y el ID de la clave de acceso tienen campos separados de la clave secreta.",
+          "zh": "S3 Reports 连接设置。team-reports 存储桶、区域、访问密钥 ID 和秘密访问密钥分别填写。"
+        },
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "width": 1280,
+        "height": 820
+      },
+      {
+        "name": "storage-smb-connection",
+        "part": "nas",
+        "caption": {
+          "ru": "Подключение SMB к общей папке projects на nas.example.net с пользователем reader в домене LAB.",
+          "en": "An SMB connection to the projects share on nas.example.net using the reader account in the LAB domain.",
+          "es": "Conexión SMB a la carpeta compartida projects de nas.example.net con el usuario reader del dominio LAB.",
+          "zh": "通过 LAB 域的 reader 用户连接 nas.example.net 的 SMB 共享文件夹 projects。"
+        },
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "width": 1280,
+        "height": 820
+      },
+      {
+        "name": "storage-nfs-connection",
+        "part": "nas",
+        "caption": {
+          "ru": "Для экспорта NFSv3 /exports/archive указаны числовые UID и GID 1000.",
+          "en": "The NFSv3 export /exports/archive uses numeric UID 1000 and GID 1000.",
+          "es": "La exportación NFSv3 /exports/archive usa el UID 1000 y el GID 1000.",
+          "zh": "NFSv3 导出路径 /exports/archive 使用数值 UID 1000 和 GID 1000。"
+        },
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "width": 1280,
+        "height": 820
+      },
+      {
+        "name": "storage-file-actions",
+        "part": "files",
+        "caption": {
+          "ru": "Меню monthly-report.pdf в папке reports. Соседняя вкладка Team NAS остаётся открытой.",
+          "en": "The file menu for monthly-report.pdf in the reports folder. Team NAS stays open in the other tab.",
+          "es": "Menú de monthly-report.pdf en la carpeta reports. La otra pestaña, Team NAS, sigue abierta.",
+          "zh": "reports 文件夹中 monthly-report.pdf 的文件菜单。旁边的 Team NAS 标签页保持打开。"
+        },
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "width": 1280,
+        "height": 820
+      }
     ]
   },
   {
@@ -3821,6 +4055,41 @@ export const guideSections = [
           "es",
           "zh"
         ]
+      },
+      {
+        "name": "editor-autosave",
+        "part": "editor-autosave",
+        "caption": {
+          "ru": "Автосохранение файлов",
+          "en": "File autosave",
+          "es": "Guardado automático de archivos",
+          "zh": "文件自动保存"
+        },
+        "width": 1400,
+        "height": 900,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "id": "editor-autosave",
+        "title": {
+          "ru": "Автосохранение файлов",
+          "en": "File autosave",
+          "es": "Guardado automático de archivos",
+          "zh": "文件自动保存"
+        },
+        "body": {
+          "ru": "Откройте «Настройки» → «Редактор», включите автосохранение и укажите, через сколько минут после последней правки сохранять файл. По умолчанию выбран интервал 5 минут. Если файл изменился на диске или на сервере, проверьте конфликт перед сохранением.",
+          "en": "Open Settings → Editor, turn on autosave and select how long to wait after the last edit. The initial interval is five minutes. If the file changed on disk or on the server, review the conflict before saving.",
+          "es": "Abre Ajustes → Editor, activa el guardado automático y elige cuánto tiempo esperar desde la última edición. El intervalo inicial es de cinco minutos. Si el archivo cambió en el disco o el servidor, revisa el conflicto antes de guardar.",
+          "zh": "打开设置 → 编辑器，启用自动保存并选择最后一次编辑后等待的时间。初始间隔为五分钟。如果磁盘或服务器上的文件已更改，请在保存前检查冲突。"
+        }
       }
     ]
   },
@@ -4660,10 +4929,10 @@ export const guideSections = [
         "zh": "在「设置 → 清单来源」中选择 ConsoleCrypt 主机、清单文件（YAML 或 INI），或使用混合模式合并两种来源。"
       },
       {
-        "ru": "Нажмите «Проверить и запустить». Выберите Runner и плейбук, отметьте нужные цели вручную или флажком «Выбрать все», проверьте параметры и подтвердите запуск. Статус и результаты доступны в разделе «Задания».",
-        "en": "Choose Validate and run. Pick a Runner and playbook, mark specific targets or use Select all, then review the parameters and confirm. Look in Jobs for status and results.",
-        "es": "Pulsa Validar y ejecutar. Elige un Runner y un playbook, marca los destinos o usa Seleccionar todo, revisa los parámetros y confirma. Consulta Tareas para ver el estado y el resultado.",
-        "zh": "点击运行按钮。选择 Runner 和剧本，手动勾选目标或使用「全选」，检查参数并确认运行。可在「任务」中查看状态和结果。"
+        "ru": "Откройте настройки задания, выберите цели и режим check или apply, затем проверьте параметры. Во вкладке «Задания» доступны состояние и результаты.",
+        "en": "Open Job settings, choose the targets and check or apply, then validate the parameters. Open Jobs for status and results.",
+        "es": "Abre los parámetros de la tarea, elige los destinos y el modo check o apply y valida los parámetros. Consulta el estado y los resultados en Tareas.",
+        "zh": "打开任务设置，选择目标和 check 或 apply，然后验证参数。在任务列表中查看状态和结果。"
       },
       {
         "ru": "Чтобы добавить Runner, откройте «Настройки → Окружения Runner», выберите окружение и нажмите «Найти окружение». Для Windows используйте WSL2, для поддерживаемых Mac — локальный Python. Для удалённого запуска укажите сохранённый SSH-хост.",
@@ -4724,6 +4993,41 @@ export const guideSections = [
           "es",
           "zh"
         ]
+      },
+      {
+        "name": "automation-targets",
+        "part": "automation-targets",
+        "caption": {
+          "ru": "Цели и режим запуска",
+          "en": "Targets and run mode",
+          "es": "Destinos y modo de ejecución",
+          "zh": "运行目标和模式"
+        },
+        "width": 1400,
+        "height": 900,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "id": "automation-targets",
+        "title": {
+          "ru": "Цели и режим запуска",
+          "en": "Targets and run mode",
+          "es": "Destinos y modo de ejecución",
+          "zh": "运行目标和模式"
+        },
+        "body": {
+          "ru": "В параметрах задания выберите Runner и плейбук. Отметьте хосты или выберите «Добавить хосты из папки», чтобы добавить группу вместе с вложенными группами. Для внешнего inventory выберите «Хосты из INI/YAML». Перед проверкой параметров явно выберите check или apply. После успешного check нажмите «Выполнить» в панели результата и подтвердите параметры. Если ответ на запуск потерялся, сначала откройте «Задания».",
+          "en": "In Job settings, select a Runner and a playbook. Select individual hosts or add hosts from a folder to include its nested groups. Use Hosts from INI/YAML for an external inventory. Select check or apply before validating the parameters. After a successful check, choose Apply in the result pane and confirm the parameters. If a submission loses its reply, check Jobs first.",
+          "es": "En los parámetros de la tarea, elige el Runner y el playbook. Marca hosts individuales o añade los hosts de una carpeta y sus subgrupos. Para un inventario externo, elige Hosts de INI/YAML. Selecciona check o apply antes de validar. Tras una comprobación correcta, elige Ejecutar en el panel de resultados y confirma los parámetros. Si se perdió la respuesta al iniciar la tarea, consulta Tareas primero.",
+          "zh": "在任务设置中选择 Runner 和 playbook。勾选单个主机，或从文件夹一次添加主机及其子组。外部清单可通过“从 INI/YAML 选择主机”打开。先选择 check 或 apply，再验证参数。检查成功后，在结果面板中选择执行并确认参数。若提交任务后未收到响应，请先查看任务列表。"
+        }
       }
     ]
   },
@@ -4771,6 +5075,43 @@ export const guideSections = [
           "zh": "在 macOS 上安装应用"
         },
         "href": "https://consolecrypt.dev/guide#first-start-macos-install"
+      }
+    ],
+    "parts": [
+      {
+        "id": "workspace-terminal-panes",
+        "title": {
+          "ru": "Несколько терминалов в одной вкладке",
+          "en": "Split the active terminal",
+          "es": "Dividir el panel activo",
+          "zh": "拆分当前终端"
+        },
+        "body": {
+          "ru": "На компьютере откройте сессию в ConsoleCrypt или ConsoleCrypt Terminal. Щёлкните нужную панель и нажмите на верхней панели «Разделить вправо» или «Разделить вниз». Новая сессия займёт половину выбранной панели. В одной вкладке помещается до девяти панелей.\n\nПеретащите разделитель, чтобы изменить размеры. На Mac используйте ⌘[ и ⌘] для разделения, ⌘W для закрытия активной панели. На Windows и Linux используйте Ctrl с теми же клавишами. Крестик находится в правом верхнем углу каждой панели разделённой вкладки, полоса прокрутки проходит под ним.",
+          "en": "On desktop, open a session in ConsoleCrypt or ConsoleCrypt Terminal. Click a pane and choose Split right or Split down in the toolbar. A new session takes half of the selected pane. Each tab supports up to nine panes.\n\nDrag a divider to resize. On Mac, use ⌘[ and ⌘] to split, and ⌘W to close the active pane. On Windows and Linux use Ctrl with the same keys. Each split pane has its own close button and a scrollbar below it.",
+          "es": "En el escritorio, abre una sesión en ConsoleCrypt o ConsoleCrypt Terminal. Haz clic en un panel y elige dividir a la derecha o hacia abajo en la barra superior. La sesión nueva ocupa la mitad del panel seleccionado. Puedes tener hasta nueve paneles por pestaña.\n\nArrastra el separador para ajustar el tamaño. En Mac, divide con ⌘[ y ⌘] y cierra el panel activo con ⌘W. En Windows y Linux usa Ctrl con las mismas teclas. La barra de desplazamiento de cada panel dividido queda debajo del botón de cierre.",
+          "zh": "在桌面版 ConsoleCrypt 或 ConsoleCrypt Terminal 中打开会话。点选一个窗格，然后在顶部工具栏选择向右拆分或向下拆分。新会话占用所选窗格的一半。每个标签页最多可有九个窗格。\n\n拖动分隔线可调整大小。Mac 使用 ⌘[ 和 ⌘] 拆分，按 ⌘W 关闭当前窗格。Windows 和 Linux 使用 Ctrl 配合同样的键。各窗格右上角都有关闭按钮，滚动条位于按钮下方。"
+        }
+      }
+    ],
+    "images": [
+      {
+        "name": "workspace-terminal-panes",
+        "part": "workspace-terminal-panes",
+        "caption": {
+          "ru": "Несколько терминалов в одной вкладке",
+          "en": "Split the active terminal",
+          "es": "Dividir el panel activo",
+          "zh": "拆分当前终端"
+        },
+        "width": 1280,
+        "height": 720,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ]
       }
     ]
   },
@@ -5935,6 +6276,74 @@ export const guideSections = [
         },
         "width": 1440,
         "height": 900
+      },
+      {
+        "name": "workspace-settings-search",
+        "part": "workspace-settings-search",
+        "caption": {
+          "ru": "Поиск параметра",
+          "en": "Find a setting",
+          "es": "Buscar un ajuste",
+          "zh": "查找设置项"
+        },
+        "width": 1280,
+        "height": 720,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ]
+      },
+      {
+        "name": "workspace-about",
+        "part": "workspace-about",
+        "caption": {
+          "ru": "Ссылки на проект",
+          "en": "Open the project links",
+          "es": "Enlaces del proyecto",
+          "zh": "打开项目链接"
+        },
+        "width": 1280,
+        "height": 720,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "id": "workspace-settings-search",
+        "title": {
+          "ru": "Поиск параметра",
+          "en": "Find a setting",
+          "es": "Buscar un ajuste",
+          "zh": "查找设置项"
+        },
+        "body": {
+          "ru": "Откройте настройки. На Mac это можно сделать сочетанием Command + запятая. Введите часть названия в поле «Поиск по настройкам», например «шрифт». Под результатом указан раздел — «Терминал» или «Редактор». Выберите строку мышью либо стрелками и Enter.\n\nПриложение раскроет раздел и прокрутит его к выбранному параметру. В отдельном Terminal поиск работает и по соседним вкладкам настроек. Чтобы настроить только прозрачность фона терминала, найдите «Прозрачность фона» и выберите значение до 75%.",
+          "en": "Open Settings. On Mac you can press Command + comma. Type part of a name in Search settings, for example “font”. Each result shows its section so you can distinguish Terminal from Editor. Click a result or use the arrow keys and Enter.\n\nThe matching section opens and scrolls to the control. In standalone Terminal the search also covers the other settings tabs. Search for “background transparency” to adjust the terminal background up to 75% while keeping text opaque.",
+          "es": "Abre Ajustes. En Mac puedes usar Comando + coma. Escribe parte de un nombre, por ejemplo «fuente». Cada resultado indica su sección para que puedas distinguir el terminal del editor. Haz clic o usa las flechas y pulsa Intro.\n\nLa sección se abre y muestra el control elegido. En ConsoleCrypt Terminal también se buscan las demás pestañas de ajustes. Busca la transparencia del fondo para ajustarla hasta el 75 % y mantener el texto opaco.",
+          "zh": "打开设置。Mac 也可按 Command + 逗号键。在搜索框中输入名称的一部分，例如“字体”。每个结果下方都有所属分区，可区分终端和编辑器的同名设置。点击结果，或用方向键选择后按回车。\n\n应用会展开对应分区并滚动到控件。在独立终端中也可搜索其他设置标签页。搜索背景透明度可将终端背景透明度调至最高 75%，文字仍然不透明。"
+        }
+      },
+      {
+        "id": "workspace-about",
+        "title": {
+          "ru": "Ссылки на проект",
+          "en": "Open the project links",
+          "es": "Enlaces del proyecto",
+          "zh": "打开项目链接"
+        },
+        "body": {
+          "ru": "В настройках откройте «О программе». Здесь доступны сайт, исходный код клиента, почта автора и Telegram-канал. Нажмите на адрес, чтобы открыть его в браузере или почтовом приложении.\n\nВ синхронизируемом профиле также доступна ссылка на исходный код сервера, если сервер передал её приложению.",
+          "en": "In Settings, open About. Follow the links to the website, client source code or Telegram channel, or click the author’s email address to open your mail app.\n\nSynced profiles also show the source code link supplied by their sync server, when available.",
+          "es": "Abre la sección de información en los ajustes. Desde allí puedes visitar el sitio web, consultar el código fuente del cliente, abrir el canal de Telegram o escribir al autor.\n\nLos perfiles sincronizados también muestran el enlace al código fuente de su servidor cuando este lo proporciona.",
+          "zh": "在设置中打开“关于”。点击链接可访问官网、客户端源代码或 Telegram 频道。点击作者邮箱会打开邮件应用。\n\n如果同步服务器提供了源代码链接，使用同步配置文件时也可以在这里查看。"
+        }
       }
     ]
   },
@@ -6091,6 +6500,26 @@ export const guideSections = [
           "es": "Abra Personalizar la barra lateral desde la paleta de comandos. Pulse Nueva carpeta, escriba un nombre y elija un icono. En cada sección, seleccione Mover a carpeta y elija la carpeta creada. Por ejemplo, puede agrupar Docker y Kubernetes bajo «Contenedores». Pulse el nombre del grupo en la barra lateral para contraerlo o expandirlo.\n\nElija Fuera de las carpetas para devolver una sección al nivel superior. La visibilidad se ajusta por separado. Si el perfil utiliza un servidor de sincronización, sus carpetas y la distribución de las secciones se trasladan a los demás dispositivos con ese perfil.",
           "zh": "在命令面板中打开“自定义侧边栏”。点击“新建文件夹”，输入名称并选取图标。在要归类的栏目旁选择“移至文件夹”，然后选择新建的文件夹。例如，可以把 Docker 和 Kubernetes 放入“容器”组。点击侧边栏中的组名即可折叠或展开。\n\n如需将栏目移回顶层，选择“文件夹外”。栏目是否显示可以单独设置。如果该配置使用同步服务器，文件夹及栏目分组会同步到使用同一配置的其他设备。"
         }
+      }
+    ],
+    "images": [
+      {
+        "name": "sidebar-section-folders",
+        "part": "sidebar-folders",
+        "caption": {
+          "ru": "Docker и Kubernetes собраны в папку «Контейнеры». Настройка боковой панели показывает её содержимое.",
+          "en": "Docker and Kubernetes share a Containers folder. Its contents are visible in the sidebar settings.",
+          "es": "Docker y Kubernetes comparten la carpeta Contenedores. Su contenido se ve en los ajustes de la barra lateral.",
+          "zh": "Docker 和 Kubernetes 已归入“容器”文件夹。侧栏设置中可查看文件夹的内容。"
+        },
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "width": 1280,
+        "height": 820
       }
     ]
   },
@@ -6462,10 +6891,10 @@ export const guideSections = [
         "zh": "在同步配置中,对话框还显示“您同步服务器的源代码 :” , 连接服务器报告本身( 网络服务的 AGPL-3. 0 要求) 。"
       },
       {
-        "ru": "Лицензии клиента и сервера показаны отдельно; в интерфейсе обе обозначены AGPL-3.0. Проверка новых версий находится в разделе «Обновления».",
-        "en": "Client and server licenses are listed separately; both are labelled AGPL-3.0 in the interface. Check for new versions in Updates.",
-        "es": "Las licencias de cliente y servidor se enumeran por separado; ambas se etiquetan AGPL-3.0 en la interfaz. Consulta nuevas versiones en Actualizaciones.",
-        "zh": "客户端和服务器许可证分别列出;两者在界面中都标注为AGPL-3.0. 检查更新中的新版本 。"
+        "ru": "Лицензии клиента и сервера показаны отдельно; в интерфейсе обе обозначены AGPL-3.0. Проверка новых версий находится в разделе «Обновления». Ссылки на сайт, Telegram, адрес почты автора и исходный код открываются по нажатию.",
+        "en": "Client and server licenses are listed separately; both are labelled AGPL-3.0 in the interface. Check for new versions in Updates. The website, Telegram, author email and source code links open when selected.",
+        "es": "Las licencias de cliente y servidor se enumeran por separado; ambas se etiquetan AGPL-3.0 en la interfaz. Consulta nuevas versiones en Actualizaciones. Puedes abrir el sitio web, Telegram, el correo del autor y el código fuente desde sus enlaces.",
+        "zh": "客户端和服务器许可证分别列出;两者在界面中都标注为AGPL-3.0. 检查更新中的新版本 。 点击相应链接即可打开官网、Telegram、作者邮箱和源代码。"
       }
     ]
   },
@@ -6545,12 +6974,6 @@ export const guideSections = [
         "zh": "取消对话框可以让已核实的下载准备进行重试 。 保存时选择新文件名: 已经存在的文件永远不会被覆盖 。"
       }
     ],
-    "note": {
-      "ru": "Если на macOS ConsoleCrypt не открывается после обновления через старое приложение, один раз скачайте актуальный DMG через браузер. Закройте ConsoleCrypt и замените его в Applications. Повторная загрузка через старую кнопку не устранит блокировку. Хранилище и связку ключей удалять не нужно. После первого запуска заменённой копии следующие обновления используют системный диалог «Сохранить и открыть».",
-      "en": "If ConsoleCrypt cannot open on macOS after an update from the old app, download the latest DMG once through your browser. Quit ConsoleCrypt and replace it in Applications. Downloading again through the old button will not clear the block. Keep your vault and Keychain. After the replaced app starts, later updates use the system “Save and open” dialog.",
-      "es": "Si ConsoleCrypt no puede abrirse macOS después de una actualización de la vieja aplicación, descargue el último DMG una vez a través de su navegador. Quit ConsoleCrypt y reemplazarlo en Aplicaciones. Descargar de nuevo a través del botón antiguo no limpiará el bloque. Mantén tu bóveda y Keychain. Después de que la aplicación sustituida comience, las actualizaciones posteriores utilizan el diálogo \"Guardar y abrir\".",
-      "zh": "如果ConsoleCrypt在旧应用程序更新后无法打开macOS,则通过您的浏览器下载一次最新的DMG. 退出ConsoleCrypt,并在应用程序中替换. 通过旧按钮再次下载不会清除块 。 保持你的金库和钥匙链。 在被替换的应用程序启动后, 稍后的更新会使用系统“ 保存和打开” 对话框 。"
-    },
     "links": [
       {
         "href": "https://github.com/evsikovas/consolecrypt-docs/blob/main/docs/public/UPDATES.md",

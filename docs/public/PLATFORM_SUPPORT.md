@@ -26,6 +26,7 @@
 - Windows x64: установщик EXE и переносимый ZIP.
 - macOS Apple Silicon/Intel: universal DMG.
 - Linux x64: DEB и RPM; окружение рабочего стола с Secret Service.
+- [Linux ARM64 · DEB / RPM · glibc 2.39+](https://consolecrypt.dev/download?lang=ru#linux-arm64)
 - Android ARM64: подписанный APK, Android 11+.
 - iOS: universal ZIP приложения для Simulator на Mac, iOS 15+.
   Это не IPA, TestFlight или приложение для физического iPhone.

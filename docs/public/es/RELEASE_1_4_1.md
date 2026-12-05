@@ -1,5 +1,7 @@
 # ConsoleCrypt 1.4.1
 
+Notas de la versión de prueba 1.4.1. Estas funciones se publicaron en la [versión 1.4.2](RELEASE_1_4_2.md).
+
 ConsoleCrypt 1.4.1 permite dividir una pestaña del terminal en varias sesiones. Mantén a la vista la salida de un comando mientras consultas un registro o ejecutas el siguiente comando en el panel contiguo.
 
 ### ConsoleCrypt Terminal

@@ -1,5 +1,7 @@
 # ConsoleCrypt 1.4.1
 
+Notes from the 1.4.1 test build. These features shipped in the [public 1.4.2 release](RELEASE_1_4_2.md).
+
 ConsoleCrypt 1.4.1 lets you split one terminal tab into several sessions. Keep a command’s output visible while you check a log or run the next command in the pane beside it.
 
 ### ConsoleCrypt Terminal

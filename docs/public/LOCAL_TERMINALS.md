@@ -1,6 +1,6 @@
-# Локальные терминалы / Local terminals — 0.5
+# Локальные терминалы ConsoleCrypt
 
-[Терминал и настройки в ConsoleCrypt 1.4.1](TERMINAL_WORKSPACE_1_4_1.md)
+[Терминал и настройки в ConsoleCrypt 1.4.2](TERMINAL_WORKSPACE_1_4_2.md)
 
 ## Русский
 

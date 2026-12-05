@@ -1,12 +1,12 @@
 # ConsoleCrypt для Linux: установка и сборка
 
-Linux-версия предназначена для **x86-64** и графического рабочего стола.
-Пакет `.deb` используется в Debian/Ubuntu, `.rpm` — в Fedora.
-Пакеты содержат клиент, Rust bridge, Flutter engine, иконку и пункт меню приложений.
-Базовая сборка — **Ubuntu 22.04**. Отдельная проверка установки и запуска
-в **Debian 12** и **Fedora 43** с X11 и программным рендерингом выполнена
-для исторической версии 0.2.5; результаты текущего CI приведены ниже.
-Текущий выпуск — **0.5.6**: DEB и RPM находятся во [вложениях GitHub-релиза](https://github.com/evsikovas/consolecrypt-client/releases/tag/v0.5.6).
+Выберите Linux x64 или Linux ARM64 по архитектуре системы. Для Linux x64 поддерживаются графические рабочие столы Ubuntu 22.04, Debian 12 и Fedora 43.
+
+## Linux ARM64 на Raspberry Pi
+
+Для 64-битного ARM (aarch64) выберите плашку Linux ARM64 на странице загрузок. Для Ubuntu 24.04 или Debian 13 используйте DEB. Для совместимого RPM-дистрибутива выберите RPM. Нужны glibc 2.39 или новее, графический рабочий стол и разблокированная связка ключей Secret Service. На Raspberry Pi проверьте архитектуру командой `uname -m`, а версию glibc — `getconf GNU_LIBC_VERSION`. Обновления ARM64 устанавливайте скачанным пакетом.
+
+[Linux ARM64 · DEB / RPM](https://consolecrypt.dev/download?lang=ru#linux-arm64)
 
 ## Системная ключница
 

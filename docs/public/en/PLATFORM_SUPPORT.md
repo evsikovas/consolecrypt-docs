@@ -28,6 +28,7 @@ A real fingerprint scanner or USB key. Below is the actual set of release.
 - Windows x64: EXE installer and portable ZIP.
 - macOS Apple Silicon/Intel: Universal DMG.
 - Linux x64: DEB and RPM; desktop environment with Secret Service.
+- [Linux ARM64 · DEB / RPM · glibc 2.39+](https://consolecrypt.dev/download?lang=en#linux-arm64)
 - Android ARM64: signed by APK, Android 11+.
 - iOS: Universal ZIP applications for Simulator on Mac, iOS 15+.
   It’s not an IPA, TestFlight, or a physical iPhone app.

@@ -147,7 +147,7 @@ El interruptor de perfil en la parte superior de la barra lateral: el perfil act
 
 ## 2. Linux instalación: DEB, RPM y llavero
 
-El cliente se dirige a los escritorios gráficos x86-64 (x64): Ubuntu 22.04, Debian 12 y Fedora 43. Elija el paquete para su distribución; el administrador del paquete comprueba las dependencias.
+Elige Linux x64 o Linux ARM64 según la arquitectura del sistema. Linux x64 admite los escritorios gráficos de Ubuntu 22.04, Debian 12 y Fedora 43.
 
 1. En Descargas, elija DEB para Ubuntu/Debian o RPM para Fedora. Compruebe las versiones del sistema compatible y la arquitectura en las notas de liberación, a continuación, compare el archivo SHA-256 con la suma de comprobación publicada.
 
@@ -157,7 +157,7 @@ El cliente se dirige a los escritorios gráficos x86-64 (x64): Ubuntu 22.04, Deb
 
 4. Las teclas de dispositivo requieren un sistema operativo y desbloqueado con el Servicio Secreto, como GNOME Keyring. Cree y desbloquee el llavero predeterminado utilizando sus herramientas de escritorio antes de iniciar el cliente. La contraseña de llave está separada de su contraseña de cuenta ConsoleCrypt y contraseña de bóveda.
 
-5. A partir de 0.9.14, un DEB o RPM copian actualizaciones de la aplicación: Ajustes → Actualizaciones → Descarga e instalación, la contraseña del administrador, luego reiniciar. Actualizar 0.9.14 en sí mismo y una copia no instalada del paquete manualmente: descargar el nuevo DEB o RPM de Descargas e instalarlo de la misma manera. Antes de actualizar, guardar una copia de seguridad cifrada y terminar importantes SSH sesiones; mantener su bóveda y llavero.
+5. Para Linux x64: A partir de 0.9.14, un DEB o RPM copian actualizaciones de la aplicación: Ajustes → Actualizaciones → Descarga e instalación, la contraseña del administrador, luego reiniciar. Actualizar 0.9.14 en sí mismo y una copia no instalada del paquete manualmente: descargar el nuevo DEB o RPM de Descargas e instalarlo de la misma manera. Antes de actualizar, guardar una copia de seguridad cifrada y terminar importantes SSH sesiones; mantener su bóveda y llavero.
 
 ### Ubuntu / Debian — paquete DEB
 
@@ -174,6 +174,14 @@ El nombre de archivo es un ejemplo. dnf instala el paquete local y comprueba las
 ```text
 sudo dnf install ./consolecrypt.rpm
 ```
+
+**En este capítulo** [Linux ARM64 en Raspberry Pi](#linux-install-linux-arm64-install)
+
+<a id="linux-install-linux-arm64-install"></a>
+
+### Linux ARM64 en Raspberry Pi
+
+Para ARM de 64 bits (aarch64), elige Linux ARM64 en Descargas. Instala el DEB en Ubuntu 24.04 o Debian 13, o el RPM en un sistema compatible. Se necesitan glibc 2.39 o posterior, escritorio gráfico y un llavero Secret Service desbloqueado. En Raspberry Pi comprueba la arquitectura con `uname -m` y la versión de glibc con `getconf GNU_LIBC_VERSION`. Actualiza ARM64 con el paquete descargado.
 
 > **Ten en cuenta**
 >
@@ -903,6 +911,10 @@ Las credenciales están separadas de los anfitriones: se puede asignar una crede
 
 Cree la conexión en Colas o en Almacenamiento. Abra Credenciales y busque la entrada por su nombre. La bóveda cifrada del perfil guarda los ajustes y, si los ha guardado, la contraseña o la clave secreta. Para utilizar la entrada en otro dispositivo, abra allí el mismo perfil sincronizado y espere a que termine la sincronización. Después abra la sección correspondiente y conéctese.
 
+![En Credenciales puede localizar por nombre las conexiones guardadas a colas y almacenamiento.](../assets/guide/credentials-services-es.png)
+
+En Credenciales puede localizar por nombre las conexiones guardadas a colas y almacenamiento.
+
 > **Ten en cuenta**
 >
 > No ponga una contraseña o clave privada en un nombre de host, nota o snippet. Utilice el flujo de trabajo compartido protegido separado para compartir un secreto con un colega, en lugar de chat AI.
@@ -1015,6 +1027,10 @@ Conéctese a un servidor Linux por SSH y abra Programador en las herramientas de
 
 En Tareas del sistema, abra una entrada para ver el archivo de origen, el horario y el comando. Estas entradas son de solo lectura. Para `@reboot`, la próxima ejecución depende del siguiente arranque del servidor.
 
+![La tarea reports-sync se ejecuta a las 09:30 UTC de lunes a viernes. El panel SSH muestra el comando y las próximas ejecuciones.](../assets/guide/terminal-cron-es.png)
+
+La tarea reports-sync se ejecuta a las 09:30 UTC de lunes a viernes. El panel SSH muestra el comando y las próximas ejecuciones.
+
 [Pegar varias líneas en PowerShell](#local-terminals-powershell-paste)
 
 > **Ten en cuenta**
@@ -1087,7 +1103,7 @@ Paquete GET /health seleccionado con sus extremos, el puerto 8080 y los bytes ca
 
 ## 21. Terminales locales: zsh, PowerShell y WSL
 
-En macOS y Windows se puede abrir una cáscara en esta computadora junto con SSH pestañas. Se ejecuta como su usuario ordinario del sistema operativo y no requiere un servidor de sincronización.
+En macOS, Windows y Linux puedes abrir una shell local junto a las pestañas SSH. La shell utiliza tu cuenta del sistema.
 
 1. En la paleta Cmd+K / Ctrl+K, seleccione Nuevo terminal local. macOS abre zsh inmediatamente; Windows ofrece distribuciones PowerShell, cmd e individuales WSL.
 
@@ -1101,7 +1117,7 @@ En macOS y Windows se puede abrir una cáscara en esta computadora junto con SSH
 
 6. Cerrar una pestaña termina su proceso. La cáscara de reinicio comienza una nueva sesión. Interruptor de perfil y dejar de cerrar la cáscara y su grupo de proceso de primer plano actual. El bloqueo de la bóveda (también automáticamente) mantiene los terminales abiertos: las pestañas locales y SSH continúan después del desbloqueo. No se buscan procesos desprendidos o subterráneos, como el nohup, y no se detiene toda la distribución WSL.
 
-**En este capítulo** [Pegar varias líneas en PowerShell](#local-terminals-powershell-paste)
+**En este capítulo** [Pegar varias líneas en PowerShell](#local-terminals-powershell-paste) · [Mostrar una imagen en el terminal local](#local-terminals-workspace-terminal-images)
 
 <a id="local-terminals-powershell-paste"></a>
 
@@ -1109,9 +1125,23 @@ En macOS y Windows se puede abrir una cáscara en esta computadora junto con SSH
 
 En Windows, abre una pestaña de PowerShell local. Pega varias líneas con la acción de pegado del terminal en una línea de órdenes vacía. Para comprobarlo, usa dos líneas con Write-Output y palabras distintas y revisa su orden antes de ejecutar.
 
+<a id="local-terminals-workspace-terminal-images"></a>
+
+### Mostrar una imagen en el terminal local
+
+En macOS o Linux, abre un terminal local, entra en la carpeta de la imagen y ejecuta `imgcat ./logo.png`. Si tienes la utilidad de Kitty, también puedes usar `kitten icat ./logo.png`. No hace falta configurar un alias para imgcat.
+
+El cursor vuelve a aparecer debajo de la imagen. Al pulsar Intro, la imagen permanece en el historial y se desplaza junto con el texto.
+
+En Windows, abre una consola local de PowerShell o cmd en cualquiera de las aplicaciones y ejecuta `imgcat ".\photo.png"`. El instalador y el ZIP portátil incluyen el comando. El límite es de 16 MiB por archivo.
+
+![Mostrar una imagen en el terminal local](../assets/guide/workspace-terminal-images-es.png)
+
+Mostrar una imagen en el terminal local
+
 > **Ten en cuenta**
 >
-> Conchas locales en 0,5 soporte macOS y Windows . El paquete macOS funciona sin App Sandbox y reutiliza el almacenamiento existente en su lugar; mantener el contenedor 0.4.1, modelos, bóveda y Keychain. El almacenamiento conflictivo o no legible detiene el inicio antes de crear un nuevo perfil. Las imágenes de abajo usan widgets con perfiles sintéticos, no una carrera nativa WSL.
+> En Windows, el selector de shells también muestra las distribuciones WSL instaladas.
 
 ![Nuevo terminal local en la paleta de comandos.](../assets/guide/local-terminal-palette-en.png)
 
@@ -1133,7 +1163,7 @@ Windows - de estilo picker para PowerShell, cmd y dos distribuciones WSL en una 
 
 ## 22. Atajos de teclado
 
-El modificador principal es soluble en macOS y Ctrl en Windows / Linux . Copiado en Windows no utiliza Ctrl+C, que interrumpe un comando. Los atajos de la aplicación se pueden remapped en Ajustes → Atajos de teclado: elegir Cambiar y presionar una nueva combinación con χ/Ctrl o Alt. Si otro comando lo tiene, ese comando lo pierde; si el sistema o terminal lo usa, se le advierte. Restaurar defectos trae de nuevo la tabla abajo.
+El modificador principal es soluble en macOS y Ctrl en Windows / Linux . Copiado en Windows no utiliza Ctrl+C, que interrumpe un comando. Los atajos de la aplicación se pueden remapped en Ajustes → Atajos de teclado: elegir Cambiar y presionar una nueva combinación con χ/Ctrl o Alt. Si otro comando lo tiene, ese comando lo pierde; si el sistema o terminal lo usa, se le advierte. Restaurar defectos trae de nuevo la tabla abajo. Mantén pulsada ⌘ en Mac o Ctrl en Windows y Linux para ver los números asignados a las secciones del menú en los ajustes de atajos.
 
 | Medida | macOS | Windows / Linux |
 | --- | --- | --- |
@@ -1220,6 +1250,14 @@ Si el servidor usa SASL, seleccione el mismo mecanismo e introduzca el usuario y
 
 Para localizar un consumidor retrasado, abra Grupos de consumidores y elija un grupo. Compare el desplazamiento confirmado con el desplazamiento final de cada partición. La diferencia es el retraso (lag).
 
+![Primer registro de la partición 0 de orders.events, con su clave, su desplazamiento y el contenido de order.created desplegado.](../assets/guide/queues-kafka-message-es.png)
+
+Primer registro de la partición 0 de orders.events, con su clave, su desplazamiento y el contenido de order.created desplegado.
+
+![El grupo billing-worker lleva un retraso de 16 registros en la partición 0 y está al día en las otras dos.](../assets/guide/queues-consumer-lag-es.png)
+
+El grupo billing-worker lleva un retraso de 16 registros en la partición 0 y está al día en las otras dos.
+
 <a id="queues-rabbitmq"></a>
 
 ### Mensajes y permisos de RabbitMQ
@@ -1230,11 +1268,19 @@ En Topología puede ver colas, intercambiadores y enlaces. En Administración pu
 
 Para conceder acceso, abra Permisos, indique el usuario y el host virtual y defina los patrones de configuración, escritura y lectura. Para una política, especifique el host virtual, el patrón de nombres de recursos, el ámbito, la prioridad y la definición en JSON.
 
+![En orders.delivery hay 24 mensajes listos para entregar y 3 pendientes de confirmación.](../assets/guide/queues-rabbit-delivery-es.png)
+
+En orders.delivery hay 24 mensajes listos para entregar y 3 pendientes de confirmación.
+
 <a id="queues-bullmq"></a>
 
 ### Localizar tareas de BullMQ
 
 Introduzca el host de Redis, el número de la base y el prefijo que utiliza la aplicación BullMQ. El prefijo predeterminado es `bull`. Si conecta pero no aparecen colas, compruebe la base y el prefijo en la configuración de la aplicación. Abra una cola y seleccione un estado, como en espera, en ejecución o fallido, para consultar sus tareas.
+
+![En invoice-export, el filtro failed muestra el motivo del fallo y el número de intentos de cada tarea.](../assets/guide/queues-bull-jobs-es.png)
+
+En invoice-export, el filtro failed muestra el motivo del fallo y el número de intentos de cada tarea.
 
 <a name="storage"></a>
 
@@ -1252,6 +1298,10 @@ Desde Almacenamiento puede abrir un bucket S3 o una carpeta compartida de un NAS
 
 Introduzca la URL del servicio, el nombre del bucket y la región. Para RustFS, MinIO y Ceph RGW, utilice el punto de acceso de la API S3. Introduzca el ID de la clave de acceso y la clave secreta en sus campos correspondientes. Al editar la misma conexión, deje el secreto en blanco para conservar la clave guardada o introduzca una nueva para sustituirla. Si cambia los datos de acceso, deberá volver a introducir la clave secreta.
 
+![Configuración de S3 Reports. El bucket team-reports, la región y el ID de la clave de acceso tienen campos separados de la clave secreta.](../assets/guide/storage-s3-connection-es.png)
+
+Configuración de S3 Reports. El bucket team-reports, la región y el ID de la clave de acceso tienen campos separados de la clave secreta.
+
 <a id="storage-nas"></a>
 
 ### Elegir entre SMB y NFSv3 para un NAS
@@ -1260,6 +1310,14 @@ Para una carpeta compartida con usuario y contraseña, elija SMB. Introduzca el 
 
 Para una exportación NFSv3, introduzca el host, la ruta exportada y los valores numéricos de UID y GID. En este modo, el NAS comprueba la dirección del cliente y los permisos de esos identificadores. Si se deniega el acceso, compruebe que el NAS exporta esa ruta a su dispositivo. Puede especificar los puertos de NFS y mountd si es necesario.
 
+![Conexión SMB a la carpeta compartida projects de nas.example.net con el usuario reader del dominio LAB.](../assets/guide/storage-smb-connection-es.png)
+
+Conexión SMB a la carpeta compartida projects de nas.example.net con el usuario reader del dominio LAB.
+
+![La exportación NFSv3 /exports/archive usa el UID 1000 y el GID 1000.](../assets/guide/storage-nfs-connection-es.png)
+
+La exportación NFSv3 /exports/archive usa el UID 1000 y el GID 1000.
+
 <a id="storage-files"></a>
 
 ### Subir, descargar y previsualizar archivos
@@ -1267,6 +1325,10 @@ Para una exportación NFSv3, introduzca el host, la ruta exportada y los valores
 Abra la carpeta de destino y pulse Subir. En el escritorio también puede arrastrar archivos desde el gestor de archivos del sistema hasta la carpeta abierta. Para subirlos a una carpeta nueva, créela y ábrala primero.
 
 Haga clic con el botón derecho en un archivo o abra su menú de tres puntos para previsualizarlo o descargarlo. El botón de vista de la barra superior alterna entre lista e iconos.
+
+![Menú de monthly-report.pdf en la carpeta reports. La otra pestaña, Team NAS, sigue abierta.](../assets/guide/storage-file-actions-es.png)
+
+Menú de monthly-report.pdf en la carpeta reports. La otra pestaña, Team NAS, sigue abierta.
 
 <a name="editor"></a>
 
@@ -1277,6 +1339,18 @@ Abre una carpeta en tu equipo o en un servidor SSH. Cambia de archivo, edita có
 1. En el editor, abre una carpeta local. Para un proyecto remoto, elige la opción de abrir una carpeta por SSH y selecciona un servidor guardado y un directorio.
 
 2. Selecciona un archivo en el árbol del proyecto. Para ejecutar un comando, pulsa el icono del terminal debajo del archivo. En un proyecto local puedes elegir la shell. En uno remoto, el terminal se abre en el mismo servidor SSH.
+
+**En este capítulo** [Guardado automático de archivos](#editor-editor-autosave)
+
+<a id="editor-editor-autosave"></a>
+
+### Guardado automático de archivos
+
+Abre Ajustes → Editor, activa el guardado automático y elige cuánto tiempo esperar desde la última edición. El intervalo inicial es de cinco minutos. Si el archivo cambió en el disco o el servidor, revisa el conflicto antes de guardar.
+
+![Guardado automático de archivos](../assets/guide/editor-autosave-es.png)
+
+Guardado automático de archivos
 
 ![compose.yaml y el terminal en el directorio del proyecto](../assets/guide/editor-workspace-es.png)
 
@@ -1548,13 +1622,25 @@ Crea un proyecto a partir de un playbook o un rol, añade archivos y revisa las 
 
 2. En Ajustes → Fuentes de inventario, elige Hosts de ConsoleCrypt, un archivo de inventario (YAML o INI) o el modo Híbrido para combinar ambos.
 
-3. Pulsa Validar y ejecutar. Elige un Runner y un playbook, marca los destinos o usa Seleccionar todo, revisa los parámetros y confirma. Consulta Tareas para ver el estado y el resultado.
+3. Abre los parámetros de la tarea, elige los destinos y el modo check o apply y valida los parámetros. Consulta el estado y los resultados en Tareas.
 
 4. Abre Ajustes → Entornos de Runner, elige un entorno y pulsa Buscar entorno. Usa WSL2 en Windows, Python local en los Mac compatibles y un host SSH guardado para la ejecución remota.
 
 5. En el teléfono, usa un Runner remoto accesible. Para ejecutar tareas con la aplicación cerrada, conecta un Runner de servidor permanente y crea una programación en la pestaña correspondiente.
 
 6. En Biblioteca, la barra superior reúne las acciones de ejecución, importación y configuración del proyecto. Después de iniciar un playbook, abra Tareas para consultar el resultado o Programaciones para configurar una ejecución periódica.
+
+**En este capítulo** [Destinos y modo de ejecución](#automation-automation-targets)
+
+<a id="automation-automation-targets"></a>
+
+### Destinos y modo de ejecución
+
+En los parámetros de la tarea, elige el Runner y el playbook. Marca hosts individuales o añade los hosts de una carpeta y sus subgrupos. Para un inventario externo, elige Hosts de INI/YAML. Selecciona check o apply antes de validar. Tras una comprobación correcta, elige Ejecutar en el panel de resultados y confirma los parámetros. Si se perdió la respuesta al iniciar la tarea, consulta Tareas primero.
+
+![Destinos y modo de ejecución](../assets/guide/automation-targets-es.png)
+
+Destinos y modo de ejecución
 
 > **Ten en cuenta**
 >
@@ -1579,6 +1665,20 @@ Abre una ventana independiente con una consola local y coloca las pestañas a la
 2. Pulsa + o abre la paleta con Ctrl+K (⌘K en macOS). Elige una consola instalada. Cambia la posición de las pestañas en la barra del terminal.
 
 3. Abrir nueva ventana aparece al final de la lista de shells. La lupa busca en el panel activo.
+
+**En este capítulo** [Dividir el panel activo](#terminal-only-workspace-terminal-panes)
+
+<a id="terminal-only-workspace-terminal-panes"></a>
+
+### Dividir el panel activo
+
+En el escritorio, abre una sesión en ConsoleCrypt o ConsoleCrypt Terminal. Haz clic en un panel y elige dividir a la derecha o hacia abajo en la barra superior. La sesión nueva ocupa la mitad del panel seleccionado. Puedes tener hasta nueve paneles por pestaña.
+
+Arrastra el separador para ajustar el tamaño. En Mac, divide con ⌘[ y ⌘] y cierra el panel activo con ⌘W. En Windows y Linux usa Ctrl con las mismas teclas. La barra de desplazamiento de cada panel dividido queda debajo del botón de cierre.
+
+![Dividir el panel activo](../assets/guide/workspace-terminal-panes-es.png)
+
+Dividir el panel activo
 
 [Instalar las aplicaciones en macOS](#first-start-macos-install)
 
@@ -1889,6 +1989,32 @@ Ajustes abiertos desde la barra lateral o con soluble, / Ctrl+,. Es una página 
 
 3. Terminal de desplazamiento se mantiene en este dispositivo y nunca sincroniza. La tarjeta de escritorio remoto aparece sólo en los teléfonos.
 
+**En este capítulo** [Buscar un ajuste](#settings-overview-workspace-settings-search) · [Enlaces del proyecto](#settings-overview-workspace-about)
+
+<a id="settings-overview-workspace-settings-search"></a>
+
+### Buscar un ajuste
+
+Abre Ajustes. En Mac puedes usar Comando + coma. Escribe parte de un nombre, por ejemplo «fuente». Cada resultado indica su sección para que puedas distinguir el terminal del editor. Haz clic o usa las flechas y pulsa Intro.
+
+La sección se abre y muestra el control elegido. En ConsoleCrypt Terminal también se buscan las demás pestañas de ajustes. Busca la transparencia del fondo para ajustarla hasta el 75 % y mantener el texto opaco.
+
+![Buscar un ajuste](../assets/guide/workspace-settings-search-es.png)
+
+Buscar un ajuste
+
+<a id="settings-overview-workspace-about"></a>
+
+### Enlaces del proyecto
+
+Abre la sección de información en los ajustes. Desde allí puedes visitar el sitio web, consultar el código fuente del cliente, abrir el canal de Telegram o escribir al autor.
+
+Los perfiles sincronizados también muestran el enlace al código fuente de su servidor cuando este lo proporciona.
+
+![Enlaces del proyecto](../assets/guide/workspace-about-es.png)
+
+Enlaces del proyecto
+
 ![La parte superior de Ajustes: perfiles, cuenta y sincronización, la bóveda.](../assets/guide/settings-overview-en.png)
 
 La parte superior de Ajustes: perfiles, cuenta y sincronización, la bóveda.
@@ -1948,6 +2074,10 @@ Las preferencias de apariencia se almacenan en este dispositivo. El tamaño del 
 Abra Personalizar la barra lateral desde la paleta de comandos. Pulse Nueva carpeta, escriba un nombre y elija un icono. En cada sección, seleccione Mover a carpeta y elija la carpeta creada. Por ejemplo, puede agrupar Docker y Kubernetes bajo «Contenedores». Pulse el nombre del grupo en la barra lateral para contraerlo o expandirlo.
 
 Elija Fuera de las carpetas para devolver una sección al nivel superior. La visibilidad se ajusta por separado. Si el perfil utiliza un servidor de sincronización, sus carpetas y la distribución de las secciones se trasladan a los demás dispositivos con ese perfil.
+
+![Docker y Kubernetes comparten la carpeta Contenedores. Su contenido se ve en los ajustes de la barra lateral.](../assets/guide/sidebar-section-folders-es.png)
+
+Docker y Kubernetes comparten la carpeta Contenedores. Su contenido se ve en los ajustes de la barra lateral.
 
 > **Ten en cuenta**
 >
@@ -2060,7 +2190,7 @@ Acerca muestra detalles de la aplicación instalada: su versión, número de con
 
 3. En un perfil sincronizado, el diálogo también muestra “Código fuente de su servidor de sincronización:”, el enlace que el servidor informa sobre sí mismo (un requisito AGPL-3.0 para servicios de red).
 
-4. Las licencias de cliente y servidor se enumeran por separado; ambas se etiquetan AGPL-3.0 en la interfaz. Consulta nuevas versiones en Actualizaciones.
+4. Las licencias de cliente y servidor se enumeran por separado; ambas se etiquetan AGPL-3.0 en la interfaz. Consulta nuevas versiones en Actualizaciones. Puedes abrir el sitio web, Telegram, el correo del autor y el código fuente desde sus enlaces.
 
 ![Acerca de: versión, autor y etiquetas de licencia cliente y servidor.](../assets/guide/about-license-en.png)
 
@@ -2089,10 +2219,6 @@ En Windows , macOS , Android y Linux (una copia DEB o RPM, de 0.9.14), “Settin
 8. Cancelar el diálogo mantiene la descarga verificada lista para reingresar. Elija un nuevo nombre de archivo al guardar: un archivo existente nunca es sobrescrito.
 
 [Instrucciones completas de actualización del cliente](../docs/public/es/UPDATES.md)
-
-> **Ten en cuenta**
->
-> Si ConsoleCrypt no puede abrirse macOS después de una actualización de la vieja aplicación, descargue el último DMG una vez a través de su navegador. Quit ConsoleCrypt y reemplazarlo en Aplicaciones. Descargar de nuevo a través del botón antiguo no limpiará el bloque. Mantén tu bóveda y Keychain. Después de que la aplicación sustituida comience, las actualizaciones posteriores utilizan el diálogo "Guardar y abrir".
 
 ![Actualizar la comprobación con una preferencia de arranque independiente.](../assets/guide/updates-en.png)
 

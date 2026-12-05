@@ -1,6 +1,6 @@
 # ConsoleCrypt — документация
 
-Руководство описывает клиент 1.3.5. [Скачать ConsoleCrypt](https://consolecrypt.dev/download?lang=ru) · [Проверки релиза](https://github.com/evsikovas/consolecrypt-client/actions/runs/47119681556)
+Руководство описывает клиент 1.4.2. [Скачать ConsoleCrypt](https://consolecrypt.dev/download?lang=ru) · [Проверки релиза](https://github.com/evsikovas/consolecrypt-client/actions/runs/47579216260)
 
 | Язык | Руководство со скриншотами | Техническая документация и выпуски |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
-# Terminales locales ( terminales locales) 0,5
+# Terminales locales de ConsoleCrypt
 
-[Terminal y ajustes en ConsoleCrypt 1.4.1](TERMINAL_WORKSPACE_1_4_1.md)
+[Terminal y ajustes en ConsoleCrypt 1.4.2](TERMINAL_WORKSPACE_1_4_2.md)
 
 Referencia traducida · [Original en ruso](../LOCAL_TERMINALS.md)
 

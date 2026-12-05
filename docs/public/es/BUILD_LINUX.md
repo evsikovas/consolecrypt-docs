@@ -2,13 +2,13 @@
 
 Referencia traducida · [Original en ruso](../BUILD_LINUX.md)
 
-Linux - versión está destinada para **x86-64** y escritorio gráfico.
-El paquete `.deb` se utiliza en Debian/Ubuntu y `.rpm` en Fedora.
-Los paquetes contienen el cliente, puente de óxido, motor Flutter, icono y menú de aplicación.
-La construcción básica es **Ubuntu 22.04**. Inspección separada de instalación y lanzamiento
-**Debian 12** y **Fedora 43** con X11 y renderización de software
-Para la versión histórica 0.2.5, los resultados del CI actual se dan a continuación.
-Liberación actual - **0.5.6**: DEB y RPM están en [вложениях GitHub-релиза](https://github.com/evsikovas/consolecrypt-client/releases/tag/v0.5.6) .
+Elige Linux x64 o Linux ARM64 según la arquitectura del sistema. Linux x64 admite los escritorios gráficos de Ubuntu 22.04, Debian 12 y Fedora 43.
+
+## Linux ARM64 en Raspberry Pi
+
+Para ARM de 64 bits (aarch64), elige Linux ARM64 en Descargas. Instala el DEB en Ubuntu 24.04 o Debian 13, o el RPM en un sistema compatible. Se necesitan glibc 2.39 o posterior, escritorio gráfico y un llavero Secret Service desbloqueado. En Raspberry Pi comprueba la arquitectura con `uname -m` y la versión de glibc con `getconf GNU_LIBC_VERSION`. Actualiza ARM64 con el paquete descargado.
+
+[Linux ARM64 · DEB / RPM](https://consolecrypt.dev/download?lang=es#linux-arm64)
 
 ## Cierre de sistema
 

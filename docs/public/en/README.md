@@ -1,11 +1,12 @@
 # ConsoleCrypt reference
 
-[Illustrated guide](../../../guide/en.md) · [Download ConsoleCrypt 1.3.5](https://consolecrypt.dev/download?lang=en)
+[Illustrated guide](../../../guide/en.md) · [Download ConsoleCrypt 1.4.2](https://consolecrypt.dev/download?lang=en)
 
 ## Using the app
 
 - [Passwords in KeePass, Vault and OpenBao](KEEPASS.md)
 - [Local terminals](LOCAL_TERMINALS.md)
+- [ConsoleCrypt Terminal 1.4.2](TERMINAL_WORKSPACE_1_4_2.md)
 - [Remote desktop (RDP)](RDP.md)
 - [Docker](DOCKER.md)
 - [Kubernetes](KUBERNETES.md)
@@ -82,3 +83,5 @@
 - [ConsoleCrypt 0.1.4](RELEASE_0_1_4.md)
 - [ConsoleCrypt Sync Server 0.2.10](../RELEASE_SERVER_0_2_10.md#english)
 - [ConsoleCrypt Sync Server 0.2.8](../RELEASE_SERVER_0_2_8.md)
+
+- [ConsoleCrypt 1.4.2](RELEASE_1_4_2.md)

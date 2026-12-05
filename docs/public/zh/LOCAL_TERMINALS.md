@@ -1,6 +1,6 @@
-# 当地终端(当地终端) 0.5
+# ConsoleCrypt 本地终端
 
-[ConsoleCrypt 1.4.1 终端与设置指南](TERMINAL_WORKSPACE_1_4_1.md)
+[ConsoleCrypt 1.4.2 终端与设置指南](TERMINAL_WORKSPACE_1_4_2.md)
 
 参考文档译文 · [俄文原文](../LOCAL_TERMINALS.md)
 

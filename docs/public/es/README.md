@@ -1,11 +1,12 @@
 # Referencia de ConsoleCrypt
 
-[Guía con capturas de pantalla](../../../guide/es.md) · [Descargar ConsoleCrypt 1.3.5](https://consolecrypt.dev/download?lang=es)
+[Guía con capturas de pantalla](../../../guide/es.md) · [Descargar ConsoleCrypt 1.4.2](https://consolecrypt.dev/download?lang=es)
 
 ## Uso de la aplicación
 
 - [Contraseñas en KeePass, Vault y OpenBao](KEEPASS.md)
 - [Terminales locales](LOCAL_TERMINALS.md)
+- [ConsoleCrypt Terminal 1.4.2](TERMINAL_WORKSPACE_1_4_2.md)
 - [Escritorio remoto (RDP)](RDP.md)
 - [Docker](DOCKER.md)
 - [Kubernetes](KUBERNETES.md)
@@ -82,3 +83,5 @@
 - [ConsoleCrypt 0.1.4](RELEASE_0_1_4.md)
 - [ConsoleCrypt Sync Server 0.2.10](../RELEASE_SERVER_0_2_10.md#español)
 - [ConsoleCrypt Sync Server 0.2.8](../RELEASE_SERVER_0_2_8.md)
+
+- [ConsoleCrypt 1.4.2](RELEASE_1_4_2.md)
