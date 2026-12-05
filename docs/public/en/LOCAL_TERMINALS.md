@@ -1,5 +1,7 @@
 # Local terminals (local terminals) 0.5
 
+[Terminal and settings in ConsoleCrypt 1.4.1](TERMINAL_WORKSPACE_1_4_1.md)
+
 Translated reference · [Russian source](../LOCAL_TERMINALS.md)
 
 ## Russian
