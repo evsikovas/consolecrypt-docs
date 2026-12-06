@@ -1,6 +1,6 @@
 # ConsoleCrypt — документация
 
-Руководство описывает клиент 1.4.2. [Скачать ConsoleCrypt](https://consolecrypt.dev/download?lang=ru) · [Проверки релиза](https://github.com/evsikovas/consolecrypt-client/actions/runs/47579216260)
+Руководство описывает клиент 1.4.2. [Скачать ConsoleCrypt](https://consolecrypt.dev/download?lang=ru) · [Проверки релиза](https://github.com/evsikovas/consolecrypt-client/actions/runs/47634950911)
 
 | Язык | Руководство со скриншотами | Техническая документация и выпуски |
 | --- | --- | --- |
@@ -47,25 +47,29 @@
 - [Исправление комплекта восстановления на телефоне](docs/public/RELEASE_0_5_6.md).
 - [Linux](docs/public/BUILD_LINUX.md).
 - [macOS и Android](docs/public/BUILDING.md), [Windows](docs/public/BUILD_WINDOWS.md), [iOS Simulator](docs/public/BUILD_IOS.md).
-- [Обновления](docs/public/UPDATES.md), [версия 1.3.5](docs/public/RELEASE_1_3_5.md), [версия 1.3.1](docs/public/RELEASE_1_3_1.md), [версия 1.2.5](docs/public/RELEASE_1_2_5.md), [версия 1.2.3](docs/public/RELEASE_1_2_3.md), [версия 1.2.1](docs/public/RELEASE_1_2_1.md), [версия 1.2.0](docs/public/RELEASE_1_2_0.md), [версия 1.1.3](docs/public/RELEASE_1_1_3.md), [версия 1.1.0](docs/public/RELEASE_1_1_0.md), [версия 1.0.6](docs/public/RELEASE_1_0_6.md), [версия 1.0.4](docs/public/RELEASE_1_0_4.md), [версия 1.0.1](docs/public/RELEASE_1_0_1.md), [версия 1.0.0](docs/public/RELEASE_1_0_0.md), [версия 0.9.15](docs/public/RELEASE_0_9_15.md), [версия 0.9.14](docs/public/RELEASE_0_9_14.md), [версия 0.9.2](docs/public/RELEASE_0_9_2.md), [версия 0.9.1](docs/public/RELEASE_0_9_1.md), [версия 0.8.6](docs/public/RELEASE_0_8_6.md), [версия 0.8.5](docs/public/RELEASE_0_8_5.md), [версия 0.6.4](docs/public/RELEASE_0_6_4.md).
+- [Обновления](docs/public/UPDATES.md), [версия 1.4.2](docs/public/RELEASE_1_4_2.md), [версия 1.3.5](docs/public/RELEASE_1_3_5.md), [версия 1.3.1](docs/public/RELEASE_1_3_1.md), [версия 1.2.5](docs/public/RELEASE_1_2_5.md), [версия 1.2.3](docs/public/RELEASE_1_2_3.md), [версия 1.2.1](docs/public/RELEASE_1_2_1.md), [версия 1.2.0](docs/public/RELEASE_1_2_0.md), [версия 1.1.3](docs/public/RELEASE_1_1_3.md), [версия 1.1.0](docs/public/RELEASE_1_1_0.md), [версия 1.0.6](docs/public/RELEASE_1_0_6.md), [версия 1.0.4](docs/public/RELEASE_1_0_4.md), [версия 1.0.1](docs/public/RELEASE_1_0_1.md), [версия 1.0.0](docs/public/RELEASE_1_0_0.md), [версия 0.9.15](docs/public/RELEASE_0_9_15.md), [версия 0.9.14](docs/public/RELEASE_0_9_14.md), [версия 0.9.2](docs/public/RELEASE_0_9_2.md), [версия 0.9.1](docs/public/RELEASE_0_9_1.md), [версия 0.8.6](docs/public/RELEASE_0_8_6.md), [версия 0.8.5](docs/public/RELEASE_0_8_5.md), [версия 0.6.4](docs/public/RELEASE_0_6_4.md).
 - [GitHub Actions и раннеры](docs/public/GITHUB_ACTIONS.md).
 - [Подписание и продление ленты обновлений](docs/public/UPDATE_FEED_PUBLISHER.md).
 - [Рабочий сайт](https://consolecrypt.dev/guide?lang=ru).
 
-## Готовые сборки 1.3.5
+## Готовые сборки 1.4.2
 
-Семь файлов прямой загрузки собраны из одного тега [v1.3.5](https://github.com/evsikovas/consolecrypt-client/releases/tag/v1.3.5).
-Перед установкой сверьте файл с [SHA-256 релиза](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.3.5/SHA256SUMS-1.3.5.txt).
+11 файлов выпущено из одного тега [v1.4.2](https://github.com/evsikovas/consolecrypt-client/releases/tag/v1.4.2).
+Перед установкой сверьте файл с [SHA-256 релиза](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.4.2/SHA256SUMS-1.4.2.txt).
 
 | Платформа | Сборка | Файл | Размер, байт |
 | --- | --- | --- | ---: |
-| macOS, Apple Silicon и Intel | 1.3.5+101011 | [DMG](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.3.5/ConsoleCrypt-1.3.5%2B101011-macos-universal.dmg) | 278 048 680 |
-| Windows x64 | 1.3.5+101012 | [EXE](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.3.5/ConsoleCrypt-1.3.5%2B101012-windows-x64-setup.exe) | 67 038 237 |
-| Windows x64 | 1.3.5+101012 | [Portable ZIP](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.3.5/ConsoleCrypt-1.3.5%2B101012-windows-x64.zip) | 100 288 191 |
-| Linux x64 | 1.3.5+101013 | [DEB](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.3.5/ConsoleCrypt-1.3.5%2B101013-linux-x64.deb) | 76 411 964 |
-| Linux x64 | 1.3.5+101013 | [RPM](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.3.5/ConsoleCrypt-1.3.5%2B101013-linux-x64.rpm) | 104 857 777 |
-| Android ARM64 | 1.3.5+101014 | [APK](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.3.5/ConsoleCrypt-1.3.5%2B101014-android-arm64.apk) | 173 230 012 |
-| iOS Simulator на Mac (не iPhone) | 1.3.5+101015 | [Simulator ZIP](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.3.5/ConsoleCrypt-1.3.5%2B101015-ios-simulator-universal.zip) | 295 328 583 |
+| macOS, Apple Silicon и Intel | 1.4.2+108011 | [DMG](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.4.2/ConsoleCrypt-1.4.2%2B108011-macos-universal.dmg) | 278 861 078 |
+| Windows x64 | 1.4.2+108012 | [EXE](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.4.2/ConsoleCrypt-1.4.2%2B108012-windows-x64-setup.exe) | 67 144 680 |
+| Windows x64 | 1.4.2+108012 | [Portable ZIP](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.4.2/ConsoleCrypt-1.4.2%2B108012-windows-x64.zip) | 100 433 283 |
+| Linux x64 | 1.4.2+108013 | [DEB](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.4.2/ConsoleCrypt-1.4.2%2B108013-linux-x64.deb) | 76 565 442 |
+| Linux x64 | 1.4.2+108013 | [RPM](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.4.2/ConsoleCrypt-1.4.2%2B108013-linux-x64.rpm) | 104 887 932 |
+| Linux ARM64 · экспериментально, glibc 2.39+ | 1.4.2+108016 | [DEB](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.4.2/ConsoleCrypt-1.4.2%2B108016-linux-arm64.deb) | 75 293 682 |
+| Linux ARM64 · экспериментально, glibc 2.39+ | 1.4.2+108016 | [RPM](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.4.2/ConsoleCrypt-1.4.2%2B108016-linux-arm64.rpm) | 107 374 598 |
+| Android ARM64 | 1.4.2+108014 | [APK](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.4.2/ConsoleCrypt-1.4.2%2B108014-android-arm64.apk) | 173 476 987 |
+| iOS Simulator на Mac (не iPhone) | 1.4.2+108015 | [Simulator ZIP](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.4.2/ConsoleCrypt-1.4.2%2B108015-ios-simulator-universal.zip) | 295 500 253 |
+| Android ARM64 · RuStore | 1.4.2+108014 | [APK](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.4.2/ConsoleCrypt-1.4.2%2B108014-rustore-arm64.apk) | 173 410 887 |
+| Android ARM64 · RuStore | 1.4.2+108014 | [AAB](https://github.com/evsikovas/consolecrypt-client/releases/download/v1.4.2/ConsoleCrypt-1.4.2%2B108014-rustore-arm64.aab) | 148 547 752 |
 
 Приложение для Android в магазине · [ConsoleCrypt в RuStore](https://www.rustore.ru/catalog/app/io.consolecrypt.consolecrypt).
 
