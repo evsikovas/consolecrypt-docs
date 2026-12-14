@@ -34,7 +34,7 @@ Linux DEB 和 RPM、Android 直接下载版 APK、Mac 上 iOS Simulator 使用�
 依赖性检查只在GitHub - 主持`ubuntu-24.04` 发布
 `validate` 工作班次`client/scripts/dependency-audit.py`(固定班次`cargo-deny`)
 以及`osv-scanner`,SHA-256经核实),在任何本地工作开始之前。
-`dependency-audit.yml` 每周一次,在人工调度和拉动请求中重复一次
+`dependency-audit.yml` 每天一次,在人工调度和拉动请求中重复一次
 触摸表或锁文件, 包括Depabot的。 其审计工作
 `contents: read`; 与`issues: write`单独工作(从未接到拉动请求).
 打开、更新或关闭“脆弱依赖”问题。 政策和例外:

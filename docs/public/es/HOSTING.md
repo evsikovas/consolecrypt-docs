@@ -1623,7 +1623,7 @@ python3 server/scripts/dependency_audit.py check
 ```
 
 CI realiza lo mismo en GitHub -hosted `ubuntu-24.04` : en `validate`
-(Failure para el montaje de imágenes) y en semana `dependency-audit.yml`
+(Failure para el montaje de imágenes) y en la comprobación diaria `dependency-audit.yml`
 que también chequea la solicitud de tira con dependencias modificadas, abre
 o actualiza el tema "Adicciones Vulnerables" y lo cierra después de una carrera limpia.
 `cargo-deny` se descarga desde GitHub Lanzamientos con verificación SHA-256 del script.

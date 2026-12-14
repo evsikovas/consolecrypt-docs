@@ -35,7 +35,7 @@ flujos de trabajo. Los archivos Simulator son para Xcode en Mac, no para iPhones
 Los controles de dependencia se ejecutan sólo en GitHub -hosted `ubuntu-24.04` . release
 `validate` carreras de empleo `client/scripts/dependency-audit.py` (pinned `cargo-deny`
 y `osv-scanner` , SHA-256 verificado) antes de que cualquier trabajo nativo comience.
-`dependency-audit.yml` repetirlo semanalmente, en el despacho manual y en las solicitudes de tirada
+`dependency-audit.yml` repetirlo diariamente, en el despacho manual y en las solicitudes de tirada
 ese toque se manifiesta o bloquea los ficheros, incluyendo Dependabot. Su trabajo de auditoría tiene
 `contents: read` ; un trabajo separado con `issues: write` (nunca en solicitudes de tirada)
 abre, actualiza o cierra el tema de "dependencia vulnerabilidad". Política y excepciones:

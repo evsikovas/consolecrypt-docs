@@ -137,9 +137,9 @@ One check: `cargo deny --manifest-path client/rust/Cargo.toml --locked check
 Advisories bans sources of licenses.
 
 In CI, the step is performed only on GitHub-hosted `ubuntu-24.04`: in `validate` tag
-release (failure to stop the assembly of packages) and in the weekly
+release (failure to stop the assembly of packages) and in the daily
 `dependency-audit.yml`, which also checks pull request with modified
-addictions. The weekly run opens or updates the issue "Vulnerable"
+addictions. The daily run opens or updates the issue "Vulnerable"
 dependency" and closes it after a clean run. Tools are downloading from
 GitHub Releases with SHA-256 check fixed in the script.
 
@@ -159,11 +159,10 @@ The exception is made only consciously: in `ignore` file `deny.toml` (or
 `[[IgnoredVulns]]` in `osv-scanner.toml` with the council identifier, reason,
 the owner and the date of the review; the period is not more than three months. It has now been adopted:
 
-- `RUSTSEC-2023-0071` (rsa, Marvin): No fixed upstream version.
-  Local `ssh-key` uses RSA blinding with system randomness
-  signatures in SSH/agent. Residual limitation and verification limits are described in
-  `SECURITY.md`; new SSH keys are recommended to be created Ed25519.
-  Revision 2027-01-21.
+- SSH and RDP use `rsa` 0.10.0 without an audit exception. The agent and all
+  Runner locks are checked before release.
+- `RUSTSEC-2026-0543` covers unmaintained `chrono` 0.4.45 only. Review by
+  2027-01-21 after testing timestamp and signature compatibility.
 - `RUSTSEC-2024-0429` (glib 0.17.10 in GTK3 plugin): local
   upstream-backport. Its source code, build connection and lockfile are protected
   `client/security-backports.json`; optimized Linux-test is mandatory.

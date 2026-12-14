@@ -137,9 +137,9 @@ Un cheque: `cargo deny --manifest-path cliente/rust/Cargo.toml --locked check
 Los asesores prohíben las fuentes de licencias.
 
 En el CI, el paso se realiza sólo en GitHub -hosted `ubuntu-24.04` : en `validate` tag
-liberación (failure to stop the assembly of package) and in the weekly
+liberación (failure to stop the assembly of package) and in the daily
 `dependency-audit.yml` , que también comprueba la solicitud de tira con modificado
-adicciones. El funcionamiento semanal abre o actualiza el tema "Vulnerable"
+adicciones. El funcionamiento diario abre o actualiza el tema "Vulnerable"
 dependencia" y lo cierra después de una carrera limpia. Herramientas se descargan desde
 GitHub Lanzamientos con el cheque SHA-256 fijado en el script.
 
@@ -159,11 +159,10 @@ La excepción se hace solamente conscientemente: en `ignore` archivo `deny.toml`
 `[[IgnoredVulns]]` en `osv-scanner.toml` con el identificador del consejo, razón,
 el propietario y la fecha de la revisión; el período no es más de tres meses. Se ha adoptado ahora:
 
-- `RUSTSEC-2023-0071` (rsa, Marvin): No hay versión actualizada fija.
-  Local `ssh-key` utiliza la ceguera RSA con aleatoria del sistema
-  firmas en SSH /agent. Los límites de limitación y verificación residuales se describen en
-  `SECURITY.md` ; se recomienda crear nuevas SSH teclas Ed25519 .
-  Revisión 2027-01-21.
+- SSH y RDP usan `rsa` 0.10.0 sin excepciones. El agente y las dependencias de
+  Runner se verifican antes de publicar.
+- `RUSTSEC-2026-0543` solo cubre `chrono` 0.4.45, que ya no recibe mantenimiento.
+  Revisar antes del 21 de enero de 2027 tras verificar las fechas y las firmas.
 - `RUSTSEC-2024-0429` (glib 0.17.10 en el plugin GTK3): local
   en el puerto de arriba. Su código fuente, conexión de construcción y archivo de bloqueo están protegidos
   `client/security-backports.json` ; optimizado Linux - la prueba es obligatoria.

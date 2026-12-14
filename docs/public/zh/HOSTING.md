@@ -1622,7 +1622,7 @@ python3 server/scripts/dependency_audit.py check
 ```
 
 CI在GitHub - 托管`ubuntu-24.04`上执行相同:在`validate`标签发布中
-(故障停止图像组装)和每周`dependency-audit.yml`
+(故障停止图像组装)和每天`dependency-audit.yml`
 并使用修改的依赖性检查拉动请求,打开
 或更新"易腐成瘾"的刊号,并在清场后关闭.
 `cargo-deny`从GitHub版本下载,并用SHA-256验证脚本.

@@ -35,7 +35,7 @@ workflows. Simulator archives are for Xcode on Mac, not physical iPhones.
 Dependency checks run only on GitHub-hosted `ubuntu-24.04`. release
 `validate` job runs `client/scripts/dependency-audit.py` (pinned `cargo-deny`
 and `osv-scanner` , SHA-256 verified) before any native job starts.
-`dependency-audit.yml` repeat it weekly, on manual dispatch and on pull requests
+`dependency-audit.yml` repeat it daily, on manual dispatch and on pull requests
 that touch manifests or lockfiles, including Dependabot's. Its audit job has
 `contents: read`; a separate job with `issues: write` (never on pull requests)
 opens, updates or closes the "vulnerable dependency" issue. Policy and exceptions:

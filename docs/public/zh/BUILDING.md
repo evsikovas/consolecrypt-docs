@@ -137,9 +137,9 @@ python3 client/scripts/dependency-audit.py check
 顾问禁止许可证的来源。
 
 在CI中,该步骤只在GitHub - 主持`ubuntu-24.04`:在`validate`标签上进行。
-发布(未能停止包件组装)和周刊
+发布(未能停止包件组装)和每日检查
 `dependency-audit.yml`,它也通过修改来检查牵引请求
-上瘾。 每周运行打开或更新"易变"的一期
+上瘾。 每天运行打开或更新"易变"的一期
 依赖性",并在一次干净的运行后关闭. 工具正在下载从
 GitHub 发行时使用SHA-256检查固定在剧本中.
 
@@ -159,11 +159,9 @@ GitHub 发行时使用SHA-256检查固定在剧本中.
 `[[IgnoredVulns]]`),`osv-scanner.toml`中带有理事会的识别号,理由,
 (b) 期限不超过三个月。 现已通过:
 
-- `RUSTSEC-2023-0071` (rsa, Marvin):没有固定的上游版本.
-  本地`ssh-key` 使用系统随机的 RSA 盲目
-  在SSH中签名/代理。 剩余限制和核查限额载于
-  `SECURITY.md` ;建议创建新的SSH密钥Ed25519.
-  2027-01-21修订版.
+- SSH 和 RDP 使用 `rsa` 0.10.0，无需审计例外。发布前检查代理和所有 Runner 依赖锁定文件。
+- `RUSTSEC-2026-0543` 例外仅适用于已停止维护的 `chrono` 0.4.45。
+  请先测试时间戳和签名的兼容性，并在 2027 年 1 月 21 日前复核。
 - `RUSTSEC-2024-0429` (glib 0.17.10 in GTK3 插件): 本地
   上游后港. 它的源代码, 构建连接和锁文件都受到保护
   `client/security-backports.json`; 优化Linux - 测试是强制性的.

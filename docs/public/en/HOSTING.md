@@ -1623,7 +1623,7 @@ python3 server/scripts/dependency_audit.py check
 ```
 
 CI performs the same on GitHub-hosted `ubuntu-24.04`: in `validate` tag release
-(Failure stops image assembly) and in weekly `dependency-audit.yml`
+(Failure stops image assembly) and in daily `dependency-audit.yml`
 which also checks pull request with modified dependencies, opens
 or updates the issue "Vulnerable Addictions" and closes it after a clean run.
 `cargo-deny` is downloaded from GitHub Releases with SHA-256 verification from the script.
