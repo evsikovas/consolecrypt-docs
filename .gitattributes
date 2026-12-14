@@ -1,0 +1,3 @@
+/guide/*.md text eol=lf
+/assets/guide/*.json text eol=lf
+/assets/guide/*.png binary
