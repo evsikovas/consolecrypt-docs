@@ -14,7 +14,7 @@
 检查所有平台,并保存 CI 包而不发布和公告. 老吉特拉布输油管下线.
 
 工作流程`Client tag release`检查标记,运行Windows,macOS,Android.
-Linux和iOS模拟器,然后用SHA-256发布一个GitHub的七包.
+Linux和iOS模拟器,然后在 GitHub Releases 发布安装包及其 SHA-256 校验和。
 iOS开始,模拟器是发行的强制部分.
 Windows用途GitHub - 托管`windows-2025`,Linux - `ubuntu-24.04`
 隔热器Docker 建置器. Android和iOS使用`cc-macos-arm64`
@@ -84,11 +84,11 @@ ZIP 本地库的对齐与对齐,用于16 KiB内存页面.
 
 ## Windows
 
-[Пошаговая инструкция и создание EXE-установщика](BUILD_WINDOWS.md)
+[生成 EXE 安装程序](BUILD_WINDOWS.md)
 
 ## Linux• x86-64 (英语).
 
-[Установка DEB/RPM, системная ключница и сборка](BUILD_LINUX.md)
+[DEB、RPM 和系统密钥环](BUILD_LINUX.md)
 
 ```sh
 client/scripts/build-linux.sh
@@ -103,7 +103,7 @@ client/scripts/build-linux.sh
 
 ## iOS 初步港口
 
-[Simulator, нативные проверки и подпись для iPhone](BUILD_IOS.md)
+[模拟器与 iPhone 签名](BUILD_IOS.md)
 模拟器 ZIP为Xcode 模拟器设计; 需要在电话上安装
 在Xcode 中单独签名。
 
@@ -187,6 +187,6 @@ PEM 证书和数据库密钥`db-core`通过`rustls-pki-types`读取
 ## 你的服务器。
 
 本地配置文件在没有服务器的情况下工作. 用于同步, 使用
-[отдельный репозиторий сервера и протокола](https://github.com/evsikovas/consolecrypt-server)
+[服务器和协议仓库](https://github.com/evsikovas/consolecrypt-server)
 指令Docker/SMTP和启动命令位于其README和HOSting.md中.
 服务器代码不包含在目前的主要客户端寄存器中.

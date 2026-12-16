@@ -6,8 +6,8 @@
 
 Translated reference · [Russian source](../CONFIGURATION.md)
 
-> Same thing on the site: [справочник параметров](https://consolecrypt.dev/guide#server-reference).
-> Same on the website: [configuration reference](https://consolecrypt.dev/guide#server-reference) .
+> Same thing on the site: [configuration reference](https://consolecrypt.dev/guide?lang=en#server-reference).
+> Same on the website: [configuration reference](https://consolecrypt.dev/guide?lang=en#server-reference) .
 
 Full list of synchronization server parameters:
 What each key does, what values it takes, the default value,
@@ -21,15 +21,13 @@ How to set parameters in Docker Compose, `docker run`, Helm, JSON-file and
 systemd, with ready-made examples - in [HOSTING.md](../HOSTING.md#как-задать-любой-параметр).
 Step-by-step IdP and Active Directory connection in [ENTERPRISE.md](ENTERPRISE.md).
 
-English version: [below](#english).
-
 ## How the server reads the settings
 
 **Sources and Priority.** The server reads environment variables `CC_*` and
 optionally, a private JSON file:
 
 1. the variable environment of the process (including **clearly empty **);
-2. the value of the JSON file indicated by the flag `--config <путь>` and without the flag
+2. the value of the JSON file indicated by the flag `--config <path>` and without the flag
    variable `CC_CONFIG_FILE`;
 3. the built-in default value.
 
@@ -46,7 +44,7 @@ The repeated key stops the launch.
 | logical | `true` / `false` , `1` / `0` , `yes` / `no` , `on` / `off` (line letters) |
 | whole | decimal record without units and separators: `1073741824`, not `1GiB` |
 | duration | integer in units from the key name: `_SECS` - seconds, `_MINUTES` - minutes, `_HOURS` - hours, `_DAYS` - day |
-| address | `хост:порт`, such as `0.0.0.0:8080` or `[::]:8080` |
+| address | `host:port`, such as `0.0.0.0:8080` or `[::]:8080` |
 | list | through a comma and/or space `CC_AUTH_ALLOWED_DOMAINS`, `CC_OIDC_MFA_ACR_VALUES`; `CC_OIDC_SCOPES` through a space |
 | fileway | absolute path inside a container or on a service host |
 
@@ -54,7 +52,7 @@ In the JSON file, all values are strings, including numbers and logical values:
 `{"CC_MAX_VAULT_OBJECTS": "200000", "CC_HSTS": "true"}`.
 
 **Access at launch.** An incorrect value stops the server with the message.
-`invalid configuration: <КЛЮЧ>: …` ; the value does not enter the message.
+`invalid configuration: <KEY>: …` ; the value does not enter the message.
 The ranges (as shown in the tables) and the links between the keys are checked:
 
 - any shared flag requires `CC_OBJECT_SHARING_ENABLED=true` and
@@ -87,7 +85,7 @@ Transmit SMTP through the environment Kubernetes `secretKeyRef`
 ** Which commands read the configuration.** `serve` (default), `migrate` and
 `admin …` download and validate the entire configuration, so the team `admin` needs to do so.
 the same keys as the server (the container already has them). `healthcheck`
-only `CC_LISTEN_ADDR` and checks `http://127.0.0.1:<порт>/readyz`.
+only `CC_LISTEN_ADDR` and checks `http://127.0.0.1:<port>/readyz`.
 
 ## Network, public address, TLS and proxy
 
@@ -98,7 +96,7 @@ Body: These are included in the signature of the device.
 
 | Variable | Helm. | By default. | Meanings | Secret. | What's he doing? |
 |---|---|---|---|---|---|
-| `CC_LISTEN_ADDR` | - (in chart always `0.0.0.0:8080` ) | `0.0.0.0:8080` | `хост:порт` | no | Address and port HTTP /WebSocket API. On a host without a container and a proxy on the same machine, specify `127.0.0.1:8080` so that the API is not directly accessible. Port takes and `healthcheck`. |
+| `CC_LISTEN_ADDR` | - (in chart always `0.0.0.0:8080` ) | `0.0.0.0:8080` | `host:port` | no | Address and port HTTP /WebSocket API. On a host without a container and a proxy on the same machine, specify `127.0.0.1:8080` so that the API is not directly accessible. Port takes and `healthcheck`. |
 | `CC_PUBLIC_URL` | `config.publicUrl` | non-predicted | URL `https://…` | no | Public base address of the instance `https://sync.example.org`, without `/v1` From it, buttons in letters `/account#action=verify`, `reset`, `deny-device` and OIDC return address `CC_PUBLIC_URL/v1/auth/oidc/callback` are built. Without it, emails contain only code and do not mention a web page. Must be an absolute `http(s)://` address without `?` and `#` (otherwise the server will not start). For OIDC, it is mandatory and should start with `https://` `http://` – only `127.0.0.1` / `localhost` for development. The page `/account` at this address is served by your site or the server itself `CC_WEB_ACCOUNT=true`; if it is not, the links from the emails will return 404 – the codes in the emails still work in the application. |
 | `CC_WEB_ACCOUNT` | `config.webAccount` | `false` | logical | no | Built-in account page on the server itself: `GET /account` (+ `app.js`, `app.css`). Email confirmation, new code password from the email, "This is not me" for emails about new devices - only through public endpoints with code, no login, cookies and storage access; strict same-origin CSP. For self-hosted without a site: Enable and specify `CC_PUBLIC_URL` equal to the server address, reverse proxy must transmit `/account` and `/account/*`. Turned off, the server remains only the API. |
 | `CC_TRUST_PROXY_HEADERS` | `config.trustProxyHeaders` `auto` = `ingress.enabled`, `"true"`, `"false"` | `false` | logical | no | Take the client address from the last** item `X-Forwarded-For` (the one that added your proxy). Enable only with one trusted proxy that overwrites or supplements the header, and with closed direct access to the API port - otherwise the client will forge the address. Without it, all IP limits see only the proxy address. |
@@ -109,10 +107,10 @@ Body: These are included in the signature of the device.
 
 | Variable | Helm. | By default. | Meanings | Secret. | What's he doing? |
 |---|---|---|---|---|---|
-| `CC_DATABASE_URL` | `database.url`, `database.existingSecret` + `database.existingSecretKey` or embedded `postgresql.*` | **required** | `postgres://…` URL | Yes, if with a password. | URL PostgreSQL 16: `postgres://пользователь@хост:5432/база?sslmode=verify-full`. For the external base, use `sslmode=verify-full` and with your own CA `sslrootcert=<путь в контейнере>`. A password in URL needs percent-encode; it is easier to transfer it separately to `CC_DATABASE_PASSWORD`. **Secret** if it contains a password. In Helm `database.url` it is stored in the Secret chart, and in `existingSecret`) it is stored in your Secret chart. |
+| `CC_DATABASE_URL` | `database.url`, `database.existingSecret` + `database.existingSecretKey` or embedded `postgresql.*` | **required** | `postgres://…` URL | Yes, if with a password. | URL PostgreSQL 16: `postgres://user@host:5432/database?sslmode=verify-full`. For the external base, use `sslmode=verify-full` and with your own CA `sslrootcert=<container-path>`. A password in URL needs percent-encode; it is easier to transfer it separately to `CC_DATABASE_PASSWORD`. **Secret** if it contains a password. In Helm `database.url` it is stored in the Secret chart, and in `existingSecret`) it is stored in your Secret chart. |
 | `CC_DATABASE_PASSWORD` | only with a built-in base `postgresql.auth.password` / `existingSecret`; for external - `extraEnv` with `secretKeyRef` | non-predicted | line | yes | Password that is inserted overhead URL; screening is not required. **Secret.** If not set either here or in URL, the driver uses a standard variable `PGPASSWORD`. |
 | `DATABASE_URL` | — | non-predicted | `postgres://…` URL | Yes, if with a password. | Former name `CC_DATABASE_URL`, **only the environment. Used if `CC_DATABASE_URL` is not specified in the process environment; then it is more important `CC_DATABASE_URL` of the JSON file. |
-| `CC_DATABASE_MAX_CONNECTIONS` | `database.maxConnections` | `20` | whole ≥ 1 | no | Pool size per process (pod), not less than 1. Each process holds another compound for `LISTEN/NOTIFY`. Make sure that `реплики × (значение + 1)` is less than `max_connections` PostgreSQL. Waiting for a free connection is 5 seconds. |
+| `CC_DATABASE_MAX_CONNECTIONS` | `database.maxConnections` | `20` | whole ≥ 1 | no | Pool size per process (pod), not less than 1. Each process holds another compound for `LISTEN/NOTIFY`. Make sure that `replicas × (value + 1)` is less than `max_connections` PostgreSQL. Waiting for a free connection is 5 seconds. |
 | `CC_DATABASE_CONNECT_TIMEOUT_SECS` | `database.connectTimeoutSecs` | `60` | seconds, whole | no | How many seconds does a startup repeat trying to connect to an inaccessible base (pause increases from 0.25 to 5 seconds) before ending with an error? Valid for `serve`, `migrate` and `admin`. |
 | `CC_RUN_MIGRATIONS` | `migrations.runAtStartup` | `true` | logical | no | Apply built-in migrations at start-up (under the advisory lock - safe for multiple replicas). `false` - only if the migrations are performed separately ( `consolecrypt-server migrate`, Helm `migrations.job.enabled` ) or for a pre-verified rollback. The rollback of the image of migration does not cancel. |
 | `CC_EVENT_BUS` | `config.eventBus` | `postgres` | `postgres`, `local` | no | How real-time events get to WebSocket clients: `postgres` `LISTEN/NOTIFY`, works with any number of replicas) or `local` (within a single process, only one replica; chart prohibits `local` at `replicaCount > 1` and autoscale). |
@@ -299,7 +297,7 @@ He's setting up the chart.
 | `CC_OIDC_TOKEN_KEY_FILE` | `auth.oidc.existingSecret` + `tokenKeyKey` `token-key` | mandatory | fileway | file, yes | The path to a file with a 32-byte key, which encrypts refresh token IdP (ChaCha20-Poly1305) in the database: 64 hex characters `openssl rand -hex 32`, base64 32 bytes or 32 random bytes. **Secret.** When you change the key, the stored refresh token becomes unreadable - users will log in once again. |
 | `CC_OIDC_SCOPES` | `auth.oidc.scopes` | `openid email profile offline_access`; `adfs`: `openid email profile allatclaims`; `google`: `openid email profile` | list through space, c `openid` | no | Scopes through space; `openid` is mandatory. `offline_access` is needed for refresh token and recheck; Google rejects it (preset itself adds `access_type=offline` and `prompt=consent`). |
 | `CC_OIDC_EMAIL_CLAIM` | `auth.oidc.emailClaim` | `email`; `entra`: `preferred_username`; `adfs`: `upn` | claim | no | Claim ID token, used as an account email address (value must contain `@`). |
-| `CC_OIDC_REQUIRED_CLAIM` | `auth.oidc.requiredClaim` | non-predicted | `claim=значение` | no | `имя=значение`: only allow those whose claim is equal to or (for an array, e.g. `groups`, `roles` contains it. Otherwise `403 group_required`. |
+| `CC_OIDC_REQUIRED_CLAIM` | `auth.oidc.requiredClaim` | non-predicted | `claim=value` | no | `имя=value`: only allow those whose claim is equal to or (for an array, e.g. `groups`, `roles` contains it. Otherwise `403 group_required`. |
 | `CC_OIDC_REQUIRE_MFA` | `auth.oidc.requireMfa` | `false` | logical | no | Require multifactor input: `mfa` or `http://schemas.microsoft.com/claims/multipleauthn` in `amr` or `acr` out of `CC_OIDC_MFA_ACR_VALUES`. Otherwise `403 mfa_required`. For `google` without `acr` -values are not accepted. |
 | `CC_OIDC_MFA_ACR_VALUES` | `auth.oidc.mfaAcrValues` | empty | list | no | Values `acr` that are considered multifactorial (by comma or space). |
 | `CC_OIDC_TOKEN_AUTH_METHOD` | `auth.oidc.tokenAuthMethod` | `client_secret_basic` | `client_secret_basic` `basic`), `client_secret_post` `post` | no | Token endpoint server authentication: `client_secret_basic` `basic` or `client_secret_post` `post`. |
@@ -315,7 +313,7 @@ He's setting up the chart.
 | `CC_LDAP_BIND_DN` | `auth.ldap.bindDn` | mandatory | DNN | no | DN service records for search and rechecking, e.g. `CN=svc-consolecrypt,OU=Service,DC=acme,DC=local` Enough rights to read the catalogue. |
 | `CC_LDAP_BIND_PASSWORD_FILE` | `auth.ldap.existingSecret` + `bindPasswordKey` `bind-password` | mandatory | fileway | file, yes | The path to the file with the service log password. **Secret.** |
 | `CC_LDAP_BASE_DN` | `auth.ldap.baseDn` | mandatory | DNN | no | Where to look for users `DC=acme,DC=local` It also serves as an identifier of the source for bindings: when it changes the binding, you need to recreate. |
-| `CC_LDAP_USER_FILTER` | `auth.ldap.userFilter` | `(&(objectClass=user)(\)|(mail= {login} )(userPrincipalName= {login} )(sAMAccountName= {login} ) | LDAP filter with `{login}` | no | The search filter with `{login}` should start with `(`. User input is shielded by RFC 4515, the prefix `ДОМЕН\` is discarded. If several records are found, the entrance is rejected. |
+| `CC_LDAP_USER_FILTER` | `auth.ldap.userFilter` | `(&(objectClass=user)(\)|(mail= {login} )(userPrincipalName= {login} )(sAMAccountName= {login} ) | LDAP filter with `{login}` | no | The search filter with `{login}` should start with `(`. User input is shielded by RFC 4515, the prefix `DOMAIN\` is discarded. If several records are found, the entrance is rejected. |
 | `CC_LDAP_EMAIL_ATTR` | `auth.ldap.emailAttr` | `mail` | name | no | Attribute with a postal address. |
 | `CC_LDAP_ID_ATTR` | `auth.ldap.idAttr` | `objectGUID` | name | no | Stable user identifier; for `objectGUID` stored as a GUID string. Changing your mail or name doesn't break your attachment. |
 | `CC_LDAP_REQUIRED_GROUP` | `auth.ldap.requiredGroup` | non-predicted | DNN | no | The DN of the group, the member of which (including nested groups, rule AD `LDAP_MATCHING_RULE_IN_CHAIN`) must be the user; checked at login and recheck. At the start, the server checks that the group exists. |
@@ -328,7 +326,7 @@ He's setting up the chart.
 
 | Variable | Helm. | By default. | Meanings | Secret. | What's he doing? |
 |---|---|---|---|---|---|
-| `CC_METRICS_LISTEN` | `metrics.enabled` `true` → `0.0.0.0:9090`, `false` → `off` | `0.0.0.0:9090` | `хост:порт`, `off`, `disabled` | no | Separate listener Prometheus `GET /metrics`. `off` or `disabled` - turn off. Metrics without authentication: Do not publish the port outwards and do not include it in Ingress. Example Docker Compose turns them off. |
+| `CC_METRICS_LISTEN` | `metrics.enabled` `true` → `0.0.0.0:9090`, `false` → `off` | `0.0.0.0:9090` | `host:port`, `off`, `disabled` | no | Separate listener Prometheus `GET /metrics`. `off` or `disabled` - turn off. Metrics without authentication: Do not publish the port outwards and do not include it in Ingress. Example Docker Compose turns them off. |
 | `CC_LOG_FORMAT` | `config.log.format` | `json` | `json`, `pretty` `text` | no | Journal format in stderr: `json` or `pretty` `text`. Commands `admin` are always written in `pretty`. |
 | `CC_LOG` | `config.log.filter` | `info,sqlx=warn` | EnvFilter | no | **Only the environment** (in JSON the file is not accepted). Journal filter in syntax `tracing` EnvFilter: `info`, `debug,sqlx=warn`. It is read without it `RUST_LOG`. |
 | `RUST_LOG` | `extraEnv` | — | EnvFilter | no | **Environment only.**Spare log filter if `CC_LOG` is not specified. |
@@ -361,7 +359,7 @@ Example variables Docker Compose are read by Compose, not by the server:
 
 | Variable | What's he doing? |
 |---|---|
-| `CC_SERVER_VERSION` | Image version `ghcr.io/evsikovas/consolecrypt-server:<версия>`. |
+| `CC_SERVER_VERSION` | Image version `ghcr.io/evsikovas/consolecrypt-server:<version>`. |
 | `CC_SERVER_IMAGE` | Full reference to image instead of version, e.g. with `@sha256:` digest. |
 | `CC_DOMAIN` | The domain for which Caddy is certified. |
 | `CC_HTTP_PORT` | API port to `127.0.0.1` host (default `8080`). |
@@ -389,8 +387,8 @@ vaults.
 | `admin session revoke --email …` | Complete all sessions of the account. |
 | `admin rotate-epoch --all` / `--vault <id>` | After restoring the base from the copy: change the era of storage so that customers notice the rollback. |
 | `admin limits show [--email …]` | Existing limits and quotas (server or account) |
-| `admin limits set --email … ключ=значение…` | Override account limits and quotas; valid no later than 30 seconds. |
-| `admin limits reset --email … [ключ…]` | Remove overdefinitions (all without keys). |
+| `admin limits set --email … key=value…` | Override account limits and quotas; valid no later than 30 seconds. |
+| `admin limits reset --email … [key…]` | Remove overdefinitions (all without keys). |
 | `admin auth status` | Login mode, provider, last IdP/catalog check, linked accounts. |
 | `admin auth test [--login … [--password-stdin]]` | Repeat launch checks; c `--login` – find the LDAP user (with `--password-stdin` – the real bind) or recheck the OIDC account in the IdP. |
 | `admin identity link --email … --subject … [--issuer …]` | Attach the account to OIDC `sub` or `objectGUID`; the account password is deleted, sessions are terminated. |

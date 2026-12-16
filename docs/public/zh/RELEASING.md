@@ -3,7 +3,7 @@
 参考文档译文 · [俄文原文](../RELEASING.md)
 
 存放处的大会([GitHub Actions](https://github.com/evsikovas/consolecrypt-client/blob/main/.github/workflows/client.yml)次)
-`evsikovas/consolecrypt-client` [Раннеры и нумерация](GITHUB_ACTIONS.md)
+`evsikovas/consolecrypt-client` [运行器与编号](GITHUB_ACTIONS.md)
 源和锁文件存储在Git;安装器存储在释放附件中.
 不要添加`dist/`,令牌,Android密钥或私人签名密钥.
 
@@ -60,14 +60,7 @@
    python3 client/scripts/update-release-docs.py verified-downloads.json --docs ../consolecrypt-docs --site ../consolecrypt-site
    ```
 
-   第一个脚本检查公布的发布: 每种类型的一个文件,
-   每个平台、尺寸、路径和文摘的编号(GitHub vs.
-   `SHA256SUMS`,可允许磁带;有`--download`下载安装器和
-   验证SHA -256 第二次重写 README文件标题、链接和
-   (b) 装配台,以及场地上 -- -- `download.html`、`index.html`和`assets/en.js`;
-   如果前一版本在编辑后被留下,则不记录任何内容.
-   `--check`只告诉你,它会改变。 然后`npm test`在网站上;版本
-   在`package.json`和`releases/0.1.N.md`中的站点进行人工编辑.
+   第一个脚本验证发布文件和校验和。用 --download 下载并核对 SHA-256。第二个脚本更新下载页的安装包和发布链接。先用 --check 预览更改，再在网站仓库运行 npm test。指南使用固定链接。
 
 ## 从旧更新服务器切换
 

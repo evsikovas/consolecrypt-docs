@@ -6,8 +6,6 @@
 
 Translated reference · [Russian source](../CLIPBOARD.md)
 
-## Russian
-
 ConsoleCrypt copies data in three ways.
 
 - **Secrets** - passwords, keys, disclosed values Kubernetes Secret, variables

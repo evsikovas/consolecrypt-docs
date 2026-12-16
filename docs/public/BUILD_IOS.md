@@ -54,7 +54,7 @@ xcrun simctl launch booted io.consolecrypt.consolecrypt
 `ci-ios.sh --build-only`, устанавливает и открывает preview в отдельном Simulator.
 Actions artifact содержит **полный Simulator ZIP**, его SHA-256 и файл версии;
 срок хранения — 30 дней. После успешной проверки всех платформ job `publish`
-сверяет квитанции версий и автоматически публикует семь пакетов и общие
+сверяет квитанции версий и автоматически публикует пакеты и общие
 контрольные суммы в GitHub Release. Push ветки сам по себе выпуск не запускает.
 [Раннеры и номера сборок](GITHUB_ACTIONS.md).
 

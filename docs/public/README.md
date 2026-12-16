@@ -18,7 +18,6 @@
 - [Docker](DOCKER.md)
 - [Kubernetes](KUBERNETES.md)
 - [Базы данных](DATABASES.md)
-- [Командная строка](CLI.md)
 - [Защищённый буфер обмена](CLIPBOARD.md)
 - [Локальные модели ИИ](LOCAL_AI.md)
 - [Аппаратные ключи безопасности](SECURITY_KEY.md)
@@ -30,7 +29,6 @@
 - [Установка своего сервера](HOSTING.md)
 - [Настройки сервера](CONFIGURATION.md)
 - [Корпоративный вход (OIDC и LDAP)](ENTERPRISE.md)
-- [Поддерживаемые платформы](PLATFORM_SUPPORT.md)
 - [Совместимость и синхронизация](COMPATIBILITY.md)
 
 ## Сборка и публикация

@@ -32,7 +32,7 @@ SSH -主机;搜索缩小列表范围. 点击“ 连接” :在封顶中显示
 箭头关闭后返回主机选择 。
 
 如果SSH用户无权使用套接字Docker,则立即可见:
-解释原因并显示命令`sudo usermod -aG docker <пользователь>`
+解释原因并显示命令`sudo usermod -aG docker <user>`
 带有复制按钮。 自己在主机上运行 -它的应用程序不是
 重新开始和连接:新组在新的SSH会话中活动.
 如果 SSH 服务器禁止转发 Docker 套接字，且主机没有 Docker CLI，
@@ -89,10 +89,10 @@ All/Run/stopped 开关缩小列表范围 。
 - 其名称与秘密相似的变量和标签的值:`PASSWORD`
   `TOKEN`,`SECRET`,`KEY`,`DSN`,`CERT`,`SESSION`,`COOKIE`,`SALT`.
   `SIGNATURE`等`*_FILE`和`*_PATH`都是可见的路径.
-- 类型地址的密码`схема://пользователь:пароль@хост` - 用户,主机
+- 类型地址的密码`scheme://user:password@host` - 用户,主机
   和那条路;
 - 命令行旗值:`--password`,`--token`,`--secret`
-  `--requirepass`,`--api-key`,`--key`,以及MySQL和MariaDB`-p<пароль>`.
+  `--requirepass`,`--api-key`,`--key`,以及MySQL和MariaDB`-p<password>`.
   y `redis-cli` - `-a` ;
 - PEM 私人密钥整体和已知格式的符号GitHub, GitLab,
   Slack, `sk-…`, 访问密钥 AWS, JWT.
@@ -181,7 +181,7 @@ ClickHouse, Redis, MongoDB)有一个按钮"连接到数据库"——在行中,�
 `docker compose config`(或`docker-compose config`如果是单独存在)
 公用设施; 发生错误时没有保存任何东西。 接下来
 每个修改后的文件仍为备份副本.
-`<файл>.bak-ГГГГММДД-ЧЧММСС`,文件被写入并更新项目.
+`<file>.bak-YYYYMMDD-HHMMSS`,文件被写入并更新项目.
 命令`docker compose up -d`;其输出和完成代码可见于窗口。
 "无用拯救"让运行中的容器留在前一个
 配置。 如果打开后文件在主机上更改,请保存

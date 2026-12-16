@@ -18,7 +18,6 @@
 - [Docker](DOCKER.md)
 - [Kubernetes](KUBERNETES.md)
 - [Databases](DATABASES.md)
-- [Command line](CLI.md)
 - [Secure clipboard](CLIPBOARD.md)
 - [Local AI models](LOCAL_AI.md)
 - [Hardware security keys](SECURITY_KEY.md)
@@ -30,7 +29,6 @@
 - [Self-hosting](HOSTING.md)
 - [Server configuration](CONFIGURATION.md)
 - [Enterprise sign-in (OIDC and LDAP)](ENTERPRISE.md)
-- [Supported platforms](PLATFORM_SUPPORT.md)
 - [Compatibility and sync](COMPATIBILITY.md)
 
 ## Build and distribution

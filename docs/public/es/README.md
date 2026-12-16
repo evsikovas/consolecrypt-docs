@@ -18,7 +18,6 @@
 - [Docker](DOCKER.md)
 - [Kubernetes](KUBERNETES.md)
 - [Bases de datos](DATABASES.md)
-- [Línea de comandos](CLI.md)
 - [Portapapeles seguro](CLIPBOARD.md)
 - [Modelos de IA locales](LOCAL_AI.md)
 - [Llaves de seguridad físicas](SECURITY_KEY.md)
@@ -30,7 +29,6 @@
 - [Alojamiento en tu propio servidor](HOSTING.md)
 - [Configuración del servidor](CONFIGURATION.md)
 - [Inicio de sesión corporativo (OIDC y LDAP)](ENTERPRISE.md)
-- [Plataformas compatibles](PLATFORM_SUPPORT.md)
 - [Compatibilidad y sincronización](COMPATIBILITY.md)
 
 ## Compilación y distribución

@@ -1,7 +1,7 @@
 # Сборка и сервер синхронизации
 
 Во всех случаях клонируйте репозиторий целиком: Rust-клиент использует общие
-библиотеки из `crates/`. Flutter SDK 3.47.x, Dart от 3.13.4; Rust закреплён
+библиотеки из `crates/`. Flutter SDK 3.47.x, Dart от 3.13.4; Rust закреплён в
 `rust-toolchain.toml`. Сохраняйте `Cargo.lock`, `pubspec.lock` и `Podfile.lock`.
 
 ## Релизы из GitHub
@@ -12,7 +12,7 @@
 проверяет все платформы и сохраняет CI-пакеты без публикации и анонсов. Старый GitLab pipeline отключён.
 
 Workflow `Client tag release` проверяет тег, запускает Windows, macOS, Android,
-Linux и iOS Simulator, затем публикует семь пакетов в одном GitHub Release с SHA-256.
+Linux и iOS Simulator, затем публикует пакеты в одном GitHub Release с SHA-256.
 iOS Simulator — обязательная часть выпуска.
 Windows использует GitHub-hosted `windows-2025`, Linux — `ubuntu-24.04`
 с изолированным Docker builder. Android и iOS используют `cc-macos-arm64`
@@ -93,7 +93,7 @@ client/scripts/build-linux.sh
 ```
 
 Результат: два пакета в `dist/linux/`, SHA-256 и точная версия.
-Базовое окружение пакетов — Ubuntu 22.04 x86-64; установка проверена
+Базовое окружение пакетов — Ubuntu 22.04 x86-64; установка проверена в
 Debian 12 и Fedora 43. Для запуска нужны D-Bus графического сеанса и уже
 созданная разблокированная основная ключница Secret Service. Обновляйте Linux
 вручную через `apt`/`dnf`; подписанная лента обновлений и автоматическая

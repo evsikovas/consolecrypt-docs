@@ -27,6 +27,8 @@ o "+" junto a las pestañas y seleccione el host RDP guardado. Botón general "+
 El panel superior muestra ambos SSH y los hosts RDP. Si el anfitrión aún no está ahí,
 Seleccione **Nuevo host**; desde la sección RDP, el formulario se abre inmediatamente con el tipo RDP.
 
+Puedes abrir hasta cuatro sesiones en Escritorio remoto. Cambia de pestaña o cierra cada sesión por separado.
+
 Los hosts RDP se sincronizan entre dispositivos. Elige Compartir en el menú del host y selecciona un destinatario verificado. Se incluyen dirección, puerto, usuario y dominio. Marca las notas y la contraseña para incluirlas. En móviles no se redirigen carpetas. Las directivas de Windows pueden limitar las unidades y el portapapeles.
 
 ## Pantalla completa
@@ -87,7 +89,7 @@ El bloqueo de almacenamiento (incluido automático) cierra diálogos y oculta
 Escritorio, pero no sesión: Después de desbloquear la pestaña sigue funcionando.
 Las sesiones cierran con un cambio de perfil y salida.
 
-[Снимки мобильного управления](https://consolecrypt.dev/guide?lang=ru#rdp-mobile)
+[Controles móviles](https://consolecrypt.dev/guide?lang=es#rdp-mobile)
 Muestran widgets reales con un escritorio sintético. teclado del sistema
 En estas imágenes, la zona queda bajo ella. iOS
 Es como un archivo para Simulator en un Mac. La redirección de carpetas en el teléfono no está disponible.
@@ -97,7 +99,7 @@ Es como un archivo para Simulator en un Mac. La redirección de carpetas en el t
 Las sesiones de teléfono abren pantalla completa con un botón de control flotante arrastrable.
 Touchpad es el defecto del teléfono: mover un dedo para mover el puntero relativamente
 y llevarlo a la reposición sin mover el puntero. Las tablas son directas
-entrada por defecto y pantalla completa manual. Opciones de modo se almacenan por host
+entrada por defecto y pantalla completa manual. Opciones de modo se almacenan por host en
 este dispositivo; un ratón adjunto utiliza entrada directa.
 
 Pulsa para hacer clic izquierdo, doble pulsación para hacer doble clic, y doble toma y mantén
@@ -146,8 +148,8 @@ Ingrese en la barra de direcciones:
 ```
 
 En Linux , el diálogo necesita `xdg-desktop-portal` y su proveedor de selección de archivos.
-Escritorio en la actual sesión de D-Bus. El ajuste se describe
-[инструкции Linux](../BUILD_LINUX.md#системный-выбор-папки-для-rdp).
+Escritorio en la actual sesión de D-Bus. El ajuste se describe en
+[instrucciones para Linux](../BUILD_LINUX.md#системный-выбор-папки-для-rdp).
 
 La carpeta también puede aparecer en la sección “Este ordenador” como una carpeta redireccionada.
 disco ConsoleCrypt . El cliente proporciona ** sólo la carpeta seleccionada**, incluyendo:
@@ -172,5 +174,5 @@ El permiso puede ser apagado en la sesión actual. Al bloquear el almacenamiento
 Las conexiones están cerradas, el acceso temporal se termina. Política Windows - Servidores
 Puede prohibir portapapeles o discos redireccionados.
 
-[Иллюстрированное руководство RU](https://consolecrypt.dev/guide?lang=ru#rdp)
+[Guía ilustrada](https://consolecrypt.dev/guide?lang=es#rdp)
 [English guide](https://consolecrypt.dev/guide?lang=en#rdp)

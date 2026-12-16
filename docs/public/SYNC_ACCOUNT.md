@@ -82,7 +82,7 @@ enterprise-режиме: вход в аккаунт выполняется то�
 по почте в этом режиме нет.
 
 - **IdP по OIDC** (например, Entra ID, AD FS, Keycloak, Google Workspace):
-  кнопка **Войти через {название}** открывает страницу входа организации
+  кнопка **Войти через {название}** открывает страницу входа организации в
   системном браузере. Поле e-mail необязательно — оно только подставляется
   на странице входа. Пока идёт вход, приложение ждёт браузер; **Отмена**
   прерывает вход. На компьютере браузер возвращается в приложение через
@@ -189,11 +189,11 @@ without that check is refused.
 
 Sync server can run in enterprise mode: account
 sign-in goes only through the organisation's corporate authorization server.
-There is no registration, account password or password reset by e-mail
+There is no registration, account password or password reset by e-mail in
 this mode.
 
 - **OIDC identity provider** (for example Entra ID, AD FS, Keycloak, Google
-  Workspace): **Sign in with {name}** opens the organisation's sign-in page
+  Workspace): **Sign in with {name}** opens the organisation's sign-in page in
   the system browser. The e-mail field is optional — it is only pre-filled on
   the sign-in page. While signing in, the app waits for the browser; **Cancel**
   stops it. On desktops the browser returns to the app through
@@ -229,7 +229,7 @@ can open the vault.
 **Access disabled by the administrator.** When the organisation disables the
 account (in the IdP, in AD or with the server administrator's command), the
 server revokes every session. The app locks the profile and shows "Access
-disabled by the administrator". Local data stays encrypted. You can **Sign
+disabled by the administrator". Local data stays encrypted. You can **Sign in
 again** (if access was restored), switch to another profile, or **Delete
 profile from this device** — nothing changes on the server.
 

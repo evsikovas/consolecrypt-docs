@@ -28,7 +28,7 @@ instalador. Las pruebas generan claves efímeras en tiempo de ejecución y no le
 
 El fabricante:
 
-1. La última versión no traducida, no predefinida `vX.Y.Z`
+1. La última versión no traducida, no predefinida `vX.Y.Z` en
    `evsikovas/consolecrypt-client` , y rechaza una última etiqueta debajo de otro establo
    La liberación. A la mayoría de 99 comunicados históricos y 32 activos por liberación se aceptan;
    las historias más grandes requieren un operador para revisar y extender el límite.

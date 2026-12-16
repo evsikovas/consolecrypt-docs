@@ -7,7 +7,7 @@ ZIP 适用于 Mac 上的 iOS 模拟器。真机需要单独签名的构建。
 - macOS,通过`xcode-select`和iOSSDK选择了完整的Xcode安装;
 - 在Xcode 模拟器运行时间中安装;
 - 小蝶、可可花、碎屑/破碎和Python 3
-- 装配工具来自[общего руководства](BUILDING.md).
+- 装配工具来自[构建指南](BUILDING.md).
 
 不要在同一时间同时进行蝶式测试或其他本地建筑
 退房 退房 退房 他们使用共享生成的文件. 私人签名钥匙,
@@ -56,7 +56,7 @@ xcrun simctl launch booted io.consolecrypt.consolecrypt
 保存期为30天. 在成功验证所有工作平台后`publish`
 版本收据经过核实,七个包会自动发布.
 校验和于GitHub发布. 推线本身释放不运行。
-[Раннеры и номера сборок](GITHUB_ACTIONS.md)
+[运行器与构建号](GITHUB_ACTIONS.md)
 
 在GitHub行动`Client tag release`中,在主机源门之后运行`ios`,
 独立于macOS工作,在献身的Mac跑车上. 其上传.
@@ -78,7 +78,7 @@ client/scripts/build-ios.sh --device
 为您的团队选择一个独特的捆绑标识符 。
 
 签名和发行提供规则由苹果公司定义:
-([настройка iOS в Flutter](https://docs.flutter.dev/platform-integration/ios/setup)号),,
+([Flutter 的 iOS 设置](https://docs.flutter.dev/platform-integration/ios/setup)号),,
 [Apple Developer account](https://developer.apple.com/help/account/basics/about-your-developer-account)
 TestFlight/App Store 需要一个苹果程序; 模拟器
 不确认是否愿意在商店中发表。

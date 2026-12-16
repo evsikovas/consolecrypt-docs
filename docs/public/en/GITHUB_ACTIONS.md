@@ -208,8 +208,6 @@ also kill a synthetic producer shell with `SIGKILL` and invoke final cleanup as
 a new process, without relying on its exit trap. These use a fake Docker, not
 live user containers.
 
-## Russian
-
 `main` stores the verified source base. To release, raise the version, add
 release notes, send a commit to `main`, then tag `vX.Y.Z` to that commit.
 A manual run on `main` builds an unpublished candidate. A stable tag publishes the

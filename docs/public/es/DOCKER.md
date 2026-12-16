@@ -14,8 +14,6 @@ Antes de aprobar revisa servidor, usuario, imagen y dirección de enlace. Para u
 
 Referencia traducida · [Original en ruso](../DOCKER.md)
 
-## Ruso
-
 Sección Docker muestra contenedores, volúmenes y diseños de motores de composición en este
 en un ordenador o en un host guardado SSH. Tiene troncos, un terminal dentro.
 contenedor, información de inspección, reenvío de puertos, conexión a la base de datos desde
@@ -32,7 +30,7 @@ versión del motor, OS y arquitectura, número de contenedores lanzados. El bot�
 La flecha se apaga y vuelve a la selección del anfitrión.
 
 Si SSH un usuario no tiene derechos a una toma Docker , es inmediatamente visible:
-Explica la causa y muestra el comando `sudo usermod -aG docker <пользователь>`
+Explica la causa y muestra el comando `sudo usermod -aG docker <user>`
 con un botón de copia. Ejecutarlo en el host usted mismo - su aplicación no
 Comience y vuelva a conectarse: el nuevo grupo está activo en nuevas sesiones SSH.
 Si SSH el servidor prohíbe la transferencia de socket Docker y no hay ningún docker CLI en el host,
@@ -89,10 +87,10 @@ Parecen secretos. En su lugar, `••••••` (la longitud del valor no se
 - Valores de variables y etiquetas cuyo nombre es similar a un secreto: `PASSWORD`
   `TOKEN` , `SECRET` , `KEY` , `DSN` , `CERT` , `SESSION` , `COOKIE` , `SALT` .
   `SIGNATURE` y así sucesivamente `*_FILE` y `*_PATH` son caminos visibles.
-- contraseña en la dirección del tipo `схема://пользователь:пароль@хост` - usuario, host
+- contraseña en la dirección del tipo `scheme://user:password@host` - usuario, host
   y el camino permanece;
 - valores de la línea de comandos: `--password` , `--token` , `--secret`
-  `--requirepass`, `--api-key` , `--key` , y MySQL y MariaDB `-p<пароль>` .
+  `--requirepass`, `--api-key` , `--key` , y MySQL y MariaDB `-p<password>` .
   y `redis-cli` - `-a` ;
 - PEM claves privadas en su conjunto y fichas de formatos conocidos GitHub , GitLab,
   Slack, `sk-…`, teclas de acceso AWS, JWT.
@@ -141,7 +139,7 @@ Tráfico y cierre. El panel se abre después de comenzar el lanzamiento.
 ### Conexión a la base de datos
 
 Un contenedor con un puerto de base de datos estándar PostgreSQL , MySQL, MariaDB,
-ClickHouse, Redis, MongoDB) tiene un botón "Conectar a la base de datos" - en la línea,
+ClickHouse, Redis, MongoDB) tiene un botón "Conectar a la base de datos" - en la línea, en
 menú e información. Si la conexión con tal ruta ya está guardada, es
 Se abrirá inmediatamente en la sección "Databases". De lo contrario, la forma de uno nuevo se abrirá.
 conexión con el motor, dirección y ruta, así como la base y el usuario,
@@ -167,7 +165,7 @@ ratones:
 - **Detenga todo** y **Restablece todo** mostrar cuántos contenedores hay
   Afectará la acción y esperará confirmación.
 - **Mostrar YAML ** abre archivos de proyecto con pestañas con números de línea y
-  backlight; en la parte superior está la carpeta del proyecto y los archivos ambientales. Secretos
+  backlight; en la parte superior está la carpeta del proyecto y los archivos ambientales. Secretos en
   `environment`, `labels` , `command` , `entrypoint` , `healthcheck.test` .
   Las contraseñas en direcciones y llaves están ocultas, los números de línea se guardan.
   Completamente" después de la contraseña, el almacenamiento muestra el texto fuente. El archivo que
@@ -181,7 +179,7 @@ ratones:
 `docker compose config` (o `docker-compose config` si están solos)
 utilidades; nada se guarda en caso de error. Luego al lado de
 Cada archivo modificado sigue siendo una copia de seguridad.
-`<файл>.bak-ГГГГММДД-ЧЧММСС` , el archivo está escrito y el proyecto se actualiza
+`<file>.bak-YYYYMMDD-HHMMSS` , el archivo está escrito y el proyecto se actualiza
 comando `docker compose up -d` ; su código de salida y terminación son visibles en la ventana.
 "Guardar sin uso" deja los contenedores en funcionamiento en el anterior
 configuración. Si el archivo ha cambiado en el host después de la apertura, guardar

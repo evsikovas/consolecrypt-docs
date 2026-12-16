@@ -6,8 +6,6 @@
 
 Translated reference · [Russian source](../SECURITY_KEY.md)
 
-## Russian
-
 The storage can be opened with a physical USB security key – YubiKey or
 another FIDO2 key with the extension `hmac-secret` and its PIN code. Function
 optional and included separately for each storage unit

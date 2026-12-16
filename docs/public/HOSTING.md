@@ -18,7 +18,7 @@
 в примерах нужно заменить своими. Все команды выполняются из корня исходников,
 если не указано иначе.
 
-Примеры закреплены за **текущим выпуском сервера** — той же версией, что
+Примеры закреплены за **текущим выпуском сервера** — той же версией, что в
 `server/Cargo.toml` ветки `main`. В Docker это одна переменная
 `CC_SERVER_VERSION`, в Helm — `appVersion` chart; при выпуске новой версии они
 меняются вместе с ней (проверяется в CI). Образ
@@ -142,7 +142,7 @@ PostgreSQL и API должны стать `healthy`; Caddy — `running`.
 Сервер использует встроенную проверку `/readyz` в бинарном файле: устанавливать
 в образ `curl` или shell не требуется. При первом старте PostgreSQL создаёт
 роль `consolecrypt`, которая владеет своей базой, но не является суперпользователем.
-Затем API применяет миграции. Зависимости с `service_healthy` описаны
+Затем API применяет миграции. Зависимости с `service_healthy` описаны в
 [документации Compose](https://docs.docker.com/compose/how-tos/startup-order/).
 
 Caddy получает и продлевает доверенный сертификат автоматически. Для этого DNS,
@@ -283,7 +283,7 @@ curl --fail --silent --show-error "$CC_API_ORIGIN/readyz"
 curl --fail --silent --show-error "$CC_API_ORIGIN/v1/meta"
 ```
 
-Свои настройки (enterprise-вход, лимиты, общие заметки и т. п.) держите не
+Свои настройки (enterprise-вход, лимиты, общие заметки и т. п.) держите не в
 `compose.yaml` из исходников, а в приватном `compose.override.yaml` рядом с
 `server.env`. Явный `-f` отключает автоматический поиск override-файла, поэтому
 подключите его в функции `cc_compose` вторым `-f`:
@@ -833,7 +833,7 @@ Kubernetes. Отключение флага скрывает общий объе
 
 ### Общие подключения к базам данных
 
-отдельный флаг
+Отдельный флаг
 `CC_SHARED_DB_CONNECTIONS_ENABLED=true` разрешает обмен зашифрованными
 подключениями к базам данных. В Helm используется `config.sharedDbConnectionsEnabled`.
 Основной `CC_OBJECT_SHARING_ENABLED` и строгая проверка подписей запросов
@@ -849,7 +849,7 @@ Kubernetes. Отключение флага скрывает общий объе
 
 ### Общие заметки
 
-флаг `CC_SHARED_NOTES_ENABLED=true`
+Флаг `CC_SHARED_NOTES_ENABLED=true`
 (в Helm — `config.sharedNotesEnabled`) разрешает
 участникам общего объекта (хоста, базы данных, контекста Kubernetes) вести общие
 заметки к нему. Требует `CC_OBJECT_SHARING_ENABLED` и строгой проверки подписей
@@ -865,7 +865,7 @@ Kubernetes. Отключение флага скрывает общий объе
 
 ### Защита от входа с нового устройства
 
-флаг `CC_DEVICE_PROTECTION_ENABLED=true`
+Флаг `CC_DEVICE_PROTECTION_ENABLED=true`
 (в Helm — `config.deviceProtection.enabled`) защищает аккаунт от того, кто узнал
 только пароль аккаунта или получил доступ к почте:
 
@@ -892,14 +892,14 @@ Kubernetes. Отключение флага скрывает общий объе
 
 `CC_NEW_DEVICE_MAIL_ENABLED` (по умолчанию `true`) отдельно отключает письма о
 новых устройствах, `CC_NEW_DEVICE_MAIL_PER_HOUR` (10) ограничивает их число в час:
-остальные входы этого часа сводятся в одно письмо. Возможность объявляется
+остальные входы этого часа сводятся в одно письмо. Возможность объявляется в
 `/v1/meta` как `capabilities.device_protection`; клиенты протокола 1.6 и старше
 продолжают работать и показывают новые ошибки как общие.
 
 Порядок включения: обновите сервер (миграция `0008` добавляет
 `devices.first_trusted_at` и заполняет его по существующим envelope), выложите
 страницу аккаунта, которая обрабатывает `#action=deny-device`, затем установите
-флаг и пересоздайте сервис `server`. Без SMTP ссылки «Это не я» не отправляются,
+Флаг и пересоздайте сервис `server`. Без SMTP ссылки «Это не я» не отправляются,
 остальная защита работает.
 
 ### Enterprise-режим: вход через IdP или Active Directory
@@ -915,12 +915,12 @@ Kubernetes. Отключение флага скрывает общий объе
 `standard`, и сервер ведёт себя как раньше.
 
 Настройка, рецепты для Entra ID, AD FS 2016+, Keycloak, Google Workspace, Okta и
-AD по LDAPS, команды аварийного доступа и защита учёток AD от блокировки —
+AD по LDAPS, команды аварийного доступа и защита учёток AD от блокировки — в
 [ENTERPRISE.md](ENTERPRISE.md).
 
 ### Команды
 
-аккаунты могут вести **общие хранилища
+Аккаунты могут вести **общие хранилища
 команд** (`CC_TEAMS_ENABLED`, по умолчанию включено; объявляется в `/v1/meta`
 как `capabilities.teams`). Участник получает ключ хранилища через конверт,
 запечатанный на его ключ участника команды; сервер ничего не расшифровывает.
@@ -939,13 +939,13 @@ AD по LDAPS, команды аварийного доступа и защит�
 - Работает в обоих режимах входа. Нужна миграция `0012_teams`; старые клиенты
   команд не видят (`/v1/vaults` отдаёт только личные хранилища).
 
-Чтобы выключить команды, задайте `CC_TEAMS_ENABLED=false` (в Docker —
+Чтобы выключить команды, задайте `CC_TEAMS_ENABLED=false` (в Docker — в
 `server.env`, в Helm — `extraEnv`): маршруты `/v1/teams/*` ответят `404`,
 данные команд сохранятся.
 
 ### Квоты и лимиты запросов
 
-один аккаунт или устройство не может
+Один аккаунт или устройство не может
 исчерпать ресурсы сервера: строки базы, место, CPU, почту или чужие лимиты.
 
 **Квоты** (`CC_QUOTAS_V2_ENABLED`, по умолчанию `true`; `false` возвращает
@@ -1022,7 +1022,7 @@ AD по LDAPS, команды аварийного доступа и защит�
 входа». Письмо сброса пароля из сети, где владелец входил за последние 90 дней,
 отправляется и сверх `recovery_email_total`. Постоянной блокировки аккаунта нет.
 
-отмена HTTP-запроса не освобождает слот Argon2, пока уже
+Отмена HTTP-запроса не освобождает слот Argon2, пока уже
 запущенное вычисление действительно не закончится. Это сохраняет ограничение
 параллельной нагрузки при разрывах соединения. Ответы discovery/token/JWKS
 OIDC ограничены 512 KiB во время чтения потока, включая ответы без Content-Length;
@@ -1073,8 +1073,8 @@ cc_kubectl exec deployment/consolecrypt -- /usr/local/bin/consolecrypt-server ad
 ### Docker Compose
 
 Compose передаёт серверу только переменные из блока `environment:` сервиса
-`server`. Файл `server.env` подставляется в `compose.yaml` (`--env-file`), но сам
-контейнер не попадает: строка `CC_LIMIT_PUSH_ACCOUNT_RATE=600/min`
+`server`. Файл `server.env` подставляется в `compose.yaml` (`--env-file`), но сам в
+контейнер не попадает: строка `CC_LIMIT_PUSH_ACCOUNT_RATE=600/min` в
 `server.env` ничего не изменит, если `compose.yaml` её не использует.
 
 **1. Ключи, которые меняются в `server.env`.** В `compose.yaml` они записаны как
@@ -1092,7 +1092,7 @@ Compose передаёт серверу только переменные из �
 Значения со знаками `$`, `#`, пробелами или кавычками записывайте в одинарных
 кавычках.
 
-**2. Все остальные ключи — в `compose.override.yaml`.** Это и ключи, которых нет
+**2. Все остальные ключи — в `compose.override.yaml`.** Это и ключи, которых нет в
 `compose.yaml` (лимиты `CC_LIMIT_*`, `CC_MAX_VAULT_BYTES`, `CC_MAX_TEAM_MEMBERS`,
 `CC_AUTH_*`, `CC_OIDC_*`, `CC_LDAP_*`, сроки хранения…), и ключи, которые
 `compose.yaml` задаёт жёстко: `CC_DATABASE_URL`, `CC_DATABASE_CONNECT_TIMEOUT_SECS`,
@@ -1328,7 +1328,7 @@ JSON: `"CC_OBJECT_SHARING_ENABLED": "true", "CC_SHARED_NOTES_ENABLED": "true",
 
 ### Пример: корпоративный вход через Entra ID
 
-Регистрация приложения в Entra ID описана
+Регистрация приложения в Entra ID описана в
 [ENTERPRISE.md](ENTERPRISE.md#microsoft-entra-id). Redirect URI —
 `https://sync.example.org/v1/auth/oidc/callback`.
 
@@ -1410,7 +1410,7 @@ JSON или systemd — те же ключи, что в override-файле, а 
 ### Пример: вход через Active Directory (LDAP)
 
 Подготовка учётки и сертификата — [ENTERPRISE.md](ENTERPRISE.md#active-directory-и-ldap).
-Docker Compose, `compose.override.yaml` (файлы `ldap-bind-password` и `ad-ca.pem`
+Docker Compose, `compose.override.yaml` (файлы `ldap-bind-password` и `ad-ca.pem` в
 `$CC_INSTALL_DIR/secrets`, владелец 65532, права `0400`):
 
 ```yaml
@@ -1478,7 +1478,7 @@ auth:
    командой `admin limits set`.
 3. Переключите режим.
 
-Docker Compose: в `server.env` — `CC_RATE_LIMIT_MODE=enforce`, поднятые лимиты —
+Docker Compose: в `server.env` — `CC_RATE_LIMIT_MODE=enforce`, поднятые лимиты — в
 `compose.override.yaml`:
 
 ```yaml
@@ -1675,10 +1675,10 @@ limits, quotas and sign-in.
 
 Compose passes the server only the `environment:` block of the `server`
 service. `server.env` is interpolated into `compose.yaml` (`--env-file`) but does
-not reach the container itself: `CC_LIMIT_PUSH_ACCOUNT_RATE=600/min`
+not reach the container itself: `CC_LIMIT_PUSH_ACCOUNT_RATE=600/min` in
 `server.env` changes nothing unless `compose.yaml` uses it.
 
-1. **Keys changed in `server.env`** — written as `${KEY:-value}`
+1. **Keys changed in `server.env`** — written as `${KEY:-value}` in
    `compose.yaml`: `CC_DATABASE_PASSWORD`, `CC_RUN_MIGRATIONS`,
    `CC_REGISTRATION_OPEN`, `CC_MAIL_TRANSPORT`, `CC_MAIL_FROM`, `CC_SMTP_HOST`,
    `CC_SMTP_PORT`, `CC_SMTP_TLS`, `CC_SMTP_USERNAME`, `CC_SMTP_PASSWORD`, the seven
@@ -1708,7 +1708,7 @@ not reach the container itself: `CC_LIMIT_PUSH_ACCOUNT_RATE=600/min`
    ```
 
    An `env_file:` entry on the service works too, but `compose.yaml`'s
-   `environment:` wins over `env_file`, so the keys listed above still belong
+   `environment:` wins over `env_file`, so the keys listed above still belong in
    `environment:`.
 3. **Secret files** (enterprise `*_FILE` keys and CA certificates): non-Swarm
    Compose mounts `secrets:` as plain files at `/run/secrets/<name>` with the host
@@ -1926,9 +1926,9 @@ files with mode `0400` owned by the service user.
 
 ### Example: Active Directory (LDAP) sign-in
 
-Prepare the service account and certificate as
+Prepare the service account and certificate as in
 [ENTERPRISE.md](ENTERPRISE.md#active-directory-and-ldap). Docker Compose,
-`compose.override.yaml` (`ldap-bind-password` and `ad-ca.pem`
+`compose.override.yaml` (`ldap-bind-password` and `ad-ca.pem` in
 `$CC_INSTALL_DIR/secrets`, owner 65532, mode `0400`):
 
 ```yaml

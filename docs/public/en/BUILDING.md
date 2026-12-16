@@ -14,7 +14,7 @@ to point to a commission from history `main`. Push in the branch does not start 
 Checks all platforms and saves CI packages without publication and announcements. The old GitLab pipeline is offline.
 
 Workflow `Client tag release` checks the tag, runs Windows, macOS, Android.
-Linux and iOS Simulator, then publishes seven packets in one GitHub Release with SHA-256.
+Linux and iOS Simulator, then publishes the packages in one GitHub Release with SHA-256.
 iOS, the Simulator is a mandatory part of the release.
 Windows uses GitHub -hosted `windows-2025`, Linux - `ubuntu-24.04`
 Insulated Docker builder. Android and iOS use `cc-macos-arm64`
@@ -84,18 +84,18 @@ System selection of documents; integration with desktop editors is available on 
 
 ## Windows
 
-[Пошаговая инструкция и создание EXE-установщика](BUILD_WINDOWS.md).
+[Build the EXE installer](BUILD_WINDOWS.md).
 
 ## Linux · x86-64
 
-[Установка DEB/RPM, системная ключница и сборка](BUILD_LINUX.md).
+[DEB, RPM and system keyring](BUILD_LINUX.md).
 
 ```sh
 client/scripts/build-linux.sh
 ```
 
 The result: two packets in `dist/linux/`, SHA-256 and the exact version.
-Basic packet environment - Ubuntu 22.04 x86-64; installation checked
+Basic packet environment - Ubuntu 22.04 x86-64; installation checked in
 Debian 12 and Fedora 43. You need a D-Bus graphics session to start and
 Created unlocked main keyboard Secret Service. Update Linux
 manually via `apt` / `dnf`; signed update tape and automatic
@@ -103,7 +103,7 @@ The installation Linux is not supported. The physical GPU and Wayland are untest
 
 ## iOS Preliminary port
 
-[Simulator, нативные проверки и подпись для iPhone](BUILD_IOS.md).
+[Simulator and iPhone signing](BUILD_IOS.md).
 Simulator ZIP is designed for Xcode Simulator; installation on the phone requires
 a separate signature in Xcode.
 
@@ -188,6 +188,6 @@ PEM certificates and database keys `db-core` read through `rustls-pki-types`
 ## Your server.
 
 The local profile works without a server. For synchronization, use
-[отдельный репозиторий сервера и протокола](https://github.com/evsikovas/consolecrypt-server).
+[server and protocol repository](https://github.com/evsikovas/consolecrypt-server).
 Instruction Docker /SMTP and start commands are located in its README and HOSTING.md.
 Server code is not included in the current main client repository.

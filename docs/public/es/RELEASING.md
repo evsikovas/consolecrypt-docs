@@ -3,7 +3,7 @@
 Referencia traducida · [Original en ruso](../RELEASING.md)
 
 Conjuntos realizados [GitHub Actions](https://github.com/evsikovas/consolecrypt-client/blob/main/.github/workflows/client.yml) en el repositorio
-`evsikovas/consolecrypt-client` [Раннеры и нумерация](GITHUB_ACTIONS.md)
+`evsikovas/consolecrypt-client` [Ejecutores y numeración](GITHUB_ACTIONS.md)
 Fuentes y archivos de bloqueo se almacenan en Git; los instaladores se almacenan en archivos adjuntos de liberación.
 No añadir `dist/` , fichas, Android llavero o claves de firma privada.
 
@@ -60,14 +60,7 @@ No añadir `dist/` , fichas, Android llavero o claves de firma privada.
    python3 client/scripts/update-release-docs.py verified-downloads.json --docs ../consolecrypt-docs --site ../consolecrypt-site
    ```
 
-   El primer script revisa la versión publicada: un archivo de cada tipo,
-   un número de construcción por plataforma, dimensiones, caminos y digerir GitHub vs.
-   `SHA256SUMS` , cintas permitibles; con `--download` instaladores de descarga y
-   Verifica SHA-256. La segunda reescritura en README docs título, enlaces y
-   ensamblados de mesa, y en el sitio - `download.html` , `index.html` y `assets/en.js` ;
-   Si la versión anterior se deja atrás después de la edición, no graba nada.
-   `--check` sólo le dice que va a cambiar. Luego `npm test` en el sitio; versión
-   Los sitios en `package.json` y `releases/0.1.N.md` se editan manualmente.
+   El primer script valida los archivos y sus sumas de control. Usa --download para comprobar SHA-256 tras descargar los paquetes. El segundo actualiza las URL de los paquetes y del lanzamiento en la página de descargas. Previsualiza los cambios con --check y ejecuta npm test en el repositorio del sitio. Los enlaces de la guía permanecen estables.
 
 ## Cambiar desde el antiguo servidor de actualización
 

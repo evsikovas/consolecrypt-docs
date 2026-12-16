@@ -139,7 +139,7 @@ SSH-хоста проброс идёт через SSH-подключение, л
 ### Подключение к базе данных
 
 У контейнера со стандартным портом базы данных (PostgreSQL, MySQL, MariaDB,
-ClickHouse, Redis, MongoDB) есть кнопка «Подключиться к БД» — в строке,
+ClickHouse, Redis, MongoDB) есть кнопка «Подключиться к БД» — в строке, в
 меню и в сведениях. Если подключение с таким маршрутом уже сохранено, оно
 сразу откроется в разделе «Базы данных». Иначе откроется форма нового
 подключения с движком, адресом и маршрутом, а также базой и пользователем,
@@ -165,7 +165,7 @@ ClickHouse, Redis, MongoDB) есть кнопка «Подключиться к 
 - **Остановить все** и **Перезапустить все** показывают, сколько контейнеров
   затронет действие, и ждут подтверждения.
 - **Показать YAML** открывает файлы проекта вкладками с номерами строк и
-  подсветкой; вверху — папка проекта и файлы окружения. Секреты
+  подсветкой; вверху — папка проекта и файлы окружения. Секреты в
   `environment`, `labels`, `command`, `entrypoint`, `healthcheck.test`,
   пароли в адресах и ключи скрыты, номера строк сохраняются. «Показать
   полностью» после пароля хранилища показывает исходный текст. Файл, который
@@ -321,7 +321,7 @@ opens by itself when a forward starts.
 
 A container with a standard database port (PostgreSQL, MySQL, MariaDB,
 ClickHouse, Redis, MongoDB) has a “Connect to database” button in its row, its
-menu and its details. A saved connection with the same route opens
+menu and its details. A saved connection with the same route opens in
 Databases at once. Otherwise a new connection form appears with the engine,
 address and route filled in, plus the database and user when the container
 environment has them; only the password is left.

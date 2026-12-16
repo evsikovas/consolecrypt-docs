@@ -27,6 +27,8 @@ or "+" next to the tabs and select the saved RDP host. General "+" button
 The top panel shows both SSH and RDP hosts. If the host isn't there yet,
 Select **New Host**; from the RDP section, the form opens immediately with the RDP type.
 
+Keep up to four sessions open in Remote Desktop. Switch tabs or close each session independently.
+
 RDP hosts sync across devices. Choose Share in the host menu and select a verified recipient. The address, port, user and domain are included. Tick notes and password to include them. Folder redirection is unavailable on mobile. Windows policies may restrict drives and clipboard access.
 
 ## Full screen
@@ -87,7 +89,7 @@ Storage locking (including automatic) closes dialogues and hides
 Desktop, but not session: After unlocking the tab continues to work.
 Sessions close with a change of profile and exit.
 
-[Снимки мобильного управления](https://consolecrypt.dev/guide?lang=ru#rdp-mobile)
+[Mobile controls](https://consolecrypt.dev/guide?lang=en#rdp-mobile)
 They show real widgets with a synthetic desktop. System keyboard
 In these pictures, the area is left under it. iOS
 It's like an archive for Simulator on a Mac. Redirection of folders on the phone is not available.
@@ -146,8 +148,8 @@ Enter in the address bar:
 ```
 
 In Linux, the dialog needs `xdg-desktop-portal` and your file selection provider.
-Desktop in the current D-Bus session. The setting is described
-[инструкции Linux](../BUILD_LINUX.md#системный-выбор-папки-для-rdp).
+Desktop in the current D-Bus session. The setting is described in
+[Linux instructions](../BUILD_LINUX.md#системный-выбор-папки-для-rdp).
 
 The folder can also appear in the “This Computer” section as a redirected folder.
 disc ConsoleCrypt. The client provides ** only the selected folder**, including:
@@ -172,5 +174,5 @@ The permission can be turned off in the current session. When locking the storag
 Connections are closed, temporary access is terminated. Policy Windows - Servers
 It may prohibit clipboards or redirected disks.
 
-[Иллюстрированное руководство RU](https://consolecrypt.dev/guide?lang=ru#rdp)
+[Illustrated guide](https://consolecrypt.dev/guide?lang=en#rdp)
 [English guide](https://consolecrypt.dev/guide?lang=en#rdp)

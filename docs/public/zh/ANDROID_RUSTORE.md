@@ -121,5 +121,5 @@ ARM64有效载荷、许可证和ELF与16 KB页的兼容性。
 >下载APK,并从应用程序中启动系统安装器. 最新情况
 > 是通过RuStore进行的。 组装用生产键签名,调试模式禁用.
 
-正式指示:[загрузка AAB](https://www.rustore.ru/help/developers/publishing-and-verifying-apps/app-publication/new-version-app/upload-aab)
-[подписи APK/AAB](https://www.rustore.ru/help/developers/publishing-and-verifying-apps/app-publication/apk-signature)
+正式指示:[上传 AAB](https://www.rustore.ru/help/developers/publishing-and-verifying-apps/app-publication/new-version-app/upload-aab)
+[APK 和 AAB 签名](https://www.rustore.ru/help/developers/publishing-and-verifying-apps/app-publication/apk-signature)

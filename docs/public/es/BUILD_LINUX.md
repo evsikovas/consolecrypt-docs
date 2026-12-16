@@ -38,7 +38,7 @@ No ejecute una aplicación con `sudo` o un D-Bus separado de otro usuario.
 
 ## Instalación `.deb`
 
-Descargar el paquete a [странице загрузки](https://consolecrypt.dev/download?lang=es) .
+Descargar el paquete a [Descargas](https://consolecrypt.dev/download?lang=es) .
 Abra el terminal en el directorio de descargas y sustituya el nombre exacto del archivo recibido:
 
 ```sh

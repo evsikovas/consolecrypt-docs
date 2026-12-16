@@ -1,4 +1,4 @@
-# Local AI / Local AI
+# Local AI
 
 [Local AI: models, your own GGUF and upgrades](../../../guide/en.md#local-ai)
 
@@ -56,7 +56,7 @@ It's invisible to the user. Choosing a model and installing it are different act
 
 ### macOS
 
-The file name, ID and SHA-256 Qwen2.5-Coder 1.5B are saved. The models lie
+The file name, ID and SHA-256 Qwen2.5-Coder 1.5B are saved. The models lie in
 a permanent directory of user data outside the replaceable application package.
 Verified compatible GGUF is reused when upgraded or repaired
 The engine, without re-downloading. Selected model and default setting
@@ -66,7 +66,7 @@ On macOS ConsoleCrypt runs without an App Sandbox for a conventional local shell
 Uses the previous filled container catalogues in place. Don't remove the container.
 model, vault or system keychain. With two different catalogs filled out
 or an access error, the launch stops with an explanation; the data is not combined
-They are not replaced by an empty profile. More info: [локальные терминалы](LOCAL_TERMINALS.md).
+They are not replaced by an empty profile. More info: [local terminals](LOCAL_TERMINALS.md).
 
 ### Context and access
 
@@ -76,11 +76,11 @@ ConsoleCrypt. The path to the model and the process token are not synchronized v
 Storage locking, profile change and exit stop the model. The Internet is needed
 when installed, and the answers are calculated on the computer.
 
-Check the proposed commands. In [локальном терминале](LOCAL_TERMINALS.md)
+Check the proposed commands. In [local terminal](LOCAL_TERMINALS.md)
 Insert is available without Enter, then manually run after verification; for SSH
 Separate confirmation of implementation is maintained. The chat is stored in the session memory.
 
-[Руководство со снимками RU](https://consolecrypt.dev/guide?lang=ru#local-ai)
+[Illustrated guide](https://consolecrypt.dev/guide?lang=en#local-ai)
 [English guide](https://consolecrypt.dev/guide?lang=en#local-ai).
 Photos are real widgets with demo states; they don't show
 Real loading or measuring the speed of the model.
@@ -97,7 +97,7 @@ Real loading or measuring the speed of the model.
   Qwen model, GGUF quantization and distribution of Unsloth, Apache-2.0,
   Audit `3885219b6810b007914f3a7950a8d1b469d598a5`.
 
-Exact URL , dimensions and SHA-256 are
+Exact URL , dimensions and SHA-256 are in
 `client/flutter/lib/ai/local/local_ai_catalog.dart`. Text is available in the settings
 "Sources and licenses of models", including licenses without Internet connection.
 For Qwen3.5, the engine is configured without a separate reasoning response. CUDA package not yet

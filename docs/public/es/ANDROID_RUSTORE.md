@@ -82,11 +82,7 @@ APK/AAB-testted artifact `android-rustore` . Comenzando con, sin ella, es común
 La publicación no se publica. Los paquetes usuales Android APK y ambos RuStore reciben uno.
 Android - asambleas, pero utilizar diferentes canales de actualización y firma.
 
-Para un cheque separado, el flujo de trabajo se puede iniciar manualmente desde la rama `main`, especificando
-`build_number`. El código nativo se recopila a partir del código fuente. Lugar de publicación de empleo general
-APK/AAB в релиз GitHub успе успеха всех платформ; сам RuStore flujo de trabajo нех
-Envía archivos a la tienda. Versión de descarga y enviar a moderación se realizan
-c RuStore Consola con una clave de firma ya registrada.
+El flujo manual admite build_number en main. Cuando todas las plataformas pasan las pruebas, CI adjunta el APK y el AAB a GitHub Releases. Envía la compilación a revisión en RuStore Console con la clave registrada.
 
 Secretos de repositorio obligatorios:
 
@@ -123,5 +119,5 @@ Permiso eliminado REQUEST_INSTALL_PACKAGEs. En variante RuStore discapacitados
 √ Descargue APK y comience el instalador del sistema desde la aplicación. Actualizaciones
 Se realiza a través de RuStore . La asamblea está firmada con la llave de producción, el modo de depuración está deshabilitado.
 
-Instrucciones oficiales: [загрузка AAB](https://www.rustore.ru/help/developers/publishing-and-verifying-apps/app-publication/new-version-app/upload-aab)
-[подписи APK/AAB](https://www.rustore.ru/help/developers/publishing-and-verifying-apps/app-publication/apk-signature).
+Instrucciones oficiales: [Subir un AAB](https://www.rustore.ru/help/developers/publishing-and-verifying-apps/app-publication/new-version-app/upload-aab)
+[Firma de APK y AAB](https://www.rustore.ru/help/developers/publishing-and-verifying-apps/app-publication/apk-signature).

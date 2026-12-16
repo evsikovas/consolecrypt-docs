@@ -6,8 +6,8 @@
 
 参考文档译文 · [俄文原文](../ENTERPRISE.md)
 
-网站内容相同: [корпоративный вход — рецепты](https://consolecrypt.dev/guide#server-idp).
-> 网站内容相同:[corporate sign-in recipes](https://consolecrypt.dev/guide#server-idp).
+网站内容相同: [企业登录示例](https://consolecrypt.dev/guide?lang=zh#server-idp).
+> 网站内容相同:[corporate sign-in recipes](https://consolecrypt.dev/guide?lang=zh#server-idp).
 
 开始,同步服务器有两个模式.
 登录账户 :
@@ -23,17 +23,16 @@
 各队如前而后效. 同步目录、组、角色、 SCIM 和
 没有管理员。 Mode是开放服务器的一部分,没有单独的构建或许可证.
 
-内容:[как это работает](#как-это-работает)
-[что нужно серверу](#что-нужно-серверу-от-idp)
-[конфигурация](#конфигурация)
-[рецепты IdP](#рецепты-oidc)
-[Active Directory](#active-directory-и-ldap)
-[первый вход и привязка](#первый-вход-и-привязка-аккаунтов)
-[команды](#проверка-при-старте-и-команды-администратора)
-[развёртывание](#развёртывание)
-[ошибки](#диагностика-ошибок)
-[возврат в standard](#возврат-в-режим-standard)
-[English](#english)
+内容:[工作原理](#如何是通义)
+[要求](#服务器需要的-idp)
+[配置](#配置)
+[IdP 示例](#oidc-食谱)
+[Active Directory](#活动目录和-ldap)
+[首次登录和关联](#第一次登录和账户链接)
+[命令](#启动时检查和管理员命令)
+[部署](#部署)
+[错误](#错误诊断)
+[恢复标准模式](#返回到标准模式)
 
 包含 Helm 路径和检查的所有密钥的完整目录
 [CONFIGURATION.md](../CONFIGURATION.md#enterprise-вход-cc_auth_-cc_oidc_-cc_ldap_)
@@ -60,15 +59,15 @@
    `GET /v1/auth/oidc/start?redirect_uri&code_challenge&state&device_id&login_hint`
 2. 服务器记得输入时间为10分钟,并用自己的`state`重定向到IDP. .
    `nonce`和PKCE.
-3. IdP 返回浏览器到 `https://<сервер>/v1/auth/oidc/callback`. server
+3. IdP 返回浏览器到 `https://<server>/v1/auth/oidc/callback`. server
    交换码,检查身份证(通过JWKS准确签署RS256/PS256/ES/256/ES/256).
    `iss`,`aud`,`azp`,`exp`,`iat`,`nonce`,容忍小时60秒),域名,
    集团和外交部找到或创建账户。
 4. 浏览器以一次性`login_code`返回应用程序(60秒).
    与应用程序和设备的PKCE绑定,应用程序收到通常的符号.
 
-允许返回应用程序地址:`http://127.0.0.1:{порт}/auth/callback`
-`http://[::1]:{порт}/auth/callback`(桌面)和`consolecrypt://auth/callback`
+允许返回应用程序地址:`http://127.0.0.1:{port}/auth/callback`
+`http://[::1]:{port}/auth/callback`(桌面)和`consolecrypt://auth/callback`
 Android, iOS 我们其余的人正在拒绝。 因特网登记员登记册**仅**** 地址。
 服务器 `/v1/auth/oidc/callback`, 不需要 IDP 中的应用程序地址 。
 
@@ -151,7 +150,7 @@ Docker Compose,赫尔姆和系统化于[HOSTING.md](../HOSTING.md#как-зад�
 | `CC_OIDC_TOKEN_KEY_FILE` | 带有32字节加密密钥刷新令牌 IDP `openssl rand -hex 32` 的文件 |
 | `CC_OIDC_SCOPES` | 默认 `openid email profile offline_access`(adfs:`openid email profile allatclaims`,google:`openid email profile`) |
 | `CC_OIDC_EMAIL_CLAIM` | 默认`email`( 二次: `preferred_username`, adfs:`upn` |
-| `CC_OIDC_REQUIRED_CLAIM` | `claim=значение` :只使用此组/ 作用,例如 `groups=<object-id>` ;一个匹配元素足够一个数组 。 |
+| `CC_OIDC_REQUIRED_CLAIM` | `claim=value` :只使用此组/ 作用,例如 `groups=<object-id>` ;一个匹配元素足够一个数组 。 |
 | `CC_OIDC_REQUIRE_MFA` | `true`:需求`mfa`(或`http://schemas.microsoft.com/claims/multipleauthn`)在`amr`或`CC_OIDC_MFA_ACR_VALUES`之一在`acr`. |
 | `CC_OIDC_MFA_ACR_VALUES` | 数值`acr`,被视为多要素值 |
 | `CC_OIDC_TOKEN_AUTH_METHOD` | `client_secret_basic`(违约)或`client_secret_post` |
@@ -201,7 +200,7 @@ install -d -m 700 /etc/consolecrypt/secrets
 ```
 
 文件的所有者必须是服务器进程的用户(在容器中 -)
-UID 65532,参见[развёртывание](#развёртывание). 钥匙`oidc-token-key`不变
+UID 65532,参见[部署](#部署). 钥匙`oidc-token-key`不变
 不必要的:当您更改密钥时, 保存的刷新符号 IDPs 变为
 无法读取, 用户再次登录 。 许多 IDP 的客户端秘密
 过期 : 发出提醒,在替换和替换时更新文件 。
@@ -238,17 +237,9 @@ CC_OIDC_TOKEN_KEY_FILE=/etc/consolecrypt/secrets/oidc-token-key
    预设使用`preferred_username`(通常为UPN)作为电子邮件. 如果UPN没有
    与邮件地址相同,请问`CC_OIDC_EMAIL_CLAIM=email`
    用户必须填写在邮件属性中.
-6. 只有一个选择:
-   - ** App 角色**(建议):** App 角色** 创建 App 角色**,允许成员
-     types — Users/Groups, Value `ConsoleCrypt.User`; затем **Enterprise
-     applications → ConsoleCrypt Sync → Users and groups → Add user/group** и
-     назначьте роль группе. На сервере `CC_OIDC_REQUIRED_CLAIM=roles=ConsoleCrypt.User`;
-   - ** 集团索赔**:** Token配置 → 添加集团索赔 → 安全集团**,
-     в ID token — **Group ID**; на сервере
-     `CC_OIDC_REQUIRED_CLAIM=groups=<object-id группы>`. Если пользователь состоит
-     более чем в 200 группах, Entra не кладёт `groups` в токен (overage), сервер
-     пишет об этом предупреждение в журнал — используйте app roles или «Groups
-     assigned to the application».
+6. 选择一种访问限制方式。
+   - **App roles**. 为 Users/Groups 创建应用角色，值为 `ConsoleCrypt.User`. 在企业应用中将角色分配给组。设置 `CC_OIDC_REQUIRED_CLAIM=roles=ConsoleCrypt.User`.
+   - **Group ID**. 将组 ID 添加到 ID 令牌并设置 `CC_OIDC_REQUIRED_CLAIM=groups=<object-id>`. 若用户所属的组超过 200 个，Entra 可能省略 groups 声明，服务器会记录警告。请改用应用角色，或选择分配给应用的组。
    启用** 企业应用程序 → 属性 → 指派
    要求=是**:然后,Entra不会向未指定的用户发出指示牌。
 7. 外交部:要求这一政策**为本应用程序提供有条件的准入**。
@@ -284,7 +275,7 @@ Entra 中已禁用的用户无法更新刷新令牌, 服务器
    要求范围`allatclaims`将这些索赔写在身份证上。
 5. 如果 AD FS 证书是由内部 CA 签发的,请将根证书(PEM)放入.
    c`CC_OIDC_CA_FILE`.
-6. 发行人 - `https://adfs.acme.com/adfs`:检查字段 `issuer`
+6. 发行人 - `https://adfs.acme.com/adfs`:检查字段 `issuer` in
    `https://adfs.acme.com/adfs/.well-known/openid-configuration`
 
 ```dotenv
@@ -412,7 +403,7 @@ CC_OIDC_REQUIRED_CLAIM=groups=consolecrypt-users
    文件密码`ldap-bind-password`和DN文件密码`CC_LDAP_BIND_DN`.
 2. **LDAPS**:域控制器必须持有证书(AD CS"域")
    控制器或Kerberos认证。 导出 CA 根证书
-   在PEM中 - `CC_LDAP_CA_FILE` (英语). The name in `CC_LDAP_URL` must be the same as the name
+   在PEM中 - `CC_LDAP_CA_FILE` (英语). The name in `CC_LDAP_URL` must be the same as the name in
    控制器证书( DNS 名称, 而非 IP) 。 您可以从主机检查链条
    服务器:`openssl s_client -connect dc1.acme.local:636 -CAfile ad-ca.pem </dev/null`
    (预期`Verify return code: 0 (ok)`. 如果只有389号港口可用的话
@@ -500,7 +491,7 @@ CC_LDAP_FAILURE_WINDOW_MINUTES=30
    `email_not_verified` - 手持领带:
 
    ```sh
-   consolecrypt-server admin identity link --email alice@acme.com --subject <sub или objectGUID>
+   consolecrypt-server admin identity link --email alice@acme.com --subject <sub 或 objectGUID>
    ```
 
    `--subject` - `sub`从用户的ID代号(在Keycloak - ID中)索赔价值
@@ -540,7 +531,7 @@ CC_LDAP_FAILURE_WINDOW_MINUTES=30
 - 切换前密码打开的会话不更新
   `enterprise_auth_required`:用户日志一次通过IDP/AD输入.
 - 现有账户按细则链接
-  [выше](#первый-вход-и-привязка-аккаунтов)
+  [上文](#第一次登录和账户链接)
 - 设备及账户存储被保存; 已经保存的设备
   ,如同以前一样,以设备密钥的签名输入。
 
@@ -556,7 +547,7 @@ consolecrypt-server admin auth test                         # повторить
 consolecrypt-server admin auth test --login alice@acme.com  # LDAP: найти пользователя, группа, отключён ли
 consolecrypt-server admin auth test --login alice@acme.com --password-stdin   # LDAP: пробный bind
 consolecrypt-server admin auth test --login alice@acme.com  # OIDC: перепроверить аккаунт в IdP сейчас
-consolecrypt-server admin identity link --email alice@acme.com --subject <sub или objectGUID>
+consolecrypt-server admin identity link --email alice@acme.com --subject <sub 或 objectGUID>
 consolecrypt-server admin identity unlink --email alice@acme.com
 consolecrypt-server admin session revoke --email alice@acme.com
 consolecrypt-server admin list-users                        # колонка sign_in: password, oidc, ldap
@@ -566,7 +557,7 @@ OIDC`admin auth test --login`进行真实的重新检查:如果IDP失败,
 账户会话正在撤销。 LDAP`--password-stdin`执行实际装订和
 它包含在域屏蔽政策中. 在Docker Compose和Kubernetes小组中
 在容器内发射:`cc_组成exec-T服务器'
-/usr/local/bin/consocrypt-server 管理员认证状态` или ` kubectl-n 控制台加密
+/usr/local/bin/consocrypt-server 管理员认证状态` 或 ` kubectl-n 控制台加密
 执行部署/溶解-/usr/local/bin/溶解-服务器管理员认证状态'。
 
 ## 日刊
@@ -586,7 +577,7 @@ OIDC`admin auth test --login`进行真实的重新检查:如果IDP失败,
 
 ## 部署
 
-每种安装方法的完整示例 -
+每种安装方法的完整示例 - in
 [HOSTING.md](../HOSTING.md#пример-корпоративный-вход-через-entra-id)
 
 ### 赫尔姆。
@@ -596,7 +587,7 @@ config:
   publicUrl: https://sync.acme.com
 auth:
   mode: enterprise
-  provider: oidc            # или ldap
+  provider: oidc            # 或 ldap
   displayName: Acme SSO
   allowedDomains: [acme.com]
   oidc:
@@ -610,7 +601,7 @@ auth:
     bindDn: CN=svc-consolecrypt,OU=Service,DC=acme,DC=local
     baseDn: DC=acme,DC=local
     requiredGroup: CN=ConsoleCrypt,OU=Groups,DC=acme,DC=local
-    existingSecret: consolecrypt-ldap   # ключ bind-password; caKey: ca.pem
+    existingSecret: consolecrypt-ldap   # key bind-password; caKey: ca.pem
     caKey: ca.pem
 ```
 
@@ -735,7 +726,7 @@ kubectl -n consolecrypt create secret generic consolecrypt-ldap \
 | `service account bind rejected (check CC_LDAP_BIND_DN and password)` | 不正确的 DN 或服务登录密码, 注册已禁用 | 检查 DN 、 密码文件而不包含不必要的字符、 会计状况 |
 | `LDAP base DN … not found`/`CC_LDAP_REQUIRED_GROUP … not found` | 类型 | 从目录复制 DN |
 | `401 invalid_credentials` 密码正确 | 账户已禁用、 被屏蔽、 密码过期或搜索找到多个记录 | 检查 AD; 指定`CC_LDAP_USER_FILTER` 账户 |
-| `429 rate_limited`在 LDAP 输入中 | сработала защита от блокировки ( `CC_LDAP_MAX_FAILURES` или `CC_LDAP_MAX_FAILURES_PER_IP` ) | 等待窗口`CC_LDAP_FAILURE_WINDOW_MINUTES`; 检查谁接取密码 |
+| `429 rate_limited`在 LDAP 输入中 | 触发账户锁定保护 ( `CC_LDAP_MAX_FAILURES` 或 `CC_LDAP_MAX_FAILURES_PER_IP` ) | 等待窗口`CC_LDAP_FAILURE_WINDOW_MINUTES`; 检查谁接取密码 |
 
 ## 返回到标准模式
 

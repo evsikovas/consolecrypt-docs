@@ -209,8 +209,6 @@ también matar una cáscara de productor sintético con `SIGKILL` e invocar la l
 un nuevo proceso, sin depender de su trampa de salida. Estos usan una falsificación Docker, no
 contenedores de usuario en vivo.
 
-## Ruso
-
 `main` almacena la base fuente verificada. Para liberar, subir la versión, añadir
 notas de liberación, enviar un compromiso a `main` , luego etiqueta `vX.Y.Z` a ese compromiso.
 Una ejecución manual desde `main` genera una versión candidata. Una etiqueta estable publica la

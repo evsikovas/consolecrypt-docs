@@ -6,8 +6,6 @@
 
 Referencia traducida · [Original en ruso](../DATABASES.md)
 
-## Ruso
-
 La sección Bases de Datos funciona con PostgreSQL , MySQL y MariaDB, ClickHouse, Redis.
 MongoDB, Apache Cassandra y ScyllaDB, así como archivos SQLite. Es la estructura de la base.
 editor de consultas con fichas e historia, tabla de resultados, EXPLAIN, edición de celdas,
@@ -18,47 +16,18 @@ Probar esta función en un iPhone físico requiere una ejecución aparte.
 
 ### Conexión
 
-1. Abrir bases de datos en el menú lateral y haga clic en Nueva conexión DB.
-2. Especificar nombre, motor, dirección, puerto, base (para Redis - número base),
-   usuario y contraseña. La contraseña se puede almacenar en el almacenamiento o entrar cuando
-   cada apertura: la contraseña ingresada de esta manera se utiliza una vez y no
-   Todavía está ahí.
-3. "Protección TLS": "Comprobar el Nombre del Certificado y del Servidor" (por defecto)
-   "Requiere cifrado", "Prefer encryption", o "Deshabilitar TLS".
-   Dirección local y modo de transferencia portuaria en sí cambia a
-   "Prefieren el cifrado." A través de cualquier ruta, TLS comprueba el nombre original.
-   El servidor base.
-   - “Prefer encryption” – TLS si el servidor lo soporta; no TLS
-     только через туннель (SSH-хост, jump-профиль, SSH-туннель, проброс
-     Kubernetes или Docker) или на этом компьютере (адрес loopback после
-     разрешения имени). Напрямую или через прокси к другому хосту режим
-     работает как «Требовать»: если сервер не поддерживает TLS, подключение
-     завершается ошибкой «Сервер не поддерживает TLS», и пароль не уходит.
-     Старые подключения с этим режимом к удалённой базе без TLS получат эту
-     ошибку — выберите «Отключить TLS» явно, если это допустимо.
-   - “Require Encryption” – Encryption sin comprobar el certificado. V.
-     PostgreSQL пароль тогда используется только через SCRAM-SHA-256-PLUS
-     (channel binding): подменивший сертификат перехватчик не получит пароль.
-     Если сервер не умеет SCRAM-PLUS (старые версии, `md5`/`password`
-     `pg_hba.conf`), появится ошибка и переключатель «Разрешить вход без
-     привязки к TLS (менее безопасно)», по умолчанию выключен. MySQL/MariaDB
-     такой привязки не имеют: от активного перехватчика пароль защищает только
-     проверка сертификата.
-   - Sin TLS sobre la red PostgreSQL no responde a una solicitud de contraseña en texto plano
-     (`AuthenticationCleartextPassword`); через туннель и на этом компьютере
-     он разрешён. MySQL/MariaDB никогда не включают `mysql_clear_password`.
-     ClickHouse, Redis и MongoDB не переходят на открытый текст ни в каком
-     режиме, кроме «Отключить TLS».
-   La protección real es visible en la tapa del área de trabajo y en la tarjeta
-   Conexiones: "TLS (verified)", "TLS (sin verificación de certificados)", "Sin TLS -"
-   Tunel protegido o libre de TLS.
-4. Seleccione una ruta (ver abajo) y, si es necesario, marque "Food - siempre"
-   sólo lectura”.
-5. “Connect” muestra la versión del servidor antes de guardar.
+1. Abre Bases de datos y elige Nueva conexión.
+2. Indica nombre, motor, dirección, puerto, base de datos y usuario. Para Redis indica el número de la base. Guarda la contraseña en la bóveda o introdúcela solo para esta sesión.
+3. Elige la protección TLS. Por defecto se verifican el certificado y el nombre del servidor. En conexiones locales y reenvíos se puede seleccionar Preferir cifrado. TLS utiliza el nombre original del servidor.
+   - Preferir cifrado solo permite continuar sin TLS en la interfaz local o en túneles SSH y reenvíos de Kubernetes o Docker. Si un servidor remoto directo o por proxy no admite TLS, la conexión se detiene antes de enviar la contraseña.
+   - Exigir cifrado omite la comprobación del certificado. PostgreSQL requiere vinculación de canal SCRAM-SHA-256-PLUS salvo que autorices expresamente el inicio sin vinculación. Esta excepción está desactivada por defecto. En MySQL y MariaDB verifica el certificado para autenticar el servidor.
+   - PostgreSQL rechaza solicitudes de contraseña en texto claro en redes remotas sin TLS, salvo en túneles o conexiones locales. MySQL y MariaDB desactivan mysql_clear_password. ClickHouse, Redis y MongoDB solo usan texto claro con Desactivar TLS. Comprueba el indicador de protección en la ficha.
+4. Selecciona una ruta. En producción puedes activar el modo de solo lectura permanente.
+5. Prueba la conexión antes de guardarla.
 
 En el bloque "Group", el grupo, las etiquetas y el color se establecen. El color es visible en la baldosa.
 conexión y en el encabezado de la zona de trabajo. La lista de conexiones se muestra
-azulejos o una lista compacta - un cambio a la derecha de la búsqueda, como
+azulejos o una lista compacta - un cambio a la derecha de la búsqueda, como en
 Sección "Hosts"; la selección se recuerda en este dispositivo. Averigüen.
 conexión por nombre, dirección, base, motor y etiquetas, etiquetas por encima de la lista
 Funcionan como filtros.
@@ -66,7 +35,7 @@ Funcionan como filtros.
 La conexión puede ser importada de la línea `postgres://` , `mysql://` .
 `clickhouse://`, `redis://` , `mongodb://` , `mongodb+srv://` .
 `cassandra://` o `scylla://` – espacio clave en tránsito `?datacenter=`
-local data center, y `sqlite:///абсолютный/путь.db` , `?mode=ro` – sólo
+local data center, y `sqlite:///absolute/path.db` , `?mode=ro` – sólo
 Lectura) o de un archivo `.pgpass` . Antes de guardar, se muestra una lista de conexiones encontradas:
 Todo el mundo puede encender “Prod”, elegir una ruta y decidir si guardar una contraseña.
 Se saltan líneas con sustituciones `*` y tomas locales.
@@ -81,6 +50,72 @@ El motor Cassandra/ScyllaDB habla CQL (protocolo nativo, puerto 9042)
 Funciona con Apache Cassandra 3.11+, 4.x, 5.x y ScyllaDB.
 
 - Con «Solo en este dispositivo», la conexión y la contraseña se cifran en el perfil local con las claves de la bóveda. No se pueden compartir ni se incluyen en las copias de la bóveda. El historial queda en el equipo. Comprueba la compatibilidad en todos los dispositivos antes de elegir «Sincronizar con la bóveda».
+- **Fields.** El host es el primer nodo de contacto; puede añadir los parámetros.
+  otros nodos de contacto (por coma, el mismo puerto), centro de datos local,
+  Niveles de consistencia de lectura (por defecto `LOCAL_ONE` ) y escritura
+  `LOCAL_QUORUM` y el tamaño de la página CQL (500 líneas).
+  Predeterminado (nombre de salida). Horario de consulta – “Tiempo fuera de petición” desde límites.
+- **Nodos de racimo.** Trabajo completo con el clúster - sólo con directo
+  Conectando desde la misma red que los nodos. Luego la aplicación toma las direcciones del nodo.
+  desde `system.peers` y se conecta a cada nodo del centro de datos del primero
+  Respondiendo Nodo de Contacto (con el mismo TLS): Las solicitudes se distribuyen a nodos
+  teniendo en cuenta las fichas, y cuando el nodo falla, se cambian a otros. Otros nudos
+  No se están utilizando centros de datos. Con ScyllaDB, el conductor se conecta a los propios nodos.
+  Una conexión por shard, a través del puerto de shard-aware (19042), debe ser
+  estar disponible; de lo contrario se utiliza un puerto convencional. Para verificar el certificado TLS
+  El host debe recibir un nombre del campo Host (o nombre TLS) o una dirección IP.
+  nudo. Si los nodos no están disponibles en las direcciones que se informan (por ejemplo,
+  Sólo un puerto es lanzado, y el trabajo permanece a través de un nodo.
+- **A través de túneles - un nodo.** A través de SSH, perfil de salto, proxy, SSH - túnel,
+  Kubernetes ) o Docker sesión se ejecuta a través de un único nodo - el primero
+  La respuesta (sin distribución a los nodos y con cuidado duro);
+  La inaccesibilidad es utilizada por el siguiente nodo de contacto.
+  Si se especifica un centro de datos local, el nodo de contacto debe estar en él, de lo contrario -
+  Error "nodo en otro centro de datos" (niveles `LOCAL_*` se cuentan como
+  Centro de datos del Coordinador).
+- **TLS.** El cifrado se realiza por la aplicación misma (rustls) con los mismos modos:
+  “Verificar” – nombre de cadena y servidor (puede especificar su CA y cliente)
+  Certificado), “Requiere” – sólo encriptación, “Prefer” – sin TLS
+  sólo a través del túnel o en este ordenador, sobre la red - el error "El servidor no
+  “apoya a TLS”. Contraseña login a CQL transmite la contraseña como es, por lo que
+  sin TLS, la contraseña no se envía a través de la red (un error sobre la contraseña en texto plano).
+- **Read only.** CQL no tiene una sesión de sólo lectura, por lo que la protección de las ventas es
+  análisis de cada solicitud en la aplicación: SELECT, `DESCRIBE`, `LIST …` y `USE` –
+  INSERT/UPDATE/DELETE and `BEGIN … APPLY BATCH` – change
+  CREATE/ALTER - cambio de esquema; TRUNCATE, DROP, `ALTER TABLE … DROP`
+  `ALTER KEYSPACE` y funciones/triggers —hazardous (confirmed); GRANT
+  REVOKE y gestión de roles – peligroso y prohibido incluso en la ventana
+  registros. Los comandos desconocidos no se ejecutan. Los comentarios no llegan a
+  servidores: texto recogido de fichas verificadas se ejecuta. En venta.
+  Utilice el papel sólo con el SELECT correcto.
+- **Scanning Advertencias.** Antes de SELECT con `ALLOW FILTERING` y antes
+  SELECT sin WHERE y LIMIT está confirmado. Avisos del servidor
+  (por ejemplo, lápidas) se ven en "Messages".
+- **Resultados.** Datos leídos por páginas CQL: siguiente página
+  Sólo se solicita cuando “descarga más”. Colecciones (lista/set/map),
+  tuples, vectores y UDT se muestran como JSON , bloque como datos binarios.
+  (hex en vista), varint/decimal sin pérdida de precisión, uuid/timeuid, inet,
+  Duración - texto. Parar la solicitud interrumpe la lectura.
+- ** Estructura y DDL.** Keyspace (con replicación) → tablas materializadas
+  representaciones, tipos de usuario, funciones y agregados → columnas con
+  PARTITION KEY/CLUSTERING ASC sometidaDESC/STATIC and secondary indices.
+  DDL - servidor `DESCRIBE` (Cassandra 4+, nuevo ScyllaDB), de lo contrario se va
+  de `system_schema` "Información objetiva": replicación, compactación, compresión,
+  `gc_grace_seconds` , TTL por defecto, estimación del número de partes y el promedio
+  tamaño `system.size_estimates` . Autocompletion - keyspace, tables,
+  Columnas CQL y palabras clave.
+- **Cell editing** está disponible para el resultado de SELECT de una tabla en la que
+  Hay toda la clave principal (la clave de la participación y las columnas de racimo). Cada uno
+  la cadena se actualiza a través de `UPDATE … IF EXISTS` (transmisión fácil), por lo que
+  La línea eliminada no será re-creada. Las líneas de un cambio de partido
+  `BEGIN BATCH … APPLY BATCH` : si al menos uno de ellos ya está
+  No, ninguno de ellos cambia. Diferentes partidos cambian a su vez y no juntos.
+  Esto se indica en la ventana de inspección. Las columnas clave y los contadores no son
+  No se agregan ni eliminan cadenas (en CQL, un registro es
+  Subtítulo. Keyspace ScyllaDB con tabletas soporta transacciones fáciles
+  No en todas las versiones.
+- **Informe** en CSV/ JSON y "INSERT" - como `INSERT INTO … JSON '…';`
+  Retiene todo tipo de CQL.
 
 ### Rutas
 
@@ -88,7 +123,7 @@ Funciona con Apache Cassandra 3.11+, 4.x, 5.x y ScyllaDB.
 - ** SSH -host** o ** perfil SSH -transiciones** - a través de anfitriones salvados
   ConsoleCrypt , incluyendo sus cadenas de salto.
 - ** SSH - Tunel** - a través de un túnel de propagación local preservado. Address and
-  el puerto es tomado del objetivo del túnel; si el túnel no se inicia, comienza
+  el puerto es tomado del objetivo del túnel; si el túnel no se inicia, comienza en
   conexión - siempre en 127.0.0.1, incluso si el túnel indica una red
   dirección para que la base de datos no sea accesible a otros ordenadores. Si el formulario es especificado
   localhost con un puerto de túnel ahorrado, la forma sugerirá utilizar este
@@ -150,7 +185,7 @@ SQLite guarda los datos en un archivo. Cassandra y ScyllaDB usan CQL. Puedes sin
 La conexión de prod solo se abre para la lectura y protección en dos capas:
 
 - **En el servidor.** PostgreSQL y MySQL/MariaDB ejecutan cada solicitud en el servidor.
-  Operaciones de sólo lectura. ClickHouse получает `readonly=2` в каждом
+  Operaciones de sólo lectura. ClickHouse recibe `readonly=2` en cada
   petición. Redis no tiene un interruptor de servidor. Para MongoDB, los roles están siendo probados
   usuario.
 - **Apéndice.** Cada solicitud se procesa antes de ser enviada. Cambio de órdenes y
@@ -207,7 +242,7 @@ bases de datos.
 ### Área de trabajo
 
 Haga clic en la conexión: la estructura se abrirá a la izquierda, las pestañas a la derecha
-peticiones, editor y resultados. Los límites de los paneles se arrastran, los botones
+peticiones, editor y resultados. Los límites de los paneles se arrastran, los botones en
 Las tapas ocultan la estructura y revelan la historia y el asistente de inteligencia artificial.
 
 La estructura se carga a medida que abre y difunde objetos en carpetas.
@@ -229,7 +264,7 @@ Enrolla todo el árbol.
 Haga doble clic en una tabla, vista, colección o clave Redis y elemento
 Las primeras 100 líneas muestran inmediatamente los datos en la parte inferior. Hay uno para eso.
 pestaña de navegación ("artículos - datos"): el siguiente objeto se abre en él,
-Las nuevas pestañas no crecen. Si cambias el texto de esta pestaña, se convierte
+Las nuevas pestañas no crecen. Si cambias el texto de esta pestaña, se convierte en
 Es normal y ya no está sobrescrito.
 
 En el menú objeto: "Primeras 100 líneas", "Mostrar DDL" (para Redis - descripción)
@@ -312,7 +347,7 @@ conexiones de no producción y requieren confirmación.
 
 El resultado es una tabla compacta con números de fila: clasificación y filtro por
 columna, fijación y escondiendo columnas, viendo el valor total. Grid.
-primero carga una parte de las líneas (por defecto 1000, el límite se establece
+primero carga una parte de las líneas (por defecto 1000, el límite se establece en
 “Limitaciones” de conexión, el resto está cargado con el botón “Descargar más”.
 Por teléfono, el resultado se muestra con tarjetas de grabación. Valores de las columnas con
 nombres como `password` , `token` , `secret` están ocultos, y al copiar el búfer
@@ -324,7 +359,7 @@ haciendo clic en el número de línea selecciona la línea, Shift + click amplí
 estado visto "Líneas seleccionadas: N"; copia, exportación y asistente de IA
 Trabajar con líneas seleccionadas, si las hay.
 
-Usted puede copiar una célula, cadena, resaltar o el resultado descargado completo
+Usted puede copiar una célula, cadena, resaltar o el resultado descargado completo en
 CSV, TSV, JSON, NDJSON, Markdown o SQL `INSERT` .
 Re-execorta la consulta y registra todas las líneas sin el límite de la red, con
 progreso y derogación. Solicitudes de lectura Sólo exportadas: Modificación
@@ -334,7 +369,7 @@ En la casilla de verificación CSV y TSV "Fórmulas verdes (para Excel)" (por de
 añade un apostrofe antes del texto, que comienza con `=`, `+`, `-`, `@` .
 tabulación o retorno del carruaje, para que el editor tabular no lo realice como
 fórmula; los números de las columnas número no cambian. Líneas en SQL `INSERT`
-экранируются удвоением кавычки `''` ); для MySQL, MariaDB и ClickHouse
+duplican las comillas para escaparlas `''` ); para MySQL, MariaDB y ClickHouse
 la barra inversa se dobla, para PostgreSQL el texto con él está escrito como
 `E'…'` , por lo que el archivo se lee el mismo bajo cualquier configuración de detección.
 
@@ -385,7 +420,7 @@ Explica por qué.
   Interruptor. Las células alteradas se iluminan en amarillo.
 - La nueva línea está iluminada en verde, el número de línea es +. Columnas que
   llenará el servidor (valor predeterminado, identidad, auto-incremento), mostrado
-  Como `[ПО УМОЛЧАНИЮ]` , el resto está vacío `[NULL]` . Columnas obligatorias
+  Como `[DEFAULT]` , el resto está vacío `[NULL]` . Columnas obligatorias
   (NO NULL sin valor predeterminado) debe llenarse en: de lo contrario Ahorre
   Iluminarlos y no enviar nada. No se registran columnas computadas.
 - “Duplicar” copia una cadena sin valores clave, computables o o ocultos.
@@ -408,7 +443,7 @@ Cambios, la aplicación pide: guardar, cancelar o quedarse.
 Para PostgreSQL , MySQL, MariaDB, SQLite, ClickHouse y Cassandra/ScyllaDB en su computadora
 Los datos CSV se pueden cargar en una tabla, MongoDB a una colección, y Redis a una tabla.
 a la base de datos o carpeta clave: “Data Import...” en el panel de resultados (en la tabla)
-el resultado, si es una solicitud a una tabla con una clave) o "Import from CSV ..."
+el resultado, si es una solicitud a una tabla con una clave) o "Import from CSV ..." en
 tablas de menús, colecciones, bases de datos Redis o carpetas clave en un árbol. Se requiere grabación permitida (en la venta - una ventana de grabación abierta). Maestro:
 
 1. ** Archivo** - CSV, TSV o texto de hasta 200 MB; el archivo es legible por flujo y en ninguna parte.
@@ -426,7 +461,7 @@ tablas de menús, colecciones, bases de datos Redis o carpetas clave en un árbo
    claves; añadir o actualizar claves PostgreSQL y SQLite
    `ON CONFLICT` , MySQL `ON DUPLICATE KEY UPDATE` ; tamaño del paquete; si la línea está equivocada,
    dejar de importar o saltar y registrar el informe
-   `<файл>.errors.csv` ; una transacción por archivo o por paquete;
+   `<file>.errors.csv` ; una transacción por archivo o por paquete;
    “Eliminar todas las filas de la mesa primero” (por defecto apagado; esto
    `DELETE FROM` en la misma transacción y es visible en la verificación.
 5. **Test y run** - como cualquier cambio: operadores de línea única
@@ -480,7 +515,7 @@ Características de los motores:
   Actualizar" reescribe la cadena y añade campos de hash. Cada llave,
   un comando separado, sin transacciones; el despejado base `FLUSHDB` no es.
 
-В меню схемы PostgreSQL ) или базы (MySQL, SQLite, ClickHouse) есть «Создать
+En el menú del esquema de PostgreSQL o de la base de MySQL, SQLite o ClickHouse, elige «Crear
 tabla de CSV ...": un simple `CREATE TABLE` se construye en las primeras líneas del archivo
 ( entero, decimal, fechas, fecha y hora, sí/no, texto de otro modo; en ClickHouse -
 `Nullable` columnas y `ENGINE = MergeTree ORDER BY tuple()` que pueden ser
@@ -619,7 +654,7 @@ El tipo y el dialecto del snippet son los mismos que los utilizados por la histo
 `postgresql` , MySQL/MariaDB y ClickHouse – `sql` con dialecto `mysql` /
 `clickhouse` , Redis `redis_cli` , MongoDB `shell` con `mongosh` . Por lo tanto,
 snippets también son adecuados para el terminal SSH: correr en la sesión psql, mysql,
-clickhouse-client, redis-cli o mongosh y seleccionar un snippet – después de llenar
+clickhouse-client, redis-cli o mongosh y seleccionar un snippet – después de llenar en
 Entrará en la pestaña activa como un texto (no una confirmación de riesgo).
 via `sh -c` ); una solicitud multilínea se envía con un solo inserto en modo
 pasta entre corchetes, si el cliente lo ha habilitado. Nuevo SSH período de sesiones para tal snippet

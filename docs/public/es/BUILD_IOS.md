@@ -7,7 +7,7 @@ El ZIP está destinado al simulador de iOS en Mac. Un iPhone físico requiere un
 - macOS con una instalación completa de código X seleccionada a través de `xcode-select` y iOS SDK;
 - instalado en Xcode Simulator runtime;
 - Flutter, CocoaPods, Rust/rustup y Python 3
-- herramientas de montaje desde [общего руководства](BUILDING.md) .
+- herramientas de montaje desde [guía de compilación](BUILDING.md) .
 
 No haga pruebas de Flutter u otra construcción nativa al mismo tiempo en el mismo
 checkout. Utilizan archivos generados compartidos. Teclas privadas de firma,
@@ -56,7 +56,7 @@ Actions artifact contains **complete Simulator ZIP**, its SHA-256 and the versio
 La vida del estante es de 30 días. Después de la validación exitosa de todas las plataformas de trabajo `publish`
 Los recibos de la versión se verifican y se publican automáticamente siete paquetes.
 Checksums in GitHub Release. Empujar hilos por sí mismos liberación no funciona.
-[Раннеры и номера сборок](GITHUB_ACTIONS.md).
+[Ejecutores y números de compilación](GITHUB_ACTIONS.md).
 
 En GitHub Acciones, `Client tag release` corre `ios` después de la puerta de origen anfitriona,
 independientemente del trabajo macOS, en el corredor Mac dedicado. Sube.
@@ -78,7 +78,7 @@ Encienda el modo desarrollador en su teléfono y ejecute Runner desde Xcode. Si 
 Elija un identificador de paquete único para su equipo.
 
 Reglas de Disponibilidad de Firma y Distribución están definidas por Apple:
-[настройка iOS в Flutter](https://docs.flutter.dev/platform-integration/ios/setup) ,
+[Configurar iOS en Flutter](https://docs.flutter.dev/platform-integration/ios/setup) ,
 [Apple Developer account](https://developer.apple.com/help/account/basics/about-your-developer-account).
 TestFlight/App Store requiere un programa de Apple; Simulador
 no confirma la disposición a publicar en la tienda.

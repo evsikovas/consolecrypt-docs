@@ -68,7 +68,7 @@
 使用先前装好的集装箱目录。 别把容器拆了
 型号,金库或系统密钥链. 上面填了两个不同的目录
 或进入错误,发射时附有解释;数据不合并。
-它们不为空配置文件所取代。 更多信息:[локальные терминалы](LOCAL_TERMINALS.md).
+它们不为空配置文件所取代。 更多信息:[本地终端](LOCAL_TERMINALS.md).
 
 ### A.背景和获取
 
@@ -78,11 +78,11 @@ ConsoleCrypt 模式的路径和进程符号不通过金库同步.
 存储锁定,配置更改并退出模式停止. 需要因特网
 当安装时,答案在计算机上计算。
 
-请检查access-date=中的日期值 (帮助) 在[локальном терминале](LOCAL_TERMINALS.md)
+请检查access-date=中的日期值 (帮助) 在[本地终端](LOCAL_TERMINALS.md)
 插入不包含 Enter,在验证后手动运行; 用于SSH
 继续单独确认执行情况。 聊天被存储在会话内存中.
 
-[Руководство со снимками RU](https://consolecrypt.dev/guide?lang=ru#local-ai)
+[图文指南](https://consolecrypt.dev/guide?lang=zh#local-ai)
 [English guide](https://consolecrypt.dev/guide?lang=en#local-ai)
 照片是真正带有演示状态的部件;它们不显示
 真正的加载或测量模型的速度.

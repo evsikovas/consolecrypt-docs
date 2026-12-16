@@ -25,6 +25,8 @@ RDP 流量直接从您的设备发出，不经过同步服务器。输入凭据�
 顶部面板既显示SSH,也显示RDP主机. 如果主机还没到
 选择**新主机**;从 RDP 部分, 窗体随 RDP 类型立即打开 。
 
+远程桌面支持同时打开四个会话，可切换标签页或单独关闭会话。
+
 RDP 主机会在设备间同步。在主机菜单中选择“共享”，选择已验证的接收者。默认发送地址、端口、用户和域，仅勾选时发送备注和密码。移动端不支持文件夹重定向。Windows 策略可能限制驱动器和剪贴板。
 
 在使用同步的 RDP主机之前, 更新**所有设备
@@ -91,7 +93,7 @@ It会终. 在iOS小组中选择** Curse会话**。
 桌面,但不是会话:解锁标签后继续工作.
 会话随着配置和退出的改变而关闭.
 
-[Снимки мобильного управления](https://consolecrypt.dev/guide?lang=ru#rdp-mobile)
+[移动端操作](https://consolecrypt.dev/guide?lang=zh#rdp-mobile)
 他们显示真正的部件一个合成桌面。 系统键盘
 在这些图片中,这个区域被留在它下面. iOS.
 就像Mac上的模拟器的档案 无法重定向电话上的文件夹 。
@@ -151,7 +153,7 @@ Ctrl+V与最远程缓冲器Windows合作,不读本地缓冲器.
 
 在Linux中,对话框需要`xdg-desktop-portal`和您的文件选择提供者.
 当前 D- Bus会话中的桌面 。 环境描述如下:
-[инструкции Linux](../BUILD_LINUX.md#системный-выбор-папки-для-rdp)
+[Linux 说明](../BUILD_LINUX.md#системный-выбор-папки-для-rdp)
 
 该文件夹也可作为重定向文件夹出现在“这个计算机”部分。
 盘ConsoleCrypt. 客户端只提供** 选中的文件夹**, 包括:
@@ -176,5 +178,5 @@ Ctrl+V与最远程缓冲器Windows合作,不读本地缓冲器.
 连接关闭, 临时访问终止 。 政策Windows - 服务器
 它可能禁止剪贴板或重定向磁盘.
 
-[Иллюстрированное руководство RU](https://consolecrypt.dev/guide?lang=ru#rdp)
+[图文指南](https://consolecrypt.dev/guide?lang=zh#rdp)
 [English guide](https://consolecrypt.dev/guide?lang=en#rdp)

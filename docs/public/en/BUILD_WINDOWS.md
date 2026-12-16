@@ -17,7 +17,7 @@ Windows; macOS cannot create this native packet.
    (x86 & x64)** `Microsoft.VisualStudio.Component.VC.ATL`. ATL needs a plugin
    notifications Windows `atlbase.h`; `flutter doctor` does not check this component.
    VS Code alone is not enough.
-4. [Rust через rustup](https://rustup.rs/) is the standard MSVC toolchain.
+4. [Rust via rustup](https://rustup.rs/) is the standard MSVC toolchain.
    The `rust-toolchain.toml` version will boot when Cargo is first launched.
 5. [Strawberry Perl](https://strawberryperl.com/) x64 and [Python 3](https://www.python.org/downloads/windows/)
    Added to PATH. Perl is required for built-in OpenSSL/SQLCipher.
@@ -61,9 +61,9 @@ Assembling loads dependencies and can take a significant amount of time at first
 The build number will automatically increase. Script checks for tool errors
 Copies the entire Flutter folder and the distributed DLL Visual C++, then runs the Inno Setup.
 The PE version's numerical field is limited to four 16-bit components: the latter
-The component contains the lower 16 bits of the build number. Full version `версия+сборка`
+The component contains the lower 16 bits of the build number. Full version `version+build`
 saved in the application and installer text fields, file names and mechanism
-updates. The full version is used for comparison. CI checks
+updates. The full version is used for comparison. CI checks in
 installer on the border 65535/65536 and with the current number to a long native assembly.
 Rust and the built-in OpenSSL are assembled in `target\windows-rust` at the root of the repository:
 This shortens the paths for Perl by Windows. Save the short path of the clone itself.
@@ -71,11 +71,11 @@ When calling Cargo via Cargokit, the telemetry service variable is removed.
 MSBuild `VSTEL_MSBuildProjectFullPath`: she forced `cc-rs` to reassemble
 OpenSSL/AWS-LC in the alternation of build and native tests. Compiler and target
 The architecture is selected according to the established MSVC and Cargo parameters.
-[Почему нужны все DLL и папка data](https://docs.flutter.dev/platform-integration/windows/building#building-your-own-zip-file-for-windows).
+[Required DLLs and data folder](https://docs.flutter.dev/platform-integration/windows/building#building-your-own-zip-file-for-windows).
 
 Result in `dist\windows\`:
 
-- `ConsoleCrypt-<версия>+<сборка>-windows-x64-setup.exe` - installer.
+- `ConsoleCrypt-<version>+<build>-windows-x64-setup.exe` - installer.
 - `ConsoleCrypt-windows.zip` is a portable application folder.
 - `ConsoleCrypt\ConsoleCrypt.exe` - Start without installation, the entire folder should remain close by.
 - `*.sha256` - checksums; `ConsoleCrypt.version` - exact version.
@@ -108,12 +108,12 @@ flutter test
 ```
 
 Start them after the assembly is complete. Do not run two Flutter assemblies at the same time.
-in one copy of the draft. [Загрузка установщика в существующий релиз](RELEASING.md)
+in one copy of the draft. [Attach an installer to a release](RELEASING.md)
 
 ## GitHub Actions runner
 
 Job `windows` workflow `Client packages` uses self-hosted runner with tags
-`Windows`, `X64`, `consolecrypt`, `client`. See [настройку раннеров](GITHUB_ACTIONS.md). Script
+`Windows`, `X64`, `consolecrypt`, `client`. See [runner setup](GITHUB_ACTIONS.md). Script
 `client/scripts/ci-windows.ps1` finds tools in standard catalogs.
 If the PATH service is different from the PATH of the user. In the absence of Flutter
 Official tag 3.47.5 is downloaded with commit verification; in the absence of Perl,

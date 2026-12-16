@@ -6,8 +6,6 @@
 
 Translated reference · [Russian source](../KUBERNETES.md)
 
-## Russian
-
 Section Kubernetes combines cluster connections, resources, logs, and terminals.
 Pod, tunnels, Helm, GitOps and AI assistant. Major operations operate through
 API Kubernetes: install `kubectl`, `flux` or `helm` for viewing,
@@ -23,7 +21,7 @@ It folds automatically.
 
 The cluster opens on the view: nodes, running pods, namespaces,
 Problems, CPU loading and memory with graphs and state pods. Metrics are taken
-from metrics-server. If not, the review will suggest installing the basic version
+from metrics-server. If not, the review will suggest installing the basic version in
 `kube-system`; for local clusters with self-signed kubelet certificates
 turn on `--kubelet-insecure-tls`. For a production cluster, open first
 recording window.

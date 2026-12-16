@@ -6,8 +6,8 @@
 
 Referencia traducida · [Original en ruso](../CONFIGURATION.md)
 
-Lo mismo en el sitio: [справочник параметров](https://consolecrypt.dev/guide#server-reference) .
-Lo mismo en el sitio web: [configuration reference](https://consolecrypt.dev/guide#server-reference) .
+Lo mismo en el sitio: [referencia de configuración](https://consolecrypt.dev/guide?lang=es#server-reference) .
+Lo mismo en el sitio web: [configuration reference](https://consolecrypt.dev/guide?lang=es#server-reference) .
 
 Lista completa de parámetros del servidor de sincronización:
 Lo que cada clave hace, qué valores se necesita, el valor predeterminado,
@@ -21,15 +21,13 @@ Cómo establecer parámetros en Docker Compose , `docker run` , Helm, JSON -file
 sistemad, con ejemplos listos - en [HOSTING.md](../HOSTING.md#как-задать-любой-параметр) .
 IdP paso a paso y conexión Active Directory en [ENTERPRISE.md](ENTERPRISE.md) .
 
-Versión en inglés: [below](#english) .
-
 ## Cómo el servidor lee la configuración
 
 **Fuentes y Prioridad.** El servidor lee variables ambientales `CC_*` y
 opcionalmente, un archivo privado JSON:
 
 1. el entorno variable del proceso (incluido ** claramente vacío **);
-2. el valor del archivo JSON indicado por la bandera `--config <путь>` y sin la bandera
+2. el valor del archivo JSON indicado por la bandera `--config <path>` y sin la bandera
    variable `CC_CONFIG_FILE` ;
 3. el valor predeterminado incorporado.
 
@@ -46,7 +44,7 @@ La llave repetida para el lanzamiento.
 | lógica | `true` / `false` , `1` / `0` , `yes` / `no` , `on` / `off` (líneas letras) |
 | entero | registro decimal sin unidades y separadores: `1073741824` , no `1GiB` |
 | duración | entero en unidades del nombre clave: `_SECS` - segundos, `_MINUTES` - minutos, `_HOURS` - horas, `_DAYS` - día |
-| dirección | `хост:порт` , tales como `0.0.0.0:8080` o `[::]:8080` |
+| dirección | `host:port` , tales como `0.0.0.0:8080` o `[::]:8080` |
 | lista | a través de una coma y/o espacio `CC_AUTH_ALLOWED_DOMAINS` , `CC_OIDC_MFA_ACR_VALUES` ; `CC_OIDC_SCOPES` a través de un espacio |
 | fileway | camino absoluto dentro de un contenedor o en un host de servicio |
 
@@ -54,7 +52,7 @@ En el archivo JSON, todos los valores son cadenas, incluyendo números y valores
 `{"CC_MAX_VAULT_OBJECTS": "200000", "CC_HSTS": "true"}`.
 
 **Acceso al lanzamiento.** Un valor incorrecto detiene al servidor con el mensaje.
-`invalid configuration: <КЛЮЧ>: …` ; el valor no entra en el mensaje.
+`invalid configuration: <KEY>: …` ; el valor no entra en el mensaje.
 Los rangos (como se muestra en las tablas) y los enlaces entre las teclas se verifican:
 
 - cualquier bandera compartida requiere `CC_OBJECT_SHARING_ENABLED=true` y
@@ -87,7 +85,7 @@ Transmit SMTP a través del medio ambiente Kubernetes `secretKeyRef`
 ** Que comandos leen la configuración.** `serve` (default), `migrate` y
 `admin …` descargar y validar toda la configuración, por lo que el equipo `admin` necesita hacerlo.
 las mismas teclas que el servidor (el contenedor ya las tiene). `healthcheck`
-sólo `CC_LISTEN_ADDR` y cheques `http://127.0.0.1:<порт>/readyz` .
+sólo `CC_LISTEN_ADDR` y cheques `http://127.0.0.1:<port>/readyz` .
 
 ## Red, dirección pública, TLS y proxy
 
@@ -98,7 +96,7 @@ Cuerpo: Estos están incluidos en la firma del dispositivo.
 
 | Variable | Helm. | Por defecto. | Significado | Secreto. | ¿Qué está haciendo? |
 |---|---|---|---|---|---|
-| `CC_LISTEN_ADDR` | - (en el gráfico siempre `0.0.0.0:8080` ) | `0.0.0.0:8080` | `хост:порт` | no | Dirección y puerto HTTP /WebSocket API. En un host sin un contenedor y un proxy en la misma máquina, especifique `127.0.0.1:8080` para que la API no sea directamente accesible. Puerto toma y `healthcheck` . |
+| `CC_LISTEN_ADDR` | - (en el gráfico siempre `0.0.0.0:8080` ) | `0.0.0.0:8080` | `host:port` | no | Dirección y puerto HTTP /WebSocket API. En un host sin un contenedor y un proxy en la misma máquina, especifique `127.0.0.1:8080` para que la API no sea directamente accesible. Puerto toma y `healthcheck` . |
 | `CC_PUBLIC_URL` | `config.publicUrl` | no procesados | URL `https://…` | no | Dirección de base pública de la instancia `https://sync.example.org` , sin `/v1` De ella, se construyen botones en letras `/account#action=verify` , `reset` , `deny-device` y dirección de retorno OIDC `CC_PUBLIC_URL/v1/auth/oidc/callback`. Sin ella, los correos electrónicos contienen sólo código y no mencionan una página web. Debe ser una dirección absoluta `http(s)://` sin `?` y `#` (otra vez el servidor no comenzará). Para OIDC, es obligatorio y debe comenzar con `https://` `http://` – sólo `127.0.0.1` / `localhost` para el desarrollo. La página `/account` en esta dirección es servida por su sitio o el servidor mismo `CC_WEB_ACCOUNT=true` ; si no lo es, los enlaces de los correos electrónicos devolverán 404 – los códigos en los correos electrónicos todavía funcionan en la aplicación. |
 | `CC_WEB_ACCOUNT` | `config.webAccount` | `false` | lógica | no | Página de cuenta incorporada en el servidor mismo: `GET /account` (+ `app.js` , `app.css` . Confirmación de correo electrónico, nueva contraseña de código del correo electrónico, "Esto no soy yo" para correos electrónicos sobre nuevos dispositivos - sólo a través de endpoints públicos con código, sin login, cookies y acceso a almacenamiento; estricto CSP del mismo origen. Para ser hospedado sin un sitio: Habilitar y especificar `CC_PUBLIC_URL` igual a la dirección del servidor, el proxy inverso debe transmitir `/account` y `/account/*` . Apagado, el servidor sigue siendo sólo la API. |
 | `CC_TRUST_PROXY_HEADERS` | `config.trustProxyHeaders` `auto` = `ingress.enabled` , `"true"` , `"false"` | `false` | lógica | no | Tome la dirección del cliente desde el último punto** `X-Forwarded-For` (el que agregó su proxy). Únicamente con un proxy de confianza que sobrescribe o complementa el encabezado, y con acceso directo cerrado al puerto de API - de lo contrario el cliente forjará la dirección. Sin ella, todos los límites IP sólo ven la dirección proxy. |
@@ -109,10 +107,10 @@ Cuerpo: Estos están incluidos en la firma del dispositivo.
 
 | Variable | Helm. | Por defecto. | Significado | Secreto. | ¿Qué está haciendo? |
 |---|---|---|---|---|---|
-| `CC_DATABASE_URL` | `database.url` , `database.existingSecret` + `database.existingSecretKey` o incrustado `postgresql.*` | # Requiere # | `postgres://…` URL | Sí, si con una contraseña. | URL PostgreSQL 16: `postgres://пользователь@хост:5432/база?sslmode=verify-full` Para la base externa, use `sslmode=verify-full` y con su propia CA `sslrootcert=<путь в контейнере>` . Una contraseña en URL necesita un código por ciento; es más fácil transferirlo por separado a `CC_DATABASE_PASSWORD` . **Secret** si contiene una contraseña. En Helm `database.url` se almacena en el gráfico Secreto, y en `existingSecret` se almacena en su gráfico Secreto. |
+| `CC_DATABASE_URL` | `database.url` , `database.existingSecret` + `database.existingSecretKey` o incrustado `postgresql.*` | # Requiere # | `postgres://…` URL | Sí, si con una contraseña. | URL PostgreSQL 16: `postgres://user@host:5432/database?sslmode=verify-full` Para la base externa, use `sslmode=verify-full` y con su propia CA `sslrootcert=<container-path>` . Una contraseña en URL necesita un código por ciento; es más fácil transferirlo por separado a `CC_DATABASE_PASSWORD` . **Secret** si contiene una contraseña. En Helm `database.url` se almacena en el gráfico Secreto, y en `existingSecret` se almacena en su gráfico Secreto. |
 | `CC_DATABASE_PASSWORD` | sólo con una base integrada `postgresql.auth.password` / `existingSecret` ; para exterior - `extraEnv` con `secretKeyRef` | no procesados | línea | Sí. | Contraseña que se inserta arriba URL ; no se requiere selección. **Secret.** Si no se establece aquí o en URL , el controlador utiliza una variable estándar `PGPASSWORD` . |
 | `DATABASE_URL` | — | no procesados | `postgres://…` URL | Sí, si con una contraseña. | Antiguo nombre `CC_DATABASE_URL`, **sólo el medio ambiente. Utilizado si `CC_DATABASE_URL` no se especifica en el entorno de proceso; entonces es más importante `CC_DATABASE_URL` del archivo JSON. |
-| `CC_DATABASE_MAX_CONNECTIONS` | `database.maxConnections` | `20` | ≥ 1 | no | Tamaño de la piscina por proceso (pod), no menos de 1. Cada proceso tiene otro compuesto para `LISTEN/NOTIFY` . Asegúrese de que `реплики × (значение + 1)` es menos que `max_connections` PostgreSQL . Esperar una conexión libre es de 5 segundos. |
+| `CC_DATABASE_MAX_CONNECTIONS` | `database.maxConnections` | `20` | ≥ 1 | no | Tamaño de la piscina por proceso (pod), no menos de 1. Cada proceso tiene otro compuesto para `LISTEN/NOTIFY` . Asegúrese de que `replicas × (value + 1)` es menos que `max_connections` PostgreSQL . Esperar una conexión libre es de 5 segundos. |
 | `CC_DATABASE_CONNECT_TIMEOUT_SECS` | `database.connectTimeoutSecs` | `60` | segundos enteros | no | ¿Cuántos segundos repite una startup tratando de conectarse a una base inaccesible (aumento de pausa de 0.25 a 5 segundos) antes de terminar con un error? Válido para `serve`, `migrate` y `admin` . |
 | `CC_RUN_MIGRATIONS` | `migrations.runAtStartup` | `true` | lógica | no | Aplicar las migraciones incorporadas al inicio (bajo el candado de asesoramiento - seguro para múltiples réplicas). `false` - sólo si las migraciones se realizan por separado `consolecrypt-server migrate` , Helm `migrations.job.enabled` ) o para un revolvimiento preverificado. El retroceso de la imagen de la migración no cancela. |
 | `CC_EVENT_BUS` | `config.eventBus` | `postgres` | `postgres` , `local` | no | Cómo los eventos en tiempo real llegan a los clientes de WebSocket: `postgres` `LISTEN/NOTIFY` , trabaja con cualquier número de réplicas) o `local` (en un solo proceso, sólo una réplica; gráfico prohíbe `local` en `replicaCount > 1` y autoescala). |
@@ -299,7 +297,7 @@ Está preparando la carta.
 | `CC_OIDC_TOKEN_KEY_FILE` | `auth.oidc.existingSecret` + `tokenKeyKey` `token-key` | obligatorio | fileway | archivo, sí | El camino a un archivo con una clave de 32 bytes, que encripta el IdP token (ChaChaCha20-Poly1305) en la base de datos: 64 caracteres hex `openssl rand -hex 32` , base64 32 bytes o 32 bytes aleatorios. **Secret.** Cuando cambie la clave, el token de refrescos almacenado se vuelve inalcanzable - los usuarios se iniciarán una vez más. |
 | `CC_OIDC_SCOPES` | `auth.oidc.scopes` | `openid email profile offline_access` ; `adfs` : `openid email profile allatclaims` ; `google` : `openid email profile` | lista a través del espacio, c `openid` | no | Alcances a través del espacio; `openid` es obligatorio. `offline_access` es necesario para refrescar la señal y volver a comprobar; Google lo rechaza (preset sí añade `access_type=offline` y `prompt=consent` ). |
 | `CC_OIDC_EMAIL_CLAIM` | `auth.oidc.emailClaim` | `email` ; `entra` : `preferred_username` ; `adfs` : `upn` | reclamación | no | Claim ID token, utilizado como una dirección de correo electrónico de cuenta (valor debe contener `@` ). |
-| `CC_OIDC_REQUIRED_CLAIM` | `auth.oidc.requiredClaim` | no procesados | `claim=значение` | no | `имя=значение` : sólo permitir a aquellos cuya reclamación es igual o (para una matriz, por ejemplo `groups` , `roles` contiene ella. De lo contrario `403 group_required` . |
+| `CC_OIDC_REQUIRED_CLAIM` | `auth.oidc.requiredClaim` | no procesados | `claim=value` | no | `имя=value` : sólo permitir a aquellos cuya reclamación es igual o (para una matriz, por ejemplo `groups` , `roles` contiene ella. De lo contrario `403 group_required` . |
 | `CC_OIDC_REQUIRE_MFA` | `auth.oidc.requireMfa` | `false` | lógica | no | Solicitar entrada multifactorial: `mfa` o `http://schemas.microsoft.com/claims/multipleauthn` en `amr` o `acr` de `CC_OIDC_MFA_ACR_VALUES` . De lo contrario `403 mfa_required` . Para `google` sin `acr` - los valores no se aceptan. |
 | `CC_OIDC_MFA_ACR_VALUES` | `auth.oidc.mfaAcrValues` | vacío | lista | no | Valores `acr` que se consideran multifactoriales (por coma o espacio). |
 | `CC_OIDC_TOKEN_AUTH_METHOD` | `auth.oidc.tokenAuthMethod` | `client_secret_basic` | `client_secret_basic` `basic` ), `client_secret_post` `post` | no | autenticación del servidor de punta final token: `client_secret_basic` `basic` o `client_secret_post` `post` . |
@@ -315,7 +313,7 @@ Está preparando la carta.
 | `CC_LDAP_BIND_DN` | `auth.ldap.bindDn` | obligatorio | DNN | no | Registros de servicios DN para la búsqueda y revisión, por ejemplo `CN=svc-consolecrypt,OU=Service,DC=acme,DC=local` Basta de derechos para leer el catálogo. |
 | `CC_LDAP_BIND_PASSWORD_FILE` | `auth.ldap.existingSecret` + `bindPasswordKey` `bind-password` | obligatorio | fileway | archivo, sí | El camino al archivo con la contraseña del registro de servicio. **Secret.** |
 | `CC_LDAP_BASE_DN` | `auth.ldap.baseDn` | obligatorio | DNN | no | Dónde buscar usuarios `DC=acme,DC=local` También sirve como un identificador de la fuente de unión: cuando cambia la unión, usted necesita recrear. |
-| `CC_LDAP_USER_FILTER` | `auth.ldap.userFilter` | `((objectClass=user)(\)|(mail= {login} )(userPrincipalName= {login} )(sAMAccountName= {login} ) | Filtro LDAP con `{login}` | no | El filtro de búsqueda con `{login}` debe comenzar con `(` . La entrada de usuario está protegida por RFC 4515, el prefijo `ДОМЕН\` es descartado. Si se encuentran varios registros, la entrada es rechazada. |
+| `CC_LDAP_USER_FILTER` | `auth.ldap.userFilter` | `((objectClass=user)(\)|(mail= {login} )(userPrincipalName= {login} )(sAMAccountName= {login} ) | Filtro LDAP con `{login}` | no | El filtro de búsqueda con `{login}` debe comenzar con `(` . La entrada de usuario está protegida por RFC 4515, el prefijo `DOMAIN\` es descartado. Si se encuentran varios registros, la entrada es rechazada. |
 | `CC_LDAP_EMAIL_ATTR` | `auth.ldap.emailAttr` | `mail` | Nombre | no | Atribuir con una dirección postal. |
 | `CC_LDAP_ID_ATTR` | `auth.ldap.idAttr` | `objectGUID` | Nombre | no | identificador de usuario estable; para `objectGUID` almacenado como una cadena GUID. Cambiar tu correo o nombre no rompe tu apego. |
 | `CC_LDAP_REQUIRED_GROUP` | `auth.ldap.requiredGroup` | no procesados | DNN | no | El DN del grupo, el miembro del cual (incluyendo grupos anidados, regla AD `LDAP_MATCHING_RULE_IN_CHAIN` ) debe ser el usuario; chequeado al inicio de sesión y volver a comprobar. Al principio, el servidor comprueba que el grupo existe. |
@@ -328,7 +326,7 @@ Está preparando la carta.
 
 | Variable | Helm. | Por defecto. | Significado | Secreto. | ¿Qué está haciendo? |
 |---|---|---|---|---|---|
-| `CC_METRICS_LISTEN` | `metrics.enabled` `true` → `0.0.0.0:9090` , `false` → `off` | `0.0.0.0:9090` | `хост:порт` , `off` , `disabled` | no | El oyente separado Prometheus `GET /metrics` . `off` o `disabled` - apagar. Métricas sin autenticación: No publique el puerto hacia fuera y no lo incluya en Ingress. Ejemplo Docker Compose los apaga. |
+| `CC_METRICS_LISTEN` | `metrics.enabled` `true` → `0.0.0.0:9090` , `false` → `off` | `0.0.0.0:9090` | `host:port` , `off` , `disabled` | no | El oyente separado Prometheus `GET /metrics` . `off` o `disabled` - apagar. Métricas sin autenticación: No publique el puerto hacia fuera y no lo incluya en Ingress. Ejemplo Docker Compose los apaga. |
 | `CC_LOG_FORMAT` | `config.log.format` | `json` | `json` , `pretty` `text` | no | Formato de la revista en stderr: `json` o `pretty` `text` . Los comandos `admin` siempre están escritos en `pretty` . |
 | `CC_LOG` | `config.log.filter` | `info,sqlx=warn` | EnvFilter | no | **Sólo el medio ambiente** (en JSON el archivo no es aceptado). Filtro de la revista en sintaxis `tracing` EnvFilter: `info` , `debug,sqlx=warn` . Se lee sin ella `RUST_LOG` . |
 | `RUST_LOG` | `extraEnv` | — | EnvFilter | no | **El entorno solo.**El filtro de registro de la página si `CC_LOG` no se especifica. |
@@ -361,7 +359,7 @@ Las variables de ejemplo Docker Compose son leídas por Compose, no por el servi
 
 | Variable | ¿Qué está haciendo? |
 |---|---|
-| `CC_SERVER_VERSION` | Versión de imagen `ghcr.io/evsikovas/consolecrypt-server:<версия>` . |
+| `CC_SERVER_VERSION` | Versión de imagen `ghcr.io/evsikovas/consolecrypt-server:<version>` . |
 | `CC_SERVER_IMAGE` | Referencia completa a la imagen en lugar de la versión, por ejemplo con `@sha256:` digest. |
 | `CC_DOMAIN` | El dominio para el cual Caddy está certificado. |
 | `CC_HTTP_PORT` | Puerto de API a `127.0.0.1` host (default `8080` ). |
@@ -389,8 +387,8 @@ bóvedas.
 | `admin session revoke --email …` | Completar todas las sesiones de la cuenta. |
 | `admin rotate-epoch --all` / `--vault <id>` | Después de restaurar la base de la copia: cambiar la era de almacenamiento para que los clientes noten la devolución. |
 | `admin limits show [--email …]` | Límites y cuotas existentes (servidor o cuenta) |
-| `admin limits set --email … ключ=значение…` | Superar los límites de cuenta y las cuotas; válidos a más tardar 30 segundos. |
-| `admin limits reset --email … [ключ…]` | Quitar las sobredefiniciones (todas sin llaves). |
+| `admin limits set --email … key=value…` | Superar los límites de cuenta y las cuotas; válidos a más tardar 30 segundos. |
+| `admin limits reset --email … [clave…]` | Quitar las sobredefiniciones (todas sin llaves). |
 | `admin auth status` | Modo de inicio de sesión, proveedor, último cheque IdP/catalog, cuentas vinculadas. |
 | `admin auth test [--login … [--password-stdin]]` | Repetir los cheques de lanzamiento; c `--login` – encontrar el usuario LDAP (con `--password-stdin` – el verdadero bind) o volver a comprobar la cuenta OIDC en el IdP. |
 | `admin identity link --email … --subject … [--issuer …]` | Adjuntar la cuenta a OIDC `sub` o `objectGUID` ; se elimina la contraseña de la cuenta, se terminan las sesiones. |

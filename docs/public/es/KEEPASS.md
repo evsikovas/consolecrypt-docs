@@ -191,7 +191,7 @@ Al mismo tiempo, no se ejecutan en el terminal.
 
 Los cambios se registran automáticamente después de que cada transacción sea confirmada.
 Preservación local crea cerca
-una copia encriptada `<имя>.kdbx.<время>.bak` y reemplaza la fuente a través de un cifrado
+una copia encriptada `<name>.kdbx.<time>.bak` y reemplaza la fuente a través de un cifrado
 archivo temporal. Si la fuente ha cambiado desde la apertura, está prohibida la sobreescritura.
 Las copias de seguridad son eliminadas por el usuario. **Guardar una copia local** requiere
 El nuevo nombre no reemplaza un archivo existente.
@@ -229,7 +229,7 @@ Desbloqueo rápido implementado para Windows Hola, Apple Secure
 Enclave y Android Keystore. FIDO2/PRF se mantiene en Windows / macOS ; Linux -port
 La biometría aún no se ha aplicado. Público iOS Paquete – Simulador sólo en Mac
 No confirma el escáner físico en el iPhone. Más detalles:
-[поддержка платформ](PLATFORM_SUPPORT.md).
+[plataformas compatibles](PLATFORM_SUPPORT.md).
 
 ## Inglés: renombrar y eliminar grupos
 

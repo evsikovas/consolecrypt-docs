@@ -13,7 +13,7 @@ El programa se proporciona sin garantías. Términos de uso, cambios
 La distribución está determinada por el texto completo de la licencia. Durante la distribución
 Las asambleas conservan los avisos de licencia y derechos de autor, proporcionan
 correspondiente código fuente bajo los términos de la AGPL. Para un servidor modificado,
-Disponible para los usuarios de la red, considere los requisitos de la sección 13. Cliente
+Disponible para los usuarios de la red, considere los requisitos de la sección 13. Cliente en
 Perfil de sincronización muestra en “Acerca del Programa” un enlace al código fuente
 El servidor que reporta sobre sí mismo `CC_SOURCE_CODE_URL` .
 

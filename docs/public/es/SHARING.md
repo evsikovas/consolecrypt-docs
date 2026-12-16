@@ -16,7 +16,7 @@ Permitir funciones apropiadas. Un perfil local no envía datos.
 Los hosts seleccionados están disponibles en el servidor público `https://sync.consolecrypt.dev` .
 Snippets, Colecciones Compartidas, Secretos Individuales y Adición Confirmada de Propio
 Dispositivos. En su servidor, el administrador incluye estas características por separado:
-[настройки Docker Compose и Helm](HOSTING.md). Habilitar la función no publica
+[configuración de Compose y Helm](HOSTING.md). Habilitar la función no publica
 Datos personales: el envío del artículo seleccionado requiere una acción explícita del propietario.
 
 En el cliente y más tarde ** click ** Compartir → Actualizar datos compartidos**,
@@ -58,7 +58,7 @@ o la importación del paquete no da acceso en sí mismo.
 
 ### Comprobación de las claves de los colegas
 
-- Estatus de dispositivo de coligueo: **Seleccionado (no verificado)**, **Verificado <дата> ** y
+- Estatus de dispositivo de coligueo: **Seleccionado (no verificado)**, **Verificado <date> ** y
   Las llaves han cambiado. Si el servidor se comunica a otro dispositivo conocido
   claves, el nuevo acceso a este dispositivo no es posible antes de volver a comprobar;
   Los elementos existentes para nuevas teclas no se reencriptan.

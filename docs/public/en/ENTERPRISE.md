@@ -6,8 +6,8 @@
 
 Translated reference · [Russian source](../ENTERPRISE.md)
 
-> Same thing on the site: [корпоративный вход — рецепты](https://consolecrypt.dev/guide#server-idp).
-> Same on the website: [corporate sign-in recipes](https://consolecrypt.dev/guide#server-idp) .
+> Same thing on the site: [enterprise sign-in examples](https://consolecrypt.dev/guide?lang=en#server-idp).
+> Same on the website: [corporate sign-in recipes](https://consolecrypt.dev/guide?lang=en#server-idp) .
 
 the synchronization server has two modes.
 login to the account:
@@ -23,17 +23,16 @@ encryption, devices, login protection from a new device, sharing and
 The teams are working as before. Synchronization of directory, groups, roles, SCIM and
 No admin. Mode is part of an open server, without a separate build or license.
 
-Content: [как это работает](#как-это-работает) ·
-[что нужно серверу](#что-нужно-серверу-от-idp)
-[конфигурация](#конфигурация)
-[рецепты IdP](#рецепты-oidc)
-[Active Directory](#active-directory-и-ldap)
-[первый вход и привязка](#первый-вход-и-привязка-аккаунтов)
-[команды](#проверка-при-старте-и-команды-администратора)
-[развёртывание](#развёртывание)
-[ошибки](#диагностика-ошибок)
-[возврат в standard](#возврат-в-режим-standard)
-[English](#english).
+Content: [how it works](#how-it-works) ·
+[requirements](#what-the-server-needs-from-idp)
+[configuration](#configuration)
+[IdP examples](#oidc-recipes)
+[Active Directory](#active-directory-and-ldap)
+[first sign-in and linking](#first-login-and-account-linking)
+[commands](#check-at-start-and-administrator-commands)
+[deployment](#deployment)
+[errors](#diagnosis-of-errors)
+[restore standard mode](#return-to-standard-mode)
 
 A complete directory of all keys with Helm paths and checks
 [CONFIGURATION.md](../CONFIGURATION.md#enterprise-вход-cc_auth_-cc_oidc_-cc_ldap_).
@@ -60,15 +59,15 @@ server, PKCE (S256) on both sites:
    `GET /v1/auth/oidc/start?redirect_uri&code_challenge&state&device_id&login_hint`.
 2. The server remembers the input for 10 minutes and redirects to IdP with its own `state`.
    `nonce` and PKCE.
-3. IdP returns the browser to `https://<сервер>/v1/auth/oidc/callback`. server
+3. IdP returns the browser to `https://<server>/v1/auth/oidc/callback`. server
    exchanges code, checks ID token (signature RS256/PS256/ES256 via JWKS, exact).
    `iss` , `aud` , `azp` , `exp` , `iat` , `nonce` , tolerance hours 60 seconds), domain,
    The group and the MFA find or create an account.
 4. The browser returns to the application with a one-time `login_code` (60 seconds).
    tied to the PKCE of the application and the device, the application receives the usual tokens.
 
-Allowable return addresses to the application: `http://127.0.0.1:{порт}/auth/callback`
-`http://[::1]:{порт}/auth/callback` (desktop) and `consolecrypt://auth/callback`
+Allowable return addresses to the application: `http://127.0.0.1:{port}/auth/callback`
+`http://[::1]:{port}/auth/callback` (desktop) and `consolecrypt://auth/callback`
 Android, iOS. The rest of us are rejecting. The IdP registers **only** address.
 server `/v1/auth/oidc/callback`, application addresses in IdP are not required.
 
@@ -124,7 +123,7 @@ Reports `no IdP refresh token stored (request offline access)`.
 
 Like other settings: variables `CC_*`, private JSON file `--config`, or
 Helm (block `auth:`). Secrets - ** Files only** Kubernetes Secret, Docker
-secret, file with rights 0600; they are not included in the log. How to put the keys
+secret, file with rights 0600; they are not included in the log. How to put the keys in
 Docker Compose, Helm and systemd in [HOSTING.md](../HOSTING.md#как-задать-любой-параметр).
 
 ### Common keys
@@ -151,7 +150,7 @@ Docker Compose, Helm and systemd in [HOSTING.md](../HOSTING.md#как-задат
 | `CC_OIDC_TOKEN_KEY_FILE` | File with 32-byte encryption key refresh token IdP `openssl rand -hex 32` |
 | `CC_OIDC_SCOPES` | by default `openid email profile offline_access` (adfs: `openid email profile allatclaims`, google: `openid email profile` |
 | `CC_OIDC_EMAIL_CLAIM` | by default `email` (entra: `preferred_username`, adfs: `upn` |
-| `CC_OIDC_REQUIRED_CLAIM` | `claim=значение`: only use this group/role, e.g. `groups=<object-id>`; one matching element is sufficient for an array |
+| `CC_OIDC_REQUIRED_CLAIM` | `claim=value`: only use this group/role, e.g. `groups=<object-id>`; one matching element is sufficient for an array |
 | `CC_OIDC_REQUIRE_MFA` | `true`: demand `mfa` (or `http://schemas.microsoft.com/claims/multipleauthn`) in `amr` or one of `CC_OIDC_MFA_ACR_VALUES` in `acr` |
 | `CC_OIDC_MFA_ACR_VALUES` | values `acr` that are considered multifactorial |
 | `CC_OIDC_TOKEN_AUTH_METHOD` | `client_secret_basic` (default) or `client_secret_post` |
@@ -201,7 +200,7 @@ install -d -m 700 /etc/consolecrypt/secrets
 ```
 
 The owner of the files must be the user of the server process (in the container -
-UID 65532, see [развёртывание](#развёртывание). Key `oidc-token-key` don't change
+UID 65532, see [deployment](#deployment). Key `oidc-token-key` don't change
 unnecessarily: when you change the key, the saved refresh token IdPs become
 Unreadable, and users log in once again. Client secret for many IdPs
 Expiration: Make a reminder, update the file when you replace and
@@ -238,17 +237,9 @@ CC_OIDC_TOKEN_KEY_FILE=/etc/consolecrypt/secrets/oidc-token-key
    The preset uses `preferred_username` (usually UPN) as an email. If the UPN isn't
    the same as the mailing address, ask `CC_OIDC_EMAIL_CLAIM=email`
    The user must be filled in the mail attribute.
-6. Access only to the right people is one option:
-   - **App roles** (recommended): **App roles → Create app role**, Allowed member
-     types — Users/Groups, Value `ConsoleCrypt.User`; затем **Enterprise
-     applications → ConsoleCrypt Sync → Users and groups → Add user/group** и
-     назначьте роль группе. На сервере `CC_OIDC_REQUIRED_CLAIM=roles=ConsoleCrypt.User`;
-   - **groups claim**: **Token configuration → Add groups claim → Security groups**,
-     в ID token — **Group ID**; на сервере
-     `CC_OIDC_REQUIRED_CLAIM=groups=<object-id группы>`. Если пользователь состоит
-     более чем в 200 группах, Entra не кладёт `groups` в токен (overage), сервер
-     пишет об этом предупреждение в журнал — используйте app roles или «Groups
-     assigned to the application».
+6. Limit access using one of these options.
+   - **App roles**. Create an app role for Users/Groups with value `ConsoleCrypt.User`. Assign the role to your group in Enterprise applications. Set `CC_OIDC_REQUIRED_CLAIM=roles=ConsoleCrypt.User`.
+   - **Group ID**. Include group IDs in the ID token and configure `CC_OIDC_REQUIRED_CLAIM=groups=<object-id>`. For users with more than 200 groups, Entra can omit the groups claim. The server logs a warning. Use app roles or select Groups assigned to the application.
    Enable **Enterprise applications → Properties → Assignment
    required = Yes**: then Entra will not issue the token to unassigned users.
 7. MFA: Require this policy **Conditional Access** for this application.
@@ -284,7 +275,7 @@ withdraws its session at the nearest recheck.
    Scope `allatclaims` is required to make these claims appear in the ID token.
 5. If the AD FS certificate is issued by an internal CA, put the root certificate (PEM) in.
    c `CC_OIDC_CA_FILE` .
-6. Issuer - `https://adfs.acme.com/adfs`: check the field `issuer`
+6. Issuer - `https://adfs.acme.com/adfs`: check the field `issuer` in
    `https://adfs.acme.com/adfs/.well-known/openid-configuration`.
 
 ```dotenv
@@ -412,7 +403,7 @@ CC_OIDC_REQUIRED_CLAIM=groups=consolecrypt-users
    Password to file `ldap-bind-password` and DN to file `CC_LDAP_BIND_DN`.
 2. **LDAPS**: Domain controllers must have a certificate (AD CS "Domain")
    Controller or Kerberos Authentication. Export CA Root Certificate
-   in PEM - `CC_LDAP_CA_FILE` . The name in `CC_LDAP_URL` must be the same as the name
+   in PEM - `CC_LDAP_CA_FILE` . The name in `CC_LDAP_URL` must be the same as the name in
    Controller Certificate (DNS name, not IP). You can check the chain from the host
    server: `openssl s_client -connect dc1.acme.local:636 -CAfile ad-ca.pem </dev/null`
    (expected `Verify return code: 0 (ok)`). If only port 389 is available,
@@ -465,7 +456,7 @@ The server is designed for Active Directory. With another LDAP directory, ask yo
 `LDAP_MATCHING_RULE_IN_CHAIN` which another directory may not support
 Check the entrance with the command `admin auth test --login`.
 
-**Protection of AD accounts from blocking through the server.** Unsuccessful binds are accounted for
+**Protection of AD accounts from blocking through the server.** Unsuccessful binds are accounted for in
 Domain blocking policy, so an attacker could block employees
 through `/v1/auth/ldap/login`. The server counts attempts in PostgreSQL (common to all)
 Remarks) – on the entered login and on the found user AD (different spellings)
@@ -495,12 +486,12 @@ At each login, the server searches for the account as follows:
    Address domain is in `CC_AUTH_ALLOWED_DOMAINS`; the account does not yet have an external
    IdP not reported `email_verified=false`; account not disabled Password.
    account is deleted, sessions opened with a password are terminated, devices and
-   The vaults are preserved. Otherwise, the input receives `409 identity_conflict` with a cause
+   The vaults are preserved. Otherwise, the input receives `409 identity_conflict` with a cause in
    journal: `linked_to_other_identity`, `link_requires_allowed_domain` or
    `email_not_verified` - tie by hand:
 
    ```sh
-   consolecrypt-server admin identity link --email alice@acme.com --subject <sub или objectGUID>
+   consolecrypt-server admin identity link --email alice@acme.com --subject <sub or objectGUID>
    ```
 
    `--subject` - claim value `sub` from the user's ID token (in Keycloak - ID)
@@ -517,7 +508,7 @@ With an account without a mailing address `email_missing` or with a domain outsi
 
 ## Transition from standard to enterprise
 
-1. Upgrade the server and back up the database (migration)
+1. Back up the database before upgrading the server (migration)
    `0011_enterprise_auth` only adds tables and makes
    `users.password_hash` optional).
 2. Register the application in IdP or create a service account in AD (recipes)
@@ -526,9 +517,8 @@ With an account without a mailing address `email_missing` or with a domain outsi
    List in `CC_AUTH_ALLOWED_DOMAINS` to allow existing accounts
    They got attached.
 4. Turn on `CC_AUTH_MODE=enterprise` and restart the server. Check.
-   `admin auth status`, `admin auth test` and `"auth": {"mode": "enterprise", …}`
-   `/v1/meta`. Update applications to the version with support for enterprise login
-  .
+   `admin auth status`, `admin auth test` and `"auth": {"mode": "enterprise", …}` in
+   `/v1/meta`. Update applications to the version with support for enterprise login.
 5. Test login with your account and check `admin list-users`
    (column `sign_in`).
 
@@ -540,7 +530,7 @@ After inclusion:
 - Sessions opened by password prior to switching are not updated
   `enterprise_auth_required`: The user logs in once via IdP/AD.
 - Existing accounts are linked by rules
-  [выше](#первый-вход-и-привязка-аккаунтов);
+  [above](#first-login-and-account-linking);
 - Devices and Account Storages are saved; Devices that have already been
   registered, enters with the signature of the device key, as before.
 
@@ -556,7 +546,7 @@ consolecrypt-server admin auth test                         # повторить
 consolecrypt-server admin auth test --login alice@acme.com  # LDAP: найти пользователя, группа, отключён ли
 consolecrypt-server admin auth test --login alice@acme.com --password-stdin   # LDAP: пробный bind
 consolecrypt-server admin auth test --login alice@acme.com  # OIDC: перепроверить аккаунт в IdP сейчас
-consolecrypt-server admin identity link --email alice@acme.com --subject <sub или objectGUID>
+consolecrypt-server admin identity link --email alice@acme.com --subject <sub or objectGUID>
 consolecrypt-server admin identity unlink --email alice@acme.com
 consolecrypt-server admin session revoke --email alice@acme.com
 consolecrypt-server admin list-users                        # колонка sign_in: password, oidc, ldap
@@ -566,7 +556,7 @@ OIDC `admin auth test --login` does a true recheck: if the IdP fails,
 Account sessions are being withdrawn. LDAP `--password-stdin` performs the actual bind and
 It is included in the domain blocking policy. In Docker Compose and Kubernetes teams
 Launched inside the container: `cc_compose exec -T server
-/usr/local/bin/consolecrypt-server admin auth status ` или ` kubectl-n consolecrypt
+/usr/local/bin/consolecrypt-server admin auth status ` or ` kubectl-n consolecrypt
 exec deployment/consolecrypt -- /usr/local/bin/consolecrypt-server admin auth status'.
 
 ## Journal
@@ -586,7 +576,7 @@ Metrics: `cc_enterprise_logins_total{method,result}`
 
 ## Deployment
 
-Full examples for each installation method -
+Full examples for each installation method - in
 [HOSTING.md](../HOSTING.md#пример-корпоративный-вход-через-entra-id).
 
 ### Helm.
@@ -596,7 +586,7 @@ config:
   publicUrl: https://sync.acme.com
 auth:
   mode: enterprise
-  provider: oidc            # или ldap
+  provider: oidc            # or ldap
   displayName: Acme SSO
   allowedDomains: [acme.com]
   oidc:
@@ -610,7 +600,7 @@ auth:
     bindDn: CN=svc-consolecrypt,OU=Service,DC=acme,DC=local
     baseDn: DC=acme,DC=local
     requiredGroup: CN=ConsoleCrypt,OU=Groups,DC=acme,DC=local
-    existingSecret: consolecrypt-ldap   # ключ bind-password; caKey: ca.pem
+    existingSecret: consolecrypt-ldap   # key bind-password; caKey: ca.pem
     caKey: ca.pem
 ```
 
@@ -633,10 +623,10 @@ checks mandatory fields and rejects `ldap://` without `starttls: true` and OIDC 
 
 The main `compose.yaml` from the source does not change. Settings and secrets
 Enterprise mode keep in the **private ** directory of the installation next to
-`server.env` `$CC_INSTALL_DIR` of [HOSTING.md](../HOSTING.md#docker-compose) rather than
+`server.env` `$CC_INSTALL_DIR` of [HOSTING.md](../HOSTING.md#docker-compose) rather than in
 clone of the repository.
 
-1. Save OIDC secrets (or LDAP and CA directory service login password)
+1. Save OIDC secrets (or LDAP and CA directory service login password) in
    `$CC_INSTALL_DIR/secrets/`. Compose without Swarm mounts them as regular files
    The owner and host rights, and the server works as UID 65532 – make files
    readable only for him:
@@ -735,7 +725,7 @@ User-owned services.
 | `service account bind rejected (check CC_LDAP_BIND_DN and password)` | incorrect DN or service login password, registration disabled | check the DN, the password file without unnecessary characters, the status of the accounting |
 | `LDAP base DN … not found` / `CC_LDAP_REQUIRED_GROUP … not found` | typo | copy the DN from the directory |
 | `401 invalid_credentials` with the correct password | account disabled, blocked, password expired or search found several records | Check the account in AD; specify `CC_LDAP_USER_FILTER` |
-| `429 rate_limited` at LDAP input | сработала защита от блокировки ( `CC_LDAP_MAX_FAILURES` или `CC_LDAP_MAX_FAILURES_PER_IP` ) | Wait for the window `CC_LDAP_FAILURE_WINDOW_MINUTES`; check who picks up the password |
+| `429 rate_limited` at LDAP input | account lockout protection triggered ( `CC_LDAP_MAX_FAILURES` or `CC_LDAP_MAX_FAILURES_PER_IP` ) | Wait for the window `CC_LDAP_FAILURE_WINDOW_MINUTES`; check who picks up the password |
 
 ## Return to standard mode
 

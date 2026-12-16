@@ -17,7 +17,7 @@ Windows; macOS 无法创建此本地包 。
    (x86& x64)** `Microsoft.VisualStudio.Component.VC.ATL` ATL 需要一个插件
    通知Windows `atlbase.h`; `flutter doctor`不检查此部分。
    单凭VS代码是不够的。
-4. [Rust через rustup](https://rustup.rs/)是标准MSVC工具链.
+4. [用 rustup 安装 Rust](https://rustup.rs/)是标准MSVC工具链.
    `rust-toolchain.toml`版本将在货物首次推出时启动.
 5. [Strawberry Perl](https://strawberryperl.com/) x64和[Python 3](https://www.python.org/downloads/windows/)
    添加到 PATH 中. Perl是内置的OpenSSL/SQLCipher所需的.
@@ -61,7 +61,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 建筑数量会自动增加. 工具错误的脚本检查
 复制整个Flutter文件夹和分布式DLL Visual C++,然后运行Inno设置.
 PE 版本的数值字段限于四个 16 位组件: 后者
-该组件包含构建数的下16位. 全文`версия+сборка`
+该组件包含构建数的下16位. 全文`version+build`
 保存在应用程序和安装器文本字段、文件名称和机制中
 更新。 完整版本用于比较. CI 检查
 边界65535/65536的安装器,并用目前的编号进行长期本土组装.
@@ -71,11 +71,11 @@ Rust和内置的OpenSSL在寄存器的根部组装`target\windows-rust`:
 MSBuild`VSTEL_MSBuildProjectFullPath`:她强迫`cc-rs`重新组装
 OpenSSL/AWS-LC在构建和本土测试的交替中. 编译器和目标
 架构根据既定的MSVC和Cargo参数选择.
-[Почему нужны все DLL и папка data](https://docs.flutter.dev/platform-integration/windows/building#building-your-own-zip-file-for-windows)
+[必需的 DLL 和 data 目录](https://docs.flutter.dev/platform-integration/windows/building#building-your-own-zip-file-for-windows)
 
 结果`dist\windows\`:
 
-- `ConsoleCrypt-<версия>+<сборка>-windows-x64-setup.exe` - 安装器.
+- `ConsoleCrypt-<version>+<build>-windows-x64-setup.exe` - 安装器.
 - `ConsoleCrypt-windows.zip`是一个可移植的应用程序文件夹.
 - `ConsoleCrypt\ConsoleCrypt.exe` -不安装即开始,整个文件夹应保持贴近.
 - `*.sha256` - 校验和; `ConsoleCrypt.version` - 准确版本.
@@ -108,12 +108,12 @@ flutter test
 ```
 
 组装完成后开始 不要同时运行两个小蝶集会.
-草案副本[Загрузка установщика в существующий релиз](RELEASING.md)
+草案副本[附加安装程序](RELEASING.md)
 
 ## GitHub动作跑者
 
 任务`windows` 工作流程`Client packages` 使用带有标签的自备导师
-`Windows`, `X64`, `consolecrypt`, `client` 见[настройку раннеров](GITHUB_ACTIONS.md). 脚本
+`Windows`, `X64`, `consolecrypt`, `client` 见[运行器配置](GITHUB_ACTIONS.md). 脚本
 `client/scripts/ci-windows.ps1`在标准目录中发现了工具.
 如果 PATH 服务与用户的 PATH 不同. 在没有小蝶的情况下
 官方标签3.47.5经承诺核查后下载;如果没有Perl,

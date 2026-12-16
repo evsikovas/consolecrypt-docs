@@ -6,25 +6,25 @@
 
 Translated reference · [Russian source](../HOSTING.md)
 
-> The same on the site: [Docker Compose](https://consolecrypt.dev/guide#server-docker), [Kubernetes](https://consolecrypt.dev/guide#server-setup).
-> [установка и параметры по способам](https://consolecrypt.dev/guide#server-settings).
-> Same on the website: [installation and parameters by method](https://consolecrypt.dev/guide#server-settings) .
+> The same on the site: [Docker Compose](https://consolecrypt.dev/guide?lang=en#server-docker), [Kubernetes](https://consolecrypt.dev/guide?lang=en#server-setup).
+> [installation and settings](https://consolecrypt.dev/guide?lang=en#server-settings).
+> Same on the website: [installation and parameters by method](https://consolecrypt.dev/guide?lang=en#server-settings) .
 
 The server stores accounts, device information and encrypted data
 vaults. Decryption takes place in the client; SSH -connections are set by the client
 Directly with your hosts.
 
-Choose one method: [Docker Compose на одном сервере](#docker-compose)
-or [Kubernetes/k3s через Helm](#kubernetes-helm). Both run only APIs.
+Choose one method: [Single-host Docker Compose](#docker-compose)
+or [Kubernetes with Helm](#kubernetes-helm). Both run only APIs.
 c PostgreSQL and SMTP. Domain `sync.example.org`, database address and postal settings
 Examples need to be replaced with their own. All commands are executed from the source root.
 unless otherwise stated.
 
-Examples are assigned to the **current server release ** - the same version as
+Examples are assigned to the **current server release ** - the same version as in
 `server/Cargo.toml` branches `main`. In Docker is one variable.
 `CC_SERVER_VERSION`, in Helm - `appVersion` chart; when a new version is released, they
 They change with it (checked in CI). Image
-`ghcr.io/evsikovas/consolecrypt-server:<версия>` collected for `linux/amd64` and
+`ghcr.io/evsikovas/consolecrypt-server:<version>` collected for `linux/amd64` and
 `linux/arm64`; the published tag is not overwritten. To the fullest
 Reproduced installation fix digest from file `server-image.json`
 GitHub Release of the desired version.
@@ -34,18 +34,17 @@ What the current server can do and how it is turned on:
 | Opportunity | Setting up | By default. |
 |---|---|---|
 | Storage synchronization, device trust, request signatures | `CC_REQUIRE_REQUEST_PROOF` | included |
-| [Защита от входа с нового устройства](#защита-от-входа-с-нового-устройства) | `CC_DEVICE_PROTECTION_ENABLED` | switched off |
-| [Совместный доступ](SHARING.md) Hosts, Groups, Secrets, Kubernetes, Databases | `CC_OBJECT_SHARING_ENABLED` and type flags | switched off |
-| [Общие заметки](#общие-заметки) to common objects | `CC_SHARED_NOTES_ENABLED` | switched off |
-| [Команды](#команды) (common storage) | `CC_TEAMS_ENABLED` | included |
-| [Enterprise-вход](ENTERPRISE.md) via IdP (OIDC) or Active Directory (LDAP) | `CC_AUTH_MODE=enterprise` | `standard` |
-| [Квоты и лимиты запросов](#квоты-и-лимиты-запросов) | `CC_QUOTAS_V2_ENABLED`, `CC_RATE_LIMIT_MODE` | quotas included, limits in mode `observe` |
+| [New device protection](#protection-against-entry-from-a-new-device) | `CC_DEVICE_PROTECTION_ENABLED` | switched off |
+| [Sharing](SHARING.md) Hosts, Groups, Secrets, Kubernetes, Databases | `CC_OBJECT_SHARING_ENABLED` and type flags | switched off |
+| [Shared notes](#general-notes) to common objects | `CC_SHARED_NOTES_ENABLED` | switched off |
+| [Teams](#teams) (common storage) | `CC_TEAMS_ENABLED` | included |
+| [Enterprise sign-in](ENTERPRISE.md) via IdP (OIDC) or Active Directory (LDAP) | `CC_AUTH_MODE=enterprise` | `standard` |
+| [Quotas and rate limits](#quotas-and-limits-of-requests) | `CC_QUOTAS_V2_ENABLED`, `CC_RATE_LIMIT_MODE` | quotas included, limits in mode `observe` |
 
 All server parameters with valid values, default values and paths
 Helm is listed in [CONFIGURATION.md](CONFIGURATION.md). How to ask any of them
 c Docker Compose, `docker run`, Helm, JSON-file or systemd, with ready-made
-For example, see section [Как задать любой параметр](#как-задать-любой-параметр).
-English: [configuration methods and worked examples](#english) .
+For example, see section [Configure parameters](#how-to-set-any-parameter).
 
 ## Docker Compose
 
@@ -65,7 +64,7 @@ outside this node and auto-start Docker after restarting.
 
 Files: [compose.yaml](https://github.com/evsikovas/consolecrypt-server/blob/main/server/deploy/docker/compose.yaml)
 [Caddyfile](https://github.com/evsikovas/consolecrypt-server/blob/main/server/deploy/docker/Caddyfile),
-[справочник переменных](https://github.com/evsikovas/consolecrypt-server/blob/main/server/deploy/docker/.env.example).
+[variable reference](https://github.com/evsikovas/consolecrypt-server/blob/main/server/deploy/docker/.env.example).
 Old `server/docker-compose.yml` remains a separate option for development.
 Reassembling the source code and writing the letters into files.
 
@@ -117,7 +116,7 @@ Do not add `server.env` to Git, do not execute `source server.env` and do not ou
 `docker compose config` without `--quiet`: The final configuration contains passwords.
 Don't turn on `set -x`. Compose takes the values from `--env-file`, but the same name
 Current shell variables have priority: use a clean terminal.
-Details in [документации Docker об интерполяции](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/).
+Details in [Docker interpolation](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/).
 Access to Docker daemon allows you to read container variables; limit it
 administrators. The server does not have a common mechanism `*_FILE` (the files are read).
 Enterprise-entry secrets only: the password of the database is transferred to individual
@@ -144,8 +143,8 @@ PostgreSQL and the API shall become `healthy`; Caddy `running`.
 The server uses built-in verification `/readyz` in the binary file: install
 `curl` or shell is not required. At the first start PostgreSQL creates
 A role `consolecrypt` that owns its base but is not a superuser.
-The API then applies migrations. Dependencies with `service_healthy` are described
-[документации Compose](https://docs.docker.com/compose/how-tos/startup-order/).
+The API then applies migrations. Dependencies with `service_healthy` are described in
+[Compose documentation](https://docs.docker.com/compose/how-tos/startup-order/).
 
 Caddy receives and renews a trusted certificate automatically. For that, DNS,
 routing and incoming ports must work; status `running` does not yet prove
@@ -270,7 +269,7 @@ Details are given in section 7 below.
 
 First, make and check the backup. Save the previous Compose files.
 `server.env` and the previous value `CC_SERVER_VERSION`. Read it.
-[примечания к выпуску](https://github.com/evsikovas/consolecrypt-server/releases):
+[release notes](https://github.com/evsikovas/consolecrypt-server/releases):
 New migrations, flags and default values. Update the sample source
 `git pull` in the clone directory, then change in the private `server.env`
 `CC_SERVER_VERSION` to the new version (or `CC_SERVER_IMAGE` to its digest).
@@ -285,7 +284,7 @@ curl --fail --silent --show-error "$CC_API_ORIGIN/readyz"
 curl --fail --silent --show-error "$CC_API_ORIGIN/v1/meta"
 ```
 
-Keep your settings (enterprise-entry, limits, general notes, etc.) not
+Keep your settings (enterprise-entry, limits, general notes, etc.) not in
 `compose.yaml` from the source, and in the private `compose.override.yaml` near the
 `server.env`. Explicit `-f` disables automatic search for an override file.
 Connect it to function `cc_compose` with the second `-f`:
@@ -314,7 +313,7 @@ A car with Docker. It only creates a unique temporal Compose project.
 Uses random loopback ports and only removes its containers and volumes.
 
 ```sh
-export CC_SERVER_VERSION="${CC_SERVER_VERSION:?set the verified server tag without v}"   # версия примера (server/deploy/docker/.env.example)
+export CC_SERVER_VERSION="${CC_SERVER_VERSION:?set the verified server tag without v}"   # version примера (server/deploy/docker/.env.example)
 docker pull "ghcr.io/evsikovas/consolecrypt-server:$CC_SERVER_VERSION"
 docker pull postgres:16-alpine
 docker pull caddy:2-alpine
@@ -322,7 +321,7 @@ python3 server/deploy/docker/verify.py
 ```
 
 To verify another image (e.g., collected locally) transmit
-`--image <образ> --server-version <версия>`.
+`--image <image> --server-version <version>`.
 
 The test checks the API, HTTPS with a temporary local CA (without disabling the check).
 certificate), PostgreSQL role, backup/restore and safety after `down/up`.
@@ -426,11 +425,11 @@ import os
 from pathlib import Path
 
 directory = Path(os.environ['CC_INSTALL_DIR'])
-for name, prompt in [('database-url', 'Полный URL PostgreSQL: '),
-                     ('smtp-password', 'Пароль SMTP: ')]:
+for name, prompt in [('database-url', 'PostgreSQL URL: '),
+                     ('smtp-password', 'SMTP password: ')]:
     value = getpass.getpass(prompt)
     if not value or '\n' in value or '\r' in value:
-        raise SystemExit('Требуется одно непустое значение')
+        raise SystemExit('Enter a nonempty value')
     with (directory / name).open('x', encoding='utf-8') as handle:
         handle.write(value)
     (directory / name).chmod(0o600)
@@ -651,25 +650,25 @@ import urllib.request
 origin = os.environ['CC_API_ORIGIN'].rstrip('/')
 url = urllib.parse.urlsplit(origin)
 if url.scheme != 'https' or not url.netloc or url.path or url.query or url.fragment or url.username:
-    raise SystemExit('CC_API_ORIGIN должен быть базовым HTTPS-адресом вашего сервера')
-action = input('Действие: verify (email) или reset (пароль): ').strip()
+    raise SystemExit('CC_API_ORIGIN must be the HTTPS base URL of your server')
+action = input('Action: verify (email) or reset (password): ').strip()
 if action not in ('verify', 'reset'):
-    raise SystemExit('Неизвестное действие')
-body = {'token': getpass.getpass('Код из соответствующего письма: ')}
+    raise SystemExit('Unknown action')
+body = {'token': getpass.getpass('Code from the email: ')}
 path = '/v1/auth/email/verify'
 if action == 'reset':
-    password = getpass.getpass('Новый пароль учётной записи (не менее 12 символов): ')
-    if len(password) < 12 or password != getpass.getpass('Повторите новый пароль: '):
-        raise SystemExit('Пароль слишком короткий или значения не совпадают')
+    password = getpass.getpass('New account password (at least 12 characters): ')
+    if len(password) < 12 or password != getpass.getpass('Repeat the new password: '):
+        raise SystemExit('Password too short or confirmation mismatch')
     body['new_password'] = password
     path = '/v1/auth/password/reset'
 request = urllib.request.Request(origin + path, data=json.dumps(body).encode(),
     headers={'Content-Type': 'application/json', 'x-cc-protocol-version': '1.5'}, method='POST')
 try:
     with urllib.request.urlopen(request, timeout=30) as response:
-        print('Готово' if response.status == 204 else 'HTTP ' + str(response.status))
+        print('Done' if response.status == 204 else 'HTTP ' + str(response.status))
 except urllib.error.HTTPError as error:
-    raise SystemExit('Операция отклонена: HTTP ' + str(error.code)) from None
+    raise SystemExit('Request denied: HTTP ' + str(error.code)) from None
 PY
 chmod 600 "$CC_INSTALL_DIR/account-code.py"
 python3 "$CC_INSTALL_DIR/account-code.py"
@@ -747,8 +746,8 @@ For external database, use tools PostgreSQL 16, connection file
 `$CC_INSTALL_DIR/pgpass` with 0600 rights. In the service file, specify `host`, `port`.
 `dbname`, `user`, `sslmode=verify-full` and if necessary `sslrootcert`.
 The password is stored in pgpass, not in the team’s arguments.
-Formats described in documentation [service-файла](https://www.postgresql.org/docs/16/libpq-pgservice.html)
-and [файла паролей](https://www.postgresql.org/docs/16/libpq-pgpass.html).
+Formats described in documentation [service file](https://www.postgresql.org/docs/16/libpq-pgservice.html)
+and [password file](https://www.postgresql.org/docs/16/libpq-pgpass.html).
 
 ```sh
 export PGSERVICEFILE="$CC_INSTALL_DIR/pg_service.conf"
@@ -840,7 +839,7 @@ a separate flag
 connection to databases. Helm is used in `config.sharedDbConnectionsEnabled`.
 Basic `CC_OBJECT_SHARING_ENABLED` and rigorous verification of request signatures
 It's mandatory. Possibility is declared as `supports_db_connections`; only
-клиент с явным `include_db_connections=true` получает новый тип `db_connection`
+the client explicitly passing `include_db_connections=true` receives the new type `db_connection`
 It's on the public list. Older customers don't get the type they don't know.
 
 The server stores opaque ciphertext and checks signatures, the composition of participants.
@@ -894,7 +893,7 @@ Only the account password or access to the mail:
 
 `CC_NEW_DEVICE_MAIL_ENABLED` (by default `true`) separately disables emails about
 New devices `CC_NEW_DEVICE_MAIL_PER_HOUR` (10) limit their number per hour:
-The remaining entrances of this hour are reduced to one letter. Opportunity to be declared
+The remaining entrances of this hour are reduced to one letter. Opportunity to be declared in
 `/v1/meta` as `capabilities.device_protection`; protocol clients 1.6 and older
 They continue to work and show new mistakes as common ones.
 
@@ -917,7 +916,7 @@ The server does not receive anything that can open the data. Default mode
 `standard` and the server behaves as before.
 
 Setup, Recipes for Entra ID, AD FS 2016+, Keycloak, Google Workspace, Okta and
-AD for LDAPS, emergency access commands and AD account protection from blocking -
+AD for LDAPS, emergency access commands and AD account protection from blocking - in
 [ENTERPRISE.md](ENTERPRISE.md).
 
 ### Teams.
@@ -941,7 +940,7 @@ Signatures and author's rights, customers check the entire journal themselves.
 - It works in both entry modes. Migration required `0012_teams`; old customers
   `/v1/vaults` gives only personal vaults.
 
-To turn off commands, ask `CC_TEAMS_ENABLED=false` (in Docker –
+To turn off commands, ask `CC_TEAMS_ENABLED=false` (in Docker – in
 `server.env`, in Helm – `extraEnv`): routes `/v1/teams/*` will respond `404`.
 Team data will be preserved.
 
@@ -1061,9 +1060,9 @@ Parameter names are the same everywhere - variables `CC_*`
 - The process environment variable is more important than the value of the JSON file.
   Variable means “not set” (the default value is valid);
 - A variable with a typo in the name is silently ignored, and an incorrect **value**
-  stops the launch with a message `invalid configuration: <КЛЮЧ>: …`;
+  stops the launch with a message `invalid configuration: <KEY>: …`;
 - Changes apply only after the process is restarted (except
-  `admin limits set`, see [квоты и лимиты](#квоты-и-лимиты-запросов);
+  `admin limits set`, see [quotas and limits](#quotas-and-limits-of-requests);
 - Enterprise login secrets - only files `*_FILE`, database passwords and SMTP - through
   environment or private JSON file.
 
@@ -1075,12 +1074,12 @@ Registration, mail confirmation, login mode, commands and device protection;
 ### Docker Compose
 
 Compose only transmits variables from the service block `environment:` to the server.
-`server`. File `server.env` is substituted in `compose.yaml` `--env-file`, but itself
-container does not fall: line `CC_LIMIT_PUSH_ACCOUNT_RATE=600/min`
+`server`. File `server.env` is substituted in `compose.yaml` `--env-file`, but itself in
+container does not fall: line `CC_LIMIT_PUSH_ACCOUNT_RATE=600/min` in
 `server.env` will not change anything if `compose.yaml` does not use it.
 
 **1. Keys that change in `server.env` .** In `compose.yaml` they are written as
-`${КЛЮЧ:-значение}`: `CC_DATABASE_PASSWORD`, `CC_RUN_MIGRATIONS`.
+`${KEY:-value}`: `CC_DATABASE_PASSWORD`, `CC_RUN_MIGRATIONS`.
 `CC_REGISTRATION_OPEN`, `CC_MAIL_TRANSPORT`, `CC_MAIL_FROM`, `CC_SMTP_HOST`.
 `CC_SMTP_PORT`, `CC_SMTP_TLS`, `CC_SMTP_USERNAME`, `CC_SMTP_PASSWORD`.
 `CC_OBJECT_SHARING_ENABLED`, `CC_SHARED_GROUPS_ENABLED`, `CC_SHARED_SECRETS_ENABLED`
@@ -1094,7 +1093,7 @@ In addition to these `server.env` contains the variables of the Compose itself: 
 Values with signs `$`, `#`, spaces or quotation marks write in single
 In quotes.
 
-**2. All other keys are in `compose.override.yaml` .** This and the keys that are not
+**2. All other keys are in `compose.override.yaml` .** This and the keys that are not in
 `compose.yaml` (limits `CC_LIMIT_*`, `CC_MAX_VAULT_BYTES`, `CC_MAX_TEAM_MEMBERS`
 `CC_AUTH_*`, `CC_OIDC_*`, `CC_LDAP_*`, shelf life ...), and keys that
 `compose.yaml` defines rigidly: `CC_DATABASE_URL`, `CC_DATABASE_CONNECT_TIMEOUT_SECS`.
@@ -1128,12 +1127,12 @@ cc_compose() {
 ```
 
 Write the paths inside the override file as absolute. You can add a service and
-`env_file: [/абсолютный/путь/extra.env]` but values from `environment:`
+`env_file: [/absolute/path/extra.env]` but values from `environment:`
 `compose.yaml` is more important than `env_file`, so the keys from the lists above are still given.
 c `environment:` .
 
 **3. Secrets files (only enterprise login keys `*_FILE` and CA certificates)
-Compose without Swarm mounts `secrets:` as regular files in `/run/secrets/<имя>`
+Compose without Swarm mounts `secrets:` as regular files in `/run/secrets/<name>`
 owner and rights of the host. The server in the image works as UID 65532.
 Reads them:
 
@@ -1172,7 +1171,7 @@ The volumes are preserved. Do not use `down -v`.
 
 ### docker run without compose
 
-The same keys are transmitted by flag `-e КЛЮЧ=значение` or file `--env-file`. Take note:
+The same keys are transmitted by flag `-e KEY=value` or file `--env-file`. Take note:
 `docker run --env-file` takes the meaning literally, ** quotes are not removed **, so
 `server.env` from `init-config.py` (values in quotation marks) is not suitable for it -
 Write values without quotation marks. Passwords are more convenient to keep in a private file JSON.
@@ -1221,7 +1220,7 @@ The default value of the server is valid.
 extraEnv:
   - name: CC_MAX_TEAM_MEMBERS
     value: "50"
-  - name: CC_DATABASE_PASSWORD          # пароль внешней базы отдельно от URL
+  - name: CC_DATABASE_PASSWORD          # password внешней базы отдельно от URL
     valueFrom:
       secretKeyRef: {name: consolecrypt-database, key: password}
 ```
@@ -1258,7 +1257,7 @@ Details - [native/README.md](https://github.com/evsikovas/consolecrypt-server/bl
 ```json
 {
   "CC_DATABASE_URL": "postgres://consolecrypt@127.0.0.1:5432/consolecrypt?sslmode=disable",
-  "CC_DATABASE_PASSWORD": "<пароль базы>",
+  "CC_DATABASE_PASSWORD": "<database-password>",
   "CC_LISTEN_ADDR": "127.0.0.1:8080",
   "CC_METRICS_LISTEN": "127.0.0.1:9090",
   "CC_TRUST_PROXY_HEADERS": "true",
@@ -1267,7 +1266,7 @@ Details - [native/README.md](https://github.com/evsikovas/consolecrypt-server/bl
   "CC_MAIL_FROM": "ConsoleCrypt <no-reply@example.org>",
   "CC_SMTP_HOST": "smtp.example.org",
   "CC_SMTP_USERNAME": "mailer@example.org",
-  "CC_SMTP_PASSWORD": "<пароль SMTP>",
+  "CC_SMTP_PASSWORD": "<SMTP-password>",
   "CC_RATE_LIMIT_MODE": "enforce"
 }
 ```
@@ -1330,7 +1329,7 @@ The client sees support for notes in `/v1/shares/capabilities` `supports_notes_v
 
 ### Example: Entra ID Enterprise Login
 
-Application registration in Entra ID is described
+Application registration in Entra ID is described in
 [ENTERPRISE.md](../ENTERPRISE.md#microsoft-entra-id). Redirect URI -
 `https://sync.example.org/v1/auth/oidc/callback`.
 
@@ -1412,7 +1411,7 @@ Files with rights `0400` belonging to the user of the service, for example
 ### Example: Active Directory Login (LDAP)
 
 Preparation of accounting and certificate - [ENTERPRISE.md](../ENTERPRISE.md#active-directory-и-ldap).
-Docker Compose, `compose.override.yaml` (files `ldap-bind-password` and `ad-ca.pem`
+Docker Compose, `compose.override.yaml` (files `ldap-bind-password` and `ad-ca.pem` in
 `$CC_INSTALL_DIR/secrets`, owner 65532, rights `0400`:
 
 ```yaml
@@ -1480,7 +1479,7 @@ auth:
    team `admin limits set`.
 3. Switch mode.
 
-Docker Compose : in `server.env` – `CC_RATE_LIMIT_MODE=enforce`, raised limits –
+Docker Compose : in `server.env` – `CC_RATE_LIMIT_MODE=enforce`, raised limits – in
 `compose.override.yaml`:
 
 ```yaml
@@ -1568,7 +1567,7 @@ CC_MAIL_TRANSPORT=file
 CC_MAIL_DIR=/path/to/mail
 ```
 
-The file name is `<время UTC>-<тип>-<id>.eml`, for example
+The file name is `<UTC-time>-<type>-<id>.eml`, for example
 `20261026T205345-password_reset-….eml`. Type of letter with code: `verify_email`
 Confirmation of address, `password_reset` – change of password, `new_device` – login with
 The new device ("It's not me"). Other types `password_changed`,
@@ -1589,7 +1588,7 @@ print(msg.get_body(('plain',)).get_content())
 PY
 ```
 
-On macOS the file can be opened in Mail: `open файл.eml`.
+On macOS the file can be opened in Mail: `open file.eml`.
 
 The code is inserted into the account page: built-in `/account` server
 `CC_WEB_ACCOUNT=true`, “Confirm email” or “Forgot your password?”

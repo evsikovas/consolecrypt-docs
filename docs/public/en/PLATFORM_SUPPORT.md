@@ -21,3 +21,9 @@ Packages and requirements → [ConsoleCrypt](https://consolecrypt.dev/download?l
 [Linux installation: DEB, RPM and keyring](../../../guide/en.md#linux-install) · [Client updates](../../../guide/en.md#updates)
 
 ![A wide Android window with sidebar navigation and an active SSH terminal.](../../../assets/guide/android-wide-terminal-en.png)
+
+## Password files and access
+
+Edit a local KDBX file directly on desktop. On mobile, import it and export a copy after editing. To use one database on multiple devices, configure WebDAV. Vault sync carries connection settings. The file stays on WebDAV.
+
+[KDBX · WebDAV · Vault · OpenBao](KEEPASS.md)

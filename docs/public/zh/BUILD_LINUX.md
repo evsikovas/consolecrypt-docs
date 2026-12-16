@@ -37,7 +37,7 @@ GTK(英语:GTK). 提供者通常是桌面的一部分. 如果他没有,
 
 ## 安装`.deb`
 
-下载软件包到[странице загрузки](https://consolecrypt.dev/download?lang=zh).
+下载软件包到[下载页](https://consolecrypt.dev/download?lang=zh).
 在下载目录中打开终端并替换收到的文件的确切名称 :
 
 ```sh

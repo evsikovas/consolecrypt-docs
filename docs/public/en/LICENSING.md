@@ -13,7 +13,7 @@ The program is provided without guarantees. Terms of use, changes
 Distribution is determined by the full text of the license. During distribution
 Assemblies retain license and copyright notices, provide
 corresponding source code under the terms of the AGPL. For a modified server,
-Available to users over the network, consider the requirements of section 13. Client
+Available to users over the network, consider the requirements of section 13. Client in
 Synchronization profile shows in “About Program” a link to the source code
 The server that it reports about itself `CC_SOURCE_CODE_URL`.
 

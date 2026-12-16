@@ -14,8 +14,6 @@ The personal vault syncs remote runner names, types and SSH host references. Ver
 
 Translated reference · [Russian source](../SYNC_ACCOUNT.md)
 
-## Russian
-
 The sync profile links this device to the server account.
 synchronization ConsoleCrypt. The server stores only encrypted data: open
 the storage can be stored with a password, a recovery key or approval with the already

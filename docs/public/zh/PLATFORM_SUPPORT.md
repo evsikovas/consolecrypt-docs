@@ -21,3 +21,9 @@ Android 与 RuStore 使用相同的 Android 界面。iOS 归档仅供 Mac 上的
 [Linux 安装: DEB、RPM和密钥环](../../../guide/zh.md#linux-install) · [客户端更新](../../../guide/zh.md#updates)
 
 ![宽窗口 Android 布局，左侧为导航，右侧为当前 SSH 终端。](../../../assets/guide/android-wide-terminal-zh.png)
+
+## 密码文件和访问方式
+
+桌面端可直接编辑本地 KDBX 文件。移动端需先导入，编辑后导出副本。要在多台设备共享同一个数据库，请配置 WebDAV。保险库同步连接设置，文件保留在 WebDAV 上。
+
+[KDBX · WebDAV · Vault · OpenBao](KEEPASS.md)

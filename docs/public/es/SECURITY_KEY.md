@@ -6,8 +6,6 @@
 
 Referencia traducida · [Original en ruso](../SECURITY_KEY.md)
 
-## Ruso
-
 El almacenamiento se puede abrir con una llave física de seguridad USB – YubiKey o
 otra tecla FIDO2 con la extensión `hmac-secret` y su código PIN. Función
 opcional e incluido por separado para cada unidad de almacenamiento
@@ -25,7 +23,7 @@ PIN. Linux y las plataformas móviles todavía no están soportadas.
 3. Insertar la clave, introducir su código PIN FIDO2 y pulsar la tecla dos veces: primero
    El toque registra la llave, la segunda recibe el secreto para el sobre.
 
-La clave debe tener un FIDO2 PIN. Si no lo es, Windows ofrecerá crear un PIN
+La clave debe tener un FIDO2 PIN. Si no lo es, Windows ofrecerá crear un PIN en
 Primera inscripción; en macOS , pídaselo a Yubico Authenticator. Después de las ocho.
 FIDO está bloqueado en la llave - sólo puede quitar la cerradura
 Reset FIDO, mientras borra todos los registros en la clave.

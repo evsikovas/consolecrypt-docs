@@ -18,7 +18,6 @@
 - [Docker](DOCKER.md)
 - [Kubernetes](KUBERNETES.md)
 - [数据库](DATABASES.md)
-- [命令行](CLI.md)
 - [安全剪贴板](CLIPBOARD.md)
 - [本地 AI 模型](LOCAL_AI.md)
 - [硬件安全密钥](SECURITY_KEY.md)
@@ -30,7 +29,6 @@
 - [自托管服务器](HOSTING.md)
 - [服务器配置](CONFIGURATION.md)
 - [企业登录（OIDC 与 LDAP）](ENTERPRISE.md)
-- [支持的平台](PLATFORM_SUPPORT.md)
 - [兼容性与同步](COMPATIBILITY.md)
 
 ## 构建与发布

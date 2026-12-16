@@ -59,14 +59,7 @@
    python3 client/scripts/update-release-docs.py verified-downloads.json --docs ../consolecrypt-docs --site ../consolecrypt-site
    ```
 
-   Первый скрипт проверяет опубликованный релиз: по одному файлу каждого вида,
-   один номер сборки на платформу, размеры, пути и digest GitHub против
-   `SHA256SUMS`, допустимые ленты; с `--download` скачивает установщики и
-   сверяет SHA-256. Второй переписывает в README docs заголовок, ссылки и
-   таблицу сборок, а на сайте — `download.html`, `index.html` и `assets/en.js`;
-   если после правки где-то осталась прежняя версия, он ничего не записывает.
-   `--check` только сообщает, что изменится. Затем `npm test` на сайте; версия
-   сайта в `package.json` и `releases/0.1.N.md` правятся вручную.
+   Первый скрипт сверяет файлы и контрольные суммы выпуска. Параметр --download включает проверку SHA-256 скачанных пакетов. Второй скрипт обновляет адреса пакетов и ссылку на выпуск на странице загрузки. С --check он только показывает план изменений. Проверьте результат через npm test в репозитории сайта. Ссылки в руководстве остаются постоянными.
 
 ## Переход с прежнего сервера обновлений
 
@@ -88,18 +81,12 @@ app IDs and the Ed25519 update trust anchor. Old clients still require installer
 bytes on their previously trusted domains.
 
 Before the tag, run the live tests CI cannot (`#[ignore]`) with
-`client/scripts/live-stand.py`: `sharing` starts a disposable PostgreSQL 16
+`client/scripts/live-stand.py`: `sharing` starts a disposable PostgreSQL 16 in
 Docker and the sibling `consolecrypt-server` on loopback with every sharing flag
 and a FileMailer, runs the sharing and enrollment tests and removes everything;
 `rdp` writes a private (mode 600) config for an owner-authorized Windows host
 pinned by certificate SHA-256 (`fingerprint` reads it) and runs the RDP tests.
 
-Before the docs and the website point at a release, run
-`verify-client-release.py --tag vX.Y.Z --download > verified-downloads.json` (one
-file of each kind, one build per platform, sizes, paths and GitHub digests against
-`SHA256SUMS`, then the downloaded SHA-256) and
-`update-release-docs.py verified-downloads.json --docs ../consolecrypt-docs --site ../consolecrypt-site`
-(the docs README build table and the website download links; it writes nothing if
-the previous version would remain anywhere). Run `npm test` in the site afterwards.
+See the download verification commands above. The documentation links to the download page.
 
 Файл описания нужен для сборки в репозитории клиента. В справочнике храните инструкции, а историю выпусков публикуйте на GitHub Releases.

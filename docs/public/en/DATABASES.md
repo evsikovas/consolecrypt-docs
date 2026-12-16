@@ -1,12 +1,10 @@
-# Databases / Databases
+# Databases
 
 [Databases: structure, queries and results](../../../guide/en.md#databases-queries)
 
 ![The workspace: the expanded orders table, a highlighted query and its result on demo data; the header shows the TLS status and Unlock production.](../../../assets/guide/db-workspace-en.png)
 
 Translated reference · [Russian source](../DATABASES.md)
-
-## Russian
 
 The Databases section works with PostgreSQL, MySQL and MariaDB, ClickHouse, Redis.
 MongoDB, Apache Cassandra, and ScyllaDB, as well as SQLite files. It's the structure of the base.
@@ -18,47 +16,18 @@ Testing this feature on a physical iPhone requires a separate run.
 
 ### Connections
 
-1. Open Databases in the side menu and click New DB Connection.
-2. Specify name, engine, address, port, base (for Redis - base number),
-   user and password. Password can be stored in storage or entered when
-   each opening: the password entered in this way is used once and not
-   It's still there.
-3. "TLS Protection": "Check the Certificate and Server Name" (by default)
-   “Require encryption,” “Prefer encryption,” or “Disable TLS.” For
-   Local address and port transfer mode itself switches to
-   "Prefer to encryption." Through any route, TLS checks the original name.
-   The base server.
-   - “Prefer encryption” – TLS if the server supports it; no TLS
-     только через туннель (SSH-хост, jump-профиль, SSH-туннель, проброс
-     Kubernetes или Docker) или на этом компьютере (адрес loopback после
-     разрешения имени). Напрямую или через прокси к другому хосту режим
-     работает как «Требовать»: если сервер не поддерживает TLS, подключение
-     завершается ошибкой «Сервер не поддерживает TLS», и пароль не уходит.
-     Старые подключения с этим режимом к удалённой базе без TLS получат эту
-     ошибку — выберите «Отключить TLS» явно, если это допустимо.
-   - “Require Encryption” – Encryption without checking the certificate. V.
-     PostgreSQL пароль тогда используется только через SCRAM-SHA-256-PLUS
-     (channel binding): подменивший сертификат перехватчик не получит пароль.
-     Если сервер не умеет SCRAM-PLUS (старые версии, `md5`/`password`
-     `pg_hba.conf`), появится ошибка и переключатель «Разрешить вход без
-     привязки к TLS (менее безопасно)», по умолчанию выключен. MySQL/MariaDB
-     такой привязки не имеют: от активного перехватчика пароль защищает только
-     проверка сертификата.
-   - Without TLS over the network PostgreSQL does not respond to a password request in plain text
-     (`AuthenticationCleartextPassword`); через туннель и на этом компьютере
-     он разрешён. MySQL/MariaDB никогда не включают `mysql_clear_password`.
-     ClickHouse, Redis и MongoDB не переходят на открытый текст ни в каком
-     режиме, кроме «Отключить TLS».
-   Actual protection is visible in the work area cap and on the card
-   Connections: "TLS (verified)", "TLS (without certificate verification)", "Without TLS -"
-   Tunnel protected or TLS-free.
-4. Select a route (see below) and, if necessary, mark "Food - always"
-   only reading”.
-5. “Connect” shows the server version before saving.
+1. Open Databases and choose New connection.
+2. Enter a name, engine, address, port, database and user. For Redis enter the database number. Save the password in the vault or enter it for this session only.
+3. Select TLS protection. Certificate and server name verification is the default. For loopback and port forwards the app can select Prefer encryption. The original server name is used for TLS.
+   - Prefer encryption permits a plaintext fallback only on loopback or through a tunnel (SSH, jump host, Kubernetes or Docker forwarding). If a remote server reached directly or by proxy lacks TLS, the connection fails before sending the password.
+   - Require encryption skips certificate verification. PostgreSQL then requires SCRAM-SHA-256-PLUS channel binding unless you explicitly allow login without it. That exception is disabled by default. For MySQL and MariaDB use certificate verification to authenticate the server.
+   - PostgreSQL rejects plaintext password requests over a remote network without TLS, except through a tunnel or on loopback. MySQL and MariaDB disable mysql_clear_password. ClickHouse, Redis and MongoDB use plaintext only with Disable TLS. Check the protection indicator in the connection card.
+4. Select a route. For a production database you can enable Always read-only.
+5. Test the connection before saving.
 
 In the "Group" block, the group, labels and color are set. The color is visible on the tile.
 connection and in the header of the work area. The list of connections is shown
-tiles or a compact list - a switch to the right of the search, as
+tiles or a compact list - a switch to the right of the search, as in
 "Hosts" section; the selection is remembered on this device. Find out.
 connection by name, address, base, engine and tags, labels above the list
 They work like filters.
@@ -66,7 +35,7 @@ They work like filters.
 The connection can be imported from the line `postgres://`, `mysql://`.
 `clickhouse://`, `redis://`, `mongodb://`, `mongodb+srv://`.
 `cassandra://` or `scylla://` – keyspace in transit `?datacenter=`
-local data center, and `sqlite:///абсолютный/путь.db`, `?mode=ro` – only
+local data center, and `sqlite:///absolute/path.db`, `?mode=ro` – only
 Reading) or from a file `.pgpass`. Before saving, a list of found connections is shown:
 Everyone can turn on “Prod”, choose a route and decide whether to save a password.
 Lines with substitutions `*` and local sockets are skipped.
@@ -81,6 +50,72 @@ The Cassandra/ScyllaDB engine speaks CQL (native protocol, port 9042)
 It works with Apache Cassandra 3.11+, 4.x, 5.x and ScyllaDB.
 
 - With “This device only”, vault keys encrypt the connection and password in the local profile database. Vault backups exclude them and sharing is unavailable. Query history stays local. Check support on all devices before choosing “Sync with the vault”.
+- **Fields.** The host is the first contact node; you can add the parameters.
+  other contact nodes (by comma, the same port), local data center,
+  Consistency levels of reading (default `LOCAL_ONE`) and writing
+  `LOCAL_QUORUM` and the CQL page size (500 lines).
+  Default (exact name). Query timeout – “Time out of request” from limits.
+- **Cluster nodes.** Full work with the cluster - only with direct
+  Connecting from the same network as the nodes. Then the app takes the node addresses.
+  from `system.peers` and connects to each data center node of the first
+  Responding Contact Node (with the same TLS): Requests are distributed to nodes
+  taking into account tokens, and when the node fails, they switch to others. Other knots
+  No data centers are being used. With ScyllaDB, the driver connects to the nodes itself.
+  One connection per shard, through the shard-aware port (19042), should be
+  be available; otherwise a conventional port is used. To verify the TLS certificate
+  The host must be given a name from the Host field (or TLS name) or an IP address.
+  knot. If nodes are not available at addresses that report themselves (e.g.,
+  Only one port is thrown, and work remains through one node.
+- **Through tunnels - one node.** Through SSH, jump profile, proxy, SSH - tunnel,
+  Kubernetes) or Docker session runs through a single node - the first
+  The answer (without distribution to nodes and shard-aware);
+  Inaccessibility is used by the following contact node.
+  If a local data center is specified, the contact node must be in it, otherwise -
+  Error "node in another data center" (levels `LOCAL_*` are counted as
+  Coordinator's data centre).
+- **TLS.** Encryption is performed by the application itself (rustls) with the same modes:
+  “Verify” – chain and server name (you can specify your CA and client)
+  Certificate), “Require” – encryption only, “Prefer” – without TLS
+  only through the tunnel or on this computer, over the network - the error "The server does not
+  “supports TLS”. Password login to CQL transmits the password as is, so
+  without TLS, the password is not sent over the network (an error about the password in plain text).
+- **Read only.** CQL doesn't have a read-only session, so sales protection is
+  analysis of each request in the application: SELECT, `DESCRIBE`, `LIST …` and `USE` –
+  INSERT/UPDATE/DELETE and `BEGIN … APPLY BATCH` – change
+  CREATE/ALTER - schema change; TRUNCATE, DROP, `ALTER TABLE … DROP`
+  `ALTER KEYSPACE` and functions/triggers—hazardous (confirmed); GRANT
+  REVOKE and role management – dangerous and forbidden even in the window
+  records. Unknown commands are not executed. Comments don't make it to
+  servers: text collected from verified tokens is executed. For sale.
+  Use the role only with the right SELECT.
+- **Scanning Warnings.** Before SELECT with `ALLOW FILTERING` and before
+  SELECT without WHERE and LIMIT is confirmed. Server warnings
+  (e.g., tombstones) are seen in "Messages."
+- **Results.** Data read by CQL pages: next page
+  It is only requested when “download more”. Collections (list/set/map),
+  tuples, vectors and UDT are shown as JSON, blob as binary data.
+  (hex in view), varint/decimal without loss of accuracy, uuid/timeuuid, inet,
+  Duration - text. Stopping the request interrupts the reading.
+- **Structure and DDL.** Keyspace (with replication) → tables materialized
+  representations, user types, functions and aggregates → columns with
+  PARTITION KEY/CLUSTERING ASC|DESC/STATIC and secondary indices.
+  DDL - server `DESCRIBE` (Cassandra 4+, new ScyllaDB), otherwise it is going
+  from `system_schema` "Object information": replication, compaction, compression,
+  `gc_grace_seconds`, TTL by default, estimate of the number of parties and the average
+  size `system.size_estimates`. Autocompletion - keyspace, tables,
+  CQL columns and keywords.
+- **Cell editing** is available for the SELECT result of one table in which
+  There is the entire primary key (participation key and cluster columns). Each
+  the string is updated via `UPDATE … IF EXISTS` (easy transaction), so
+  The deleted line will not be re-created. The lines of one party change
+  `BEGIN BATCH … APPLY BATCH`: if at least one of them is already
+  No, none of them change. Different parties change in turn and not together.
+  This is indicated by the inspection window. Key columns and counters are not
+  No strings are added or deleted (in CQL, a record is
+  upsert. Keyspace ScyllaDB with tablets supports easy transactions
+  Not in all versions.
+- **Export** in CSV/ JSON and "INSERT" - as `INSERT INTO … JSON '…';`
+  It retains all types of CQL.
 
 ### Routes
 
@@ -150,7 +185,7 @@ SQLite stores data in a file. Cassandra and ScyllaDB use CQL. You can sync Cassa
 Prod-connection opens only for reading and protection in two layers:
 
 - **On the server.** PostgreSQL and MySQL/MariaDB execute each request in the
-  Read-only transactions. ClickHouse получает `readonly=2` в каждом
+  Read-only transactions. ClickHouse receives `readonly=2` in each
   request. Redis does not have a server switch. For MongoDB, roles are being tested
   user.
 - **Appendix.** Each request is processed before it is sent. Changing commands and
@@ -174,7 +209,7 @@ unavailable.
 
 The “Check Rights” button in the workspace header tells you if it is confirmed.
 Security on the server and whether the role has recording rights. For sale, it is better to use the role only for
-reading: in PostgreSQL – `SELECT` or `pg_read_all_data`, in MySQL – `SELECT`,
+reading: in PostgreSQL – `SELECT` or `pg_read_all_data`, in MySQL – `SELECT`, in
 ClickHouse – profile `readonly=1`, Redis – ACL `+@read -@write`, MongoDB –
 role `read`.
 
@@ -207,7 +242,7 @@ databases.
 ### Working area
 
 Click on the connection: the structure will open on the left, the tabs on the right
-requests, editor and results. The boundaries of the panels are dragged, the buttons
+requests, editor and results. The boundaries of the panels are dragged, the buttons in
 The caps hide the structure and reveal the story and the AI assistant.
 
 The structure loads as it opens and spreads objects into folders.
@@ -324,7 +359,7 @@ clicking on the line number selects the line, Shift + click expands the selectio
 state seen "Selected lines: N"; copy, export, and AI assistant
 Work with selected lines, if any.
 
-You can copy a cell, string, highlight or the entire downloaded result
+You can copy a cell, string, highlight or the entire downloaded result in
 CSV, TSV, JSON, NDJSON, Markdown or as SQL `INSERT`.
 Re-executes the query and records all lines without the grid limit, with
 progress and repeal. Reading Requests Only Exported: Modifying
@@ -334,7 +369,7 @@ In CSV and TSV checkbox "Screen formulas (for Excel)" (on by default)
 adds an apostrophe before the text, which begins with `=`, `+`, `-`, `@`.
 tabulation or return of the carriage, so that the tabular editor does not perform it as
 formula; the numbers from the number columns do not change. Lines in SQL `INSERT`
-экранируются удвоением кавычки ( `''` ); для MySQL, MariaDB и ClickHouse
+escape a quote by doubling it ( `''` ); for MySQL, MariaDB and ClickHouse
 the inverse slash is doubled, for PostgreSQL the text with it is written as
 `E'…'`, so that the file is read the same under any screening settings.
 
@@ -387,7 +422,7 @@ Explains why.
   switch. Altered cells are illuminated in yellow.
 - The new line is illuminated in green, the line number is +. Columns that
   will fill the server (default value, identity, auto-increment), shown
-  As `[ПО УМОЛЧАНИЮ]`, the rest are empty `[NULL]`. Mandatory columns
+  As `[DEFAULT]`, the rest are empty `[NULL]`. Mandatory columns
   (NOT NULL with no default value) must be filled in: otherwise Save
   Illuminate them and send nothing. Computed columns are not recorded.
 - “Duplicate” copies a string with no key, computable, or hidden values.
@@ -410,7 +445,7 @@ Changes, the app asks: save, cancel or stay.
 For PostgreSQL, MySQL, MariaDB, SQLite, ClickHouse and Cassandra/ScyllaDB on your computer
 CSV data can be uploaded to a table, MongoDB to a collection, and Redis to a table.
 to the database or key folder: “Data Import...” on the result panel (in the table)
-the result, if it is a request to one table with a key) or "Import from CSV ..."
+the result, if it is a request to one table with a key) or "Import from CSV ..." in
 menu tables, collections, Redis databases or key folders in a tree. Permitted recording is required (on the sale - an open recording window). Master:
 
 1. ** File** - CSV, TSV or text up to 200 MB; the file is stream-readable and nowhere.
@@ -428,7 +463,7 @@ menu tables, collections, Redis databases or key folders in a tree. Permitted re
    keys; add or update keys PostgreSQL and SQLite
    `ON CONFLICT`, MySQL `ON DUPLICATE KEY UPDATE`; packet size; if the line is wrong,
    stop importing or skip it and record the report
-   `<файл>.errors.csv`; one transaction per file or per packet;
+   `<file>.errors.csv`; one transaction per file or per packet;
    “Delete all rows of the table first” (default switched off; this
    `DELETE FROM` in the same transaction and is visible on verification.
 5. **Test and run** - like any change: single-line operators
@@ -482,7 +517,7 @@ Features of the engines:
   Update" rewrites the string and adds hash fields. Every key,
   a separate command, no transactions; base clearing `FLUSHDB` is not.
 
-В меню схемы ( PostgreSQL ) или базы (MySQL, SQLite, ClickHouse) есть «Создать
+Open the PostgreSQL schema menu or the MySQL, SQLite or ClickHouse database menu and choose “Create
 table from CSV ...": a simple `CREATE TABLE` is built on the first lines of the file
 (integer, decimal, dates, date and time, yes/no, otherwise text; in ClickHouse -
 `Nullable` columns and `ENGINE = MergeTree ORDER BY tuple()` which can be
@@ -534,7 +569,7 @@ This computer, and through `sqlite3` on the host, checks the foreign keys for it
 Time is switched off so that the deletion of the old table does not affect the rows of other
 tables. If there is something in the table that the designer does not tolerate (triggers),
 Computable columns, COLLATE, expression indices, partial or in order,
-Changes that require re-creation are not carried out - they must be made
+Changes that require re-creation are not carried out - they must be made in
 Editor; renaming and new columns still work.
 
 **Cassandra and ScyllaDB.** The primary key is required: the first N of its columns are
@@ -621,7 +656,7 @@ The type and dialect of the snippet are the same as those used by history: Postg
 `postgresql`, MySQL/MariaDB and ClickHouse – `sql` with dialect `mysql` /
 `clickhouse`, Redis `redis_cli`, MongoDB `shell` with `mongosh`. Therefore,
 snippets are also suitable for the SSH terminal: run in the psql session, mysql,
-clickhouse-client, redis-cli or mongosh and select a snippet – after filling
+clickhouse-client, redis-cli or mongosh and select a snippet – after filling in
 It will go into the active tab as a text (not a risk confirmation).
 via `sh -c` ); a multi-line request is sent with a single insert in mode
 bracketed paste, if the customer has enabled it. New SSH session for such a snippet

@@ -6,8 +6,6 @@
 
 Referencia traducida · [Original en ruso](../CLIPBOARD.md)
 
-## Ruso
-
 ConsoleCrypt copia datos de tres maneras.
 
 - **Secrets** - contraseñas, claves, valores revelados Kubernetes Secreto, variables

@@ -14,8 +14,6 @@ La bóveda personal sincroniza nombre, tipo y referencia al equipo SSH. Verifica
 
 Referencia traducida · [Original en ruso](../SYNC_ACCOUNT.md)
 
-## Ruso
-
 El perfil de sincronización vincula este dispositivo a la cuenta del servidor.
 sincronización ConsoleCrypt . El servidor almacena sólo datos cifrados: abierto
 el almacenamiento se puede almacenar con una contraseña, una clave de recuperación o aprobación con el ya

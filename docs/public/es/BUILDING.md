@@ -14,7 +14,7 @@ a señalar a una comisión de la historia `main` . Empujar en la rama no comienz
 Revisa todas las plataformas y guarda paquetes de CI sin publicación y anuncios. El viejo gasoducto GitLab está fuera de línea.
 
 Workflow `Client tag release` comprueba la etiqueta, corre Windows , macOS , Android .
-Linux y iOS Simulador, luego publica siete paquetes en uno GitHub Lanzamiento con SHA-256.
+Linux y iOS Simulador, luego publica los paquetes en GitHub Releases con SHA-256.
 Comenzando con iOS , el Simulador es una parte obligatoria de la liberación.
 Windows usos GitHub - hospedado `windows-2025` , Linux - `ubuntu-24.04`
 Aislante Docker constructor. Android y iOS uso `cc-macos-arm64`
@@ -84,11 +84,11 @@ Selección de sistemas de documentos; la integración con editores de escritorio
 
 ## Windows
 
-[Пошаговая инструкция и создание EXE-установщика](BUILD_WINDOWS.md).
+[Crear el instalador EXE](BUILD_WINDOWS.md).
 
 ## Linux · x86-64
 
-[Установка DEB/RPM, системная ключница и сборка](BUILD_LINUX.md).
+[DEB, RPM y llavero del sistema](BUILD_LINUX.md).
 
 ```sh
 client/scripts/build-linux.sh
@@ -103,7 +103,7 @@ La instalación Linux no está soportada. La GPU física y Wayland no son probad
 
 ## iOS Puerto preliminar
 
-[Simulator, нативные проверки и подпись для iPhone](BUILD_IOS.md).
+[Simulador y firma para iPhone](BUILD_IOS.md).
 Simulator ZIP está diseñado para Xcode Simulator; la instalación en el teléfono requiere
 una firma separada en Xcode.
 
@@ -188,6 +188,6 @@ Certificados de PEM y claves de bases de datos `db-core` leídos a través de `r
 ## Tu servidor.
 
 El perfil local funciona sin un servidor. Para sincronización, utilice
-[отдельный репозиторий сервера и протокола](https://github.com/evsikovas/consolecrypt-server).
+[repositorio del servidor y protocolo](https://github.com/evsikovas/consolecrypt-server).
 Instrucciones Docker /SMTP y comandos de inicio se encuentran en su README y HOSTING.md.
 El código del servidor no está incluido en el repositorio principal del cliente actual.

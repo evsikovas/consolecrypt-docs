@@ -14,8 +14,6 @@ Before approval check the host, user, image and bind address. For a port change,
 
 Translated reference · [Russian source](../DOCKER.md)
 
-## Russian
-
 Section Docker shows containers, volumes, and compose engine designs on this
 on a computer or on a saved SSH host. It's got logs, a terminal inside.
 container, inspect information, port forwarding, connection to the database from
@@ -32,7 +30,7 @@ engine version, OS and architecture, number of launched containers. The button w
 The arrow turns off and returns to the host selection.
 
 If SSH a user does not have rights to a socket Docker, it is immediately visible:
-Explains the cause and shows the command `sudo usermod -aG docker <пользователь>`
+Explains the cause and shows the command `sudo usermod -aG docker <user>`
 with a copy button. Run it on the host yourself - its application is not
 Start and connect again: the new group is active in new SSH sessions.
 If SSH the server prohibits socket transfer Docker and there is no docker CLI on the host,
@@ -89,10 +87,10 @@ They look like secrets. Instead, `••••••` (the length of the value i
 - Values of variables and labels whose name is similar to a secret: `PASSWORD`
   `TOKEN`, `SECRET`, `KEY`, `DSN`, `CERT`, `SESSION`, `COOKIE`, `SALT`.
   `SIGNATURE` and so on `*_FILE` and `*_PATH` are paths visible.
-- password in the address of the type `схема://пользователь:пароль@хост` - user, host
+- password in the address of the type `scheme://user:password@host` - user, host
   and the path remains;
 - command line flag values: `--password`, `--token`, `--secret`
-  `--requirepass`, `--api-key`, `--key`, and MySQL and MariaDB `-p<пароль>`.
+  `--requirepass`, `--api-key`, `--key`, and MySQL and MariaDB `-p<password>`.
   y `redis-cli` - `-a`;
 - PEM private keys as a whole and tokens of known formats GitHub, GitLab,
   Slack, `sk-…`, access keys AWS, JWT.
@@ -141,7 +139,7 @@ Traffic and shutdown. The panel opens itself after starting the throw.
 ### Connection to the database
 
 A container with a standard database port PostgreSQL, MySQL, MariaDB,
-ClickHouse, Redis, MongoDB) has a button "Connect to the database" - in the line,
+ClickHouse, Redis, MongoDB) has a button "Connect to the database" - in the line, in
 menu and information. If the connection with such a route is already saved, it
 It will immediately open in the "Databases" section. Otherwise, the form of a new one will open.
 connection with the engine, address and route, as well as the base and user,
@@ -167,7 +165,7 @@ mice:
 - **Stop everything** and **Reset everything** show how many containers there are
   It will affect the action, and await confirmation.
 - **Show YAML ** opens project files with tabs with line numbers and
-  backlight; at the top is the project folder and the environment files. Secrets
+  backlight; at the top is the project folder and the environment files. Secrets in
   `environment`, `labels`, `command`, `entrypoint`, `healthcheck.test`.
   Passwords in addresses and keys are hidden, line numbers are saved.
   Fully" after the password, the storage displays the source text. The file that
@@ -181,7 +179,7 @@ mice:
 `docker compose config` (or `docker-compose config` if stand alone)
 utilities; nothing is saved in case of error. Then next to
 Each modified file remains a backup copy.
-`<файл>.bak-ГГГГММДД-ЧЧММСС`, the file is written and the project is updated
+`<file>.bak-YYYYMMDD-HHMMSS`, the file is written and the project is updated
 command `docker compose up -d`; its output and completion code are visible in the window.
 "Save without use" leaves the running containers on the previous
 configuration. If the file has changed on the host after opening, save

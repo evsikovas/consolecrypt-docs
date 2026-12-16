@@ -191,7 +191,7 @@ At the same time, they are not executed in the terminal.
 
 Changes are automatically recorded after each transaction is confirmed.
 Local Preservation Creates Nearby
-an encrypted copy `<имя>.kdbx.<время>.bak` and replaces the source through an encrypted
+an encrypted copy `<name>.kdbx.<time>.bak` and replaces the source through an encrypted
 temporary file. If the source has changed since the opening, overwriting is prohibited.
 Backups are deleted by the user. **Save a local copy** requires
 The new name does not replace an existing file.
@@ -229,7 +229,7 @@ Quick system unlock implemented for Windows Hello, Apple Secure
 Enclave and Android Keystore. FIDO2/PRF stays on Windows/macOS; Linux-port
 The biometrics have not yet been implemented. Public iOS Package – Simulator only on Mac
 It does not confirm the physical scanner on the iPhone. More details:
-[поддержка платформ](PLATFORM_SUPPORT.md).
+[platform support](PLATFORM_SUPPORT.md).
 
 ## English: rename and delete groups
 

@@ -3,7 +3,7 @@
 Translated reference · [Russian source](../RELEASING.md)
 
 Assemblies performed [GitHub Actions](https://github.com/evsikovas/consolecrypt-client/blob/main/.github/workflows/client.yml) in the repository
-`evsikovas/consolecrypt-client` [Раннеры и нумерация](GITHUB_ACTIONS.md).
+`evsikovas/consolecrypt-client` [Runners and numbering](GITHUB_ACTIONS.md).
 Sources and lock files are stored in Git; installers are stored in release attachments.
 Do not add `dist/`, tokens, Android keystore or private signature keys.
 
@@ -60,14 +60,7 @@ Do not add `dist/`, tokens, Android keystore or private signature keys.
    python3 client/scripts/update-release-docs.py verified-downloads.json --docs ../consolecrypt-docs --site ../consolecrypt-site
    ```
 
-   The first script checks the published release: one file of each type,
-   one build number per platform, dimensions, paths and digest GitHub vs.
-   `SHA256SUMS`, allowable tapes; with `--download` download installers and
-   Verifies SHA-256. The second rewrites in README docs title, links and
-   assemblies table, and on the site - `download.html`, `index.html` and `assets/en.js`;
-   If the previous version is left behind after editing, it does not record anything.
-   `--check` only tells you that it will change. Then `npm test` on the site; version
-   Sites in `package.json` and `releases/0.1.N.md` are manually edited.
+   The first script verifies assets and checksums. Use --download to verify the downloaded packages against SHA-256. The second script refreshes installer URLs and the release link on the download page. Use --check to preview changes, then run npm test in the website checkout. Guide links remain stable.
 
 ## Switching from the old update server
 

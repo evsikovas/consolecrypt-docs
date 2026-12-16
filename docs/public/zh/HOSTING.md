@@ -6,16 +6,16 @@
 
 参考文档译文 · [俄文原文](../HOSTING.md)
 
->网站内容相同:[Docker Compose](https://consolecrypt.dev/guide#server-docker),[Kubernetes](https://consolecrypt.dev/guide#server-setup).
->[установка и параметры по способам](https://consolecrypt.dev/guide#server-settings) (英语).
-> 网站内容相同:[installation and parameters by method](https://consolecrypt.dev/guide#server-settings).
+>网站内容相同:[Docker Compose](https://consolecrypt.dev/guide?lang=zh#server-docker),[Kubernetes](https://consolecrypt.dev/guide?lang=zh#server-setup).
+>[安装与设置](https://consolecrypt.dev/guide?lang=zh#server-settings) (英语).
+> 网站内容相同:[installation and parameters by method](https://consolecrypt.dev/guide?lang=zh#server-settings).
 
 服务器存储账户、设备信息和加密数据
 保险库。 解密发生在客户端; SSH - 连接由客户端设置
 直接和你们的主人在一起
 
-选择一种方法:[Docker Compose на одном сервере](#docker-compose)
-或 [Kubernetes/k3s через Helm](#kubernetes-helm) 两者都只运行API.
+选择一种方法:[单机 Docker Compose](#docker-compose)
+或 [使用 Helm 部署 Kubernetes](#kubernetes赫尔姆语) 两者都只运行API.
 cPostgreSQL和SMTP. 域`sync.example.org`,数据库地址和邮政设置
 需要用自己的例子来取代例子。 所有命令都从源根执行.
 除非另有说明。
@@ -24,7 +24,7 @@ cPostgreSQL和SMTP. 域`sync.example.org`,数据库地址和邮政设置
 `server/Cargo.toml` 支部 `main`. 在Docker中是一个变量.
 `CC_SERVER_VERSION`,在Helm - `appVersion`图表中;当新版本发布时,它们
 他们随它而改变(见CI). 图像
-`ghcr.io/evsikovas/consolecrypt-server:<версия>` collected for `linux/amd64` and
+`ghcr.io/evsikovas/consolecrypt-server:<version>` collected for `linux/amd64` and
 `linux/arm64` ; 已公布的标签不是覆盖的. 尽可能
 从文件`server-image.json`复制的安装固定摘要
 GitHub 发布所希望的版本.
@@ -34,18 +34,17 @@ GitHub 发布所希望的版本.
 | 机会 | 设置 | 以默认. |
 |---|---|---|
 | 存储同步、 设备信任、 请求签名 | `CC_REQUIRE_REQUEST_PROOF` | 包含 |
-| [Защита от входа с нового устройства](#защита-от-входа-с-нового-устройства) | `CC_DEVICE_PROTECTION_ENABLED` | 关机 |
-| [Совместный доступ](SHARING.md)主机,团体,秘密,Kubernetes,数据库 | `CC_OBJECT_SHARING_ENABLED`和类型旗帜 | 关机 |
-| [Общие заметки](#общие-заметки)改为共同对象 | `CC_SHARED_NOTES_ENABLED` | 关机 |
-| [Команды](#команды)(共同储存) | `CC_TEAMS_ENABLED` | 包含 |
-| [Enterprise-вход](ENTERPRISE.md)通过IDP(OIDC)或活动目录(LDAP) | `CC_AUTH_MODE=enterprise` | `standard` |
-| [Квоты и лимиты запросов](#квоты-и-лимиты-запросов) | `CC_QUOTAS_V2_ENABLED`, `CC_RATE_LIMIT_MODE` | 包括配额、模式限制`observe` |
+| [新设备保护](#防止从新设备进入) | `CC_DEVICE_PROTECTION_ENABLED` | 关机 |
+| [共享](SHARING.md)主机,团体,秘密,Kubernetes,数据库 | `CC_OBJECT_SHARING_ENABLED`和类型旗帜 | 关机 |
+| [共享备注](#一般说明)改为共同对象 | `CC_SHARED_NOTES_ENABLED` | 关机 |
+| [团队](#队伍)(共同储存) | `CC_TEAMS_ENABLED` | 包含 |
+| [企业登录](ENTERPRISE.md)通过IDP(OIDC)或活动目录(LDAP) | `CC_AUTH_MODE=enterprise` | `standard` |
+| [配额和请求限制](#请求的配额和限制) | `CC_QUOTAS_V2_ENABLED`, `CC_RATE_LIMIT_MODE` | 包括配额、模式限制`observe` |
 
 所有具有有效值、默认值和路径的服务器参数
 赫尔姆被列入[CONFIGURATION.md](CONFIGURATION.md). 怎么问他们
 c Docker Compose, `docker run`, Helm, JSON -文件或系统, 现成
-例如,见[Как задать любой параметр](#как-задать-любой-параметр)节。
-英语: [configuration methods and worked examples](#english).
+例如,见[配置参数](#如何设置任何参数)节。
 
 ## Docker Compose
 
@@ -65,7 +64,7 @@ UDP 443被Caddy用于(HTTP/3);当它被屏蔽时,它仍然停留在HTTPSTCP之�
 
 文件:[compose.yaml](https://github.com/evsikovas/consolecrypt-server/blob/main/server/deploy/docker/compose.yaml)
 ([Caddyfile](https://github.com/evsikovas/consolecrypt-server/blob/main/server/deploy/docker/Caddyfile)号),,
-[справочник переменных](https://github.com/evsikovas/consolecrypt-server/blob/main/server/deploy/docker/.env.example)
+[变量参考](https://github.com/evsikovas/consolecrypt-server/blob/main/server/deploy/docker/.env.example)
 旧的`server/docker-compose.yml`仍然是发展的一个单独选择。
 重新组装源代码,并将字母写入文件.
 
@@ -117,7 +116,7 @@ python3 server/deploy/docker/init-config.py \
 `docker compose config`无`--quiet`:最终配置包含密码.
 别开`set -x`. 编曲取自`--env-file` 的值,但名称相同 。
 当前 shell 变量具有优先性:使用干净的终端.
-详情见[документации Docker об интерполяции](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/).
+详情见[Docker 变量替换](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/).
 访问 Docker 守护进程允许您读取容器变量; 限制它
 行政人员。 服务器没有共同的机制`*_FILE`(文件被读取).
 仅限企业进入机密:数据库密码转给个人
@@ -145,7 +144,7 @@ PostgreSQL和API将变为`healthy`;Caddy`running`.
 `curl`或贝壳不需要. 在第一个开始PostgreSQL 创建
 一个拥有其基础但并非超级用户的角色`consolecrypt`.
 API然后应用迁移. 与`service_healthy`的依赖关系如下:
-[документации Compose](https://docs.docker.com/compose/how-tos/startup-order/)
+[Compose 文档](https://docs.docker.com/compose/how-tos/startup-order/)
 
 Caddy 自动接收并更新信任的证书 。 为此,DNS,
 路线和进入的港口必须工作;状态`running`尚未证明
@@ -270,7 +269,7 @@ cc_compose run --rm --no-deps server admin rotate-epoch --all
 
 首先,做和检查备份。 保存上一个 Compose文件 。
 `server.env`和上一个数值`CC_SERVER_VERSION`. 念诵.
-[примечания к выпуску](https://github.com/evsikovas/consolecrypt-server/releases)
+[发布说明](https://github.com/evsikovas/consolecrypt-server/releases)
 新的迁移, 旗帜和默认值 。 更新样本来源
 `git pull`在克隆目录中,然后在私密目录中更改`server.env`
 `CC_SERVER_VERSION`到新版本(或`CC_SERVER_IMAGE`到其文摘).
@@ -314,7 +313,7 @@ cc_compose() {
 使用随机回转端口,只删除其容器和体积.
 
 ```sh
-export CC_SERVER_VERSION="${CC_SERVER_VERSION:?set the verified server tag without v}"   # версия примера (server/deploy/docker/.env.example)
+export CC_SERVER_VERSION="${CC_SERVER_VERSION:?set the verified server tag without v}"   # version примера (server/deploy/docker/.env.example)
 docker pull "ghcr.io/evsikovas/consolecrypt-server:$CC_SERVER_VERSION"
 docker pull postgres:16-alpine
 docker pull caddy:2-alpine
@@ -322,7 +321,7 @@ python3 server/deploy/docker/verify.py
 ```
 
 要验证另一个图像(例如, 本地采集) 传输
-`--image <образ> --server-version <версия>`
+`--image <image> --server-version <version>`
 
 测试检查API,HTTPS使用临时本地CA(不使检查失效).
 证书),PostgreSQL角色,备份/恢复以及`down/up`之后的安全.
@@ -426,11 +425,11 @@ import os
 from pathlib import Path
 
 directory = Path(os.environ['CC_INSTALL_DIR'])
-for name, prompt in [('database-url', 'Полный URL PostgreSQL: '),
-                     ('smtp-password', 'Пароль SMTP: ')]:
+for name, prompt in [('database-url', 'PostgreSQL URL: '),
+                     ('smtp-password', 'SMTP password: ')]:
     value = getpass.getpass(prompt)
     if not value or '\n' in value or '\r' in value:
-        raise SystemExit('Требуется одно непустое значение')
+        raise SystemExit('Enter a nonempty value')
     with (directory / name).open('x', encoding='utf-8') as handle:
         handle.write(value)
     (directory / name).chmod(0o600)
@@ -651,25 +650,25 @@ import urllib.request
 origin = os.environ['CC_API_ORIGIN'].rstrip('/')
 url = urllib.parse.urlsplit(origin)
 if url.scheme != 'https' or not url.netloc or url.path or url.query or url.fragment or url.username:
-    raise SystemExit('CC_API_ORIGIN должен быть базовым HTTPS-адресом вашего сервера')
-action = input('Действие: verify (email) или reset (пароль): ').strip()
+    raise SystemExit('CC_API_ORIGIN must be the HTTPS base URL of your server')
+action = input('Action: verify (email) or reset (password): ').strip()
 if action not in ('verify', 'reset'):
-    raise SystemExit('Неизвестное действие')
-body = {'token': getpass.getpass('Код из соответствующего письма: ')}
+    raise SystemExit('Unknown action')
+body = {'token': getpass.getpass('Code from the email: ')}
 path = '/v1/auth/email/verify'
 if action == 'reset':
-    password = getpass.getpass('Новый пароль учётной записи (не менее 12 символов): ')
-    if len(password) < 12 or password != getpass.getpass('Повторите новый пароль: '):
-        raise SystemExit('Пароль слишком короткий или значения не совпадают')
+    password = getpass.getpass('New account password (at least 12 characters): ')
+    if len(password) < 12 or password != getpass.getpass('Repeat the new password: '):
+        raise SystemExit('Password too short or confirmation mismatch')
     body['new_password'] = password
     path = '/v1/auth/password/reset'
 request = urllib.request.Request(origin + path, data=json.dumps(body).encode(),
     headers={'Content-Type': 'application/json', 'x-cc-protocol-version': '1.5'}, method='POST')
 try:
     with urllib.request.urlopen(request, timeout=30) as response:
-        print('Готово' if response.status == 204 else 'HTTP ' + str(response.status))
+        print('Done' if response.status == 204 else 'HTTP ' + str(response.status))
 except urllib.error.HTTPError as error:
-    raise SystemExit('Операция отклонена: HTTP ' + str(error.code)) from None
+    raise SystemExit('Request denied: HTTP ' + str(error.code)) from None
 PY
 chmod 600 "$CC_INSTALL_DIR/account-code.py"
 python3 "$CC_INSTALL_DIR/account-code.py"
@@ -747,8 +746,8 @@ cc_helm upgrade consolecrypt server/helm/consolecrypt-server \
 `$CC_INSTALL_DIR/pgpass`,拥有0600权利. 在服务文件中,请指定`host`,`port`.
 `dbname`,`user`,`sslmode=verify-full`,必要时`sslrootcert`.
 密码保存在pgpass中,而不是在团队的论据中.
-文件中所述格式[service-файла](https://www.postgresql.org/docs/16/libpq-pgservice.html)
-和 [файла паролей](https://www.postgresql.org/docs/16/libpq-pgpass.html)
+文件中所述格式[服务文件](https://www.postgresql.org/docs/16/libpq-pgservice.html)
+和 [密码文件](https://www.postgresql.org/docs/16/libpq-pgpass.html)
 
 ```sh
 export PGSERVICEFILE="$CC_INSTALL_DIR/pg_service.conf"
@@ -840,7 +839,7 @@ Kubernetes 阻断旗帜隐藏常见对象,保存其密码文字.
 连接到数据库。 Helm在`config.sharedDbConnectionsEnabled`中被使用.
 基本`CC_OBJECT_SHARING_ENABLED`和严格核查请求签名
 这是强制性的。 宣布可能性为`supports_db_connections`;
-клиент с явным `include_db_connections=true` получает новый тип `db_connection`
+客户端明确传入 `include_db_connections=true` 收到新类型 `db_connection`
 公开榜. 年长的顾客不会得到他们不知道的类型.
 
 服务器存储不透明的密码文本和检查签名,参与者的构成.
@@ -917,7 +916,7 @@ IDP/AD中已停用的员工失去同步功能
 `standard`,服务器的行为也和以前一样.
 
 设置、Entra ID的食谱、AD FS 2016+、Keycloak、Google工作空间、Okta和
-LDAPS 的 AD, 紧急访问命令和 AD 账户保护, 防止屏蔽 -
+LDAPS 的 AD, 紧急访问命令和 AD 账户保护, 防止屏蔽 - in
 [ENTERPRISE.md](ENTERPRISE.md)
 
 ### 队伍.
@@ -1061,9 +1060,9 @@ cc_kubectl exec deployment/consolecrypt -- /usr/local/bin/consolecrypt-server ad
 - 过程环境变量比JSON文件的值更重要.
   可变表示“未设定”(默认值有效);
 - 名称中有一个字型的变量被默默忽略,一个不正确的**值**
-  以留言`invalid configuration: <КЛЮЧ>: …`阻止发射;
+  以留言`invalid configuration: <KEY>: …`阻止发射;
 - 更改仅在进程重新启动后适用(但
-  `admin limits set`,见[квоты и лимиты](#квоты-и-лимиты-запросов).
+  `admin limits set`,见[配额与限制](#请求的配额和限制).
 - 企业登录机密 -只有文件`*_FILE`, 数据库密码和 SMTP -通过
   环境或私人JSON文件。
 
@@ -1080,7 +1079,7 @@ cc_kubectl exec deployment/consolecrypt -- /usr/local/bin/consolecrypt-server ad
 `server.env`如果`compose.yaml`不使用它,则不会改变任何东西.
 
 **1. 在`server.env`中变化的密钥。**在`compose.yaml`中,这些密钥被写为:
-`${КЛЮЧ:-значение}`: `CC_DATABASE_PASSWORD`, `CC_RUN_MIGRATIONS`
+`${KEY:-value}`: `CC_DATABASE_PASSWORD`, `CC_RUN_MIGRATIONS`
 `CC_REGISTRATION_OPEN`, `CC_MAIL_TRANSPORT`, `CC_MAIL_FROM`, `CC_SMTP_HOST`
 `CC_SMTP_PORT`, `CC_SMTP_TLS`, `CC_SMTP_USERNAME`, `CC_SMTP_PASSWORD`
 `CC_OBJECT_SHARING_ENABLED`, `CC_SHARED_GROUPS_ENABLED`, `CC_SHARED_SECRETS_ENABLED`
@@ -1128,12 +1127,12 @@ cc_compose() {
 ```
 
 将覆盖文件中的路径写入绝对值 。 您可以添加一个服务和
-`env_file: [/абсолютный/путь/extra.env]`,但数值来自`environment:`
+`env_file: [/absolute/path/extra.env]`,但数值来自`environment:`
 `compose.yaml`比`env_file`更重要,所以上面列表中的密钥仍然给出.
 c`environment:`.
 
 **3. 密钥文件(只有企业登录密钥`*_FILE` 和 CA 证书)
-在`/run/secrets/<имя>`中将无 Swarm Mounts `secrets:` 编为普通文件
+在`/run/secrets/<name>`中将无 Swarm Mounts `secrets:` 编为普通文件
 拥有者和主办者的权利。 图像中的服务器工作为UID 65532.
 读他们:
 
@@ -1172,7 +1171,7 @@ cc_compose exec -T server /usr/local/bin/consolecrypt-server admin limits show
 
 ### 插头不做曲子就跑
 
-相同的密钥由旗帜`-e КЛЮЧ=значение`或文件`--env-file`传送. 注意:
+相同的密钥由旗帜`-e KEY=value`或文件`--env-file`传送. 注意:
 `docker run --env-file` 字面意思是,** 引文没有删除**,所以
 `server.env`,来自`init-config.py`(以引号表示的数值)不适合 -
 写入没有引号的值。 密码更方便保存在私人文件JSON中. .
@@ -1221,7 +1220,7 @@ URL基地和SMTP密码 –在秘密或链接`secretKeyRef`到您的秘密.
 extraEnv:
   - name: CC_MAX_TEAM_MEMBERS
     value: "50"
-  - name: CC_DATABASE_PASSWORD          # пароль внешней базы отдельно от URL
+  - name: CC_DATABASE_PASSWORD          # password внешней базы отдельно от URL
     valueFrom:
       secretKeyRef: {name: consolecrypt-database, key: password}
 ```
@@ -1258,7 +1257,7 @@ cc_kubectl exec deployment/consolecrypt -- /usr/local/bin/consolecrypt-server ad
 ```json
 {
   "CC_DATABASE_URL": "postgres://consolecrypt@127.0.0.1:5432/consolecrypt?sslmode=disable",
-  "CC_DATABASE_PASSWORD": "<пароль базы>",
+  "CC_DATABASE_PASSWORD": "<database-password>",
   "CC_LISTEN_ADDR": "127.0.0.1:8080",
   "CC_METRICS_LISTEN": "127.0.0.1:9090",
   "CC_TRUST_PROXY_HEADERS": "true",
@@ -1267,7 +1266,7 @@ cc_kubectl exec deployment/consolecrypt -- /usr/local/bin/consolecrypt-server ad
   "CC_MAIL_FROM": "ConsoleCrypt <no-reply@example.org>",
   "CC_SMTP_HOST": "smtp.example.org",
   "CC_SMTP_USERNAME": "mailer@example.org",
-  "CC_SMTP_PASSWORD": "<пароль SMTP>",
+  "CC_SMTP_PASSWORD": "<SMTP-password>",
   "CC_RATE_LIMIT_MODE": "enforce"
 }
 ```
@@ -1567,7 +1566,7 @@ CC_MAIL_TRANSPORT=file
 CC_MAIL_DIR=/path/to/mail
 ```
 
-例如,文件名称是`<время UTC>-<тип>-<id>.eml`
+例如,文件名称是`<UTC-time>-<type>-<id>.eml`
 `20261026T205345-password_reset-….eml` 编号为`verify_email`的字母类型
 确认地址,`password_reset` - 更改密码,`new_device` - 登录
 新设备("不是我"). 其他类型`password_changed`,
@@ -1588,7 +1587,7 @@ print(msg.get_body(('plain',)).get_content())
 PY
 ```
 
-在macOS上,文件可以在Mail: `open файл.eml`中打开.
+在macOS上,文件可以在Mail: `open file.eml`中打开.
 
 代码插入账户页面:内置`/account`服务器
 `CC_WEB_ACCOUNT=true`,“确认电子邮件”或“忘了密码吗?”

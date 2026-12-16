@@ -6,8 +6,6 @@
 
 Referencia traducida · [Original en ruso](../KUBERNETES.md)
 
-## Ruso
-
 La sección Kubernetes combina conexiones de racimo, recursos, registros y terminales.
 Pod, túneles, Helm, GitOps y ayudante de IA. Operaciones principales
 API Kubernetes : install `kubectl` , `flux` o `helm` para la visualización,
@@ -23,7 +21,7 @@ Se dobla automáticamente.
 
 El clúster se abre a la vista: nodos, vainas de funcionamiento, espacios de nombres,
 Problemas, carga de CPU y memoria con gráficos y vainas estatales. Se toman métricas
-del servidor de métricas. Si no, la revisión sugerirá instalar la versión básica
+del servidor de métricas. Si no, la revisión sugerirá instalar la versión básica en
 `kube-system`; para grupos locales con certificados de kubelet auto-firmados
 encendido `--kubelet-insecure-tls` . Para un grupo de producción, abra primero
 ventana de grabación.

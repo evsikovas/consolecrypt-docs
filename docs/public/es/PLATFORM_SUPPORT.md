@@ -21,3 +21,9 @@ Paquetes y requisitos → [ConsoleCrypt](https://consolecrypt.dev/download?lang=
 [Linux instalación: DEB, RPM y llavero](../../../guide/es.md#linux-install) · [Actualizaciones del cliente](../../../guide/es.md#updates)
 
 ![Ventana ancha de Android con navegación lateral y un terminal SSH activo.](../../../assets/guide/android-wide-terminal-es.png)
+
+## Archivos de contraseñas y acceso
+
+En el escritorio puedes editar un archivo KDBX directamente. En el móvil, impórtalo y exporta una copia tras editarlo. Usa WebDAV para abrir una misma base en varios dispositivos. La bóveda sincroniza los ajustes de conexión y el archivo permanece en WebDAV.
+
+[KDBX · WebDAV · Vault · OpenBao](KEEPASS.md)

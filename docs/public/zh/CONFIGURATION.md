@@ -6,8 +6,8 @@
 
 参考文档译文 · [俄文原文](../CONFIGURATION.md)
 
-网站内容相同: [справочник параметров](https://consolecrypt.dev/guide#server-reference).
-> 网站内容相同:[configuration reference](https://consolecrypt.dev/guide#server-reference).
+网站内容相同: [参数参考](https://consolecrypt.dev/guide?lang=zh#server-reference).
+> 网站内容相同:[configuration reference](https://consolecrypt.dev/guide?lang=zh#server-reference).
 
 同步服务器参数完整列表:
 每个键做什么,它需要什么值,默认值,
@@ -21,15 +21,13 @@
 在[HOSTING.md](../HOSTING.md#как-задать-любой-параметр)中,有现成的例子。
 步进IdP与Active Directory连接于[ENTERPRISE.md](ENTERPRISE.md).
 
-英文版:[below](#english).
-
 ## 服务器如何读取设置
 
 ** 来源和优先级。** 服务器读取环境变量`CC_*`和
 可选的私密文件JSON :
 
 1. 过程的可变环境(包括**明显空**);
-2. 旗帜`--config <путь>`和没有旗帜的JSON文件的值
+2. 旗帜`--config <path>`和没有旗帜的JSON文件的值
    变量`CC_CONFIG_FILE`;
 3. 内置默认值。
 
@@ -46,7 +44,7 @@
 | 逻辑 | `true`/`false`,`1`/`0`,`yes`/`no`,`on`/`off`(行字母) |
 | 整体 | 无单位和分隔器的小数记录:`1073741824`,而非`1GiB` |
 | 持续时间 | 从按键名称`_SECS` - 秒, `_MINUTES` - 分钟, `_HOURS` - 小时, `_DAYS` - 日 |
-| 地址 | `хост:порт`,例如`0.0.0.0:8080`或`[::]:8080` |
+| 地址 | `host:port`,例如`0.0.0.0:8080`或`[::]:8080` |
 | 列表 | 通过逗号和/或空间`CC_AUTH_ALLOWED_DOMAINS`,`CC_OIDC_MFA_ACR_VALUES` ; `CC_OIDC_SCOPES`通过空间 |
 | 文件路径 | 容器内或服务主机上的绝对路径 |
 
@@ -54,7 +52,7 @@
 `{"CC_MAX_VAULT_OBJECTS": "200000", "CC_HSTS": "true"}`
 
 ** 启动时访问。** 错误的值会用信件阻止服务器。
-`invalid configuration: <КЛЮЧ>: …` ; 数值不输入消息 。
+`invalid configuration: <KEY>: …` ; 数值不输入消息 。
 检查范围(如表格所示)和密钥之间的联系:
 
 - 任何共同旗帜要求`CC_OBJECT_SHARING_ENABLED=true`和
@@ -87,7 +85,7 @@ a 单独账户`admin limits set`,这些账户在不晚于
 ** 命令读取配置。** `serve` (默认), `migrate` 和
 `admin …`下载和验证整个配置,因此团队`admin`需要这样做.
 与服务器相同的密钥( 容器已经拥有这些密钥) 。 `healthcheck`
-仅限`CC_LISTEN_ADDR`和支票`http://127.0.0.1:<порт>/readyz`.
+仅限`CC_LISTEN_ADDR`和支票`http://127.0.0.1:<port>/readyz`.
 
 ## 网络、公共地址、 TLS 和代理
 
@@ -98,7 +96,7 @@ a 单独账户`admin limits set`,这些账户在不晚于
 
 | 变量 | 赫尔姆。 | 以默认. | 含义 | 秘诀. | 他在干吗? |
 |---|---|---|---|---|---|
-| `CC_LISTEN_ADDR` | - (图表总是`0.0.0.0:8080`) | `0.0.0.0:8080` | `хост:порт` | 无 | 地址和端口HTTP/WebSocket API. 在没有容器和同一机上的代理主机上,指定`127.0.0.1:8080`,这样API就无法直接访问. 港口取和`healthcheck`. |
+| `CC_LISTEN_ADDR` | - (图表总是`0.0.0.0:8080`) | `0.0.0.0:8080` | `host:port` | 无 | 地址和端口HTTP/WebSocket API. 在没有容器和同一机上的代理主机上,指定`127.0.0.1:8080`,这样API就无法直接访问. 港口取和`healthcheck`. |
 | `CC_PUBLIC_URL` | `config.publicUrl` | 未预测 | URL`https://…` | 无 | 案例的公共基址`https://sync.example.org`,没有`/v1`,从中建有字母`/account#action=verify`,`reset`,`deny-device`和OIDC回地址`CC_PUBLIC_URL/v1/auth/oidc/callback`的按钮. 没有它,电子邮件只包含代码,而不提及网页. 必须是没有`?`和`#`的绝对地址`http(s)://`(否则服务器不会启动). 对国际开发组织来说,它是强制性的,应该从`https://``http://`开始——只有`127.0.0.1`/`localhost`用于发展。 此地址的页面`/account` 由您的网站或服务器本身`CC_WEB_ACCOUNT=true` 提供;如果不是, 电子邮件的链接将返回 404— 电子邮件中的代码仍在应用程序中工作 。 |
 | `CC_WEB_ACCOUNT` | `config.webAccount` | `false` | 逻辑 | 无 | 服务器本身的内建账户页:`GET /account` (+`app.js`, `app.css`). 电子邮件确认,邮件的新密码,"这不是我",针对有关新设备的电子邮件——只通过有代码的公开端点,没有登录,cookie和存储访问;严格的同源CSP. 对于没有站点的自我托管:启用和指定`CC_PUBLIC_URL`等于服务器地址,逆向代理必须传输`/account`和`/account/*`. 关闭后,服务器仅保留API. |
 | `CC_TRUST_PROXY_HEADERS` | `config.trustProxyHeaders` `auto` = `ingress.enabled`, `"true"`, `"false"` | `false` | 逻辑 | 无 | 从最后**项`X-Forwarded-For`中取客户端地址(添加了您的代理的地址). 只启用一个可以覆盖或补充信头的可信任代理, 并且关闭了对 API 端口的直接访问 -否则客户端会伪造地址 。 没有它,所有IP限制只看到代理地址. |
@@ -109,10 +107,10 @@ a 单独账户`admin limits set`,这些账户在不晚于
 
 | 变量 | 赫尔姆。 | 以默认. | 含义 | 秘诀. | 他在干吗? |
 |---|---|---|---|---|---|
-| `CC_DATABASE_URL` | `database.url`,`database.existingSecret`+`database.existingSecretKey`或嵌入式`postgresql.*` | ** 所需** | `postgres://…`URL | 是的,如果有密码的话。 | URLPostgreSQL 16: `postgres://пользователь@хост:5432/база?sslmode=verify-full`. 对于外部基础,使用`sslmode=verify-full`,并使用你自己的CA`sslrootcert=<путь в контейнере>`. URL中的密码需要%-encode;如果包含密码,则更容易单独传输到`CC_DATABASE_PASSWORD`.**Secret**. 在赫尔姆`database.url`中,它存储在密图中,在`existingSecret`中,它存储在您的密图中. |
+| `CC_DATABASE_URL` | `database.url`,`database.existingSecret`+`database.existingSecretKey`或嵌入式`postgresql.*` | ** 所需** | `postgres://…`URL | 是的,如果有密码的话。 | URLPostgreSQL 16: `postgres://user@host:5432/database?sslmode=verify-full`. 对于外部基础,使用`sslmode=verify-full`,并使用你自己的CA`sslrootcert=<container-path>`. URL中的密码需要%-encode;如果包含密码,则更容易单独传输到`CC_DATABASE_PASSWORD`.**Secret**. 在赫尔姆`database.url`中,它存储在密图中,在`existingSecret`中,它存储在您的密图中. |
 | `CC_DATABASE_PASSWORD` | 仅使用内置基座`postgresql.auth.password`/`existingSecret`;用于外部-`extraEnv`与`secretKeyRef` | 未预测 | 线条 | 对 | 插入高架密码URL ; 不需要筛选 。**如果此处或URL 都没有设置, 驱动程序会使用标准变量`PGPASSWORD` 。 |
 | `DATABASE_URL` | — | 未预测 | `postgres://…`URL | 是的,如果有密码的话。 | 原名`CC_DATABASE_URL`,**仅指环境. 如果`CC_DATABASE_URL`在过程环境中没有指定,则使用;那么JSON文件中的`CC_DATABASE_URL`更为重要. |
-| `CC_DATABASE_MAX_CONNECTIONS` | `database.maxConnections` | `20` | 全文 1 | 无 | 每个过程的集合大小(pod),不小于1. 每个过程都持有另一个化合物,用于`LISTEN/NOTIFY`. 确保`реплики × (значение + 1)`小于`max_connections`PostgreSQL. 等待自由连接为5秒. |
+| `CC_DATABASE_MAX_CONNECTIONS` | `database.maxConnections` | `20` | 全文 1 | 无 | 每个过程的集合大小(pod),不小于1. 每个过程都持有另一个化合物,用于`LISTEN/NOTIFY`. 确保`replicas × (value + 1)`小于`max_connections`PostgreSQL. 等待自由连接为5秒. |
 | `CC_DATABASE_CONNECT_TIMEOUT_SECS` | `database.connectTimeoutSecs` | `60` | 秒, 整数 | 无 | 在以错误结尾之前,试图连接到无法访问的碱基的启动重复了多少秒(暂停从0.25秒增加到5秒)? 有效期为`serve`,`migrate`和`admin`. |
 | `CC_RUN_MIGRATIONS` | `migrations.runAtStartup` | `true` | 逻辑 | 无 | 启动时应用内置迁移(在咨询锁下——多件复制品的安全性) `false` - 只有当迁移是单独进行的`consolecrypt-server migrate`,Helm`migrations.job.enabled`或为了预先核实的回滚. 移民形象的回滚并不取消. |
 | `CC_EVENT_BUS` | `config.eventBus` | `postgres` | `postgres`, `local` | 无 | 实时事件如何到达WebSocket客户端:`postgres``LISTEN/NOTIFY`,与任何数量的复制品合作`local`(在一个单一过程中,只有一个复制品;图表禁止`local`at`replicaCount > 1`和自动缩放). |
@@ -299,7 +297,7 @@ IDP和目录的食谱,命令和错误分析 - in[ENTERPRISE.md](ENTERPRISE.md).
 | `CC_OIDC_TOKEN_KEY_FILE` | `auth.oidc.existingSecret`+ `tokenKeyKey` `token-key` | 强制性 | 文件路径 | 文档,是 | 带有32字节密钥的文件路径,它加密了数据库中的符号 IdP( Cha20- Poly1305) : 64 十六进制字符 `openssl rand -hex 32`, 基数64 32 字节或 32 随机字节.**当您更改密钥时, 存储的刷新符号变得不可读 - 用户将再次登录 。 |
 | `CC_OIDC_SCOPES` | `auth.oidc.scopes` | `openid email profile offline_access`; `adfs` : `openid email profile allatclaims` ; `google` : `openid email profile`  . | 通过空间列表, c`openid` | 无 | 空间范围`openid`是强制性的。 `offline_access`是刷新符号和重新检查所需的;Google拒绝(预设本身添加`access_type=offline`和`prompt=consent`). |
 | `CC_OIDC_EMAIL_CLAIM` | `auth.oidc.emailClaim` | `email`; `entra` : `preferred_username` ; `adfs` : `upn`  . | 索 赔 | 无 | 用作账户电子邮件地址(价值必须包含`@`)的债权ID令牌。 |
-| `CC_OIDC_REQUIRED_CLAIM` | `auth.oidc.requiredClaim` | 未预测 | `claim=значение` | 无 | `имя=значение`:只允许其主张等同于或(对于一个阵列,例如`groups`),`roles`包含. 否则`403 group_required`. |
+| `CC_OIDC_REQUIRED_CLAIM` | `auth.oidc.requiredClaim` | 未预测 | `claim=value` | 无 | `имя=value`:只允许其主张等同于或(对于一个阵列,例如`groups`),`roles`包含. 否则`403 group_required`. |
 | `CC_OIDC_REQUIRE_MFA` | `auth.oidc.requireMfa` | `false` | 逻辑 | 无 | 需要多要素输入: `mfa`或 `http://schemas.microsoft.com/claims/multipleauthn`在`amr`或`acr`在`CC_OIDC_MFA_ACR_VALUES`中. 否则`403 mfa_required`. 对于没有`acr`的`google` - 价值不接受. |
 | `CC_OIDC_MFA_ACR_VALUES` | `auth.oidc.mfaAcrValues` | 空 | 列表 | 无 | 被认为多要素(通过逗号或空格)的值`acr`. |
 | `CC_OIDC_TOKEN_AUTH_METHOD` | `auth.oidc.tokenAuthMethod` | `client_secret_basic` | `client_secret_basic``basic`), `client_secret_post``post` | 无 | Token端点服务器认证:`client_secret_basic` `basic`或`client_secret_post` `post`. |
@@ -315,7 +313,7 @@ IDP和目录的食谱,命令和错误分析 - in[ENTERPRISE.md](ENTERPRISE.md).
 | `CC_LDAP_BIND_DN` | `auth.ldap.bindDn` | 强制性 | 邓恩 | 无 | DN服务记录用于搜索和重新检查,例如`CN=svc-consolecrypt,OU=Service,DC=acme,DC=local`足够的权利阅读目录. |
 | `CC_LDAP_BIND_PASSWORD_FILE` | `auth.ldap.existingSecret`+ `bindPasswordKey` `bind-password` | 强制性 | 文件路径 | 文档,是 | 带有服务日志密码的文件路径 。**Secret.** |
 | `CC_LDAP_BASE_DN` | `auth.ldap.baseDn` | 强制性 | 邓恩 | 无 | 在哪里寻找用户`DC=acme,DC=local`,它也作为绑定物来源的标识符:当它改变绑定物时,需要重新创建. |
-| `CC_LDAP_USER_FILTER` | `auth.ldap.userFilter` | `(和(对象分类=用户)\)|(邮件={login}(用户主名={login}(sAMAccountName={login})) | LDAP 过滤器为 `{login}` | 无 | 使用`{login}`的搜索过滤器应从`(`开始. 用户输入由RFC 4515屏蔽,前缀`ДОМЕН\`被丢弃. 如果找到一些记录,入口就会被拒绝。 |
+| `CC_LDAP_USER_FILTER` | `auth.ldap.userFilter` | `(和(对象分类=用户)\)|(邮件={login}(用户主名={login}(sAMAccountName={login})) | LDAP 过滤器为 `{login}` | 无 | 使用`{login}`的搜索过滤器应从`(`开始. 用户输入由RFC 4515屏蔽,前缀`DOMAIN\`被丢弃. 如果找到一些记录,入口就会被拒绝。 |
 | `CC_LDAP_EMAIL_ATTR` | `auth.ldap.emailAttr` | `mail` | 名称 | 无 | 带有邮政地址的属性。 |
 | `CC_LDAP_ID_ATTR` | `auth.ldap.idAttr` | `objectGUID` | 名称 | 无 | 稳定用户标识符;用于`objectGUID`存储为GUID字符串. 更改您的邮件或名称不会破坏您的附件 。 |
 | `CC_LDAP_REQUIRED_GROUP` | `auth.ldap.requiredGroup` | 未预测 | 邓恩 | 无 | 组的DN,成员(包括巢组,规则AD`LDAP_MATCHING_RULE_IN_CHAIN`)必须是用户;登录时检查,再检查. 启动时,服务器检查该组是否存在. |
@@ -328,7 +326,7 @@ IDP和目录的食谱,命令和错误分析 - in[ENTERPRISE.md](ENTERPRISE.md).
 
 | 变量 | 赫尔姆。 | 以默认. | 含义 | 秘诀. | 他在干吗? |
 |---|---|---|---|---|---|
-| `CC_METRICS_LISTEN` | `metrics.enabled``true` → `0.0.0.0:9090`, `false` → `off` | `0.0.0.0:9090` | `хост:порт`, `off`, `disabled` | 无 | 单独的听者普罗米修斯`GET /metrics`.`off`或`disabled` - 关闭. 没有认证的计量:不向外发布端口,也不将其包括在入侵中. 例Docker Compose将其关闭. |
+| `CC_METRICS_LISTEN` | `metrics.enabled``true` → `0.0.0.0:9090`, `false` → `off` | `0.0.0.0:9090` | `host:port`, `off`, `disabled` | 无 | 单独的听者普罗米修斯`GET /metrics`.`off`或`disabled` - 关闭. 没有认证的计量:不向外发布端口,也不将其包括在入侵中. 例Docker Compose将其关闭. |
 | `CC_LOG_FORMAT` | `config.log.format` | `json` | `json`, `pretty` `text` | 无 | 日记格式为stderr:`json`或`pretty``text`. 命令`admin`总是写在`pretty`. |
 | `CC_LOG` | `config.log.filter` | `info,sqlx=warn` | 信封过滤器 | 无 | **只有环境** (在JSON中,该文件不被接受). 语法中的日记过滤器`tracing` EnvFilter: `info`, `debug,sqlx=warn`. 阅读时没有它`RUST_LOG`. |
 | `RUST_LOG` | `extraEnv` | — | 信封过滤器 | 无 | **如果未指定`CC_LOG`,则仅限环境。** 平面日志过滤器。 |
@@ -361,7 +359,7 @@ IDP和目录的食谱,命令和错误分析 - in[ENTERPRISE.md](ENTERPRISE.md).
 
 | 变量 | 他在干吗? |
 |---|---|
-| `CC_SERVER_VERSION` | 图片版 `ghcr.io/evsikovas/consolecrypt-server:<версия>`. |
+| `CC_SERVER_VERSION` | 图片版 `ghcr.io/evsikovas/consolecrypt-server:<version>`. |
 | `CC_SERVER_IMAGE` | 完全引用图像而不是版本,例如与`@sha256:`文摘. |
 | `CC_DOMAIN` | 凯迪被认证的域 。 |
 | `CC_HTTP_PORT` | API端口为`127.0.0.1`主机(默认`8080`). |
@@ -389,8 +387,8 @@ IDP和目录的食谱,命令和错误分析 - in[ENTERPRISE.md](ENTERPRISE.md).
 | `admin session revoke --email …` | 完成账户的所有会议。 |
 | `admin rotate-epoch --all`/`--vault <id>` | 从副本中恢复基数后:改变存储时代,让顾客注意到回滚. |
 | `admin limits show [--email …]` | 现有限制和配额(服务器或账户) |
-| `admin limits set --email … ключ=значение…` | 超过账户限额和配额;有效期不晚于30秒. |
-| `admin limits reset --email … [ключ…]` | 删除过度定义( 全部没有密钥) 。 |
+| `admin limits set --email … key=value…` | 超过账户限额和配额;有效期不晚于30秒. |
+| `admin limits reset --email … [键…]` | 删除过度定义( 全部没有密钥) 。 |
 | `admin auth status` | 登录模式, 提供者, 上次 IDP/ catalog 检查, 链接账户 。 |
 | `admin auth test [--login … [--password-stdin]]` | 重复发射检查; c `--login` – 找到LDAP用户(与 `--password-stdin` – 真正的绑定) 或在IDP中重新检查OIDC账户. |
 | `admin identity link --email … --subject … [--issuer …]` | 将账户附加到OIDC`sub`或`objectGUID`中;账户密码删除,会话终止. |

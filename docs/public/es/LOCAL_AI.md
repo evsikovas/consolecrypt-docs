@@ -1,4 +1,4 @@
-# Local AI / Local AI
+# Local AI
 
 [AI local: modelos, su propio GGUF y actualizaciones](../../../guide/es.md#local-ai)
 
@@ -66,7 +66,7 @@ En macOS, ConsoleCrypt funciona sin una App Sandbox para una cáscara local conv
 Utiliza los catálogos de contenedores rellenados anteriores en su lugar. No remueva el contenedor.
 modelo, bóveda o llavero del sistema. Con dos catálogos diferentes llenos
 o error de acceso, el lanzamiento se detiene con una explicación; los datos no se combinan
-No son reemplazados por un perfil vacío. Más información: [локальные терминалы](LOCAL_TERMINALS.md) .
+No son reemplazados por un perfil vacío. Más información: [terminales locales](LOCAL_TERMINALS.md) .
 
 ### Contexto y acceso
 
@@ -76,11 +76,11 @@ ConsoleCrypt. El camino hacia el modelo y el token del proceso no se sincronizan
 El bloqueo de almacenamiento, el cambio de perfil y la salida paran el modelo. Se necesita Internet
 cuando se instala, y las respuestas se calculan en el ordenador.
 
-Revisa los comandos propuestos. In [локальном терминале](LOCAL_TERMINALS.md)
+Revisa los comandos propuestos. In [terminal local](LOCAL_TERMINALS.md)
 Insertar está disponible sin Enter, y luego se ejecuta manualmente después de la verificación; para SSH
 Se mantiene una confirmación separada de la aplicación. El chat se almacena en la memoria de la sesión.
 
-[Руководство со снимками RU](https://consolecrypt.dev/guide?lang=ru#local-ai)
+[Guía ilustrada](https://consolecrypt.dev/guide?lang=es#local-ai)
 [English guide](https://consolecrypt.dev/guide?lang=en#local-ai).
 Las fotos son verdaderos widgets con estados demo; no muestran
 Carga o medición real de la velocidad del modelo.
@@ -97,7 +97,7 @@ Carga o medición real de la velocidad del modelo.
   Modelo Qwen, cuantificación GGUF y distribución de Unsloth, Apache-2.0,
   Auditoría `3885219b6810b007914f3a7950a8d1b469d598a5`
 
-Exacto URL , dimensiones y SHA-256 están
+Exacto URL , dimensiones y SHA-256 están en
 `client/flutter/lib/ai/local/local_ai_catalog.dart`. El texto está disponible en la configuración
 "Fuentes y licencias de modelos", incluyendo licencias sin conexión a Internet.
 Para Qwen3.5, el motor está configurado sin una respuesta de razonamiento separada. Paquete CUDA aún no

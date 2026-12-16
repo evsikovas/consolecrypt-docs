@@ -1,4 +1,4 @@
-# Public access ConsoleCrypt
+# Sharing in ConsoleCrypt
 
 [Sharing: getting started](../../../guide/en.md#sharing-start)
 
@@ -16,7 +16,7 @@ Allow appropriate functions. A local profile does not send data.
 Selected hosts are available on the public server `https://sync.consolecrypt.dev`.
 Snippets, Shared Collections, Individual Secrets and Confirmed Addition of Own
 devices. In its server, the administrator includes these features separately:
-[настройки Docker Compose и Helm](HOSTING.md). Enabling the function does not publish
+[Docker Compose and Helm settings](HOSTING.md). Enabling the function does not publish
 Personal data: sending the selected item requires explicit action by the owner.
 
 In client click **Sharing → Update Shared Data**,
@@ -58,7 +58,7 @@ or the import of the package does not in itself give access.
 
 ### Checking the keys of colleagues
 
-- Colleague device statuses: **Selected (unverified)**, **Verified <дата> ** and
+- Colleague device statuses: **Selected (unverified)**, **Verified <date> ** and
   The keys have changed. If the server communicates to a known device other
   keys, new access to this device is not possible before re-checking;
   Existing elements for new keys are not re-encrypted.

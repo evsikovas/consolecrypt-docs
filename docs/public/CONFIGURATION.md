@@ -400,8 +400,7 @@ chart подставляет сам.
 
 ## English
 
-The complete parameter reference of the sync server (protocol
-**1.13**): what every key does, which values it accepts, its default, its Helm
+The sync server parameter reference explains what every key does, which values it accepts, its default, its Helm
 path and whether the value is a secret. It is derived from the configuration loader
 (`server/src/config.rs`, `server/src/config/*.rs`, `server/src/telemetry.rs`)
 and the Helm chart templates. `server/scripts/test_configuration_docs.py` fails
@@ -664,7 +663,7 @@ In `standard` mode the provider keys are neither read nor validated, so switchin
 back and forth is a change of `CC_AUTH_MODE` alone. Setup order, IdP and
 directory recipes, commands and troubleshooting: [ENTERPRISE.md](ENTERPRISE.md#english).
 In Helm this is the `auth:` block; secrets come from an existing Secret that the
-chart mounts read-only at `/run/secrets/consolecrypt-auth`, and the chart fills
+chart mounts read-only at `/run/secrets/consolecrypt-auth`, and the chart fills in
 the `*_FILE` paths itself.
 
 ### Common keys

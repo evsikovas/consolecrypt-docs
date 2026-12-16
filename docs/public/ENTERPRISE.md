@@ -33,7 +33,7 @@
 [возврат в standard](#возврат-в-режим-standard) ·
 [English](#english).
 
-Полный справочник всех ключей с путями Helm и проверками —
+Полный справочник всех ключей с путями Helm и проверками — в
 [CONFIGURATION.md](CONFIGURATION.md#enterprise-вход-cc_auth_-cc_oidc_-cc_ldap_).
 
 ## Что не меняется: шифрование
@@ -79,7 +79,7 @@
 или `objectGUID` в AD. Email — только атрибут: смена адреса в AD не ломает аккаунт,
 а чужой аккаунт с тем же email не захватывается (`identity_conflict`).
 
-**Перепроверка (отключённые сотрудники).** Не чаще чем раз
+**Перепроверка (отключённые сотрудники).** Не чаще чем раз в
 `CC_AUTH_RECHECK_MINUTES` сервер спрашивает IdP (обновлением refresh token IdP) или
 AD (поиском по `objectGUID`), можно ли пользователю работать. Проверка идёт при
 обновлении токена приложением и фоновым проходом раз в минуту для аккаунтов с
@@ -114,7 +114,7 @@ HTTPS, хотя бы один ключ RS256/PS256/ES256 в JWKS и, если Id
 запрашивается), поэтому группы, роли и почта должны попадать именно в ID token.
 
 **Refresh token IdP** нужен для перепроверки отключённых сотрудников. Если IdP его
-не выдал, пользователь просто входит через IdP заново раз
+не выдал, пользователь просто входит через IdP заново раз в
 `CC_AUTH_RECHECK_GRACE_HOURS`; `admin auth test --login <email>` в этом случае
 сообщает `no IdP refresh token stored (request offline access)`.
 
@@ -122,7 +122,7 @@ HTTPS, хотя бы один ключ RS256/PS256/ES256 в JWKS и, если Id
 
 Как остальные настройки: переменные `CC_*`, приватный JSON-файл (`--config`) или
 Helm (блок `auth:`). Секреты — **только в файлах** (Kubernetes Secret, Docker
-secret, файл с правами 0600); в журнал они не попадают. Как задать ключи
+secret, файл с правами 0600); в журнал они не попадают. Как задать ключи в
 Docker Compose, Helm и systemd — в [HOSTING.md](HOSTING.md#как-задать-любой-параметр).
 
 ### Общие ключи
@@ -282,7 +282,7 @@ Issuer `/common`, `/organizations` и `/consumers` пресет отклоняе
    Scope `allatclaims` (есть в пресете) нужен, чтобы эти claims попали в ID token.
 5. Если сертификат AD FS выпущен внутренним CA, положите корневой сертификат (PEM)
    в `CC_OIDC_CA_FILE`.
-6. Issuer — `https://adfs.acme.com/adfs`: проверьте поле `issuer`
+6. Issuer — `https://adfs.acme.com/adfs`: проверьте поле `issuer` в
    `https://adfs.acme.com/adfs/.well-known/openid-configuration`.
 
 ```dotenv
@@ -333,7 +333,7 @@ CC_OIDC_REQUIRED_CLAIM=groups=consolecrypt-users
    Authorized redirect URI — `https://sync.acme.com/v1/auth/oidc/callback`.
    Client ID → `CC_OIDC_CLIENT_ID`, Client secret — в файл.
 3. Issuer задавать не нужно (`https://accounts.google.com`). Пресет сам запрашивает
-   offline access (`access_type=offline`, `prompt=consent`); `offline_access`
+   offline access (`access_type=offline`, `prompt=consent`); `offline_access` в
    `CC_OIDC_SCOPES` Google отвергает, и сервер не запустится с ним.
 4. `CC_AUTH_ALLOWED_DOMAINS` обязателен: сервер пускает только аккаунты Workspace,
    чей `hd` из ID token входит в список. Личный аккаунт Google с «корпоративным»
@@ -410,7 +410,7 @@ CC_OIDC_REQUIRED_CLAIM=groups=consolecrypt-users
    Пароль — в файл `ldap-bind-password`, DN — в `CC_LDAP_BIND_DN`.
 2. **LDAPS**: у контроллеров домена должен быть сертификат (AD CS «Domain
    Controller» или «Kerberos Authentication»). Экспортируйте корневой сертификат CA
-   в PEM — `CC_LDAP_CA_FILE`. Имя в `CC_LDAP_URL` должно совпадать с именем
+   в PEM — `CC_LDAP_CA_FILE`. Имя в `CC_LDAP_URL` должно совпадать с именем в
    сертификате контроллера (DNS-имя, а не IP). Проверить цепочку можно с хоста
    сервера: `openssl s_client -connect dc1.acme.local:636 -CAfile ad-ca.pem </dev/null`
    (ожидается `Verify return code: 0 (ok)`). Если доступен только порт 389,
@@ -463,7 +463,7 @@ CC_LDAP_FAILURE_WINDOW_MINUTES=30
 `LDAP_MATCHING_RULE_IN_CHAIN`, которое другой каталог может не поддерживать —
 проверьте вход командой `admin auth test --login`.
 
-**Защита учёток AD от блокировки через сервер.** Неудачные bind учитываются
+**Защита учёток AD от блокировки через сервер.** Неудачные bind учитываются в
 политике блокировки домена, поэтому злоумышленник мог бы блокировать сотрудников
 через `/v1/auth/ldap/login`. Сервер считает попытки в PostgreSQL (общие для всех
 реплик) — на введённый логин и на найденного пользователя AD (разные написания
@@ -493,7 +493,7 @@ CC_LDAP_FAILURE_WINDOW_MINUTES=30
    домен адреса есть в `CC_AUTH_ALLOWED_DOMAINS`; у аккаунта ещё нет внешней
    привязки; IdP не сообщил `email_verified=false`; аккаунт не отключён. Пароль
    аккаунта удаляется, сеансы, открытые паролем, завершаются, устройства и
-   хранилища сохраняются. Иначе вход получает `409 identity_conflict` с причиной
+   хранилища сохраняются. Иначе вход получает `409 identity_conflict` с причиной в
    журнале: `linked_to_other_identity`, `link_requires_allowed_domain` или
    `email_not_verified` — привяжите вручную:
 
@@ -515,7 +515,7 @@ CC_LDAP_FAILURE_WINDOW_MINUTES=30
 
 ## Переход со standard на enterprise
 
-1. Обновите сервер и сделайте резервную копию базы (миграция
+1. Сделайте резервную копию базы и обновите сервер (миграция
    `0011_enterprise_auth` только добавляет таблицы и делает
    `users.password_hash` необязательным).
 2. Зарегистрируйте приложение в IdP или создайте сервисную учётку в AD (рецепты
@@ -524,9 +524,8 @@ CC_LDAP_FAILURE_WINDOW_MINUTES=30
    перечислить в `CC_AUTH_ALLOWED_DOMAINS`, чтобы существующие аккаунты
    привязались сами.
 4. Включите `CC_AUTH_MODE=enterprise` и перезапустите сервер. Проверьте
-   `admin auth status`, `admin auth test` и `"auth": {"mode": "enterprise", …}`
-   `/v1/meta`. Обновите приложения до версии с поддержкой enterprise-входа
-  .
+   `admin auth status`, `admin auth test` и `"auth": {"mode": "enterprise", …}` в
+   `/v1/meta`. Обновите приложения для поддержки enterprise-входа.
 5. Выполните тестовый вход своим аккаунтом и проверьте `admin list-users`
    (колонка `sign_in`).
 
@@ -584,7 +583,7 @@ exec deployment/consolecrypt -- /usr/local/bin/consolecrypt-server admin auth st
 
 ## Развёртывание
 
-Полные примеры для каждого способа установки —
+Полные примеры для каждого способа установки — в
 [HOSTING.md](HOSTING.md#пример-корпоративный-вход-через-entra-id).
 
 ### Helm
@@ -631,10 +630,10 @@ Secret монтируется только для чтения в `/run/secrets/
 
 Основной `compose.yaml` из исходников не меняется. Настройки и секреты
 enterprise-режима держите в **приватном** каталоге установки рядом с
-`server.env` (`$CC_INSTALL_DIR` из [HOSTING.md](HOSTING.md#docker-compose)), а не
+`server.env` (`$CC_INSTALL_DIR` из [HOSTING.md](HOSTING.md#docker-compose)), а не в
 клоне репозитория.
 
-1. Сохраните секреты OIDC (или пароль служебной учётки LDAP и CA каталога)
+1. Сохраните секреты OIDC (или пароль служебной учётки LDAP и CA каталога) в
    `$CC_INSTALL_DIR/secrets/`. Compose без Swarm монтирует их как обычные файлы с
    владельцем и правами хоста, а сервер работает как UID 65532 — сделайте файлы
    читаемыми только для него:
@@ -773,7 +772,7 @@ enterprise-режима держите в **приватном** каталог�
 
 ## English
 
-the sync server has two sign-in modes:
+The sync server has two sign-in modes:
 
 - **standard** (default, as before): registration and sign-in with an e-mail
   address and an account password, address verification, password reset;
@@ -784,8 +783,7 @@ the sync server has two sign-in modes:
 Only **how an account signs in** changes. Vaults, encryption, devices, new-device
 protection, sharing and teams work as before. There is no directory sync, no
 group/role sync, no SCIM and no admin console. The mode is part of the
-open-source server, with no separate build or licence. Users need client or
-later. Every key with its Helm path and validation is listed
+open-source server, with no separate build or licence. Every key with its Helm path and validation is listed in
 [CONFIGURATION.md](CONFIGURATION.md#enterprise-sign-in-cc_auth_-cc_oidc_-cc_ldap_).
 
 ### Encryption does not change
@@ -1025,7 +1023,7 @@ CC_OIDC_CLIENT_ID=<client-id>.apps.googleusercontent.com
    Matches regex `ConsoleCrypt.*` (on a custom authorization server add the
    `groups` claim under **Security → API → Authorization Servers → Claims**).
 4. The issuer is the org domain (`https://acme.okta.com`) or an authorization
-   server (`https://acme.okta.com/oauth2/default`) and must match `issuer`
+   server (`https://acme.okta.com/oauth2/default`) and must match `issuer` in
    discovery exactly. On a custom authorization server the access policy must
    allow the `offline_access` scope.
 
@@ -1061,7 +1059,7 @@ CC_OIDC_REQUIRED_CLAIM=groups=consolecrypt-users
 
 1. **Service account** with minimal rights: an ordinary domain user can read the
    directory; no admin rights are needed. Use a non-expiring password (or your
-   rotation procedure: update the file, restart the server). Store the password
+   rotation procedure: update the file, restart the server). Store the password in
    `ldap-bind-password`, the DN in `CC_LDAP_BIND_DN`.
 2. **LDAPS**: domain controllers need a certificate (AD CS "Domain Controller" or
    "Kerberos Authentication"). Export the root CA as PEM → `CC_LDAP_CA_FILE`. The
@@ -1128,8 +1126,8 @@ after" time** — e.g. a domain threshold of 5 per 30 minutes → `CC_LDAP_MAX_F
 1. **Known identity** (`(iss, sub)` or `objectGUID`): sign in to the linked
    account. If the IdP/AD e-mail changed and no other account uses it, the
    account's address is updated.
-2. **New identity, an account with the same address exists** (e.g. created
-   standard mode): it is linked automatically only if the domain is
+2. **New identity, an account with the same address exists** (e.g. created in
+   standard mode): it is linked automatically only if the domain is in
    `CC_AUTH_ALLOWED_DOMAINS`, the account has no external identity yet, the IdP did
    not report `email_verified=false`, and the account is not disabled. The account
    password is removed, password sessions end, devices and vaults stay. Otherwise
@@ -1151,7 +1149,7 @@ An identity without an e-mail (`email_missing`) or with a domain outside
 
 ### Switching from standard to enterprise
 
-1. Upgrade to server and back up the database (migration
+1. Back up the database before upgrading the server (migration
    `0011_enterprise_auth` only adds tables and makes `users.password_hash`
    optional).
 2. Register the app at the IdP or create the AD service account (recipes above);

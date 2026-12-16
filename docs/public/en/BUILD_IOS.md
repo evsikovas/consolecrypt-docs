@@ -7,7 +7,7 @@ The ZIP runs in iOS Simulator on a Mac. A physical iPhone requires a separately 
 - macOS with a complete Xcode installation selected through `xcode-select` and iOS SDK;
 - installed in Xcode Simulator runtime;
 - Flutter, CocoaPods, Rust/rustup and Python 3
-- assembly tools from [общего руководства](BUILDING.md).
+- assembly tools from [build guide](BUILDING.md).
 
 Do not run Flutter tests or another native build at the same time in the same
 checkout. They use shared generated files. Private signing keys,
@@ -56,7 +56,7 @@ Actions artifact contains **complete Simulator ZIP**, its SHA-256 and the versio
 The shelf life is 30 days. After successful validation of all job platforms `publish`
 Version receipts are verified and seven packages are automatically published.
 Checksums in GitHub Release. Push threads by themselves release does not run.
-[Раннеры и номера сборок](GITHUB_ACTIONS.md).
+[Runners and build numbers](GITHUB_ACTIONS.md).
 
 In GitHub Actions, `Client tag release` runs `ios` after the hosted source gate,
 independently of the macOS job, on the dedicated Mac runner. It uploads.
@@ -78,7 +78,7 @@ Turn on Developer Mode on your phone and run Runner from Xcode. If necessary,
 Choose a unique bundle identifier for your team.
 
 Signature and Distribution Availability Rules are defined by Apple:
-[настройка iOS в Flutter](https://docs.flutter.dev/platform-integration/ios/setup),
+[iOS setup for Flutter](https://docs.flutter.dev/platform-integration/ios/setup),
 [Apple Developer account](https://developer.apple.com/help/account/basics/about-your-developer-account).
 TestFlight/App Store requires an Apple program; Simulator
 does not confirm the readiness to publish in the store.
