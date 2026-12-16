@@ -17,7 +17,7 @@ consolecrypt-cli --help
 
 ![Comprueba la ruta y la compilación de la CLI.](../../../assets/guide/settings-cli-es.png)
 
-## Habilidad de agente cc-cli en 1.5.6
+## Habilidad de agente cc-cli
 
 Elige el cliente en **Habilidad del agente · cc-cli**. Instalar la guía no concede acceso a los equipos. SKILL.md usa la versión de la aplicación con el número de compilación. Actualiza la copia instalada por separado. Compara `installed_version` y `bundled_version`.
 
@@ -32,7 +32,7 @@ Usa `--project` para el directorio del proyecto. Sin esa opción, Codex usa `~/.
 
 ![La lista muestra las versiones anteriores. Seleccionar un cliente no concede acceso a los servidores.](../../../assets/guide/cli-skill-es.png)
 
-[Habilidad cc-cli y su versión · 1.5.6](../../../guide/es.md#cli-skill)
+[Instalar y actualizar la habilidad cc-cli](../../../guide/es.md#cli-skill)
 
 ## Perfil de acceso y consulta del resultado
 
@@ -52,9 +52,9 @@ consolecrypt-cli access result RUN --scope PROFILE --host HOST
 
 Para tareas individuales usa `task status ID`, `task wait ID --seconds 30` y, con acceso a la salida, `task result ID`. Comprueba el código de salida de la tarea. Revocar el perfil, alcanzar el vencimiento, bloquear la bóveda o cerrar la aplicación termina el acceso temporal. Los procesos iniciados pueden continuar.
 
-[Diagnóstico desde el chat con $cc-cli · 1.5.6](../../../guide/es.md#ai-cli-chat)
+[Diagnóstico desde el chat con $cc-cli](../../../guide/es.md#ai-cli-chat)
 
-[Revisar un plan de Docker desde la CLI · 1.5.6](../../../guide/es.md#docker-details-cli-review)
+[Revisar un plan de Docker desde la CLI](../../../guide/es.md#docker-details-cli-review)
 
 ## Otros comandos y perfiles
 

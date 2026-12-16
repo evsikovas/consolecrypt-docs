@@ -1,10 +1,14 @@
 # Аккаунт и синхронизация
 
-## Перенос SSH Runner · 1.5.6
+[Синхронизация и доверенные устройства](../../guide/ru.md#devices)
+
+![Новое устройство: код пары с «Office Mac» и обязательная отметка совпадения; коды демонстрационные.](../../assets/guide/approval-pairing-ru.png)
+
+## Перенос SSH Runner
 
 Список удалённых Runner синхронизирует имя, тип и ссылку на SSH-хост через личное хранилище. На другом устройстве проверьте агент по SSH. Для переноса файлов проекта используйте Git или .ccproject. Права на запуск и секреты в список не входят.
 
-[Как подключить Runner с другого устройства](../../guide/ru.md#automation-runner-sync) · [Автоматизация и Runner · 1.5.6](AUTOMATION.md)
+[Как подключить Runner с другого устройства](../../guide/ru.md#automation-runner-sync) · [Автоматизация и Runner](AUTOMATION.md)
 
 ![Добавление сохраняет подключение. Обновление меняет установленный на сервере компонент.](../../assets/guide/agent-existing-ru.png)
 
@@ -36,7 +40,7 @@
 
 Параметры подключения сохраняются в личном зашифрованном хранилище. Для каждого подключения можно отдельно включить синхронизацию пароля или токена. После синхронизации на втором устройстве выберите это подключение и войдите. Значения полей клиент запрашивает непосредственно у Vault или OpenBao. Быстрый вход с биометрией настраивается на каждом устройстве. [Инструкция](https://consolecrypt.dev/guide?lang=ru#password-manager-vault-openbao)
 
-### Одобрение нового устройства и ключ хранилища (0.9.2)
+### Одобрение нового устройства и ключ хранилища
 
 Каждое устройство помнит отпечаток ключа своего хранилища и сверяет с ним любой
 полученный ключ — при разблокировке паролем, ключом восстановления, отпечатком
@@ -46,7 +50,7 @@
 ключ нельзя. Не вводите секреты на этом устройстве, скопируйте диагностику и
 сообщите администратору сервера.
 
-С сервером 0.2.2 и новее одобрение проходит так: на доверенном устройстве
+Подтвердите новое устройство: на доверенном устройстве
 откройте запрос в **Устройствах** — новое устройство сразу показывает имя
 одобряющего и **код пары**. Код вычисляется из ключей обоих устройств и должен
 совпадать на обоих экранах; отметьте совпадение на обоих. Подпись одобрения
@@ -57,18 +61,11 @@
 другое устройство аккаунта сообщило иной ключ, в **Устройствах** появится
 предупреждение с предложением отозвать его.
 
-### Запрос на удаление хранилища (0.9.14, протокол 1.13)
+### Запрос на удаление хранилища
 
-Сервер 0.2.4 разрешает ещё не доверенному устройству владельца, на котором
-хранилище разблокировано, запросить удаление хранилища. Хранилище при этом не
-удаляется сразу: 7 дней оно ждёт в состоянии «удаление запланировано» и
-продолжает синхронизироваться. Доверенное устройство показывает в
-«Синхронизации» предупреждение «Хранилище будет удалено …» с кнопкой
-«Сохранить хранилище» — она отменяет удаление. Если запрос сделали не вы,
-отмените удаление и смените пароль аккаунта. Удаление с доверенного устройства
-по-прежнему происходит сразу.
+Удаление хранилища, запрошенное с ещё не доверенного устройства, выполняется через 7 дней. На доверенных устройствах появляется предупреждение «Хранилище будет удалено …» с кнопкой «Сохранить хранилище»; если удаление запросили не вы, нажмите её и смените пароль аккаунта.
 
-### Удалённое хранилище и проверка данных (0.9.14)
+### Удалённое хранилище и проверка данных
 
 Если хранилище удалено на сервере, синхронизация останавливается с понятной
 причиной («хранилище не найдено на сервере») и не повторяет попытки бесконечно.
@@ -79,13 +76,13 @@
 
 ### Корпоративный вход (Enterprise)
 
-Сервер синхронизации 0.2.0 и новее (протокол 1.8) может работать в
+Сервер синхронизации может работать
 enterprise-режиме: вход в аккаунт выполняется только через корпоративный
 сервер авторизации организации. Регистрации, пароля аккаунта и сброса пароля
 по почте в этом режиме нет.
 
 - **IdP по OIDC** (например, Entra ID, AD FS, Keycloak, Google Workspace):
-  кнопка **Войти через {название}** открывает страницу входа организации в
+  кнопка **Войти через {название}** открывает страницу входа организации
   системном браузере. Поле e-mail необязательно — оно только подставляется
   на странице входа. Пока идёт вход, приложение ждёт браузер; **Отмена**
   прерывает вход. На компьютере браузер возвращается в приложение через
@@ -157,7 +154,7 @@ preselected, the login is filled in, and recent servers are listed under the
 address with a method badge — "Email", "SSO: …", "AD". **Forget** removes the
 hint.
 
-### Approving a new device and the vault key (0.9.2)
+### Approving a new device and the vault key
 
 Every device remembers the fingerprint of its vault key and checks every key it
 receives against it — on passphrase, Recovery Key or biometric unlock, approval
@@ -166,7 +163,7 @@ and enabling sync. If the server sends a different key, the app shows
 is no way to accept the "new" key. Do not enter secrets on that device; copy
 the diagnostics and tell the server administrator.
 
-With server 0.2.2 and later, open the request under **Devices** on a trusted
+With server, open the request under **Devices** on a trusted
 device: the new device then shows the approver's name and a **pairing code**
 computed from both devices' keys. Confirm that the codes match on both screens.
 The approval signature covers the vault key and the new device verifies it with
@@ -176,16 +173,11 @@ vault key is marked "not confirmed" until you enter the vault passphrase once
 device of the account reports a different key, **Devices** warns and offers to
 revoke it.
 
-### A request to delete the vault (0.9.14, protocol 1.13)
+### A request to delete the vault
 
-Server 0.2.4 lets a device of the owner that is not trusted yet, with the
-vault unlocked, ask to delete the vault. It is not deleted at once: for 7
-days it waits as “deletion scheduled” and keeps syncing. A trusted device
-shows “This vault will be deleted on …” under Sync with **Keep the vault**,
-which cancels the deletion. If you did not ask for it, keep the vault and
-change your account password. A trusted device still deletes at once.
+Удаление хранилища, запрошенное с ещё не доверенного устройства, выполняется через 7 дней. На доверенных устройствах появляется предупреждение «Хранилище будет удалено …» с кнопкой «Сохранить хранилище»; если удаление запросили не вы, нажмите её и смените пароль аккаунта.
 
-### A deleted vault and data checks (0.9.14)
+### A deleted vault and data checks
 
 When the vault was deleted on the server, sync stops with a clear reason (“vault
 not found on server”) instead of retrying forever. An object from the server that
@@ -195,13 +187,13 @@ without that check is refused.
 
 ### Corporate sign-in (Enterprise)
 
-Sync server 0.2.0 and later (protocol 1.8) can run in enterprise mode: account
+Sync server can run in enterprise mode: account
 sign-in goes only through the organisation's corporate authorization server.
-There is no registration, account password or password reset by e-mail in
+There is no registration, account password or password reset by e-mail
 this mode.
 
 - **OIDC identity provider** (for example Entra ID, AD FS, Keycloak, Google
-  Workspace): **Sign in with {name}** opens the organisation's sign-in page in
+  Workspace): **Sign in with {name}** opens the organisation's sign-in page
   the system browser. The e-mail field is optional — it is only pre-filled on
   the sign-in page. While signing in, the app waits for the browser; **Cancel**
   stops it. On desktops the browser returns to the app through
@@ -237,7 +229,7 @@ can open the vault.
 **Access disabled by the administrator.** When the organisation disables the
 account (in the IdP, in AD or with the server administrator's command), the
 server revokes every session. The app locks the profile and shows "Access
-disabled by the administrator". Local data stays encrypted. You can **Sign in
+disabled by the administrator". Local data stays encrypted. You can **Sign
 again** (if access was restored), switch to another profile, or **Delete
 profile from this device** — nothing changes on the server.
 

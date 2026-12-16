@@ -1,11 +1,15 @@
 # Modo de empresa: Inicie sesión a través de IdP (OIDC) o Active Directory (LDAP)
 
+[Inscripción corporativa: SSO y Active Directory](../../../guide/es.md#enterprise-sign-in)
+
+![Un servidor con SSO entra en el registro: el bloque “Señal corporativo”, un correo electrónico opcional y el botón “Iniciar sesión con Acme SSO”; el servidor es demo uno.](../../../assets/guide/enterprise-login-sso-en.png)
+
 Referencia traducida · [Original en ruso](../ENTERPRISE.md)
 
 Lo mismo en el sitio: [корпоративный вход — рецепты](https://consolecrypt.dev/guide#server-idp) .
 Lo mismo en el sitio web: [corporate sign-in recipes](https://consolecrypt.dev/guide#server-idp) .
 
-Empezando con servidor **0.2.0** (protocolo **1.9**) el servidor de sincronización tiene dos modos.
+Empezando con servidor el servidor de sincronización tiene dos modos.
 login a la cuenta:
 
 - **standard** (como antes) – registro y login por correo electrónico y contraseña
@@ -18,7 +22,6 @@ Cambios ** Sólo la forma en que ingresas a tu cuenta** en el servidor de sincro
 encriptación, dispositivos, protección de inicio de sesión de un nuevo dispositivo, compartir y
 Los equipos están trabajando como antes. Sincronización del directorio, grupos, roles, SCIM y
 Sin administración. El modo es parte de un servidor abierto, sin una construcción o licencia separadas.
-Los usuarios necesitan un cliente 0.9.0 o superior.
 
 Contenido: [как это работает](#как-это-работает) ·
 [что нужно серверу](#что-нужно-серверу-от-idp)
@@ -121,7 +124,7 @@ Informes `no IdP refresh token stored (request offline access)` .
 
 Como otros ajustes: variables `CC_*` , archivo privado JSON `--config` , o
 Helm (block `auth:` ). Secretos - ** Archivos solamente** Kubernetes Secret, Docker
-secreto, archivo con derechos 0600; no están incluidos en el registro. Cómo poner las llaves en
+secreto, archivo con derechos 0600; no están incluidos en el registro. Cómo poner las llaves
 Docker Compose , Helm y sistematizado en [HOSTING.md](../HOSTING.md#как-задать-любой-параметр) .
 
 ### Claves comunes
@@ -199,7 +202,7 @@ install -d -m 700 /etc/consolecrypt/secrets
 
 El propietario de los archivos debe ser el usuario del proceso del servidor (en el contenedor -
 UID 65532, ver [развёртывание](#развёртывание) . La llave `oidc-token-key` no cambia
-innecesariamente: cuando cambias la llave, los IdPs token de refresco guardados se convierten en
+innecesariamente: cuando cambias la llave, los IdPs token de refresco guardados se convierten
 No legible, y los usuarios se registran una vez más. Secreto del cliente para muchos IdPs
 Expiración: Haga un recordatorio, actualice el archivo cuando reemplace y
 Reinicie el servidor.
@@ -281,7 +284,7 @@ retira su sesión en la revisión más cercana.
    El alcance `allatclaims` es necesario para que estas reclamaciones aparezcan en la ficha de identificación.
 5. Si el certificado AD FS es emitido por un CA interno, ponga el certificado raíz (PEM) en.
    c `CC_OIDC_CA_FILE`
-6. Número - `https://adfs.acme.com/adfs` : comprobar el campo `issuer` en
+6. Número - `https://adfs.acme.com/adfs` : comprobar el campo `issuer`
    `https://adfs.acme.com/adfs/.well-known/openid-configuration`.
 
 ```dotenv
@@ -409,7 +412,7 @@ CC_OIDC_REQUIRED_CLAIM=groups=consolecrypt-users
    Contraseña de archivo `ldap-bind-password` y DN de archivo `CC_LDAP_BIND_DN` .
 2. **LDAPS**: Los controladores de dominio deben tener un certificado (AD CS "Domain")
    Controlador o Kerberos Autenticación. Certificado de exportación CA Root
-   en PEM - `CC_LDAP_CA_FILE` . El nombre en `CC_LDAP_URL` debe ser igual que el nombre en
+   en PEM - `CC_LDAP_CA_FILE` . El nombre en `CC_LDAP_URL` debe ser igual que el nombre
    Certificado de Controlador (nombre DNS, no IP). Puedes comprobar la cadena desde el host
    servidor: `openssl s_client -connect dc1.acme.local:636 -CAfile ad-ca.pem </dev/null`
    (expected `Verify return code: 0 (ok)` ). Si sólo el puerto 389 está disponible,
@@ -462,7 +465,7 @@ El servidor está diseñado para Active Directory. Con otro directorio de LDAP, 
 `LDAP_MATCHING_RULE_IN_CHAIN` que otro directorio puede no apoyar
 Compruebe la entrada con el comando `admin auth test --login` .
 
-**Protección de las cuentas AD de bloquear a través del servidor.** Los bonos no exitosos se contabilizan en
+**Protección de las cuentas AD de bloquear a través del servidor.** Los bonos no exitosos se contabilizan
 Política de bloqueo de dominios, así que un atacante podría bloquear a los empleados
 `/v1/auth/ldap/login` . El servidor cuenta los intentos en PostgreSQL (común para todos)
 Notas) – en el inicio de sesión y en el usuario encontrado AD (deletreos diferentes)
@@ -492,7 +495,7 @@ En cada login, el servidor busca la cuenta de la siguiente manera:
    Dominio de dirección está en `CC_AUTH_ALLOWED_DOMAINS` ; la cuenta aún no tiene un dominio externo
    IdP no not reported `email_verified=false` ; account not disabled Password.
    se elimina la cuenta, se abren las sesiones con una contraseña, se terminan los dispositivos y
-   Las bóvedas se conservan. De lo contrario, la entrada recibe `409 identity_conflict` con una causa en
+   Las bóvedas se conservan. De lo contrario, la entrada recibe `409 identity_conflict` con una causa
    `linked_to_other_identity` , `link_requires_allowed_domain` o
    `email_not_verified` - corbata a mano:
 
@@ -514,7 +517,7 @@ Con una cuenta sin una dirección de correo `email_missing` o con un dominio fue
 
 ## Transition from standard to enterprise
 
-1. Actualizar el servidor a 0.2.0 o más tarde y respaldar la base de datos (migración)
+1. Actualizar el servidor o más tarde y respaldar la base de datos (migración)
    `0011_enterprise_auth` sólo añade tablas y hace
    `users.password_hash` opcional).
 2. Registrar la aplicación en IdP o crear una cuenta de servicio en AD (recetas)
@@ -523,9 +526,9 @@ Con una cuenta sin una dirección de correo `email_missing` o con un dominio fue
    List in `CC_AUTH_ALLOWED_DOMAINS` to allow existing accounts
    Se adhirieron.
 4. Enciende `CC_AUTH_MODE=enterprise` y reinicie el servidor. Comprobación.
-   `admin auth status` , `admin auth test` y `"auth": {"mode": "enterprise", …}` en
+   `admin auth status` , `admin auth test` y `"auth": {"mode": "enterprise", …}`
    `/v1/meta`. Actualizar aplicaciones a la versión con soporte para inicio de sesión empresarial
-   (cliente 0.9.0).
+  .
 5. Inicia sesión con tu cuenta y comprueba `admin list-users`
    (columna `sign_in` ).
 
@@ -583,7 +586,7 @@ Metrices: `cc_enterprise_logins_total{method,result}`
 
 ## Despliegue
 
-Ejemplos completos para cada método de instalación - en
+Ejemplos completos para cada método de instalación -
 [HOSTING.md](../HOSTING.md#пример-корпоративный-вход-через-entra-id).
 
 ### Helm.
@@ -630,10 +633,10 @@ comprueba campos obligatorios y rechaza `ldap://` sin `starttls: true` y OIDC si
 
 El principal `compose.yaml` de la fuente no cambia. Ajustes y secretos
 El modo empresarial se mantiene en el directorio **privado ** de la instalación junto a
-`server.env` `$CC_INSTALL_DIR` of [HOSTING.md](../HOSTING.md#docker-compose) rather than in
+`server.env` `$CC_INSTALL_DIR` of [HOSTING.md](../HOSTING.md#docker-compose) rather than
 clon del repositorio.
 
-1. Guardar secretos OIDC (o LDAP y CA directorio de acceso contraseña) en
+1. Guardar secretos OIDC (o LDAP y CA directorio de acceso contraseña)
    `$CC_INSTALL_DIR/secrets/`. Componga sin Swarm los monta como archivos regulares
    El propietario y los derechos de acogida, y el servidor funciona como UID 65532 – hacer archivos
    legible sólo para él:
@@ -751,7 +754,7 @@ Pase temporalmente a la gente con la contraseña:
    Sólo a través de IdP/AD, y la contraseña se elimina la próxima vez que el usuario inicie sesión.
    Para eliminar la unión para siempre - `admin identity unlink --email …`
 
-## Errores para aplicaciones (Protocolo 1.9)
+## Errores para aplicaciones
 
 | Código. | HTTP | Cuándo |
 |---|---|---|

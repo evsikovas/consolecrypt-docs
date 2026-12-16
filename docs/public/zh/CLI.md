@@ -15,9 +15,9 @@ consolecrypt-cli --version
 consolecrypt-cli --help
 ```
 
-![在 1.5.6 中查看已安装的 CLI 路径和构建号。](../../../assets/guide/settings-cli-zh.png)
+![在 ConsoleCrypt 中查看已安装的 CLI 路径和构建号。](../../../assets/guide/settings-cli-zh.png)
 
-## 1.5.6 中的 cc-cli 代理技能
+## ConsoleCrypt 中的 cc-cli 代理技能
 
 在“代理技能 · cc-cli”中选择客户端。安装说明文件不会授予主机访问权限。SKILL.md 元数据采用应用完整版本号，含构建号。已安装的副本需单独更新。对照 `installed_version` 和 `bundled_version`。
 
@@ -32,7 +32,7 @@ consolecrypt-cli skill setup --agent codex
 
 ![列表会显示仍在使用旧版技能的客户端。选择客户端不会授予服务器访问权限。](../../../assets/guide/cli-skill-zh.png)
 
-[cc-cli 技能及版本 · 1.5.6](../../../guide/zh.md#cli-skill)
+[安装和更新 cc-cli 技能](../../../guide/zh.md#cli-skill)
 
 ## 访问配置与结果查询
 
@@ -52,9 +52,9 @@ consolecrypt-cli access result RUN --scope PROFILE --host HOST
 
 单项任务可使用 `task status ID`、`task wait ID --seconds 30`，以及获得输出权限后的 `task result ID`。注意检查任务自身的退出码。撤销、到期、锁定保险库或退出应用会终止临时访问。已经启动的进程可能继续运行。
 
-[在聊天中使用 $cc-cli 诊断 · 1.5.6](../../../guide/zh.md#ai-cli-chat)
+[在聊天中使用 $cc-cli 诊断](../../../guide/zh.md#ai-cli-chat)
 
-[审核来自 CLI 的 Docker 计划 · 1.5.6](../../../guide/zh.md#docker-details-cli-review)
+[审核来自 CLI 的 Docker 计划](../../../guide/zh.md#docker-details-cli-review)
 
 ## 其他命令与配置
 

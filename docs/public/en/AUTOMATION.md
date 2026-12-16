@@ -1,4 +1,4 @@
-# Automation and runners · 1.5.6
+# Automation and runners
 
 ## Where your data lives
 
@@ -10,7 +10,7 @@
 
 - **macOS.** Intel and Apple Silicon share one set of eight Runner archives inside the app. When installing or updating the agent, ConsoleCrypt selects an archive for the target Linux host and checks its SHA-256 against the built-in catalog. If an archive is missing or damaged, reinstall ConsoleCrypt from a verified DMG.
 
-[Library projects · 1.5.6](../../../guide/en.md#automation-projects)
+[Library projects](../../../guide/en.md#automation-projects)
 
 ![Only metadata is available for Edge. Open a folder or remove the entry.](../../../assets/guide/library-missing-en.png)
 

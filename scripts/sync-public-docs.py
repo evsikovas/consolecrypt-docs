@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mirror the public documents of the client and the server into docs/public.
 
-    python3 scripts/sync-public-docs.py --client ../consolecrypt-client --server ../consolecrypt-server
+    python3 scripts/sync-public-docs.py --client ../consolecrypt-client --server ../consolecrypt-server --out ../docs-preview
     python3 scripts/sync-public-docs.py ... --check   # exit 1 when out of date
 
 Sources: `docs/public/*.md` of the server, then of the client (the client wins
@@ -14,34 +14,20 @@ they work here:
   repository the document came from, unless this repository has the same
   file at its root (LICENSE).
 
-Release notes of a version newer than the client's latest `v*` tag are drafts
-and are not copied (docs are published together with a release). Files here
-that no source has are reported, never deleted.
+Release history belongs in GitHub Releases. Versioned guides and archives
+are excluded. Review imports in a staging folder before merging changes
+into the localized references. The canonical tree is read-only here.
 """
 from __future__ import annotations
 
 import argparse
 import re
-import subprocess
 import sys
 from pathlib import Path
 
 GITHUB = "https://github.com/evsikovas"
-RELEASE = re.compile(r"RELEASE_(\d+)_(\d+)_(\d+)\.md$")
+ARCHIVE = re.compile(r"(?:RELEASE_.*|.*_\d+_\d+(?:_\d+)?)\.md$")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
-
-
-def latest_tag(repo: Path) -> tuple[int, int, int] | None:
-    out = subprocess.run(
-        ["git", "-C", str(repo), "tag", "--list", "v*"],
-        check=True, capture_output=True, text=True,
-    ).stdout.split()
-    versions = []
-    for tag in out:
-        m = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", tag)
-        if m:
-            versions.append(tuple(int(x) for x in m.groups()))
-    return max(versions) if versions else None
 
 
 def rewrite(text: str, repo: str, mirrored: set[str], root: Path) -> str:
@@ -65,13 +51,11 @@ def rewrite(text: str, repo: str, mirrored: set[str], root: Path) -> str:
 
 
 def plan(client: Path, server: Path, root: Path) -> tuple[dict[str, str], list[str]]:
-    latest = latest_tag(client)
     sources: dict[str, tuple[Path, str]] = {}
     skipped = []
     for repo_dir, repo in ((server, "consolecrypt-server"), (client, "consolecrypt-client")):
         for path in sorted((repo_dir / "docs/public").glob("*.md")):
-            m = RELEASE.fullmatch(path.name)
-            if repo == "consolecrypt-client" and m and latest and tuple(map(int, m.groups())) > latest:
+            if ARCHIVE.fullmatch(path.name):
                 skipped.append(path.name)
                 continue
             sources[path.name] = (path, repo)
@@ -91,6 +75,10 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="report differences, write nothing")
     args = parser.parse_args()
 
+    if not args.check and args.out.resolve() == (Path(__file__).resolve().parent.parent / "docs/public").resolve():
+        parser.error("Use --out with a staging directory to review imported changes")
+    if not args.check:
+        args.out.mkdir(parents=True, exist_ok=True)
     files, skipped = plan(args.client, args.server, args.out.resolve().parent.parent)
     changed = []
     for name, text in sorted(files.items()):
@@ -101,7 +89,7 @@ def main() -> int:
                 target.write_text(text, encoding="utf-8")
     extra = sorted(p.name for p in args.out.glob("*.md") if p.name not in files)
     for name in skipped:
-        print(f"skipped (unreleased draft): {name}")
+        print(f"skipped (archive): {name}")
     for name in extra:
         print(f"only here (left alone): {name}")
     for name in changed:

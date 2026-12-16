@@ -1,11 +1,15 @@
 # 服务器设置目录ConsoleCrypt
 
+[您自己的服务器: 配置引用](../../../guide/zh.md#server-reference)
+
+![由服务器同步暂停直到显示时间;在对象限制上的变化等待重试.](../../../assets/guide/sync-limits-en.png)
+
 参考文档译文 · [俄文原文](../CONFIGURATION.md)
 
 网站内容相同: [справочник параметров](https://consolecrypt.dev/guide#server-reference).
 > 网站内容相同:[configuration reference](https://consolecrypt.dev/guide#server-reference).
 
-同步服务器参数完整列表**0.2.4**(protocol**1.13**):
+同步服务器参数完整列表:
 每个键做什么,它需要什么值,默认值,
 通往赫尔姆的路径和意义是否是一个秘密. 该目录由下载代码编译
 配置`server/src/config.rs`,`server/src/config/*.rs`
@@ -149,7 +153,7 @@ a 单独账户`admin limits set`,这些账户在不晚于
 
 | 变量 | 赫尔姆。 | 以默认. | 含义 | 秘诀. | 他在干吗? |
 |---|---|---|---|---|---|
-| `CC_REQUIRE_REQUEST_PROOF` | `config.requireRequestProof` | `true` | 逻辑 | 无 | 要求每个请求与设备密钥的签名(protocol 1.5):没有密钥的被盗令牌是无用的. `false` -对老客户的临时例外:不正确的签名仍然被拒绝,只缺少计数`cc_request_proofs_total{result="missing"}`. 共享访问需要`true`. |
+| `CC_REQUIRE_REQUEST_PROOF` | `config.requireRequestProof` | `true` | 逻辑 | 无 | 要求每个请求与设备密钥的签名:没有密钥的被盗令牌是无用的. `false` -对老客户的临时例外:不正确的签名仍然被拒绝,只缺少计数`cc_request_proofs_total{result="missing"}`. 共享访问需要`true`. |
 | `CC_DEVICE_REQUEST_TTL_SECS` | `config.tokens.deviceRequestTtlSecs` | `86400` (24小时) | 秒, 整数 | 无 | 对新设备的信托请求等待在被信任的设备上被批准需要多久? |
 | `CC_DEVICE_PROTECTION_ENABLED` | `config.deviceProtection.enabled` | `false` | 逻辑 | 无 | 防止从新设备登录:隔离,限制向未确认设备释放解锁材料,字母"新设备",事件`device_registered`,重置密码时召回未使用的设备. 在`CC_PUBLIC_URL/account`中提到了“不是我”。 细节 - [HOSTING.md](../HOSTING.md#защита-от-входа-с-нового-устройства). |
 | `CC_NEW_DEVICE_MAIL_ENABLED` | `config.deviceProtection.newDeviceMail` | `true` | 逻辑 | 无 | 关于新设备的信件( 保护邮件和配置邮件上的行为) 。 |
@@ -164,7 +168,7 @@ a 单独账户`admin limits set`,这些账户在不晚于
 | 变量 | 赫尔姆。 | 以默认. | 含义 | 秘诀. | 他在干吗? |
 |---|---|---|---|---|---|
 | `CC_SYNC_PAGE_BYTES` | `config.sync.pageBytes` | `8388608`(8个米B) | 字节, {} 65536 | 无 | 预算字节为一页`changes`/`snapshot`和公共访问列表,不低于65536. |
-| `CC_QUOTAS_V2_ENABLED` | `config.quotas.v2Enabled` | `true` | 逻辑 | 无 | 服务器配额0.2.2:核算墓碑和物品,设备限制,去除一个没有墓碑的未知物品. `false` 返回行为0.2.1(计数继续维持). |
+| `CC_QUOTAS_V2_ENABLED` | `config.quotas.v2Enabled` | `true` | 逻辑 | 无 | 服务器配额:核算墓碑和物品,设备限制,去除一个没有墓碑的未知物品. `false` 使用旧的计数方式(计数继续维持). |
 | `CC_MAX_VAULT_BYTES` | `config.quotas.maxVaultBytes` | `1073741824`(1个GiB) | 字节,\ 1048576 | 无 | 加密文本加墓碑每个存储单元,至少1米B. 超过 - `413`, `details.reason = "vault_quota"`. |
 | `CC_TOMBSTONE_COST_BYTES` | `config.quotas.tombstoneCostBytes` | `256` | 字节, 0–1048576 | 无 | 0–1048576.每块墓碑(远物)花费了多少字节配额. |
 | `CC_MAX_VAULT_OBJECTS` | `config.quotas.maxVaultObjects` | `100000` | 全文 1 | 无 | 活物和墓碑在一处贮存,至少存1. 超过 - `413`, `object_limit`. |
@@ -215,7 +219,7 @@ a 单独账户`admin limits set`,这些账户在不晚于
 | `CC_RATE_LIMIT_AUTH_PER_IP_PER_MINUTE` | `config.rateLimit.authPerIpPerMinute` | `30` | 一分钟后全程 | 无 | 复制内存的第一步:公开登录,登录和恢复请求从每分钟1个IPIPv6到64个. 直至给出`CC_LIMIT_AUTH_IP_RATE`,总限`auth_ip`给出的数值相同. |
 | `CC_RATE_LIMIT_PROOF_PER_DEVICE_PER_MINUTE` | `config.rateLimit.proofPerDevicePerMinute` | `20` | 一分钟后全程 | 无 | 复制:试图确认设备每分钟的密钥(测试/批准). |
 | `CC_RATE_LIMIT_READ_PER_DEVICE_PER_MINUTE` | `config.rateLimit.readPerDevicePerMinute` | `1200` | 整体,每分钟; `0` - 关闭. | 无 | 复制内存:每个设备每分钟授权读数(GET); `0` -无限制. 提交`CC_RATE_LIMIT_MODE`. |
-| `CC_RATE_LIMIT_LOGIN_PER_EMAIL_PER_MINUTE` | `config.rateLimit.loginPerEmailPerMinute` | 未说明`10` | 一分钟后全程 | 无 | 原名(最高0.2.2):频率限制`login_email`每分钟(及其容量). 如果给出`CC_LIMIT_LOGIN_EMAIL_RATE`,则被忽略. |
+| `CC_RATE_LIMIT_LOGIN_PER_EMAIL_PER_MINUTE` | `config.rateLimit.loginPerEmailPerMinute` | 未说明`10` | 一分钟后全程 | 无 | 原名(最高):频率限制`login_email`每分钟(及其容量). 如果给出`CC_LIMIT_LOGIN_EMAIL_RATE`,则被忽略. |
 | `CC_RATE_LIMIT_RECOVERY_PER_EMAIL_PER_HOUR` | `config.rateLimit.recoveryPerEmailPerHour` | 未说明`5` | 一小时后全程 | 无 | 原名:频率`recovery_email`/小时. 如果给出`CC_LIMIT_RECOVERY_EMAIL_RATE`,则被忽略. |
 
 ### 限制PostgreSQL: `CC_LIMIT_<ИМЯ>_*`

@@ -15,7 +15,7 @@ Checks all platforms and saves CI packages without publication and announcements
 
 Workflow `Client tag release` checks the tag, runs Windows, macOS, Android.
 Linux and iOS Simulator, then publishes seven packets in one GitHub Release with SHA-256.
-Starting with 1.0.0 iOS, the Simulator is a mandatory part of the release.
+iOS, the Simulator is a mandatory part of the release.
 Windows uses GitHub -hosted `windows-2025`, Linux - `ubuntu-24.04`
 Insulated Docker builder. Android and iOS use `cc-macos-arm64`
 with full Xcode. For macOS, the same Mac is used by default.
@@ -95,7 +95,7 @@ client/scripts/build-linux.sh
 ```
 
 The result: two packets in `dist/linux/`, SHA-256 and the exact version.
-Basic packet environment - Ubuntu 22.04 x86-64; installation checked in
+Basic packet environment - Ubuntu 22.04 x86-64; installation checked
 Debian 12 and Fedora 43. You need a D-Bus graphics session to start and
 Created unlocked main keyboard Secret Service. Update Linux
 manually via `apt` / `dnf`; signed update tape and automatic
@@ -161,7 +161,7 @@ the owner and the date of the review; the period is not more than three months. 
 
 - SSH and RDP use `rsa` 0.10.0 without an audit exception. The agent and all
   Runner locks are checked before release.
-- `RUSTSEC-2026-0543` covers unmaintained `chrono` 0.4.45 only. Review by
+- `RUSTSEC-2026-0543` covers unmaintained `chrono` only. Review by
   2027-01-21 after testing timestamp and signature compatibility.
 - `RUSTSEC-2024-0429` (glib 0.17.10 in GTK3 plugin): local
   upstream-backport. Its source code, build connection and lockfile are protected

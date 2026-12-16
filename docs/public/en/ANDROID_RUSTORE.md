@@ -78,7 +78,7 @@ and unique `CC_BUILD_NUMBER`, exceeding the previous Android downloads.
 ## GitHub Actions
 
 Workflow ** Android RuStore packages** is called by the general release build and saves
-APK/AAB-tested artifact `android-rustore`. Starting with 1.1.0, without it, it is common.
+APK/AAB-tested artifact `android-rustore`. without it, it is common.
 The release is not published. The usual Android APK and both RuStore packets receive one.
 Android - assemblies, but use different update and signature channels.
 

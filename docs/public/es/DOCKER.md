@@ -1,10 +1,14 @@
 # Docker
 
-## Revisar operaciones desde el chat · 1.5.6
+[Docker : anfitriones y contenedores](../../../guide/es.md#docker-containers)
+
+![Contenedores de demostración agrupados por proyecto compuesto, con el filtro del estado.](../../../assets/guide/docker-containers-en.png)
+
+## Revisar operaciones desde el chat
 
 Antes de aprobar revisa servidor, usuario, imagen y dirección de enlace. Para un cambio de puerto, verifica ID del contenedor y ubicación de datos. Tras desconectarte consulta el resultado con el ID original.
 
-[Revisar un plan de Docker desde la CLI · 1.5.6](../../../guide/es.md#docker-details-cli-review) · [Utilidad CLI de ConsoleCrypt](CLI.md)
+[Revisar un plan de Docker desde la CLI](../../../guide/es.md#docker-details-cli-review) · [Utilidad CLI de ConsoleCrypt](CLI.md)
 
 ![Verifica la imagen y la asignación 127.0.0.1:9001 → 8000/tcp antes de confirmar.](../../../assets/guide/cli-review-es.png)
 
@@ -137,7 +141,7 @@ Tráfico y cierre. El panel se abre después de comenzar el lanzamiento.
 ### Conexión a la base de datos
 
 Un contenedor con un puerto de base de datos estándar PostgreSQL , MySQL, MariaDB,
-ClickHouse, Redis, MongoDB) tiene un botón "Conectar a la base de datos" - en la línea, en
+ClickHouse, Redis, MongoDB) tiene un botón "Conectar a la base de datos" - en la línea,
 menú e información. Si la conexión con tal ruta ya está guardada, es
 Se abrirá inmediatamente en la sección "Databases". De lo contrario, la forma de uno nuevo se abrirá.
 conexión con el motor, dirección y ruta, así como la base y el usuario,
@@ -163,7 +167,7 @@ ratones:
 - **Detenga todo** y **Restablece todo** mostrar cuántos contenedores hay
   Afectará la acción y esperará confirmación.
 - **Mostrar YAML ** abre archivos de proyecto con pestañas con números de línea y
-  backlight; en la parte superior está la carpeta del proyecto y los archivos ambientales. Secretos en
+  backlight; en la parte superior está la carpeta del proyecto y los archivos ambientales. Secretos
   `environment`, `labels` , `command` , `entrypoint` , `healthcheck.test` .
   Las contraseñas en direcciones y llaves están ocultas, los números de línea se guardan.
   Completamente" después de la contraseña, el almacenamiento muestra el texto fuente. El archivo que

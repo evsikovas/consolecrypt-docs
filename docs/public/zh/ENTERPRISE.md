@@ -1,11 +1,15 @@
 # 企业模式:通过IDP(OIDC)或活动目录(LDAP)签名
 
+[公司注册:SSO和主动目录](../../../guide/zh.md#enterprise-sign-in)
+
+![一个带有SSO签名的服务器:“Corporate sign-in”块,一个可选的电子邮件和“与Acme SSO签名”按钮;服务器是一个演示按钮。](../../../assets/guide/enterprise-login-sso-en.png)
+
 参考文档译文 · [俄文原文](../ENTERPRISE.md)
 
 网站内容相同: [корпоративный вход — рецепты](https://consolecrypt.dev/guide#server-idp).
 > 网站内容相同:[corporate sign-in recipes](https://consolecrypt.dev/guide#server-idp).
 
-从服务器**0.2.0**(protocol**1.9**)开始,同步服务器有两个模式.
+开始,同步服务器有两个模式.
 登录账户 :
 
 - ** 标准**(与以前一样) -通过电子邮件和密码登记和登录
@@ -18,7 +22,6 @@
 加密、设备、新设备的登录保护、共享和
 各队如前而后效. 同步目录、组、角色、 SCIM 和
 没有管理员。 Mode是开放服务器的一部分,没有单独的构建或许可证.
-用户需要客户端0.9.0或更高.
 
 内容:[как это работает](#как-это-работает)
 [что нужно серверу](#что-нужно-серверу-от-idp)
@@ -281,7 +284,7 @@ Entra 中已禁用的用户无法更新刷新令牌, 服务器
    要求范围`allatclaims`将这些索赔写在身份证上。
 5. 如果 AD FS 证书是由内部 CA 签发的,请将根证书(PEM)放入.
    c`CC_OIDC_CA_FILE`.
-6. 发行人 - `https://adfs.acme.com/adfs`:检查字段 `issuer` in
+6. 发行人 - `https://adfs.acme.com/adfs`:检查字段 `issuer`
    `https://adfs.acme.com/adfs/.well-known/openid-configuration`
 
 ```dotenv
@@ -409,7 +412,7 @@ CC_OIDC_REQUIRED_CLAIM=groups=consolecrypt-users
    文件密码`ldap-bind-password`和DN文件密码`CC_LDAP_BIND_DN`.
 2. **LDAPS**:域控制器必须持有证书(AD CS"域")
    控制器或Kerberos认证。 导出 CA 根证书
-   在PEM中 - `CC_LDAP_CA_FILE` (英语). The name in `CC_LDAP_URL` must be the same as the name in
+   在PEM中 - `CC_LDAP_CA_FILE` (英语). The name in `CC_LDAP_URL` must be the same as the name
    控制器证书( DNS 名称, 而非 IP) 。 您可以从主机检查链条
    服务器:`openssl s_client -connect dc1.acme.local:636 -CAfile ad-ca.pem </dev/null`
    (预期`Verify return code: 0 (ok)`. 如果只有389号港口可用的话
@@ -514,7 +517,7 @@ CC_LDAP_FAILURE_WINDOW_MINUTES=30
 
 ## 从标准到企业的过渡
 
-1. 将服务器升级到0.2.0或稍后,并备份数据库(迁移)
+1. 先备份数据库，再更新服务器(迁移)
    `0011_enterprise_auth` 仅增加表格
    `users.password_hash`可选).
 2. 在 IDP 中注册应用程序或在 AD (recipes) 中创建服务账户
@@ -525,7 +528,7 @@ CC_LDAP_FAILURE_WINDOW_MINUTES=30
 4. 打开`CC_AUTH_MODE=enterprise` 并重新启动服务器 。 检查。
    `admin auth status`,`admin auth test`和`"auth": {"mode": "enterprise", …}`,载于
    `/v1/meta` 支持企业登录的版本更新应用程序
-   (客户:0.9.0)
+
 5. 测试登录您的账户并检查`admin list-users`
    (栏`sign_in`.
 
@@ -583,7 +586,7 @@ OIDC`admin auth test --login`进行真实的重新检查:如果IDP失败,
 
 ## 部署
 
-每种安装方法的完整示例 - in
+每种安装方法的完整示例 -
 [HOSTING.md](../HOSTING.md#пример-корпоративный-вход-через-entra-id)
 
 ### 赫尔姆。

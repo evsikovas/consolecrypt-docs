@@ -15,7 +15,7 @@
 
 工作流程`Client tag release`检查标记,运行Windows,macOS,Android.
 Linux和iOS模拟器,然后用SHA-256发布一个GitHub的七包.
-从1.0.0iOS开始,模拟器是发行的强制部分.
+iOS开始,模拟器是发行的强制部分.
 Windows用途GitHub - 托管`windows-2025`,Linux - `ubuntu-24.04`
 隔热器Docker 建置器. Android和iOS使用`cc-macos-arm64`
 带有完整的Xcode. 对于macOS,默认使用相同的Mac.
@@ -160,7 +160,7 @@ GitHub 发行时使用SHA-256检查固定在剧本中.
 (b) 期限不超过三个月。 现已通过:
 
 - SSH 和 RDP 使用 `rsa` 0.10.0，无需审计例外。发布前检查代理和所有 Runner 依赖锁定文件。
-- `RUSTSEC-2026-0543` 例外仅适用于已停止维护的 `chrono` 0.4.45。
+- `RUSTSEC-2026-0543` 例外仅适用于已停止维护的 `chrono`。
   请先测试时间戳和签名的兼容性，并在 2027 年 1 月 21 日前复核。
 - `RUSTSEC-2024-0429` (glib 0.17.10 in GTK3 插件): 本地
   上游后港. 它的源代码, 构建连接和锁文件都受到保护

@@ -1,5 +1,9 @@
 # Installation of own server ConsoleCrypt
 
+[Your own server: Kubernetes](../../../guide/en.md#server-setup)
+
+![Sync status and queue for the demo profile.](../../../assets/guide/sync-en.png)
+
 Translated reference · [Russian source](../HOSTING.md)
 
 > The same on the site: [Docker Compose](https://consolecrypt.dev/guide#server-docker), [Kubernetes](https://consolecrypt.dev/guide#server-setup).
@@ -16,7 +20,7 @@ c PostgreSQL and SMTP. Domain `sync.example.org`, database address and postal se
 Examples need to be replaced with their own. All commands are executed from the source root.
 unless otherwise stated.
 
-Examples are assigned to the **current server release ** - the same version as in
+Examples are assigned to the **current server release ** - the same version as
 `server/Cargo.toml` branches `main`. In Docker is one variable.
 `CC_SERVER_VERSION`, in Helm - `appVersion` chart; when a new version is released, they
 They change with it (checked in CI). Image
@@ -71,7 +75,7 @@ For Docker, take **current `main` **. The generator writes to a private
 `server.env` version of the example server, for example:
 
 ```text
-CC_SERVER_VERSION=0.2.8
+CC_SERVER_VERSION=<server tag without v>
 ```
 
 Compose takes the image `ghcr.io/evsikovas/consolecrypt-server:$CC_SERVER_VERSION`.
@@ -140,7 +144,7 @@ PostgreSQL and the API shall become `healthy`; Caddy `running`.
 The server uses built-in verification `/readyz` in the binary file: install
 `curl` or shell is not required. At the first start PostgreSQL creates
 A role `consolecrypt` that owns its base but is not a superuser.
-The API then applies migrations. Dependencies with `service_healthy` are described in
+The API then applies migrations. Dependencies with `service_healthy` are described
 [документации Compose](https://docs.docker.com/compose/how-tos/startup-order/).
 
 Caddy receives and renews a trusted certificate automatically. For that, DNS,
@@ -181,7 +185,7 @@ curl --fail --silent --show-error "$CC_API_ORIGIN/v1/meta" | python3 -m json.too
 ```
 
 Expected `ok`, `ready`, `server_version`, equal to `CC_SERVER_VERSION`, and
-`protocol_version` of this release (e.g., `1.11` at server 0.2.2).
+`protocol_version`.
 Check HTTPS without `curl -k`, including from another machine. In the client, create.
 profile with `https://sync.example.org` ** without `/v1` **. Check in, check in.
 Deliver the email and confirm the code through the API as described in Section 6 below.
@@ -281,7 +285,7 @@ curl --fail --silent --show-error "$CC_API_ORIGIN/readyz"
 curl --fail --silent --show-error "$CC_API_ORIGIN/v1/meta"
 ```
 
-Keep your settings (enterprise-entry, limits, general notes, etc.) not in
+Keep your settings (enterprise-entry, limits, general notes, etc.) not
 `compose.yaml` from the source, and in the private `compose.override.yaml` near the
 `server.env`. Explicit `-f` disables automatic search for an override file.
 Connect it to function `cc_compose` with the second `-f`:
@@ -310,7 +314,7 @@ A car with Docker. It only creates a unique temporal Compose project.
 Uses random loopback ports and only removes its containers and volumes.
 
 ```sh
-export CC_SERVER_VERSION=0.2.8   # версия примера (server/deploy/docker/.env.example)
+export CC_SERVER_VERSION="${CC_SERVER_VERSION:?set the verified server tag without v}"   # версия примера (server/deploy/docker/.env.example)
 docker pull "ghcr.io/evsikovas/consolecrypt-server:$CC_SERVER_VERSION"
 docker pull postgres:16-alpine
 docker pull caddy:2-alpine
@@ -342,7 +346,7 @@ Images are collected for `linux/amd64` and `linux/arm64`, base - PostgreSQL 16.
 git clone --branch main --single-branch https://github.com/evsikovas/consolecrypt-server.git
 cd consolecrypt-server
 helm show chart server/helm/consolecrypt-server
-export CC_SERVER_VERSION=0.2.8   # = appVersion из вывода выше
+export CC_SERVER_VERSION="${CC_SERVER_VERSION:?set the verified server tag without v}"   # = appVersion из вывода выше
 ```
 
 For a reproducible installation, secure `image.digest` of `server-image.json`
@@ -831,7 +835,7 @@ Kubernetes. Disabling the flag hides the common object, preserving its ciphertex
 
 ### Shared database connections
 
-Starting with server 0.1.15 (Protocol 1.6), a separate flag
+a separate flag
 `CC_SHARED_DB_CONNECTIONS_ENABLED=true` Allows the Exchange of Encrypted
 connection to databases. Helm is used in `config.sharedDbConnectionsEnabled`.
 Basic `CC_OBJECT_SHARING_ENABLED` and rigorous verification of request signatures
@@ -847,7 +851,7 @@ It does not change; base migration is not necessary for this expansion.
 
 ### General notes
 
-Starting with server 0.2.0 (protocol 1.9), flag `CC_SHARED_NOTES_ENABLED=true`
+flag `CC_SHARED_NOTES_ENABLED=true`
 (in Helm - `config.sharedNotesEnabled` ) allows
 participants of a common object (host, database, context Kubernetes)
 Notes to him. Requires `CC_OBJECT_SHARING_ENABLED` and strict verification of signatures
@@ -863,7 +867,7 @@ It hides notes without deleting them.
 
 ### Protection against entry from a new device
 
-Starting with server 0.1.16 (protocol 1.7), flag `CC_DEVICE_PROTECTION_ENABLED=true`
+flag `CC_DEVICE_PROTECTION_ENABLED=true`
 (in Helm – `config.deviceProtection.enabled`) protects the account from those who have learned
 Only the account password or access to the mail:
 
@@ -890,7 +894,7 @@ Only the account password or access to the mail:
 
 `CC_NEW_DEVICE_MAIL_ENABLED` (by default `true`) separately disables emails about
 New devices `CC_NEW_DEVICE_MAIL_PER_HOUR` (10) limit their number per hour:
-The remaining entrances of this hour are reduced to one letter. Opportunity to be declared in
+The remaining entrances of this hour are reduced to one letter. Opportunity to be declared
 `/v1/meta` as `capabilities.device_protection`; protocol clients 1.6 and older
 They continue to work and show new mistakes as common ones.
 
@@ -902,7 +906,7 @@ The rest of the defense is working.
 
 ### Enterprise Mode: Enter IdP or Active Directory
 
-Starting with server 0.2.0 (protocol 1.9) `CC_AUTH_MODE=enterprise` (in Helm -)
+`CC_AUTH_MODE=enterprise` (in Helm -)
 block `auth:` transfers the server to the input only through the corporate source
 Accounts: IdP by OIDC (Entra ID, AD FS, Keycloak, Google Workspace, Okta, etc.)
 any OIDC) or Active Directory/LDAP. Registration, login and password reset
@@ -913,12 +917,12 @@ The server does not receive anything that can open the data. Default mode
 `standard` and the server behaves as before.
 
 Setup, Recipes for Entra ID, AD FS 2016+, Keycloak, Google Workspace, Okta and
-AD for LDAPS, emergency access commands and AD account protection from blocking - in
+AD for LDAPS, emergency access commands and AD account protection from blocking -
 [ENTERPRISE.md](ENTERPRISE.md).
 
 ### Teams.
 
-Starting with server 0.2.1 (protocol 1.10), accounts can maintain ** shared storage.
+accounts can maintain ** shared storage.
 commands** `CC_TEAMS_ENABLED`, default on; declared in `/v1/meta`
 as `capabilities.teams`. The participant receives the storage key through an envelope.
 sealed onto the key of the team member; the server does not decrypt anything.
@@ -937,17 +941,17 @@ Signatures and author's rights, customers check the entire journal themselves.
 - It works in both entry modes. Migration required `0012_teams`; old customers
   `/v1/vaults` gives only personal vaults.
 
-To turn off commands, ask `CC_TEAMS_ENABLED=false` (in Docker – in
+To turn off commands, ask `CC_TEAMS_ENABLED=false` (in Docker –
 `server.env`, in Helm – `extraEnv`): routes `/v1/teams/*` will respond `404`.
 Team data will be preserved.
 
 ### Quotas and limits of requests
 
-Starting with server 0.2.2 (protocol 1.11), one account or device cannot
+one account or device cannot
 Exhaust server resources: base lines, place, CPU, mail or other limits.
 
 **Quotas** `CC_QUOTAS_V2_ENABLED`, default `true`; `false` returns
-behaviour 0.2.1.:
+legacy behaviour:
 
 | Key key | By default. | Response when exceeded |
 |---|---|---|
@@ -972,7 +976,7 @@ Readings (pull, lists) are limited only by a generous limit in the memory of eac
 
 `CC_RATE_LIMIT_MODE`:
 
-- `observe` (default to 0.2.2) – requests are not rejected, exceeding only
+- `observe` (default) – requests are not rejected, exceeding only
   are considered in the metric `cc_rate_limit_observed_total{limiter}` and in the audit journal
   `limit_exceeded`, no more than once per hour per account and limit;
 - `enforce` - excesses are deviated from `429`.
@@ -1020,7 +1024,7 @@ It is not limited to the limits of the mail at all – only the limit of the add
 entrance. A password reset letter from a network where the owner has logged in in the past 90 days
 It is also in excess of `recovery_email_total`. There is no permanent blocking of the account.
 
-Starting from 0.2.8, cancelling HTTP a request does not release the Argon2 slot until it has been cancelled.
+Starting, cancelling HTTP a request does not release the Argon2 slot until it has been cancelled.
 The running computation will not really end. It retains the limitation.
 parallel load at connection breaks. Replies to discovery/token/JWKS
 OIDC is limited to 512 KiB while reading the stream, including responses without Content-Length.
@@ -1071,8 +1075,8 @@ Registration, mail confirmation, login mode, commands and device protection;
 ### Docker Compose
 
 Compose only transmits variables from the service block `environment:` to the server.
-`server`. File `server.env` is substituted in `compose.yaml` `--env-file`, but itself in
-container does not fall: line `CC_LIMIT_PUSH_ACCOUNT_RATE=600/min` in
+`server`. File `server.env` is substituted in `compose.yaml` `--env-file`, but itself
+container does not fall: line `CC_LIMIT_PUSH_ACCOUNT_RATE=600/min`
 `server.env` will not change anything if `compose.yaml` does not use it.
 
 **1. Keys that change in `server.env` .** In `compose.yaml` they are written as
@@ -1090,7 +1094,7 @@ In addition to these `server.env` contains the variables of the Compose itself: 
 Values with signs `$`, `#`, spaces or quotation marks write in single
 In quotes.
 
-**2. All other keys are in `compose.override.yaml` .** This and the keys that are not in
+**2. All other keys are in `compose.override.yaml` .** This and the keys that are not
 `compose.yaml` (limits `CC_LIMIT_*`, `CC_MAX_VAULT_BYTES`, `CC_MAX_TEAM_MEMBERS`
 `CC_AUTH_*`, `CC_OIDC_*`, `CC_LDAP_*`, shelf life ...), and keys that
 `compose.yaml` defines rigidly: `CC_DATABASE_URL`, `CC_DATABASE_CONNECT_TIMEOUT_SECS`.
@@ -1326,7 +1330,7 @@ The client sees support for notes in `/v1/shares/capabilities` `supports_notes_v
 
 ### Example: Entra ID Enterprise Login
 
-Application registration in Entra ID is described in
+Application registration in Entra ID is described
 [ENTERPRISE.md](../ENTERPRISE.md#microsoft-entra-id). Redirect URI -
 `https://sync.example.org/v1/auth/oidc/callback`.
 
@@ -1408,7 +1412,7 @@ Files with rights `0400` belonging to the user of the service, for example
 ### Example: Active Directory Login (LDAP)
 
 Preparation of accounting and certificate - [ENTERPRISE.md](../ENTERPRISE.md#active-directory-и-ldap).
-Docker Compose, `compose.override.yaml` (files `ldap-bind-password` and `ad-ca.pem` in
+Docker Compose, `compose.override.yaml` (files `ldap-bind-password` and `ad-ca.pem`
 `$CC_INSTALL_DIR/secrets`, owner 65532, rights `0400`:
 
 ```yaml
@@ -1467,7 +1471,7 @@ auth:
 
 ### Example: limit of requests from observe to enforce
 
-1. A week after upgrading to 0.2.2, see the metric
+1. A week after upgrading, see the metric
    `cc_rate_limit_observed_total{limiter}` (port metrics; in example Docker it
    switched off – turn on `CC_METRICS_LISTEN` in an override file and publish the port
    Only on `127.0.0.1` or audit events `limit_exceeded`.
@@ -1476,7 +1480,7 @@ auth:
    team `admin limits set`.
 3. Switch mode.
 
-Docker Compose : in `server.env` – `CC_RATE_LIMIT_MODE=enforce`, raised limits – in
+Docker Compose : in `server.env` – `CC_RATE_LIMIT_MODE=enforce`, raised limits –
 `compose.override.yaml`:
 
 ```yaml

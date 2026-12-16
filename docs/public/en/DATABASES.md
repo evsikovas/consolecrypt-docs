@@ -1,5 +1,9 @@
 # Databases / Databases
 
+[Databases: structure, queries and results](../../../guide/en.md#databases-queries)
+
+![The workspace: the expanded orders table, a highlighted query and its result on demo data; the header shows the TLS status and Unlock production.](../../../assets/guide/db-workspace-en.png)
+
 Translated reference · [Russian source](../DATABASES.md)
 
 ## Russian
@@ -35,7 +39,7 @@ Testing this feature on a physical iPhone requires a separate run.
    - “Require Encryption” – Encryption without checking the certificate. V.
      PostgreSQL пароль тогда используется только через SCRAM-SHA-256-PLUS
      (channel binding): подменивший сертификат перехватчик не получит пароль.
-     Если сервер не умеет SCRAM-PLUS (старые версии, `md5`/`password` в
+     Если сервер не умеет SCRAM-PLUS (старые версии, `md5`/`password`
      `pg_hba.conf`), появится ошибка и переключатель «Разрешить вход без
      привязки к TLS (менее безопасно)», по умолчанию выключен. MySQL/MariaDB
      такой привязки не имеют: от активного перехватчика пароль защищает только
@@ -54,7 +58,7 @@ Testing this feature on a physical iPhone requires a separate run.
 
 In the "Group" block, the group, labels and color are set. The color is visible on the tile.
 connection and in the header of the work area. The list of connections is shown
-tiles or a compact list - a switch to the right of the search, as in
+tiles or a compact list - a switch to the right of the search, as
 "Hosts" section; the selection is remembered on this device. Find out.
 connection by name, address, base, engine and tags, labels above the list
 They work like filters.
@@ -76,87 +80,7 @@ base on the selected route; the synchronization server does not see them.
 The Cassandra/ScyllaDB engine speaks CQL (native protocol, port 9042)
 It works with Apache Cassandra 3.11+, 4.x, 5.x and ScyllaDB.
 
-- **Only on this device.** In version 0.9.2 of the Cassandra connection /
-  ScyllaDBs are only stored on the device where they were created: they are not
-  They are synchronized, they cannot be shared, they do not fall into the backup.
-  Databases, and the history of requests to them remains local. Reason - versions
-  ConsoleCrypt up to 0.9.1 inclusive cannot read such connections.
-  The connection and its password are stored in the local profile database, encrypted
-  vault keys. On the card you can see the label “Only on this device”.
-  From version 0.9.14, the menu item “Sync through storage” transfers
-  connection and its password in the storage: then it is synchronized and
-  It gets backed up like the others. Transfer is possible when everything is
-  Active Account Devices are 0.9.2 or later (their versions)
-  reports server 0.2.4, protocol 1.13; otherwise, the application will list
-  Devices that need to be updated. Back to "only on the device"
-  The connection doesn't come back. Share it with other people still
-  It is not possible, the request history remains local.
-- **Fields.** The host is the first contact node; you can add the parameters.
-  other contact nodes (by comma, the same port), local data center,
-  Consistency levels of reading (default `LOCAL_ONE`) and writing
-  `LOCAL_QUORUM` and the CQL page size (500 lines).
-  Default (exact name). Query timeout – “Time out of request” from limits.
-- **Cluster nodes.** Full work with the cluster - only with direct
-  Connecting from the same network as the nodes. Then the app takes the node addresses.
-  from `system.peers` and connects to each data center node of the first
-  Responding Contact Node (with the same TLS): Requests are distributed to nodes
-  taking into account tokens, and when the node fails, they switch to others. Other knots
-  No data centers are being used. With ScyllaDB, the driver connects to the nodes itself.
-  One connection per shard, through the shard-aware port (19042), should be
-  be available; otherwise a conventional port is used. To verify the TLS certificate
-  The host must be given a name from the Host field (or TLS name) or an IP address.
-  knot. If nodes are not available at addresses that report themselves (e.g.,
-  Only one port is thrown, and work remains through one node.
-- **Through tunnels - one node.** Through SSH, jump profile, proxy, SSH - tunnel,
-  Kubernetes) or Docker session runs through a single node - the first
-  The answer (without distribution to nodes and shard-aware);
-  Inaccessibility is used by the following contact node.
-  If a local data center is specified, the contact node must be in it, otherwise -
-  Error "node in another data center" (levels `LOCAL_*` are counted as
-  Coordinator's data centre).
-- **TLS.** Encryption is performed by the application itself (rustls) with the same modes:
-  “Verify” – chain and server name (you can specify your CA and client)
-  Certificate), “Require” – encryption only, “Prefer” – without TLS
-  only through the tunnel or on this computer, over the network - the error "The server does not
-  “supports TLS”. Password login to CQL transmits the password as is, so
-  without TLS, the password is not sent over the network (an error about the password in plain text).
-- **Read only.** CQL doesn't have a read-only session, so sales protection is
-  analysis of each request in the application: SELECT, `DESCRIBE`, `LIST …` and `USE` –
-  INSERT/UPDATE/DELETE and `BEGIN … APPLY BATCH` – change
-  CREATE/ALTER - schema change; TRUNCATE, DROP, `ALTER TABLE … DROP`
-  `ALTER KEYSPACE` and functions/triggers—hazardous (confirmed); GRANT
-  REVOKE and role management – dangerous and forbidden even in the window
-  records. Unknown commands are not executed. Comments don't make it to
-  servers: text collected from verified tokens is executed. For sale.
-  Use the role only with the right SELECT.
-- **Scanning Warnings.** Before SELECT with `ALLOW FILTERING` and before
-  SELECT without WHERE and LIMIT is confirmed. Server warnings
-  (e.g., tombstones) are seen in "Messages."
-- **Results.** Data read by CQL pages: next page
-  It is only requested when “download more”. Collections (list/set/map),
-  tuples, vectors and UDT are shown as JSON, blob as binary data.
-  (hex in view), varint/decimal without loss of accuracy, uuid/timeuuid, inet,
-  Duration - text. Stopping the request interrupts the reading.
-- **Structure and DDL.** Keyspace (with replication) → tables materialized
-  representations, user types, functions and aggregates → columns with
-  PARTITION KEY/CLUSTERING ASC|DESC/STATIC and secondary indices.
-  DDL - server `DESCRIBE` (Cassandra 4+, new ScyllaDB), otherwise it is going
-  from `system_schema` "Object information": replication, compaction, compression,
-  `gc_grace_seconds`, TTL by default, estimate of the number of parties and the average
-  size `system.size_estimates`. Autocompletion - keyspace, tables,
-  CQL columns and keywords.
-- **Cell editing** is available for the SELECT result of one table in which
-  There is the entire primary key (participation key and cluster columns). Each
-  the string is updated via `UPDATE … IF EXISTS` (easy transaction), so
-  The deleted line will not be re-created. The lines of one party change
-  `BEGIN BATCH … APPLY BATCH`: if at least one of them is already
-  No, none of them change. Different parties change in turn and not together.
-  This is indicated by the inspection window. Key columns and counters are not
-  No strings are added or deleted (in CQL, a record is
-  upsert. Keyspace ScyllaDB with tablets supports easy transactions
-  Not in all versions.
-- **Export** in CSV/ JSON and "INSERT" - as `INSERT INTO … JSON '…';`
-  It retains all types of CQL.
+- With “This device only”, vault keys encrypt the connection and password in the local profile database. Vault backups exclude them and sharing is unavailable. Query history stays local. Check support on all devices before choosing “Sync with the vault”.
 
 ### Routes
 
@@ -219,14 +143,7 @@ object (file size, row score from `sqlite_stat1`, STRICT, WITHOUT)
 ROWID), plan `EXPLAIN QUERY PLAN` wood, tips, export (including:
 INSERT with SQLite literals) and cell editing by primary key or `rowid`.
 
-SQLite connections are stored **only on this device** (only on this device icon)
-this device”): they do not synchronize, do not enter the storage and
-backups and not transferred to others - versions of the application up to 0.9.1 can not
-Read them. The history of their requests also remains local. File connection
-via host SSH, Docker, Kubernetes from 0.9.14 can be transferred to storage
-the item "Synchronize through storage" (conditions - like Cassandra);
-The file on this computer stays only here: on the other device its path
-It doesn't mean anything.
+SQLite stores data in a file. Cassandra and ScyllaDB use CQL. You can sync Cassandra, ScyllaDB and remote SQLite connections via the vault. A local SQLite file stays on this computer.
 
 ### The Produs regime
 
@@ -257,7 +174,7 @@ unavailable.
 
 The “Check Rights” button in the workspace header tells you if it is confirmed.
 Security on the server and whether the role has recording rights. For sale, it is better to use the role only for
-reading: in PostgreSQL – `SELECT` or `pg_read_all_data`, in MySQL – `SELECT`, in
+reading: in PostgreSQL – `SELECT` or `pg_read_all_data`, in MySQL – `SELECT`,
 ClickHouse – profile `readonly=1`, Redis – ACL `+@read -@write`, MongoDB –
 role `read`.
 
@@ -272,13 +189,7 @@ The Redis command `KEYS` is never executed; instead, the same command is offered
 
 ### Public access
 
-If the synchronization server supports sharing database connections
-(server 0.1.15 and newer with enabled function), the connection menu appears
-Share it. Before sending, it is shown which fields will go to a colleague:
-engine, address, port, base, user, TLS, limits and Prod mode. Group,
-Request history, AI settings, and session permissions are not shared. Password and key
-the client is transmitted only when explicitly marked and only if the server supports
-shared secrets.
+A saved database connection can be shared with a colleague’s verified device, just like a host or a Kubernetes context. It needs sync server with the feature enabled; sync.consolecrypt.dev has it on. With an older server the action is hidden. On your own server the CC_SHARED_DB_CONNECTIONS_ENABLED flag turns it on (see “Your own server: features, flags and limits”). [Shared database connections](../../../guide/en.md#databases-sharing)
 
 The route through the SSH host, transition profile, proxy or tunnel is not transmitted:
 The recipient chooses his. Space is retained for pass Kubernetes
@@ -296,7 +207,7 @@ databases.
 ### Working area
 
 Click on the connection: the structure will open on the left, the tabs on the right
-requests, editor and results. The boundaries of the panels are dragged, the buttons in
+requests, editor and results. The boundaries of the panels are dragged, the buttons
 The caps hide the structure and reveal the story and the AI assistant.
 
 The structure loads as it opens and spreads objects into folders.
@@ -413,7 +324,7 @@ clicking on the line number selects the line, Shift + click expands the selectio
 state seen "Selected lines: N"; copy, export, and AI assistant
 Work with selected lines, if any.
 
-You can copy a cell, string, highlight or the entire downloaded result in
+You can copy a cell, string, highlight or the entire downloaded result
 CSV, TSV, JSON, NDJSON, Markdown or as SQL `INSERT`.
 Re-executes the query and records all lines without the grid limit, with
 progress and repeal. Reading Requests Only Exported: Modifying
@@ -499,7 +410,7 @@ Changes, the app asks: save, cancel or stay.
 For PostgreSQL, MySQL, MariaDB, SQLite, ClickHouse and Cassandra/ScyllaDB on your computer
 CSV data can be uploaded to a table, MongoDB to a collection, and Redis to a table.
 to the database or key folder: “Data Import...” on the result panel (in the table)
-the result, if it is a request to one table with a key) or "Import from CSV ..." in
+the result, if it is a request to one table with a key) or "Import from CSV ..."
 menu tables, collections, Redis databases or key folders in a tree. Permitted recording is required (on the sale - an open recording window). Master:
 
 1. ** File** - CSV, TSV or text up to 200 MB; the file is stream-readable and nowhere.
@@ -623,7 +534,7 @@ This computer, and through `sqlite3` on the host, checks the foreign keys for it
 Time is switched off so that the deletion of the old table does not affect the rows of other
 tables. If there is something in the table that the designer does not tolerate (triggers),
 Computable columns, COLLATE, expression indices, partial or in order,
-Changes that require re-creation are not carried out - they must be made in
+Changes that require re-creation are not carried out - they must be made
 Editor; renaming and new columns still work.
 
 **Cassandra and ScyllaDB.** The primary key is required: the first N of its columns are
@@ -710,7 +621,7 @@ The type and dialect of the snippet are the same as those used by history: Postg
 `postgresql`, MySQL/MariaDB and ClickHouse – `sql` with dialect `mysql` /
 `clickhouse`, Redis `redis_cli`, MongoDB `shell` with `mongosh`. Therefore,
 snippets are also suitable for the SSH terminal: run in the psql session, mysql,
-clickhouse-client, redis-cli or mongosh and select a snippet – after filling in
+clickhouse-client, redis-cli or mongosh and select a snippet – after filling
 It will go into the active tab as a text (not a risk confirmation).
 via `sh -c` ); a multi-line request is sent with a single insert in mode
 bracketed paste, if the customer has enabled it. New SSH session for such a snippet

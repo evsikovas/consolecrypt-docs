@@ -1,14 +1,16 @@
-# Локальный ИИ / Local AI — 1.0.0
+# Локальный ИИ / Local AI
 
-## Чат проекта и диагностика хостов · 1.5.6
+[Локальный ИИ: модели, своя GGUF и обновление](../../guide/ru.md#local-ai)
+
+![Три модели, размеры и ориентиры ОЗУ. Звезда 9B рассчитана для демонстрационных 16 ГиБ, а не измерена на пользовательском компьютере.](../../assets/guide/local-ai-catalog-ru.png)
+
+## Чат проекта и диагностика хостов
 
 В чате редактора разрешите создание файлов только в нужной папке и проверьте черновики перед сохранением. История открытого проекта сохраняется при переключении файлов. Для диагностики хоста через $cc-cli задайте временные права отдельно. Выбор локальной модели сам по себе прав не даёт.
 
-[Чат проекта и создание файлов · 1.5.6](../../guide/ru.md#editor-project-chat) · [Диагностика из чата с $cc-cli · 1.5.6](../../guide/ru.md#ai-cli-chat)
+[Чат проекта и создание файлов](../../guide/ru.md#editor-project-chat) · [Диагностика из чата с $cc-cli](../../guide/ru.md#ai-cli-chat)
 
 ![Выбор папки ограничивает область создания файлов для чата проекта.](../../assets/guide/project-ai-ru.png)
-
-## Русский
 
 На Windows, macOS и Linux x64 откройте «Настройки» → «Встроенный локальный ИИ».
 Доступен выбор трёх моделей Q4_K_M:
@@ -50,15 +52,15 @@
 ещё не скачанной модели приводит к предложению установить её: он не передаёт запрос облачному провайдеру
 незаметно для пользователя. Выбор модели и её установка — разные действия.
 
-### Обновление с 0.4.1
+### macOS
 
-Сохраняются прежние имя файла, ID и SHA-256 Qwen2.5-Coder 1.5B. Модели лежат в
+Сохраняются прежние имя файла, ID и SHA-256 Qwen2.5-Coder 1.5B. Модели лежат
 постоянном каталоге данных пользователя вне заменяемого пакета приложения.
 Проверенный совместимый GGUF используется повторно при обновлении или ремонте
 движка, без повторного скачивания. Выбранная модель и настройка default
 сохраняются; новая рекомендуемая модель не заменяет их.
 
-На macOS 0.5 запускается без App Sandbox для обычной локальной оболочки, но
+На macOS приложение запускается без App Sandbox для обычной локальной оболочки, но
 использует прежние заполненные каталоги контейнера на месте. Не удаляйте контейнер,
 модели, vault или системную связку ключей. При двух разных заполненных каталогах
 или ошибке доступа запуск останавливается с объяснением; данные не объединяются
@@ -93,7 +95,7 @@ ConsoleCrypt. Путь к модели и токен процесса не си�
   модель Qwen, GGUF-квантование и распространение Unsloth, Apache-2.0,
   ревизия `3885219b6810b007914f3a7950a8d1b469d598a5`.
 
-Точные URL, размеры и SHA-256 находятся в
+Точные URL, размеры и SHA-256 находятся
 `client/flutter/lib/ai/local/local_ai_catalog.dart`. В настройках доступен текст
 «Источники и лицензии моделей», включая лицензию без подключения к интернету.
 Для Qwen3.5 движок настроен без отдельного reasoning-ответа. CUDA-пакет пока не
@@ -114,7 +116,7 @@ ConsoleCrypt. Путь к модели и токен процесса не си�
 
 ## English
 
-In Windows/macOS/Linux Settings, open **Built-in local AI**. Version 1.0 offers
+In Windows/macOS/Linux Settings, open **Built-in local AI**. ConsoleCrypt offers
 Light Qwen2.5-Coder 1.5B (about 1.1 GB, 4 GiB RAM), Medium Qwen3.5 4B (about
 2.7 GB, 8 GiB RAM) and Strong Qwen3.5 9B (about 5.7 GB, 16 GiB RAM), all Q4_K_M.
 The star recommends the largest tier fitting total system RAM; unknown RAM or
@@ -133,7 +135,7 @@ back to a cloud provider.
 Switching models stops the current process and retains downloaded models.
 Remove deletes only the selected model and its partial downloads, preserving
 other models, the runtime and preferences. A verified compatible GGUF is reused
-after a runtime repair or application update. The original 0.4.1 model ID,
+after a runtime repair or application update. The original model ID,
 filename, checksum and device default are preserved. macOS reuses populated
 legacy container storage in place and stops on conflicting or unreadable data.
 Keep app data, models, vault and Keychain when updating.
@@ -176,7 +178,7 @@ lifecycle. Add `--runtime-only` to check just the runtime. Use a separate test
 directory, never the user's installed model directory. Native packaging and
 large-model validation are separate release checks.
 
-## Linux x64 в 1.0.0 / Linux x64 in 1.0.0
+## Linux x64 в / Linux x64 in
 
 Linux uses the CPU runtime from the official llama.cpp b11739 release:
 [llama-b11739-bin-ubuntu-x64.tar.gz](https://github.com/ggml-org/llama.cpp/releases/tag/b11739).
@@ -195,6 +197,6 @@ authentication, single-flight startup, active leases and idle unloading.
 Widget screenshots show a synthetic offline state; they are not inference
 results. Android and iOS do not download or start this runtime.
 
-На Linux 1.0.0 встроенный ИИ работает на CPU x64. Загрузка модели запускается
+На Linux встроенный ИИ работает на CPU x64. Загрузка модели запускается
 пользователем в настройках; до загрузки проверьте доступную память и место.
 Модели и личные хранилища для CI не используются: проверка выполняется отдельно.

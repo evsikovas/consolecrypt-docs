@@ -138,7 +138,6 @@ release; a later update-feed dispatch failure does not prevent cleanup of that
 already published release. Completed artifact uploads and GitHub logs remain.
 
 This policy applies to tags containing these workflow changes. The immutable
-`v0.5.2` workflow still contains the earlier per-job `always()` cleanup. Hosted
 Mac virtual machines and Linux ARC `emptyDir` workspaces are ephemeral; retaining
 files in a job do not preserve them after that machine or pod is destroyed.
 An abruptly terminated persistent runner can also miss its final cleanup job.
@@ -187,12 +186,13 @@ files). Checkout must not erase
 Unknown files before the guarded cleanup runs.
 
 ```sh
-gh workflow run runner-cleanup.yml --ref main -f platform=macos -f published_tag=v0.5.2
-gh workflow run runner-cleanup.yml --ref main -f platform=windows -f published_tag=v0.5.2
+PUBLISHED_TAG="$(gh release view --json tagName --jq .tagName)"
+gh workflow run runner-cleanup.yml --ref main -f platform=macos -f published_tag="$PUBLISHED_TAG"
+gh workflow run runner-cleanup.yml --ref main -f platform=windows -f published_tag="$PUBLISHED_TAG"
 
 # Explicit one-time cleanup of known old Windows CI GGUF/download/runtime files.
 gh workflow run runner-cleanup.yml --ref main \
-  -f platform=windows -f published_tag=v0.5.2 -f legacy_windows_ai_cache=true
+  -f platform=windows -f published_tag="$PUBLISHED_TAG" -f legacy_windows_ai_cache=true
 ```
 
 The legacy-cache option defaults to false, accepts no arbitrary path, rejects
@@ -225,11 +225,10 @@ set up by the owner: Telegram-channel of the project `TELEGRAM_BOT_TOKEN`
 link to consolecrypt.dev. Outside of this task, scripts are not published; locally,
 `--dry-run`.
 
-
 ### Diagnostic tag Windows
 
 For isolated verification of ConPTY before a new stable release is created
-unchangeable tag `check-windows-0.5.2-1` (following attempts is a new number).
+unchangeable tag `check-windows-<semver>-1` (following attempts is a new number).
 `windows-native-check.yml` on hosted runner checks tag format and affiliation
 commit `main`, then launches `ci-windows.ps1 -NativeOnly` at Windows.
 This mode compiles and performs only native tests; it does not back up

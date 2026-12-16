@@ -70,13 +70,6 @@
 
 ## Переход с прежнего сервера обновлений
 
-Клиенты до 0.3.2 доверяют только `git.evsikov.net` и
-`updates.consolecrypt.evsikov.net`, включая каждый redirect. Старый `stable.json`
-должен указывать на настоящие файлы под старым доверенным доменом, с прежней
-подписью. Redirect на GitHub или новый домен не обновит старый клиент.
-После установки 0.3.2 используется `https://updates.consolecrypt.dev/stable.json`
-и тот же публичный ключ.
-
 Не меняйте сохранённые URL синхронизации в профилях: они входят в локальную
 привязку доверия совместного доступа. Поддерживайте старый API-домен как alias
 того же экземпляра сервера и одной базы; обычный redirect или второй независимый
@@ -95,7 +88,7 @@ app IDs and the Ed25519 update trust anchor. Old clients still require installer
 bytes on their previously trusted domains.
 
 Before the tag, run the live tests CI cannot (`#[ignore]`) with
-`client/scripts/live-stand.py`: `sharing` starts a disposable PostgreSQL 16 in
+`client/scripts/live-stand.py`: `sharing` starts a disposable PostgreSQL 16
 Docker and the sibling `consolecrypt-server` on loopback with every sharing flag
 and a FileMailer, runs the sharing and enrollment tests and removes everything;
 `rdp` writes a private (mode 600) config for an owner-authorized Windows host
@@ -108,3 +101,5 @@ file of each kind, one build per platform, sizes, paths and GitHub digests again
 `update-release-docs.py verified-downloads.json --docs ../consolecrypt-docs --site ../consolecrypt-site`
 (the docs README build table and the website download links; it writes nothing if
 the previous version would remain anywhere). Run `npm test` in the site afterwards.
+
+Файл описания нужен для сборки в репозитории клиента. В справочнике храните инструкции, а историю выпусков публикуйте на GitHub Releases.

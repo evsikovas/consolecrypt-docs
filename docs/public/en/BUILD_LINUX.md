@@ -1,4 +1,4 @@
-# ConsoleCrypt for Linux: installation and assembly
+# ConsoleCrypt for Linux: installation and build
 
 Translated reference · [Russian source](../BUILD_LINUX.md)
 
@@ -10,7 +10,7 @@ For 64-bit ARM (aarch64), choose the Linux ARM64 card on Downloads. Use the DEB 
 
 [Linux ARM64 · DEB / RPM](https://consolecrypt.dev/download?lang=en#linux-arm64)
 
-## System clerk
+## System keyring
 
 The client needs the D-Bus of the current session and the provider **Secret Service** with the already created one.
 and the unlocked main keyboard. GNOME Keyring: It's usually the same.
@@ -22,7 +22,7 @@ Seen in her absence. Start ConsoleCrypt from your user.
 
 ## System-based folder selection for RDP
 
-Starting with version 0.3, selecting a local folder uses **XDG Desktop Portal** in D-Bus
+Selecting a local folder uses **XDG Desktop Portal** in D-Bus
 your graphics session. DEB/RPM packets require service `xdg-desktop-portal`.
 The dialogue itself is provided by a separate provider **FileChooser**
 desktop: `xdg-desktop-portal-gnome` for GNOME,
@@ -36,17 +36,13 @@ Folders: You need an additional provider with FileChooser, such as GTK.
 This is the requirement of the chosen [RFD XDG backend](https://docs.rs/rfd/0.15.4/rfd/#xdg-desktop-portal-backend).
 Do not run an application with `sudo` or a separate D-Bus from another user.
 
-Installation and launch checks of version 0.2.5 below do not confirm the work of the new version
-RDP dialogue. Folder selection and file sharing in Linux 0.5.6 require separate verification
-Ready-made client in a graphic session with a working portal.
-
 ## Installation `.deb`
 
-Download the package to [странице загрузки](https://consolecrypt.dev/download?lang=ru).
+Download the package to [странице загрузки](https://consolecrypt.dev/download?lang=en).
 Open the terminal in the download directory and substitute the exact name of the received file:
 
 ```sh
-sudo apt install ./ConsoleCrypt-0.5.6+23013-linux-x64.deb
+sudo apt install ./ConsoleCrypt-*-linux-x64.deb
 consolecrypt
 ```
 
@@ -57,7 +53,7 @@ program manager. If you do not have a Secret Service provider,
 ## Installation `.rpm`
 
 ```sh
-sudo dnf install ./ConsoleCrypt-0.5.6+23013-linux-x64.rpm
+sudo dnf install ./ConsoleCrypt-*-linux-x64.rpm
 consolecrypt
 ```
 
@@ -66,14 +62,7 @@ Do not use `rpm --nodeps`: library checks must be performed `dnf`.
 
 ## Update and deletion
 
-With version 0.9.14, a copy from DEB or RPM is updated from the app: **Settings →
-Updates → Download and install ** checks the package on a separate signed tape
-Linux and SHA-256, asks for the administrator password `pkexec` and puts it through
-`apt-get`, `dnf`, `zypper` or `rpm`; new version opens with a button
-"Reset" [UPDATES.md](UPDATES.md). 0.9.14, and a copy without
-`pkexec` manually update: download a new package and repeat the command
-`apt install` or `dnf install`. The installed version contains the assembly number,
-Therefore, the package manager distinguishes reassemblies of one release.
+Save an encrypted backup and finish important SSH sessions. For DEB and RPM installations open Settings → Updates, choose Download and install, enter the administrator password and restart the app. If the button is missing, download the package for your architecture and install it over the existing copy. Keep the vault and keyring.
 
 ```sh
 # Debian/Ubuntu
@@ -86,7 +75,7 @@ Installing and deleting a package does not change the profiles in the home direc
 Before transferring data between computers, save an encrypted backup
 and a recovery kit. Do not remove the keys in the system keyboard manually.
 
-## Assembly from source materials
+## Build from source
 
 Clone the entire repository along with `crates/`. Need Flutter **3.47.5**,
 Rust of `rust-toolchain.toml`, Python 3.10+, Clang, CMake, Ninja, pkg-config,
@@ -125,53 +114,6 @@ separate Xvfb, D-Bus and encrypted test keyboard that are deleted after
 checks. Only fixed stages and results are included in the journal.
 without passwords or words of recovery.
 
-## Checks and limitations
+[Linux installation: DEB, RPM and keyring](../../../guide/en.md#linux-install) · [Client updates](../../../guide/en.md#updates)
 
-Current [Linux job выпуска 0.5.6+23013](https://github.com/evsikovas/consolecrypt-client/actions/runs/39377995191/job/118480579580)
-Successfully completed on 20 October 2026 (UTC). In an isolated environment, they passed
-two integrations of the present Rust bridge `rust_core_test.dart`, 2/2, scenario
-Creating storage and restarting/unlocking via UI
-`app_persistence_test.dart`, 1/1) and Secret Service roundtrip.
-Created DEB and RPM; dimensions and SHA-256 of published packets checked with GitHub
-asset metadata and [SHA256SUMS-0.5.6.txt](https://github.com/evsikovas/consolecrypt-client/releases/download/v0.5.6/SHA256SUMS-0.5.6.txt).
-
-| File. | Size, byte | SHA-256 |
-| --- | ---: | --- |
-| [DEB](https://github.com/evsikovas/consolecrypt-client/releases/download/v0.5.6/ConsoleCrypt-0.5.6%2B23013-linux-x64.deb) | 26 693 850 | `c484f2b38832351f729ce8d15493004e4e6cd6613f330f09cab6ac21e0adf51a` |
-| [RPM](https://github.com/evsikovas/consolecrypt-client/releases/download/v0.5.6/ConsoleCrypt-0.5.6%2B23013-linux-x64.rpm) | 36 027 657 | `8066884c2940ea7efc1a6074365dc9a2355211b44e9a4922348c164cf63e5eb0` |
-
-Native integrations were performed in a separate test assembly. Ready DEB/RPM
-did not pass visual acceptance of the installed interface. This run.
-does not repeat the installation of packages in Debian/Fedora or check this
-RDP session, folder selection and file transfer through the portal.
-
-Historic run 0.2.5: GitLab [build-linux 1358](https://git.evsikov.net/publics/consolecrypt/-/jobs/1358)
-I went through two Rust Bridge integrations and one full UI scenario: building a storage facility.
-Save the host, restart, and unlock with the true Test Secret Service.
-The DEB/RPM of that run is separately installed in Debian 12 and Fedora 43: verified
-dependency, update `0.2.5-79 → 0.2.5-1358`, removal/re-installation,
-Native libraries and the welcome screen. The safety check used
-only synthetic markers in a separate HOME/connector; it does not confirm
-migration of the current user storage.
-
-
-```sh
-python3 -m unittest discover -s client/scripts -p test_linux_packaging.py -v
-(cd client/rust && cargo test --locked -p cc-platform-core --features os-keychain)
-(cd client/flutter && flutter analyze && flutter test)
-```
-
-Tests of the real keyboard are run only in a separate disposable environment:
-`client/rust/platform-core/tests/run_linux_secret_service.py` Creates His Own
-D-Bus sessions and test keyboards. Do not run them on the user's login keypad.
-
-The main SSH backend is built into the client. Optional backend **System OpenSSH**
-additionally requires `ssh`; its proxy mode uses OpenBSD-compatible `nc`
-with keys `-X` / `-x`. Fedora Ncat and other variants `nc` with different parameters
-It's not suitable for this regime. For normal connections, choose the main backend.
-
-Linux ARM64, Flatpak/AppImage, RPM for RHEL, physical GPU and Wayland for now
-Not verified and not included in the confirmed matrix of this release.
-
-The full AGPL-3.0-only license is included in the package. Licenses of third-party components
-stored in Flutter notices and attached license files.
+![Update checking with a separate startup-check preference.](../../../assets/guide/updates-en.png)

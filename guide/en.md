@@ -2,7 +2,7 @@
 
 [Русский](ru.md) · [Español](es.md) · [简体中文](zh.md) · [README](../README.md) · [Website](https://consolecrypt.dev/guide?lang=en)
 
-Step-by-step instructions with screenshots of the app and demonstration data. The [manifest](../assets/guide/manifest.json) records the source versions.
+Step-by-step instructions with screenshots using demo data.
 
 ## Common tasks
 
@@ -157,7 +157,7 @@ Choose Linux x64 or Linux ARM64 to match your system architecture. Linux x64 tar
 
 4. Device keys require a running, unlocked system keyring with Secret Service, such as GNOME Keyring. Create and unlock the default keyring using your desktop tools before starting the client. The keyring password is separate from your ConsoleCrypt account password and vault passphrase.
 
-5. For Linux x64: From 0.9.14, a DEB or RPM copy updates from the app: Settings → Updates → Download and install, the administrator password, then Restart. Update 0.9.14 itself and a copy not installed from the package manually: download the new DEB or RPM from Downloads and install it in the same way. Before updating, save an encrypted backup and finish important SSH sessions; keep your vault and keyring.
+5. Save an encrypted backup and finish important SSH sessions. For DEB and RPM installations open Settings → Updates, choose Download and install, enter the administrator password and restart the app. If the button is missing, download the package for your architecture and install it over the existing copy. Keep the vault and keyring.
 
 ### Ubuntu / Debian — DEB package
 
@@ -208,6 +208,10 @@ ConsoleCrypt has separate access layers. Resetting your account password by emai
 > **Keep in mind**
 >
 > Do not reset the Keychain just to remove a prompt: doing so may delete device keys. Preserve your Recovery Kit and an encrypted backup first.
+
+![The unlock screen: passphrase, system unlock, “Unlock with security key”, “Forgot passphrase?” and profile actions.](../assets/guide/unlock-en.png)
+
+The unlock screen: passphrase, system unlock, “Unlock with security key”, “Forgot passphrase?” and profile actions.
 
 <a name="vault"></a>
 
@@ -269,10 +273,6 @@ Unlocking production is confirmed with Touch ID; “Enter the vault passphrase�
 
 Recovery Kit on a phone: whole words with the QR code below. The illustration contains demonstration data only.
 
-![The unlock screen: passphrase, system unlock, “Unlock with security key”, “Forgot passphrase?” and profile actions.](../assets/guide/unlock-en.png)
-
-The unlock screen: passphrase, system unlock, “Unlock with security key”, “Forgot passphrase?” and profile actions.
-
 ![The app asks for the security key PIN (macOS); on Windows, Windows asks for it.](../assets/guide/security-key-pin-en.png)
 
 The app asks for the security key PIN (macOS); on Windows, Windows asks for it.
@@ -303,7 +303,7 @@ Signing in and being allowed to decrypt the vault are separate actions. A new de
 
 2. Select the pending device, choose “Verify and approve” and compare the entire displayed code on both devices through an independent channel.
 
-3. With server 0.2.2 and later, as soon as the request is opened on a trusted device, the new device shows that device’s name and the same pairing code, computed from both devices’ keys. On the new device, tick “The code matches the one on “…”” and choose “Codes match”; without the tick you cannot confirm. The approval signature covers the vault key, and the new device checks it with the key you confirmed. Once the server has shown this pairing code, it cannot go back to the old unchecked way — the app refuses the approval.
+3. As soon as the request is opened on a trusted device, the new device shows that device’s name and the same pairing code, computed from both devices’ keys. On the new device, tick “The code matches the one on “…”” and choose “Codes match”; without the tick you cannot confirm. The approval signature covers the vault key, and the new device checks it with the key you confirmed. Once the server has shown this pairing code, it cannot go back to the old unchecked way — the app refuses the approval.
 
 4. With an older server, approval works as before and the vault key is marked “Vault key not confirmed”. Choose “Confirm with passphrase” in Devices or “Settings → Vault” and enter the vault passphrase once. If another device of the account reports a different key, Devices shows “A device received a different vault key” with a Revoke button.
 
@@ -319,7 +319,7 @@ Signing in and being allowed to decrypt the vault are separate actions. A new de
 
 10. When you sign in from a new device, the server may answer “Device limit (N) reached — revoke devices you no longer use, then sign in again” or “Too many new devices today. Try again after …”. Colleague lookup, sharing and adding your own devices show how many seconds to wait when requests are limited.
 
-11. With server 0.2.4, deleting the vault from a device that is not trusted yet takes effect after 7 days. Trusted devices show “This vault will be deleted on …” with “Keep the vault”; if you did not ask for it, choose it and change the account password.
+11. Deleting the vault from a device that is not trusted yet takes effect after 7 days. Trusted devices show “This vault will be deleted on …” with “Keep the vault”; if you did not ask for it, choose it and change the account password.
 
 12. When the vault was deleted on the server, sync stops and names the reason (“vault not found on server”) instead of retrying forever. Data from the server that fails the authenticity check never replaces the last decrypted copy on the device.
 
@@ -363,7 +363,7 @@ The Sync indicator in the top bar: last sync, server and queue.
 
 ## 6. Protection against sign-ins from new devices
 
-If someone signs in to your account from a new device, you find out right away, and the device is restricted for a while. This protection needs sync server 0.1.16 or later.
+If someone signs in to your account from a new device, you find out right away, and the device is restricted for a while.
 
 1. For every new device, the server sends an email to your account address. The email contains a “This wasn’t me” link.
 
@@ -387,7 +387,7 @@ The new sign-in notice and a new device marked “Not confirmed” and “New, r
 
 ## 7. Corporate sign-in: SSO and Active Directory
 
-Sync server 0.2.0 and later can admit accounts only through your organisation’s authorization server. Client 0.9.0 detects the server’s mode and shows the matching form. Only the account sign-in changes: your vault passphrase still opens the vault.
+The client detects corporate sign-in from the server and shows the appropriate form. After signing in, unlock the vault with its vault password.
 
 1. Choose “Connect to a server”, enter the HTTPS address from your administrator and press Check. A corporate server shows a “Corporate sign-in” block naming the authorization server; registration, the account password and “Forgot password” are not offered in this mode.
 
@@ -511,7 +511,7 @@ ConsoleCrypt now supports RDP connections. It connects directly to a standard Mi
 
 > **Keep in mind**
 >
-> Before creating RDP hosts, update every workspace device to version 0.3 or later. Older clients cannot see RDP hosts but can change their related credentials and groups. RDP hosts sync between your devices running a current client. An RDP host can be shared with a verified colleague: “Share” in the host menu sends the address, port, user and domain, and the notes and password only when ticked; clients before 0.9.14 do not show such a card. Folder redirection is unavailable on mobile. Clipboard and drive availability also depends on Windows server policy.
+> RDP hosts sync across devices. Choose Share in the host menu and select a verified recipient. The address, port, user and domain are included. Tick notes and password to include them. Folder redirection is unavailable on mobile. Windows policies may restrict drives and clipboard access.
 
 ![Creating an RDP host: Windows-specific fields and saving its password in the vault. Demo data.](../assets/guide/rdp-host-editor-en.png)
 
@@ -665,7 +665,7 @@ Adding a demo host to an existing group.
 
 Use Passwords to open a KeePass KDBX 3/4 database or connect to a Vault or OpenBao secrets server. SSH and RDP credentials have their own section.
 
-1. Since 1.1.0, the lower-left list shows only unlocked databases. The small lock button beside + opens other remembered databases. Select one to unlock it; its … menu and WebDAV settings remain available in that picker.
+1. The lower-left list shows only unlocked databases. The small lock button beside + opens other remembered databases. Select one to unlock it; its … menu and WebDAV settings remain available in that picker.
 
 2. All entries and No folder are entry filters, separate from the actual folder tree. No folder shows entries stored at the database root, so it cannot be renamed as a folder. The recycle bin is separate from active groups. Field cards are more compact while accommodating long values and larger text.
 
@@ -675,11 +675,11 @@ Use Passwords to open a KeePass KDBX 3/4 database or connect to a Vault or OpenB
 
 5. Add entry and Add group create content. Entries support a title, username, URL, password, notes and custom fields. Confirming a form immediately saves the encrypted file; the status beside the database name shows the result.
 
-6. Since 1.0.4, use a folder’s … menu or right-click to rename it or delete it after confirmation. Deletion moves the folder, subgroups and entries to the KDBX recycle bin; the root group and the system bin itself are protected from deletion. A folder containing the system recycle bin can only be renamed. On a phone, select a folder with the groups button, then open the adjacent … menu. Both changes autosave, including WebDAV databases.
+6. Use a folder’s … menu or right-click to rename it or delete it after confirmation. Deletion moves the folder, subgroups and entries to the KDBX recycle bin; the root group and the system bin itself are protected from deletion. A folder containing the system recycle bin can only be renamed. On a phone, select a folder with the groups button, then open the adjacent … menu. Both changes autosave, including WebDAV databases.
 
-7. In 1.0.6, the system recycle bin has a trash icon. Select it or a recycled folder and use Empty recycle bin, also available from the bin menu. Confirmation removes all recycled groups, subgroups and entries while preserving active data. A recycled group or entry also has Delete permanently with confirmation. The empty system bin stays; changes autosave, including WebDAV.
+7. The system recycle bin has a trash icon. Select it or a recycled folder and use Empty recycle bin, also available from the bin menu. Confirmation removes all recycled groups, subgroups and entries while preserving active data. A recycled group or entry also has Delete permanently with confirmation. The empty system bin stays; changes autosave, including WebDAV.
 
-8. Starting with 1.0.1, notes in an open card are always visible as plain text, including multiple lines. The password and custom secret fields stay masked; the KDBX file remains encrypted.
+8. Notes in an open card are always visible as plain text, including multiple lines. The password and custom secret fields stay masked; the KDBX file remains encrypted.
 
 9. Right-click an entry to open its card, move it to another group or delete it. You can also drag entries onto folders. On a phone, use the … button or a long press.
 
@@ -837,7 +837,7 @@ Configure WebDAV before opening a database. ConsoleCrypt encrypts connection set
 
 5. After a save error or conflict, changes stay in the open database. Save a local copy before resolving the conflict. Retry save handles temporary network errors without disabling overwrite protection.
 
-6. Update every device to 1.0.0 before adding WebDAV connections. Settings live inside encrypted vault settings and the password in a separate encrypted secret. An older client can drop an unfamiliar field when saving settings.
+6. Update every device before adding WebDAV connections. Settings live inside encrypted vault settings and the password in a separate encrypted secret. An older client can drop an unfamiliar field when saving settings.
 
 7. Connect WebDAV on your computer and sync your profile. Open the same profile on your phone and choose the WebDAV database. Recent databases gives you quick access to up to five recently opened databases on this device.
 
@@ -845,7 +845,7 @@ Configure WebDAV before opening a database. ConsoleCrypt encrypts connection set
 
 > **Keep in mind**
 >
-> ConsoleCrypt server 0.2.4 / protocol 1.13 already transports these encrypted objects; no new API or database migration is needed. It does not transport the KDBX, key file or quick-unlock keys.
+> The server syncs encrypted WebDAV settings and the password. It does not transfer the KDBX file, key file or quick unlock keys.
 
 ![Connection settings with an example of a full HTTPS file URL.](../assets/guide/passwords-webdav-en.png)
 
@@ -951,7 +951,7 @@ A separate known-host list with demo fingerprints.
 
 ## 19. Terminal, tabs and selection
 
-A tab holds a terminal session (SSH, plus local shells on macOS and Windows), or up to four side by side when split into panes. Phones have a special-key bar; computers have shortcuts and a context menu.
+On Windows, macOS and Linux a tab can hold up to nine panes with SSH sessions or local shells. Phones have a special-key bar.
 
 1. On Windows, macOS and Linux, enable Minimal mode with the terminal toolbar button or Ctrl+Shift+M / ⌘⇧M. Only the terminal and top or left tabs remain. Sessions, output and split panes stay intact; Ctrl+K / ⌘K opens the usual command palette. The exit button or the same shortcut restores the interface. This mode is absent on phones.
 
@@ -969,13 +969,13 @@ A tab holds a terminal session (SSH, plus local shells on macOS and Windows), or
 
 8. Right-click a tab to rename, duplicate, close it, close others or close tabs to the right. A background tab with new output is highlighted, and the sidebar shows a separate count of such tabs next to the tab count. Settings → Terminal sets the font (from installed monospace fonts) and the tab subtitle: the list name, the address or computer name, or nothing.
 
-9. On desktop a tab can be dragged to another place, in the strip at the top and in the column on the left; in the column Alt+↑ / Alt+↓ do the same. The active tab stays active. The split button in the tab bar opens another session to the same target beside it — “Split right” (Cmd/Ctrl+Shift+\\) or “Split down” (Cmd/Ctrl+Shift+−), up to four panes per tab; a click or Cmd/Ctrl+\] moves input to another pane, the dividers can be dragged, and the cross in a pane’s title closes it.
+9. Drag tabs along the top or left tab bar. Alt+↑ and Alt+↓ also work in the left bar. Select a pane and choose Split right (Cmd/Ctrl+Shift+\\) or Split down (Cmd/Ctrl+Shift+−). Panes scroll independently. Click a pane or press Cmd/Ctrl+\] to switch focus. Drag a divider to resize.
 
 10. After a disconnect, use reconnect in the tab’s banner. The output buffer stays until the tab closes; closing ends that session.
 
 11. “Settings → Terminal → Tab placement”: Top or Left. Left is a column of tabs with names and addresses; drag its edge to change the width or fold it to icons. While the column is shown, the app sidebar stays folded until you unfold it. The choice is kept on this device.
 
-**In this chapter** [Monitor host load in an SSH session](#terminal-ssh-monitoring) · [Manage tmux sessions over SSH](#terminal-tmux) · [Search, encoding and status bar](#terminal-session-tools) · [Android tablets and external displays](#terminal-android-wide) · [Inspect a remote crontab over SSH](#terminal-cron) · [ConsoleCrypt’s own SSH session agent · 1.5.6](#terminal-ssh-agent) · [Reconnecting and understanding what the server keeps](#terminal-ssh-resume) · [Tasks, status and output access](#terminal-ssh-tasks)
+**In this chapter** [Monitor host load in an SSH session](#terminal-ssh-monitoring) · [Manage tmux sessions over SSH](#terminal-tmux) · [Search, encoding and status bar](#terminal-session-tools) · [Android tablets and external displays](#terminal-android-wide) · [Inspect a remote crontab over SSH](#terminal-cron) · [ConsoleCrypt’s own SSH session agent](#terminal-ssh-agent) · [Reconnecting and understanding what the server keeps](#terminal-ssh-resume) · [Tasks, status and output access](#terminal-ssh-tasks)
 
 <a id="terminal-ssh-monitoring"></a>
 
@@ -1033,7 +1033,7 @@ The reports-sync task runs at 09:30 UTC on weekdays. The SSH panel shows the com
 
 <a id="terminal-ssh-agent"></a>
 
-### ConsoleCrypt’s own SSH session agent · 1.5.6
+### ConsoleCrypt’s own SSH session agent
 
 To leave a build running on the server and return from another computer, first create an agent session. Its shell and processes keep running under your Linux account when the client disconnects. Existing work in a regular SSH tab stays in that tab.
 
@@ -1392,7 +1392,7 @@ Open a folder on your computer or an SSH server. Switch between files, edit code
 
 2. Select a file in the project tree. To run a command, click the terminal icon below the file. Choose a shell for a local project. For an SSH project, the terminal opens on the same server.
 
-**In this chapter** [File autosave](#editor-editor-autosave) · [Project chat and file creation · 1.5.6](#editor-project-chat)
+**In this chapter** [File autosave](#editor-editor-autosave) · [Project chat and file creation](#editor-project-chat)
 
 <a id="editor-editor-autosave"></a>
 
@@ -1406,7 +1406,7 @@ File autosave
 
 <a id="editor-project-chat"></a>
 
-### Project chat and file creation · 1.5.6
+### Project chat and file creation
 
 Open a folder in the editor and select **Editor** in AI chat. When you switch files or close the side panel, the open project keeps its conversation. General chat is separate.
 
@@ -1556,11 +1556,11 @@ Select a provider and review the context before sending. Host diagnostics with $
 
 7. Answers render Markdown: headings, lists, emphasis and code; commands in code blocks appear as cards with actions. The icon at the bottom of the sidebar shows who answers by default: the built-in model (chip), a local server (server) or a cloud API (globe); clicking it opens Settings. The chip is green only while the built-in model is actually running: blue while it starts, red after an error and grey when it is not running yet; it starts with the first request.
 
-**In this chapter** [Diagnostics in chat with $cc-cli · 1.5.6](#ai-cli-chat)
+**In this chapter** [Diagnostics in chat with $cc-cli](#ai-cli-chat)
 
 <a id="ai-cli-chat"></a>
 
-### Diagnostics in chat with $cc-cli · 1.5.6
+### Diagnostics in chat with $cc-cli
 
 The built-in mini harness connects chat to ConsoleCrypt tools. Describe the task and the AI selects permitted checks and reports the results in chat. You can use this workflow without installing the skill in an external AI client.
 
@@ -1618,7 +1618,7 @@ On macOS, Windows and Linux x64, the model answers on your computer. Choose Ligh
 
 > **Keep in mind**
 >
-> Local requests use only 127.0.0.1 with a random token; context filtering remains active. In local terminals, AI commands are inserted without Enter and executed manually after your review. Linux uses x64 CPU inference; GPU/CUDA and built-in model installation on Android/iOS are not supported yet. On macOS, keep the previous data container when upgrading 0.4.1 to 0.5: the profile and model are reused in place. Screenshots show synthetic states, not real downloads or response speeds.
+> Local requests use only 127.0.0.1 with a random token; context filtering remains active. In local terminals, AI commands are inserted without Enter and executed manually after your review. Linux uses x64 CPU inference; GPU/CUDA and built-in model installation on Android/iOS are not supported yet. On macOS, keep the previous data container when upgrading: the profile and model are reused in place. Screenshots show synthetic states, not real downloads or response speeds.
 
 ![Linux x64: choose and install a local CPU model. Synthetic state before downloading.](../assets/guide/local-ai-linux-en.png)
 
@@ -1698,7 +1698,7 @@ A note’s menu: pin, remind in an hour, detach from the object and delete.
 
 ## 33. Ansible automation
 
-Build an Ansible project from playbooks and roles in the library. Choose a runner and review targets and changes before running. The screenshots show the 1.5.6.
+Build an Ansible project from playbooks and roles in the library. Choose a runner and review targets and changes before running.
 
 1. Open Automation → Library. Create a project, import a Git repository, or choose a .ccproject archive exported from ConsoleCrypt. For an encrypted archive, enter the password used at export.
 
@@ -1712,7 +1712,7 @@ Build an Ansible project from playbooks and roles in the library. Choose a runne
 
 6. In Library, the header groups the run, import and project settings actions. After starting a playbook, open Jobs to check the result, or open Schedules to set up a recurring run.
 
-**In this chapter** [Targets and run mode](#automation-automation-targets) · [Library projects · 1.5.6](#automation-projects) · [Installing the ConsoleCrypt agent for automation](#automation-runner-install) · [Connecting a runner from another device](#automation-runner-sync) · [Checking a job after a disconnect](#automation-background-jobs)
+**In this chapter** [Targets and run mode](#automation-automation-targets) · [Library projects](#automation-projects) · [Installing the ConsoleCrypt agent for automation](#automation-runner-install) · [Connecting a runner from another device](#automation-runner-sync) · [Checking a job after a disconnect](#automation-background-jobs)
 
 <a id="automation-automation-targets"></a>
 
@@ -1726,7 +1726,7 @@ Targets and run mode
 
 <a id="automation-projects"></a>
 
-### Library projects · 1.5.6
+### Library projects
 
 Click **+** beside the open project's name and choose **New project**. Name and save it. This also works when viewing a read-only project. If the editor prompts you about unsaved changes, resolve them before switching.
 
@@ -1830,7 +1830,7 @@ Split the active terminal
 
 ## 35. Teams
 
-A team is a vault shared by several accounts on the same server. All members see its hosts, groups, credentials and snippets; roles decide who may change them. Team names, settings and resources are end-to-end encrypted: the server only sees who is a member. Teams are available in a synced profile on server 0.2.1 or later (public sync.consolecrypt.dev supports them); a local profile has no Teams section.
+A team is a vault shared by several accounts on the same server. All members see its hosts, groups, credentials and snippets; roles decide who may change them. Team names, settings and resources are end-to-end encrypted: the server only sees who is a member. Teams are available in a synced profile (public sync.consolecrypt.dev supports them); a local profile has no Teams section.
 
 | Server limit | Default |
 | --- | --- |
@@ -1843,7 +1843,7 @@ A team is a vault shared by several accounts on the same server. All members see
 
 2. “Create team”: set a name, a description and a colour from the palette or “Custom…”. The creator becomes the owner, and the team appears on all your devices after they unlock. If the server requires a verified email, verify your address first.
 
-3. On “Members”, choose “Invite member”: enter the email, the role and, optionally, a note. The note is not encrypted — the server can read it. The server does not reveal whether such an account exists; only an account with a verified address gets the invitation and the email (server 0.2.4 and later), and the email is sent only if the server has mail configured. An invitation is valid for 7 days; pending invitations can be cancelled.
+3. On “Members”, choose “Invite member”: enter the email, the role and, optionally, a note. The note is not encrypted — the server can read it. The server does not reveal whether such an account exists; only an account with a verified address gets the invitation and the email, and the email is sent only if the server has mail configured. An invitation is valid for 7 days; pending invitations can be cancelled.
 
 4. The invitee sees the invitation in “Settings → Teams” and chooses Accept (or Decline). A code of 6 groups of 5 digits appears — read it to the admin in person, by phone or in a messenger. The code covers that admin’s key: the team opens only if that admin adds you; a team the server made up is not opened and shows “The team is paused”.
 
@@ -1863,7 +1863,7 @@ A team is a vault shared by several accounts on the same server. All members see
 
 > **Keep in mind**
 >
-> Every membership change is signed by an admin, and every client verifies the whole log itself. If the server shows a member nobody signed, or an older membership, the team is paused read-only with a warning and no keys are handed out. The app also remembers the team key: if the server hands out another key for the same epoch, or a new key that does not chain back to the previous one, the team is paused too. With server 0.2.4 and later the owner or an admin signs the team key’s fingerprint, and a new member opens the team only if the key matches it. A removed member keeps only what they had already downloaded. The “Clear copied secrets after” policy shortens how long a team credential’s password stays in the clipboard; it never extends the local Security setting.
+> Every membership change is signed by an admin, and every client verifies the whole log itself. If the server shows a member nobody signed, or an older membership, the team is paused read-only with a warning and no keys are handed out. The app also remembers the team key: if the server hands out another key for the same epoch, or a new key that does not chain back to the previous one, the team is paused too. The owner or an admin signs the team key’s fingerprint, and a new member opens the team only if the key matches it. A removed member keeps only what they had already downloaded. The “Clear copied secrets after” policy shortens how long a team credential’s password stays in the clipboard; it never extends the local Security setting.
 
 ![“Settings → Teams”: an incoming invitation with a note and two teams with your role and member count; all addresses are demo addresses.](../assets/guide/teams-settings-en.png)
 
@@ -1935,7 +1935,7 @@ Share individual items with verified devices of people on the same server. Your 
 
 6. If the server later reports other keys for a known device, it is marked “Keys changed” and gets no new access until verified again. Secrets, Kubernetes contexts and database connections go only to verified devices by default — the “Sharing: verified recipients only” setting in “Settings → Vault” (it can also require verification for hosts, groups and snippets). It applies to new access and new devices; existing recipients keep theirs.
 
-7. Keep “Read” for viewing, or explicitly choose “Edit”. Check recipients and publish. In “Verify and accept”, the recipient sees the owner and may verify them the same way; an item from an unverified owner is marked “Owner not verified” and its hosts never connect automatically. After updating to 0.9.2, a one-time list shows the recipients of secrets, Kubernetes contexts and databases worth verifying.
+7. Keep “Read” for viewing, or explicitly choose “Edit”. Check recipients and publish. In “Verify and accept”, the recipient sees the owner and may verify them the same way; an item from an unverified owner is marked “Owner not verified” and its hosts never connect automatically. A one-time list shows the recipients of secrets, Kubernetes contexts and databases worth verifying.
 
 > **Keep in mind**
 >
@@ -1995,7 +1995,7 @@ The separate secret-publishing dialog: the value is masked and consent has not b
 
 ## 38. Shared database connections
 
-A saved database connection can be shared with a colleague’s verified device, just like a host or a Kubernetes context. It needs sync server 0.1.15 or later with the feature enabled; sync.consolecrypt.dev has it on. With an older server the action is hidden. On your own server the CC\_SHARED\_DB\_CONNECTIONS\_ENABLED flag turns it on (see “Your own server: features, flags and limits”).
+A saved database connection can be shared with a colleague’s verified device, just like a host or a Kubernetes context. It needs sync server with the feature enabled; sync.consolecrypt.dev has it on. With an older server the action is hidden. On your own server the CC\_SHARED\_DB\_CONNECTIONS\_ENABLED flag turns it on (see “Your own server: features, flags and limits”).
 
 1. In Databases, open the connection’s “…” menu and choose “Sharing”. “What will be shared” lists everything the colleague receives: the name, engine, address, port, database, user, route type and production marker. The TLS mode and limits are shared too.
 
@@ -2029,7 +2029,7 @@ Sharing a connection: what the colleague receives; the route is not shared, and 
 
 ## 39. Shared notes on shared objects
 
-A shared host, database connection or Kubernetes context has shared notes that every member sees. This needs sync server 0.2.0 or later with shared notes enabled by the administrator (CC\_SHARED\_NOTES\_ENABLED). An object holds up to 500 notes of up to 288 KiB each, encrypted.
+A shared host, database connection or Kubernetes context has shared notes that every member sees. This needs sync server with shared notes enabled by the administrator (CC\_SHARED\_NOTES\_ENABLED). An object holds up to 500 notes of up to 288 KiB each, encrypted.
 
 1. Open the shared object and the Notes tool on the Object tab. Below your personal notes, a “Shared notes” block appears; its “+” creates a shared note.
 
@@ -2039,7 +2039,7 @@ A shared host, database connection or Kubernetes context has shared notes that e
 
 4. Until the owner has opened the notes panel for the object once, members see a waiting message. After a member is removed, the owner’s device moves the notes to a new key the next time the panel opens.
 
-5. The link between an object and its share is remembered when you publish it or save a personal copy. For objects published before 0.9.0 (other than copied hosts), publish or copy the object again.
+5. Publishing an item or saving a personal copy records a link to the original. If the link is missing, publish the item or save a copy again.
 
 > **Keep in mind**
 >
@@ -2097,7 +2097,7 @@ The owner manages participants. An editor changes content; participant access re
 
 > **Keep in mind**
 >
-> If a secret may have leaked, revoking access in ConsoleCrypt does not replace changing the password or SSH key on the target server. Neither Manual nor Automatic enrollment erases a recipient’s saved data. Restoring deleted items and leaving a share need sync server 0.1.17 or later; with an older server these buttons are hidden.
+> Revoking access leaves previously saved copies with the recipient. If a secret may have leaked, rotate the password or SSH key on the target server. Restore and Leave appear when the sync server supports them.
 
 ![Recently deleted: shared items can be restored for 30 days.](../assets/guide/sharing-deleted-en.png)
 
@@ -2183,11 +2183,11 @@ consolecrypt-cli is the ConsoleCrypt command-line client. It ships with the macO
 
 3. The command asks for the passphrase and other secrets itself; scripts can pass them in environment variables (CC\_PASSPHRASE and the others in docs/public/CLI.md). “Remove CLI commands” removes only what ConsoleCrypt created.
 
-**In this chapter** [The cc-cli skill and its version · 1.5.6](#cli-skill) · [Temporary access to selected hosts](#cli-access)
+**In this chapter** [Install and update the cc-cli skill](#cli-skill) · [Temporary access to selected hosts](#cli-access)
 
 <a id="cli-skill"></a>
 
-### The cc-cli skill and its version · 1.5.6
+### Install and update the cc-cli skill
 
 Open **Settings → CLI utility** and check the command path and version. If an update is available, reinstall the CLI and open a new terminal. Compare `consolecrypt-cli --version` with the full version in **About**.
 
@@ -2372,9 +2372,9 @@ About: version, author and the client and server license labels.
 
 ## 49. Client updates
 
-On Windows, macOS, Android and Linux (a DEB or RPM copy, from 0.9.14), “Settings → Updates” offers startup checks and a manual check. A check does not install an update by itself.
+On Windows, macOS, Android and Linux (a DEB or RPM copy), “Settings → Updates” offers startup checks and a manual check. A check does not install an update by itself.
 
-1. The direct Android APK has a new signing key. Before uninstalling the old direct APK, save an encrypted backup outside the app and verify you can restore it. Install 1.5.6 and restore your data. If you installed via RuStore, update through the store. Choose Open RuStore in Settings.
+1. The direct Android APK has a new signing key. Before uninstalling the old direct APK, save an encrypted backup outside the app and verify you can restore it. Reinstall ConsoleCrypt and restore your data. If you installed via RuStore, update through the store. Choose Open RuStore in Settings.
 
 2. Turn off automatic checks if you prefer manual checks. Choose “Check for updates” and review the new version and notes.
 
@@ -2382,11 +2382,11 @@ On Windows, macOS, Android and Linux (a DEB or RPM copy, from 0.9.14), “Settin
 
 4. On Windows, “Download and install” downloads and verifies the installer; then ConsoleCrypt closes, the installer updates the app and starts it again. SSH sessions close; profiles and vaults are kept. A copy unpacked from the ZIP archive cannot update itself: download the installer or a new archive from Downloads. The ordinary Android APK uses the system APK installer; the RuStore variant uses the store.
 
-5. On Windows, updating from 0.8.5 or earlier through the app may fail. Download 0.8.6 from Downloads once and install it manually over the previous version; profiles and vaults are kept. Later updates install from the app.
+5. If the Windows update fails, back up your vault, download the installer from the Downloads page and run it over your existing installation.
 
 6. On Linux, Download and install checks the package against the separate signed Linux feed and SHA-256; the system then asks for the administrator password, and apt, dnf or zypper installs it. Choose Restart to open the new version; profiles, vaults and the keyring are kept. Closing the password dialog cancels. Without pkexec, or on an error, install the DEB or RPM from Downloads manually (see the Linux installation chapter).
 
-7. With ConsoleCrypt 0.2.2 or newer on macOS, choose a new DMG filename or folder in the system “Save and open” dialog after downloading. Once the DMG opens, quit the app, drag the new copy to Applications and confirm replacement.
+7. On macOS, choose a new DMG filename or folder in the system “Save and open” dialog after downloading. Once the DMG opens, quit the app, drag the new copy to Applications and confirm replacement.
 
 8. Cancelling the dialog keeps the verified download ready for retry. Choose a new filename when saving: an existing file is never overwritten.
 
@@ -2684,7 +2684,7 @@ Choosing the route in the connection form: SSH host, jump profile, Kubernetes, t
 
 ## 58. Databases: SQLite, Cassandra and ScyllaDB
 
-SQLite is a file, not a server; Cassandra and ScyllaDB speak CQL. Both engines arrived in 0.9.2. From 0.9.14, Cassandra / ScyllaDB and SQLite-through-a-host connections can move into the vault, while an SQLite file on this computer stays here.
+SQLite stores data in a file. Cassandra and ScyllaDB use CQL. You can sync Cassandra, ScyllaDB and remote SQLite connections via the vault. A local SQLite file stays on this computer.
 
 1. For SQLite, choose “New database connection”, pick the “SQLite” engine and set “File location” to “This computer” (macOS, Windows, Linux). Type the path or use “Choose file…”. Only “Create new database…” creates an empty file: the app never connects to a missing file and refuses a file that is not an SQLite database (or an encrypted one).
 
@@ -2704,7 +2704,7 @@ SQLite is a file, not a server; Cassandra and ScyllaDB speak CQL. Both engines a
 
 > **Keep in mind**
 >
-> “This device only”: in 0.9.2, SQLite and Cassandra / ScyllaDB connections are not synced, stored in the vault or its backups, or shared, and their query history stays local, because app versions up to 0.9.1 cannot open them. The connection and its password are kept in the profile’s local database, encrypted with the vault’s keys. Since 0.9.14 “Sync with the vault” moves Cassandra and SQLite-through-a-host connections into the vault once every device of the account runs 0.9.2 or later; an SQLite file on this computer stays here.
+> With “This device only”, vault keys encrypt the connection and password in the local profile database. Vault backups exclude them and sharing is unavailable. Query history stays local. Check support on all devices before choosing “Sync with the vault”.
 
 ![An SQLite file on this computer: the items table with “name (TYPE)” columns, foreign keys, references and a trigger; below, the sequence, table trigger and data type folders. The session is read-only.](../assets/guide/db-sqlite-tree-en.png)
 
@@ -3029,7 +3029,7 @@ Click a container to open its details on the right while keeping the list in vie
 
 7. A container with a standard database port has a “Connect to database” button. If a connection with the same route is already saved, it opens in Databases at once. Otherwise a form appears with the engine, port and route filled in, plus the database name and user when the environment has them; only the password is left. A published port is saved as an ordinary address; for an unpublished one, the forward is restored on every connect.
 
-**In this chapter** [Deploy a container to Kubernetes](#docker-details-deploy-kubernetes) · [Review a Docker plan from the CLI · 1.5.6](#docker-details-cli-review)
+**In this chapter** [Deploy a container to Kubernetes](#docker-details-deploy-kubernetes) · [Review a Docker plan from the CLI](#docker-details-cli-review)
 
 <a id="docker-details-deploy-kubernetes"></a>
 
@@ -3048,7 +3048,7 @@ Publish from /srv/shop-api on the SSH server with the target Linux platforms sel
 
 <a id="docker-details-cli-review"></a>
 
-### Review a Docker plan from the CLI · 1.5.6
+### Review a Docker plan from the CLI
 
 Open **CLI access** on the computer that granted access. Verify the deployment host, account, container name and image digest. The left side of the arrow is the host address and port. The right side is the container port. The example is reachable only from the host at 127.0.0.1:9001.
 
@@ -3124,7 +3124,7 @@ A server enables device sync and collaboration. The client does not need one for
 
 5. The Ingress should pass only /v1, /healthz and /readyz, forward the /v1/events/ws WebSocket, accept request bodies up to 16 MiB and never rewrite the path, query or body: requests are signed. Do not publish metrics port 9090 through the Ingress.
 
-6. Check /readyz and /v1/meta: the reply shows server\_version, protocol\_version and the server’s capabilities. Teams need server 0.2.1, corporate sign-in and shared notes need 0.2.0; if the version is older, pin a newer image digest in your values (see “Your own server: backups, upgrades and commands”). In the client, choose a server connection and enter its base HTTPS address without /v1. Sign in or register and test sync on a second device.
+6. Check /readyz for readiness and /v1/meta for capabilities such as teams, corporate sign-in and shared notes. In the client enter the base HTTPS address without /v1, sign in or register and check sync on a second device.
 
 7. All server settings in Helm come from values blocks: config (features, limits, quotas, tokens, Argon2), auth (corporate sign-in), mail, database (connection and pool), migrations and metrics. The chart turns them into CC\_\* variables in a ConfigMap; an empty "" is not passed and the server default applies. Keys without their own path (for example CC\_TEAMS\_ENABLED and the team limits) go into extraEnv. The mapping table is in “Your own server: configuration reference” and “Your own server: installation and parameters by method”.
 
@@ -3222,7 +3222,7 @@ Run ConsoleCrypt on a single Linux server without Kubernetes: a prebuilt server 
 
 5. In the client, choose your own server and enter https://sync.example.com without /v1. Create an account, check email delivery and sync between two devices. This example requires email verification; without SMTP (the generator with --mail-disabled) the administrator verifies an address with admin verify-email. To close registration, set CC\_REGISTRATION\_OPEN=false in server.env and recreate the server service.
 
-6. Check server\_version in /v1/meta: the example pins a tested image and may lag behind the latest release. Teams need server 0.2.1, corporate sign-in and shared notes need 0.2.0; “Your own server: backups, upgrades and commands” explains changing the image. Sharing flags go into server.env, while settings that compose.yaml does not list (team limits, corporate sign-in) go into a separate compose.override.yaml; “Your own server: installation and parameters by method” explains which key goes where.
+6. Check capabilities in /v1/meta. The Compose example pins the image by digest. Set sharing flags in server.env. Put options missing from compose.yaml, including team limits and enterprise sign-in, in compose.override.yaml.
 
 7. If the host already runs your own HTTPS reverse proxy, drop --profile https and point the proxy at http://127.0.0.1:8080 (CC\_HTTP\_PORT changes the port). The proxy must overwrite X-Forwarded-For, forward the /v1/events/ws WebSocket, accept bodies up to 16 MiB and never change the path, query or body of signed requests.
 
@@ -3648,7 +3648,7 @@ auth:
 
 ### Example: request limits from observe to enforce
 
-1. For a week after upgrading to 0.2.2 watch `cc_rate_limit_observed_total{limiter}`
+1. For a week after upgrading watch `cc_rate_limit_observed_total{limiter}`
    (the metrics port; the Docker example turns it off — enable `CC_METRICS_LISTEN`
    in the override and publish the port on `127.0.0.1` only) or the
    `limit_exceeded` audit events.
@@ -3740,7 +3740,7 @@ accounts.
 
 ## 70. Your own server: corporate sign-in and shared notes
 
-Since server 0.2.0 (protocol 1.9) the server can run in enterprise mode: accounts sign in only through an OpenID Connect IdP or Active Directory / LDAP. It is part of the open-source server, with no separate build or licence. Encryption, vaults, devices, sharing and teams (server 0.2.1) work in both modes.
+The server can run in enterprise mode: accounts sign in only through an OpenID Connect IdP or Active Directory / LDAP. It is part of the open-source server, with no separate build or licence. Encryption, vaults, devices, sharing and teams work in both modes.
 
 | Key (Helm) | Default | What it does |
 | --- | --- | --- |
@@ -3754,13 +3754,13 @@ Since server 0.2.0 (protocol 1.9) the server can run in enterprise mode: account
 | CC\_PUBLIC\_URL (config.publicUrl) | — | Mandatory https://… for OIDC: the IdP returns the browser to CC\_PUBLIC\_URL/v1/auth/oidc/callback |
 | CC\_OIDC\_\* (auth.oidc.\*), CC\_LDAP\_\* (auth.ldap.\*) | — | Provider settings, see the next chapter; ignored in standard mode |
 
-1. Upgrade the server to 0.2.0 and back up the database first: migration 0011 only adds tables. Review the accounts with admin list-users.
+1. Back up the database before updating the server. Migration 0011 adds tables. Check accounts with admin list-users.
 
 2. OIDC: register the server with your IdP as a confidential client with the redirect URI https://&lt;server&gt;/v1/auth/oidc/callback, pick a preset (entra, adfs, keycloak, google, okta or generic) and put the client secret and a 32-byte refresh-token sealing key into a Secret. Set config.publicUrl.
 
 3. LDAP / AD: use ldaps:// (or ldap:// with STARTTLS), a service account for searches and optionally a required group. Keep the server’s failed sign-in limit below the domain’s account lockout threshold.
 
-4. Set auth.mode: enterprise (CC\_AUTH\_MODE=enterprise) and restart the server. On start it checks the IdP or directory and fails with a clear error; admin auth status and admin auth test repeat the checks. Users need client 0.9.0 or later. With Docker Compose, put the CC\_AUTH\_\*, CC\_OIDC\_\* and CC\_LDAP\_\* keys and secret files into a separate compose.override.yaml; secret files must be readable by the container user (UID 65532), and OIDC needs CC\_PUBLIC\_URL.
+4. Set auth.mode: enterprise (CC\_AUTH\_MODE=enterprise) and restart the server. On start it checks the IdP or directory and fails with a clear error; admin auth status and admin auth test repeat the checks. With Docker Compose, put the CC\_AUTH\_\*, CC\_OIDC\_\* and CC\_LDAP\_\* keys and secret files into a separate compose.override.yaml; secret files must be readable by the container user (UID 65532), and OIDC needs CC\_PUBLIC\_URL.
 
 5. After the switch, registration, sign-in, password reset and password change answer enterprise\_auth\_required, and sessions opened with a password stop refreshing: every user signs in once through the IdP or AD. An existing password account is linked automatically only if its domain is in allowedDomains (CC\_AUTH\_ALLOWED\_DOMAINS); otherwise sign-in fails with identity\_conflict and the administrator links it with admin identity link (the OIDC sub or the AD objectGUID). Linking removes the account password and ends earlier sessions; devices and vaults are kept.
 
@@ -3830,7 +3830,7 @@ How the client sees a server in enterprise mode with Active Directory.
 
 The complete enterprise-mode guide: what the server needs from the IdP, step-by-step recipes for Microsoft Entra ID, AD FS 2016+, Keycloak, Google Workspace, Okta and any OIDC provider, Active Directory over LDAPS or STARTTLS, account linking at first sign-in, commands, deployment, a troubleshooting table and switching back to standard sign-in. In the examples the server is https://sync.acme.com and angle brackets mark your own values; keep secrets only in files and Secrets.
 
-**In this chapter** [Encryption does not change](#server-idp-encryption) · [How it works](#server-idp-how) · [What the server needs from the IdP](#server-idp-needs) · [OIDC recipes](#server-idp-oidc) · [Microsoft Entra ID](#server-idp-entra) · [AD FS 2016+](#server-idp-adfs) · [Keycloak](#server-idp-keycloak) · [Google Workspace](#server-idp-google) · [Okta](#server-idp-okta) · [Any other OIDC provider](#server-idp-generic) · [Active Directory and LDAP](#server-idp-ldap) · [First sign-in and account linking](#server-idp-linking) · [Switching from standard to enterprise](#server-idp-switch) · [Start-up checks and admin commands](#server-idp-commands) · [Deployment](#server-idp-deployment) · [Troubleshooting](#server-idp-troubleshooting) · [Switching back to standard mode](#server-idp-standard) · [Errors for apps (protocol 1.9)](#server-idp-errors)
+**In this chapter** [Encryption does not change](#server-idp-encryption) · [How it works](#server-idp-how) · [What the server needs from the IdP](#server-idp-needs) · [OIDC recipes](#server-idp-oidc) · [Microsoft Entra ID](#server-idp-entra) · [AD FS 2016+](#server-idp-adfs) · [Keycloak](#server-idp-keycloak) · [Google Workspace](#server-idp-google) · [Okta](#server-idp-okta) · [Any other OIDC provider](#server-idp-generic) · [Active Directory and LDAP](#server-idp-ldap) · [First sign-in and account linking](#server-idp-linking) · [Switching from standard to enterprise](#server-idp-switch) · [Start-up checks and admin commands](#server-idp-commands) · [Deployment](#server-idp-deployment) · [Troubleshooting](#server-idp-troubleshooting) · [Switching back to standard mode](#server-idp-standard) · [Errors for apps](#server-idp-errors)
 
 <a id="server-idp-encryption"></a>
 
@@ -4221,7 +4221,7 @@ An identity without an e-mail (`email_missing`) or with a domain outside
 
 ### Switching from standard to enterprise
 
-1. Upgrade to server 0.2.0 or later and back up the database (migration
+1. Back up the database before upgrading (migration
    `0011_enterprise_auth` only adds tables and makes `users.password_hash`
    optional).
 2. Register the app at the IdP or create the AD service account (recipes above);
@@ -4230,7 +4230,7 @@ An identity without an e-mail (`email_missing`) or with a domain outside
    `CC_AUTH_ALLOWED_DOMAINS` so existing accounts link themselves.
 4. Set `CC_AUTH_MODE=enterprise` and restart. Check `admin auth status`,
    `admin auth test` and `"auth": {"mode": "enterprise", …}` in `/v1/meta`.
-   Update the apps to a version with enterprise sign-in (client 0.9.0).
+   Update the apps to a version with enterprise sign-in.
 5. Sign in with your own account and check the `sign_in` column of
    `admin list-users`.
 
@@ -4347,7 +4347,7 @@ let people in with passwords for a while:
 
 <a id="server-idp-errors"></a>
 
-### Errors for apps (protocol 1.9)
+### Errors for apps
 
 `enterprise_auth_required` (403), `identity_conflict` (409), `domain_not_allowed`
 (403), `group_required` (403), `mfa_required` (403), `idp_unavailable` (503),
@@ -4382,7 +4382,7 @@ Your own server’s features are turned on with CC\_\* variables. With Docker Co
 | New-device protection | CC\_DEVICE\_PROTECTION\_ENABLED (config.deviceProtection.enabled), quarantine CC\_DEVICE\_QUARANTINE\_DAYS | off; 14-day quarantine |
 | Corporate sign-in | CC\_AUTH\_MODE (auth.mode) | standard |
 | Vaults per account / vault size | CC\_MAX\_VAULTS\_PER\_ACCOUNT / CC\_MAX\_VAULT\_BYTES (at least 1 MiB; config.quotas.maxVaultsPerAccount / maxVaultBytes) | 50 / 1 GiB |
-| 0.2.2 quotas: objects, tombstones, devices | CC\_QUOTAS\_V2\_ENABLED (config.quotas.v2Enabled) | on |
+| Quotas: objects, tombstones, devices | CC\_QUOTAS\_V2\_ENABLED (config.quotas.v2Enabled) | on |
 | Objects per vault / tombstone cost | CC\_MAX\_VAULT\_OBJECTS / CC\_TOMBSTONE\_COST\_BYTES (0–1048576) | 100,000 / 256 bytes |
 | Devices per account / new devices per day | CC\_MAX\_DEVICES\_PER\_ACCOUNT (1–64) / CC\_NEW\_DEVICES\_PER\_ACCOUNT\_PER\_DAY (0 = no limit) | 20 / 10 |
 | Request limits | CC\_RATE\_LIMIT\_ENABLED, mode CC\_RATE\_LIMIT\_MODE: observe or enforce (config.rateLimit.enabled / mode) | on, observe |
@@ -4391,17 +4391,17 @@ Your own server’s features are turned on with CC\_\* variables. With Docker Co
 
 1. Sharing is off by default. Every extension — groups, secrets, Kubernetes, databases, notes, a colleague’s new devices — needs the main CC\_OBJECT\_SHARING\_ENABLED flag and request signatures turned on, otherwise the server refuses to start. Enable only what you need; turning a flag off hides shared objects and notes without deleting their encrypted content. The client learns the capabilities from the authenticated /v1/shares/capabilities, not from /v1/meta.
 
-2. Teams (server 0.2.1) are on by default and do not depend on the sharing flags. With CC\_TEAMS\_ENABLED=false the team routes answer 404 and clients hide the Teams section. If email verification is required, an account without a verified address cannot create a team. Invitations last 7 days, a team sends at most 20 per hour, and only the owner can appoint admins.
+2. Teams are on by default and do not depend on the sharing flags. With CC\_TEAMS\_ENABLED=false the team routes answer 404 and clients hide the Teams section. If email verification is required, an account without a verified address cannot create a team. Invitations last 7 days, a team sends at most 20 per hour, and only the owner can appoint admins.
 
 3. New-device protection sends emails with a “This wasn’t me” link to the account page at CC\_PUBLIC\_URL/account. Publish such a page and configure mail before turning it on; without SMTP no emails are sent, while the rest of the protection works. In the Docker example CC\_PUBLIC\_URL is empty and Caddy serves only the API.
 
 4. Without mail (CC\_MAIL\_TRANSPORT=disabled) the administrator verifies addresses with admin verify-email and issues a one-time password-reset token with admin reset-token. On a local or test server CC\_MAIL\_TRANSPORT=file writes every message as &lt;time&gt;-&lt;kind&gt;-&lt;id&gt;.eml into CC\_MAIL\_DIR; the confirmation code is in verify\_email, the reset code in password\_reset (how to read them: HOSTING.md, “Mail without SMTP”). To close the server to newcomers, turn registration off; on a corporate server accounts are created at the first sign-in through the IdP or AD (CC\_AUTH\_AUTO\_CREATE).
 
-5. Request limits (server 0.2.2) live in PostgreSQL and are shared by all replicas. In observe mode (the default) excess requests are only counted in the cc\_rate\_limit\_observed\_total metric and the audit log (limit\_exceeded); in enforce mode the request gets 429 rate\_limited with Retry-After and details.limit. Sign-in and recovery limits (auth\_ip, login\_email, login\_email\_total, recovery\_email, recovery\_email\_total) apply in both modes. To switch: watch the metric for a week, raise thresholds if needed, then set enforce. CC\_RATE\_LIMIT\_ENABLED=false turns off every request limit, but not the quotas.
+5. Request limits live in PostgreSQL and are shared by all replicas. In observe mode (the default) excess requests are only counted in the cc\_rate\_limit\_observed\_total metric and the audit log (limit\_exceeded); in enforce mode the request gets 429 rate\_limited with Retry-After and details.limit. Sign-in and recovery limits (auth\_ip, login\_email, login\_email\_total, recovery\_email, recovery\_email\_total) apply in both modes. To switch: watch the metric for a week, raise thresholds if needed, then set enforce. CC\_RATE\_LIMIT\_ENABLED=false turns off every request limit, but not the quotas.
 
 6. Each limit has four keys: CC\_LIMIT\_&lt;NAME&gt;\_RATE — N per the limit’s natural period or N/s, N/min, N/hour, N/day (0 = no main bucket); \_BURST — the capacity, an integer of at least 1 (default: one period of the rate); \_PER\_HOUR and \_PER\_DAY — extra ceilings (0 = none). For example CC\_LIMIT\_PUSH\_ACCOUNT\_RATE=600/min. The older CC\_RATE\_LIMIT\_AUTH\_PER\_IP\_PER\_MINUTE, CC\_RATE\_LIMIT\_LOGIN\_PER\_EMAIL\_PER\_MINUTE and CC\_RATE\_LIMIT\_RECOVERY\_PER\_EMAIL\_PER\_HOUR set the auth\_ip, login\_email and recovery\_email rate while the new \_RATE key is unset. Each replica also keeps in-memory limits: CC\_RATE\_LIMIT\_AUTH\_PER\_IP\_PER\_MINUTE (30, the first sign-in stage), CC\_RATE\_LIMIT\_PROOF\_PER\_DEVICE\_PER\_MINUTE (20) and CC\_RATE\_LIMIT\_READ\_PER\_DEVICE\_PER\_MINUTE (1200 reads per minute, 0 = off).
 
-7. Quotas (CC\_QUOTAS\_V2\_ENABLED=true; false restores the 0.2.1 behaviour): ciphertext plus tombstones at CC\_TOMBSTONE\_COST\_BYTES each may not exceed CC\_MAX\_VAULT\_BYTES per vault (413 vault\_quota), live objects plus tombstones CC\_MAX\_VAULT\_OBJECTS (413 object\_limit), active devices CC\_MAX\_DEVICES\_PER\_ACCOUNT (403 device\_limit), new devices per day CC\_NEW\_DEVICES\_PER\_ACCOUNT\_PER\_DAY (403 device\_daily\_limit). Deleting a live object is always accepted. admin limits set --email … key=value changes limits and quotas for one account (keys &lt;name&gt;\_rate, \_burst, \_per\_hour, \_per\_day and max\_vault\_bytes, max\_vault\_objects, max\_devices\_per\_account, new\_devices\_per\_account\_per\_day): running servers apply them within 30 seconds, sign-in limits cannot be changed this way, and admin limits reset removes overrides.
+7. Quotas (CC\_QUOTAS\_V2\_ENABLED=true; false restores legacy accounting): ciphertext plus tombstones at CC\_TOMBSTONE\_COST\_BYTES each may not exceed CC\_MAX\_VAULT\_BYTES per vault (413 vault\_quota), live objects plus tombstones CC\_MAX\_VAULT\_OBJECTS (413 object\_limit), active devices CC\_MAX\_DEVICES\_PER\_ACCOUNT (403 device\_limit), new devices per day CC\_NEW\_DEVICES\_PER\_ACCOUNT\_PER\_DAY (403 device\_daily\_limit). Deleting a live object is always accepted. admin limits set --email … key=value changes limits and quotas for one account (keys &lt;name&gt;\_rate, \_burst, \_per\_hour, \_per\_day and max\_vault\_bytes, max\_vault\_objects, max\_devices\_per\_account, new\_devices\_per\_account\_per\_day): running servers apply them within 30 seconds, sign-in limits cannot be changed this way, and admin limits reset removes overrides.
 
 8. Docker Compose passes the server only the variables listed in compose.yaml: change registration, mail, sharing flags and device protection in server.env and recreate the server service. Put team limits, corporate sign-in and other keys into a compose.override.yaml in your private directory and add it as a second -f in the cc\_compose helper. In Helm the flags live in the config block, and variables without their own key (such as team limits) go into extraEnv.
 
@@ -4679,7 +4679,7 @@ mails, failed sign-in warnings and team invitations.
 
 | Variable | Helm | Default | Values | Secret | What it does |
 |---|---|---|---|---|---|
-| `CC_REQUIRE_REQUEST_PROOF` | `config.requireRequestProof` | `true` | boolean | no | Require every request to be signed with the device key (protocol 1.5): a stolen token is useless without the key. `false` is a temporary exception for old clients: invalid proofs are still refused, missing ones are only counted (`cc_request_proofs_total{result="missing"}`). Sharing requires `true`. |
+| `CC_REQUIRE_REQUEST_PROOF` | `config.requireRequestProof` | `true` | boolean | no | Require every request to be signed with the device key: a stolen token is useless without the key. `false` is a temporary exception for old clients: invalid proofs are still refused, missing ones are only counted (`cc_request_proofs_total{result="missing"}`). Sharing requires `true`. |
 | `CC_DEVICE_REQUEST_TTL_SECS` | `config.tokens.deviceRequestTtlSecs` | `86400` (24 h) | seconds, integer | no | How long a new device's trust request waits for approval on a trusted device. |
 | `CC_DEVICE_PROTECTION_ENABLED` | `config.deviceProtection.enabled` | `false` | boolean | no | Protection against sign-ins from new devices: quarantine, limits on unlock material for untrusted devices, "new device" mails, the `device_registered` event, revoking unused devices on password reset. "This wasn't me" links point to `CC_PUBLIC_URL/account`. Details: [“Protection against sign-ins from new devices”](#device-protection). |
 | `CC_NEW_DEVICE_MAIL_ENABLED` | `config.deviceProtection.newDeviceMail` | `true` | boolean | no | "New device" mails (with protection on and mail configured). |
@@ -4696,7 +4696,7 @@ mails, failed sign-in warnings and team invitations.
 | Variable | Helm | Default | Values | Secret | What it does |
 |---|---|---|---|---|---|
 | `CC_SYNC_PAGE_BYTES` | `config.sync.pageBytes` | `8388608` (8 MiB) | bytes, ≥ 65536 | no | Byte budget of one `changes`/`snapshot` page and of sharing lists, at least 65536. |
-| `CC_QUOTAS_V2_ENABLED` | `config.quotas.v2Enabled` | `true` | boolean | no | Server 0.2.2 quotas: tombstone and object accounting, device limits, deleting an unknown object without a tombstone. `false` restores the 0.2.1 behaviour (counters are still maintained). |
+| `CC_QUOTAS_V2_ENABLED` | `config.quotas.v2Enabled` | `true` | boolean | no | Server quotas: tombstone and object accounting, device limits, deleting an unknown object without a tombstone. `false` restores legacy accounting (counters are still maintained). |
 | `CC_MAX_VAULT_BYTES` | `config.quotas.maxVaultBytes` | `1073741824` (1 GiB) | bytes, ≥ 1048576 | no | Ciphertext plus tombstones per vault, at least 1 MiB. Beyond: `413`, `details.reason = "vault_quota"`. |
 | `CC_TOMBSTONE_COST_BYTES` | `config.quotas.tombstoneCostBytes` | `256` | bytes, 0–1048576 | no | Quota bytes each tombstone (deleted object) costs, 0–1048576. |
 | `CC_MAX_VAULT_OBJECTS` | `config.quotas.maxVaultObjects` | `100000` | integer ≥ 1 | no | Live objects plus tombstones per vault, at least 1. Beyond: `413`, `object_limit`. |
@@ -4751,8 +4751,8 @@ is `429 rate_limited` with `Retry-After` and `details.limit`.
 | `CC_RATE_LIMIT_AUTH_PER_IP_PER_MINUTE` | `config.rateLimit.authPerIpPerMinute` | `30` | integer, per minute | no | First stage in replica memory: public sign-in, registration and recovery requests per IP (IPv6 per /64) per minute. While `CC_LIMIT_AUTH_IP_RATE` is unset, the same value sets the shared `auth_ip` limit. |
 | `CC_RATE_LIMIT_PROOF_PER_DEVICE_PER_MINUTE` | `config.rateLimit.proofPerDevicePerMinute` | `20` | integer, per minute | no | In replica memory: key proof attempts (attest/approve) per device per minute. |
 | `CC_RATE_LIMIT_READ_PER_DEVICE_PER_MINUTE` | `config.rateLimit.readPerDevicePerMinute` | `1200` | integer, per minute; `0` = off | no | In replica memory: authenticated reads (GET) per device per minute; `0` = off. Follows `CC_RATE_LIMIT_MODE`. |
-| `CC_RATE_LIMIT_LOGIN_PER_EMAIL_PER_MINUTE` | `config.rateLimit.loginPerEmailPerMinute` | not set (`10`) | integer, per minute | no | Pre-0.2.2 name: the per-minute rate (and capacity) of `login_email`. Ignored when `CC_LIMIT_LOGIN_EMAIL_RATE` is set. |
-| `CC_RATE_LIMIT_RECOVERY_PER_EMAIL_PER_HOUR` | `config.rateLimit.recoveryPerEmailPerHour` | not set (`5`) | integer, per hour | no | Pre-0.2.2 name: the hourly rate of `recovery_email`. Ignored when `CC_LIMIT_RECOVERY_EMAIL_RATE` is set. |
+| `CC_RATE_LIMIT_LOGIN_PER_EMAIL_PER_MINUTE` | `config.rateLimit.loginPerEmailPerMinute` | not set (`10`) | integer, per minute | no | Legacy name: the per-minute rate (and capacity) of `login_email`. Ignored when `CC_LIMIT_LOGIN_EMAIL_RATE` is set. |
+| `CC_RATE_LIMIT_RECOVERY_PER_EMAIL_PER_HOUR` | `config.rateLimit.recoveryPerEmailPerHour` | not set (`5`) | integer, per hour | no | Legacy name: the hourly rate of `recovery_email`. Ignored when `CC_LIMIT_RECOVERY_EMAIL_RATE` is set. |
 
 <a id="server-reference-limits"></a>
 
@@ -4977,7 +4977,7 @@ All persistent server data lives in PostgreSQL. A database backup plus the priva
 
 4. Upgrading: make and verify a backup, keep the previous digest and configuration. Update the clone (git pull) and change CC\_SERVER\_VERSION in server.env to the new version — or set CC\_SERVER\_IMAGE with the digest from server-image.json attached to the release on the consolecrypt-server repository’s Releases page. In Helm the new version arrives with the chart appVersion; pin image.digest for reproducibility. The image reports its own source link: CC\_SOURCE\_CODE\_URL (config.sourceCodeUrl) is only for a modified build, and a line left by the old generator should be removed. Then check /readyz, /v1/meta, mail and sync between two devices.
 
-5. Migrations are built into the server and run at start; going back to an older image does not undo them. Use CC\_RUN\_MIGRATIONS=false (migrations.runAtStartup: false and migrations.job.enabled: false in Helm) only for a rollback you have verified as compatible. Recent migrations: 0008 device protection (0.1.16), 0009 owner deletion of shared items (0.1.17), 0010 shared notes and 0011 corporate sign-in (0.2.0), 0012 teams (0.2.1), 0013\_quotas\_limits quotas and request limits (0.2.2; it recounts objects and tombstones of every vault once, so a large database starts slower).
+5. Migrations are built into the server and run at start; going back to an older image does not undo them. Use CC\_RUN\_MIGRATIONS=false (migrations.runAtStartup: false and migrations.job.enabled: false in Helm) only for a rollback you have verified as compatible. Recent migrations: 0008 device protection, 0009 owner deletion of shared items, 0010 shared notes and 0011 corporate sign-in, 0012 teams, 0013\_quotas\_limits quotas and request limits (it recounts objects and tombstones of every vault once, so a large database starts slower).
 
 6. Do not change the PostgreSQL major version by switching the tag, and do not use down -v, docker volume prune or helm uninstall, or delete PVCs to upgrade. /healthz answers without touching the database (liveness), /readyz checks the database, /v1/meta shows the version, protocol and capabilities; Prometheus metrics are served on a separate port 9090.
 

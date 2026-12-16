@@ -1,11 +1,15 @@
 # Directorio de Ajustes de Servidor ConsoleCrypt
 
+[Su propio servidor: referencia de configuración](../../../guide/es.md#server-reference)
+
+![Sincronizado por el servidor hasta la hora mostrada; cambios sobre el límite de objeto esperen a Retry.](../../../assets/guide/sync-limits-en.png)
+
 Referencia traducida · [Original en ruso](../CONFIGURATION.md)
 
 Lo mismo en el sitio: [справочник параметров](https://consolecrypt.dev/guide#server-reference) .
 Lo mismo en el sitio web: [configuration reference](https://consolecrypt.dev/guide#server-reference) .
 
-Lista completa de parámetros del servidor de sincronización **0.2.4** (protocolo **1.13**):
+Lista completa de parámetros del servidor de sincronización:
 Lo que cada clave hace, qué valores se necesita, el valor predeterminado,
 El camino a Helm y si el significado es un secreto. El directorio está compilado por código de descarga
 `server/src/config.rs` , `server/src/config/*.rs`
@@ -149,7 +153,7 @@ Dispositivos, advertencias sobre accesos fallidos e invitaciones a equipos.
 
 | Variable | Helm. | Por defecto. | Significado | Secreto. | ¿Qué está haciendo? |
 |---|---|---|---|---|---|
-| `CC_REQUIRE_REQUEST_PROOF` | `config.requireRequestProof` | `true` | lógica | no | Requiere la firma de cada solicitud con la clave del dispositivo (protocolo 1.5): la señal robada es inútil sin la clave. `false` - una excepción temporal para los clientes antiguos: las firmas incorrectas todavía son rechazadas, falta sólo cuenta `cc_request_proofs_total{result="missing"}` . El acceso compartido requiere `true` . |
+| `CC_REQUIRE_REQUEST_PROOF` | `config.requireRequestProof` | `true` | lógica | no | Requiere la firma de cada solicitud con la clave del dispositivo: la señal robada es inútil sin la clave. `false` - una excepción temporal para los clientes antiguos: las firmas incorrectas todavía son rechazadas, falta sólo cuenta `cc_request_proofs_total{result="missing"}` . El acceso compartido requiere `true` . |
 | `CC_DEVICE_REQUEST_TTL_SECS` | `config.tokens.deviceRequestTtlSecs` | `86400` (24 horas) | segundos enteros | no | ¿Cuánto tiempo espera una solicitud de confianza para que un dispositivo nuevo sea aprobado en un dispositivo de confianza en vivo? |
 | `CC_DEVICE_PROTECTION_ENABLED` | `config.deviceProtection.enabled` | `false` | lógica | no | Protección contra la entrada desde un nuevo dispositivo: cuarentena, restricción de la liberación de material desbloqueado a dispositivos no confirmados, letras "nuevo dispositivo", evento `device_registered` , recuerdo de dispositivos no utilizados al restablecer una contraseña. Las referencias a “No soy yo” están en `CC_PUBLIC_URL/account` . Detalles - [HOSTING.md](../HOSTING.md#защита-от-входа-с-нового-устройства) . |
 | `CC_NEW_DEVICE_MAIL_ENABLED` | `config.deviceProtection.newDeviceMail` | `true` | lógica | no | Cartas sobre un nuevo dispositivo (actúa con protección y correo configurado). |
@@ -164,7 +168,7 @@ Dispositivos, advertencias sobre accesos fallidos e invitaciones a equipos.
 | Variable | Helm. | Por defecto. | Significado | Secreto. | ¿Qué está haciendo? |
 |---|---|---|---|---|---|
 | `CC_SYNC_PAGE_BYTES` | `config.sync.pageBytes` | `8388608` (8 MiB) | bytes, ≥ 65536 | no | bytes de presupuesto de una página `changes` / `snapshot` y listas de acceso público, no menos de 65536. |
-| `CC_QUOTAS_V2_ENABLED` | `config.quotas.v2Enabled` | `true` | lógica | no | Server Quotas 0.2.2: contabilidad para lápidas y objetos, límites de dispositivo, eliminación de un objeto desconocido sin lápida. `false` devuelve el comportamiento 0.2.1 (contadores continúan siendo mantenidos). |
+| `CC_QUOTAS_V2_ENABLED` | `config.quotas.v2Enabled` | `true` | lógica | no | Server Quotas : contabilidad para lápidas y objetos, límites de dispositivo, eliminación de un objeto desconocido sin lápida. `false` devuelve el comportamiento (contadores continúan siendo mantenidos). |
 | `CC_MAX_VAULT_BYTES` | `config.quotas.maxVaultBytes` | `1073741824` (1 GiB) | bytes, ≥ 1048576 | no | Texto cifrado más lápidas por unidad de almacenamiento, al menos 1 MiB. Más - `413` , `details.reason = "vault_quota"` . |
 | `CC_TOMBSTONE_COST_BYTES` | `config.quotas.tombstoneCostBytes` | `256` | bytes, 0–1048576 | no | Cuánta cantidad de bytes de cuota cuesta cada lápida (objeto renovado), 0–1048576. |
 | `CC_MAX_VAULT_OBJECTS` | `config.quotas.maxVaultObjects` | `100000` | ≥ 1 | no | Objetos vivos y lápidas en un solo almacenamiento, al menos 1. Más - `413` , `object_limit` . |
@@ -215,7 +219,7 @@ líneas. En caso de fracaso - `429 rate_limited` con `Retry-After` y `details.li
 | `CC_RATE_LIMIT_AUTH_PER_IP_PER_MINUTE` | `config.rateLimit.authPerIpPerMinute` | `30` | entero en un minuto | no | El primer paso en la memoria de réplica: acceso público, solicitudes de inicio de sesión y recuperación de una IP IPv6 a /64) por minuto. Hasta que se haya dado `CC_LIMIT_AUTH_IP_RATE` , el mismo valor se da por el límite total `auth_ip` . |
 | `CC_RATE_LIMIT_PROOF_PER_DEVICE_PER_MINUTE` | `config.rateLimit.proofPerDevicePerMinute` | `20` | entero en un minuto | no | Replica: Intentos para confirmar la llave (aprueba/aprobar) al dispositivo por minuto. |
 | `CC_RATE_LIMIT_READ_PER_DEVICE_PER_MINUTE` | `config.rateLimit.readPerDevicePerMinute` | `1200` | entero, por minuto; `0` - apagado. | no | Memoria de réplica: lecturas autorizadas (GET) por dispositivo por minuto; `0` - sin límite. Presentado `CC_RATE_LIMIT_MODE` . |
-| `CC_RATE_LIMIT_LOGIN_PER_EMAIL_PER_MINUTE` | `config.rateLimit.loginPerEmailPerMinute` | no especificada `10` | entero en un minuto | no | Nombre anterior (hasta 0.2.2): límite de frecuencia `login_email` por minuto (y su capacidad). Si se da `CC_LIMIT_LOGIN_EMAIL_RATE` se ignora. |
+| `CC_RATE_LIMIT_LOGIN_PER_EMAIL_PER_MINUTE` | `config.rateLimit.loginPerEmailPerMinute` | no especificada `10` | entero en un minuto | no | Nombre anterior (hasta ): límite de frecuencia `login_email` por minuto (y su capacidad). Si se da `CC_LIMIT_LOGIN_EMAIL_RATE` se ignora. |
 | `CC_RATE_LIMIT_RECOVERY_PER_EMAIL_PER_HOUR` | `config.rateLimit.recoveryPerEmailPerHour` | no especificada `5` | entero en una hora | no | Nombre anterior: frecuencia `recovery_email` por hora. Si se da `CC_LIMIT_RECOVERY_EMAIL_RATE` se ignora. |
 
 ### Límites PostgreSQL : `CC_LIMIT_<ИМЯ>_*`

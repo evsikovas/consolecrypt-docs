@@ -1,4 +1,4 @@
-# Automatización y ejecutores · 1.5.6
+# Automatización y ejecutores
 
 ## Dónde se guardan los datos
 
@@ -10,7 +10,7 @@
 
 - **macOS.** Las versiones para Intel y Apple Silicon comparten ocho archivos de Runner dentro de la aplicación. Al instalar o actualizar el agente, ConsoleCrypt elige el archivo adecuado para el equipo Linux de destino y comprueba su SHA-256 con el catálogo integrado. Si falta un archivo o está dañado, reinstala ConsoleCrypt desde un DMG verificado.
 
-[Proyectos de la biblioteca · 1.5.6](../../../guide/es.md#automation-projects)
+[Proyectos de la biblioteca](../../../guide/es.md#automation-projects)
 
 ![Solo hay metadatos de Edge. Puedes abrir una carpeta o quitar la entrada.](../../../assets/guide/library-missing-es.png)
 

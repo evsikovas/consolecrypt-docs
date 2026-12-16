@@ -71,14 +71,9 @@
 
 ## 从旧更新服务器切换
 
-仅限0.3.2信托客户`git.evsikov.net`和
-`updates.consolecrypt.evsikov.net`,包括每个方向调整. 旧`stable.json`
-必须指向旧信任域下的真实文件, 包括前者
-签名。 重定向到GitHub,或新域不会更新旧客户端.
-安装后使用0.3.2`https://updates.consolecrypt.dev/stable.json`
-和相同的公用钥匙。
-
 不要更改配置文件中保存的同步URL :它们包含在本地同步中 。
 共享访问信任绑定 。 维护一个旧的 API 域名作为别名
 相同的服务器实例和相同的数据库; 常规重定向或第二独立
 空服务器不能取代此兼容性 。
+
+发布说明文件用于客户端仓库的构建，发布历史保留在 GitHub Releases，文档只维护操作指南。

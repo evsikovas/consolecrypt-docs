@@ -2,7 +2,7 @@
 
 [Русский](ru.md) · [English](en.md) · [简体中文](zh.md) · [README](../README.md) · [Sitio web](https://consolecrypt.dev/guide?lang=es)
 
-Instrucciones paso a paso con capturas de la aplicación y datos de demostración. Algunas capturas históricas se muestran en inglés. Consulta las versiones en el [manifiesto](../assets/guide/manifest.json).
+Instrucciones paso a paso con datos de demostración. Algunas capturas se muestran en inglés.
 
 ## Tareas frecuentes
 
@@ -157,7 +157,7 @@ Elige Linux x64 o Linux ARM64 según la arquitectura del sistema. Linux x64 admi
 
 4. Las teclas de dispositivo requieren un sistema operativo y desbloqueado con el Servicio Secreto, como GNOME Keyring. Cree y desbloquee el llavero predeterminado utilizando sus herramientas de escritorio antes de iniciar el cliente. La contraseña de llave está separada de su contraseña de cuenta ConsoleCrypt y contraseña de bóveda.
 
-5. Para Linux x64: A partir de 0.9.14, un DEB o RPM copian actualizaciones de la aplicación: Ajustes → Actualizaciones → Descarga e instalación, la contraseña del administrador, luego reiniciar. Actualizar 0.9.14 en sí mismo y una copia no instalada del paquete manualmente: descargar el nuevo DEB o RPM de Descargas e instalarlo de la misma manera. Antes de actualizar, guardar una copia de seguridad cifrada y terminar importantes SSH sesiones; mantener su bóveda y llavero.
+5. Guarda una copia cifrada y termina las sesiones SSH importantes. Para DEB y RPM, abre Ajustes → Actualizaciones, elige Descargar e instalar, introduce la contraseña de administrador y reinicia la aplicación. Si falta el botón, descarga el paquete para tu arquitectura e instálalo encima del actual. Conserva la bóveda y el llavero.
 
 ### Ubuntu / Debian — paquete DEB
 
@@ -208,6 +208,10 @@ ConsoleCrypt tiene capas de acceso separadas. Reiniciar la contraseña de su cue
 > **Ten en cuenta**
 >
 > No resetee el Keychain sólo para eliminar un aviso: hacerlo puede eliminar las teclas del dispositivo. Preserve su kit de recuperación y una copia de seguridad cifrada primero.
+
+![La pantalla de desbloqueo: passphrase, sistema desbloquear, “Desbloquear con llave de seguridad”, “Olvidar la contraseña?” y acciones de perfil.](../assets/guide/unlock-en.png)
+
+La pantalla de desbloqueo: passphrase, sistema desbloquear, “Desbloquear con llave de seguridad”, “Olvidar la contraseña?” y acciones de perfil.
 
 <a name="vault"></a>
 
@@ -269,10 +273,6 @@ El desbloqueo de la producción se confirma con Touch ID; “Entrar la contrase�
 
 Kit de recuperación en un teléfono: palabras enteras con el código QR abajo. La ilustración sólo contiene datos de demostración.
 
-![La pantalla de desbloqueo: passphrase, sistema desbloquear, “Desbloquear con llave de seguridad”, “Olvidar la contraseña?” y acciones de perfil.](../assets/guide/unlock-en.png)
-
-La pantalla de desbloqueo: passphrase, sistema desbloquear, “Desbloquear con llave de seguridad”, “Olvidar la contraseña?” y acciones de perfil.
-
 ![La aplicación pide la clave de seguridad PIN macOS ); en Windows , Windows lo pide.](../assets/guide/security-key-pin-en.png)
 
 La aplicación pide la clave de seguridad PIN macOS ); en Windows , Windows lo pide.
@@ -303,7 +303,7 @@ Firmar y ser permitido descifrar la bóveda son acciones separadas. Un nuevo dis
 
 2. Seleccione el dispositivo pendiente, elija “Verificar y aprobar” y compare todo el código mostrado en ambos dispositivos a través de un canal independiente.
 
-3. Con el servidor 0.2.2 y más tarde, tan pronto como la solicitud se abra en un dispositivo de confianza, el nuevo dispositivo muestra que el nombre del dispositivo y el mismo código de emparejamiento, calculado a partir de las teclas de ambos dispositivos. En el nuevo dispositivo, marca “El código coincide con el de “...” y elige “Codes match”; sin la garrapata no se puede confirmar. La firma de aprobación cubre la clave de la bóveda, y el nuevo dispositivo la comprueba con la llave que confirmaste. Una vez que el servidor ha mostrado este código de emparejamiento, no puede volver a la vieja manera descontrolada — la aplicación rechaza la aprobación.
+3. Tan pronto como la solicitud se abra en un dispositivo de confianza, el nuevo dispositivo muestra que el nombre del dispositivo y el mismo código de emparejamiento, calculado a partir de las teclas de ambos dispositivos. En el nuevo dispositivo, marca “El código coincide con el de “...” y elige “Codes match”; sin la garrapata no se puede confirmar. La firma de aprobación cubre la clave de la bóveda, y el nuevo dispositivo la comprueba con la llave que confirmaste. Una vez que el servidor ha mostrado este código de emparejamiento, no puede volver a la vieja manera descontrolada — la aplicación rechaza la aprobación.
 
 4. Con un servidor más antiguo, la aprobación funciona como antes y la clave de la bóveda está marcada “La clave de Vault no está confirmada”. Elija “Confirme con contraseña” en dispositivos o “Configuraciones → Vault” e ingrese la contraseña de la bóveda una vez. Si otro dispositivo de la cuenta reporta una clave diferente, Devices muestra “Un dispositivo recibió una tecla de bóveda diferente” con un botón de revocación.
 
@@ -319,7 +319,7 @@ Firmar y ser permitido descifrar la bóveda son acciones separadas. Un nuevo dis
 
 10. Al iniciar sesión desde un nuevo dispositivo, el servidor puede responder “El límite de dispositivo (N) alcanzado – revocar dispositivos que ya no use, luego iniciar sesión de nuevo” o “Demasiados dispositivos nuevos hoy en día. Pruebe de nuevo después de ...”. Colleague Lookup, compartir y agregar sus propios dispositivos muestran cuántos segundos esperar cuando las solicitudes son limitadas.
 
-11. Con el servidor 0,2.4, eliminar la bóveda de un dispositivo que no se confía todavía tiene efecto después de 7 días. Los dispositivos de confianza muestran “Esta bóveda se eliminará en ...” con “Mantenga la bóveda”; si no lo pidió, elija y cambie la contraseña de la cuenta.
+11. Eliminar la bóveda de un dispositivo que no se confía todavía tiene efecto después de 7 días. Los dispositivos de confianza muestran “Esta bóveda se eliminará en ...” con “Mantenga la bóveda”; si no lo pidió, elija y cambie la contraseña de la cuenta.
 
 12. Cuando la bóveda fue eliminada en el servidor, sincronizar para y nombra la razón (“vault no se encuentra en el servidor”) en lugar de reintentar para siempre. Datos del servidor que falla el cheque de autenticidad nunca reemplaza la última copia descifrada en el dispositivo.
 
@@ -363,7 +363,7 @@ El indicador Sync en la barra superior: última sincronización, servidor y cola
 
 ## 6. Protección contra inscripciones de nuevos dispositivos
 
-Si alguien firma en tu cuenta desde un dispositivo nuevo, lo descubres de inmediato, y el dispositivo está restringido por un tiempo. Esta protección necesita servidor de sincronización 0.1.16 o posterior.
+Si alguien firma en tu cuenta desde un dispositivo nuevo, lo descubres de inmediato, y el dispositivo está restringido por un tiempo.
 
 1. Para cada nuevo dispositivo, el servidor envía un correo electrónico a su dirección de cuenta. El correo electrónico contiene un enlace “Este no era yo”.
 
@@ -387,7 +387,7 @@ El nuevo aviso de inicio de sesión y un nuevo dispositivo marcado “No confirm
 
 ## 7. Inscripción corporativa: SSO y Active Directory
 
-El servidor Sync 0.2.0 y más tarde puede admitir cuentas sólo a través del servidor de autorización de su organización. Cliente 0.9.0 detecta el modo del servidor y muestra el formulario de emparejamiento. Sólo el registro de cuenta cambia: su contraseña de bóveda aún abre la bóveda.
+El cliente detecta el inicio de sesión corporativo y muestra el formulario correspondiente. Tras iniciar sesión, desbloquea la bóveda con su contraseña.
 
 1. Elija “Conectarse a un servidor”, ingrese la dirección HTTPS de su administrador y pulse Check. Un servidor corporativo muestra un bloqueo “Inscribirse en la empresa” nombrando el servidor de autorización; el registro, la contraseña de la cuenta y “Contraseña olvidada” no se ofrecen en este modo.
 
@@ -511,7 +511,7 @@ ConsoleCrypt ahora soporta conexiones RDP. Se conecta directamente a un servidor
 
 > **Ten en cuenta**
 >
-> Antes de crear hosts RDP, actualice cada dispositivo del espacio de trabajo a la versión 0,3 o posterior. Los clientes mayores no pueden ver los anfitriones RDP, pero pueden cambiar sus credenciales y grupos relacionados. RDP acoge sincronización entre sus dispositivos que ejecutan un cliente actual. Un host RDP puede compartirse con un colega verificado: “Compartir” en el menú host envía la dirección, puerto, usuario y dominio, y las notas y contraseña sólo cuando se marca; los clientes antes de 0.9.14 no muestran tal tarjeta. La redirección de la carpeta no está disponible en el móvil. Clipboard y disponibilidad de la unidad también depende de Windows política del servidor.
+> Los hosts RDP se sincronizan entre dispositivos. Elige Compartir en el menú del host y selecciona un destinatario verificado. Se incluyen dirección, puerto, usuario y dominio. Marca las notas y la contraseña para incluirlas. En móviles no se redirigen carpetas. Las directivas de Windows pueden limitar las unidades y el portapapeles.
 
 ![Crear un host RDP: Windows - campos específicos y guardar su contraseña en la bóveda. Datos de demo.](../assets/guide/rdp-host-editor-en.png)
 
@@ -665,7 +665,7 @@ Añadiendo un host demo a un grupo existente.
 
 En Contraseñas puedes abrir una base de datos KeePass KDBX 3/4 o conectarte a un servidor de secretos Vault u OpenBao. Las credenciales SSH y RDP tienen su propia sección.
 
-1. Desde 1.1.0, la lista inferior a la izquierda sólo muestra bases de datos desbloqueadas. El pequeño botón de bloqueo al lado + abre otras bases de datos recordadas. Seleccione una para desbloquearla; su ... menú y WebDAV configuración permanecen disponibles en ese selector.
+1. La lista inferior a la izquierda sólo muestra bases de datos desbloqueadas. El pequeño botón de bloqueo al lado + abre otras bases de datos recordadas. Seleccione una para desbloquearla; su ... menú y WebDAV configuración permanecen disponibles en ese selector.
 
 2. Todas las entradas y ninguna carpeta son filtros de entrada, separados del árbol de carpeta real. Ninguna carpeta muestra entradas almacenadas en la raíz de la base de datos, por lo que no puede ser renombrada como una carpeta. El cubo de reciclaje está separado de grupos activos. Las tarjetas de campo son más compactas mientras se adaptan valores largos y texto más grande.
 
@@ -675,11 +675,11 @@ En Contraseñas puedes abrir una base de datos KeePass KDBX 3/4 o conectarte a u
 
 5. Añadir entrada y Agregar grupo crear contenido. Las entradas admiten un título, nombre de usuario, URL , contraseña, notas y campos personalizados. Confirmar un formulario guarda inmediatamente el archivo cifrado; el estado al lado del nombre de la base de datos muestra el resultado.
 
-6. Desde 1.0.4, utilice el menú de una carpeta ... o haga clic derecho para cambiar su nombre o eliminarlo después de la confirmación. La eliminación mueve la carpeta, subgrupos y entradas a la barra de reciclaje KDBX; el grupo raíz y el sistema bin en sí están protegidos de la eliminación. Una carpeta que contiene el cubo de reciclaje del sistema sólo puede ser renombrada. En un teléfono, seleccione una carpeta con el botón de grupos, luego abra el menú adyacente .... Ambos cambios autosalden, incluyendo WebDAV bases de datos.
+6. Utilice el menú de una carpeta ... o haga clic derecho para cambiar su nombre o eliminarlo después de la confirmación. La eliminación mueve la carpeta, subgrupos y entradas a la barra de reciclaje KDBX; el grupo raíz y el sistema bin en sí están protegidos de la eliminación. Una carpeta que contiene el cubo de reciclaje del sistema sólo puede ser renombrada. En un teléfono, seleccione una carpeta con el botón de grupos, luego abra el menú adyacente .... Ambos cambios autosalden, incluyendo WebDAV bases de datos.
 
-7. En 1.0.6, el contenedor de reciclaje del sistema tiene un icono de basura. Seleccione o una carpeta reciclada y utilice la papelera de reciclaje Empty, también disponible en el menú de la papelera. La confirmación elimina todos los grupos reciclados, subgrupos y entradas preservando al mismo tiempo datos activos. Un grupo o entrada reciclado también tiene Eliminar permanentemente con confirmación. El bin del sistema vacío permanece; los cambios autosalva, incluyendo WebDAV .
+7. El contenedor de reciclaje del sistema tiene un icono de basura. Seleccione o una carpeta reciclada y utilice la papelera de reciclaje Empty, también disponible en el menú de la papelera. La confirmación elimina todos los grupos reciclados, subgrupos y entradas preservando al mismo tiempo datos activos. Un grupo o entrada reciclado también tiene Eliminar permanentemente con confirmación. El bin del sistema vacío permanece; los cambios autosalva, incluyendo WebDAV .
 
-8. Comenzando con 1.0.1, las notas en una tarjeta abierta siempre son visibles como texto plano, incluyendo múltiples líneas. La contraseña y los campos secretos personalizados permanecen enmascarados; el archivo KDBX permanece encriptado.
+8. Las notas en una tarjeta abierta siempre son visibles como texto plano, incluyendo múltiples líneas. La contraseña y los campos secretos personalizados permanecen enmascarados; el archivo KDBX permanece encriptado.
 
 9. Haga clic derecho en una entrada para abrir su tarjeta, moverla a otro grupo o eliminarla. También puede arrastrar entradas a carpetas. En un teléfono, utilice el botón ... o una larga prensa.
 
@@ -837,7 +837,7 @@ Configure WebDAV antes de abrir una base de datos. ConsoleCrypt cifra los ajuste
 
 5. Después de un error o conflicto, los cambios permanecen en la base de datos abierta. Guardar una copia local antes de resolver el conflicto. Retry guarda errores de red temporales sin desactivar la protección de sobreescritura.
 
-6. Actualice cada dispositivo a 1.0.0 antes de añadir WebDAV conexiones. Los ajustes viven dentro de la configuración de la bóveda cifrada y la contraseña en un secreto encriptado separado. Un cliente más viejo puede dejar un campo desconocido al guardar la configuración.
+6. Actualice cada dispositivo antes de añadir WebDAV conexiones. Los ajustes viven dentro de la configuración de la bóveda cifrada y la contraseña en un secreto encriptado separado. Un cliente más viejo puede dejar un campo desconocido al guardar la configuración.
 
 7. Conecta WebDAV en el ordenador y sincroniza tu perfil. Abre el mismo perfil en el teléfono y elige la base de datos WebDAV. En Bases de datos recientes puedes abrir hasta cinco bases recientes de este dispositivo.
 
@@ -845,7 +845,7 @@ Configure WebDAV antes de abrir una base de datos. ConsoleCrypt cifra los ajuste
 
 > **Ten en cuenta**
 >
-> ConsoleCrypt servidor 0.2.4 / protocolo 1.13 ya transporta estos objetos cifrados; no se necesita nueva API o migración de bases de datos. No transporta el KDBX , archivo clave o teclas de desbloqueo rápido.
+> El servidor sincroniza la configuración cifrada de WebDAV y la contraseña. No transfiere el archivo KDBX, el archivo de clave ni las claves de desbloqueo rápido.
 
 ![Ajustes de conexión con un ejemplo de un archivo completo HTTPS URL .](../assets/guide/passwords-webdav-en.png)
 
@@ -951,7 +951,7 @@ Una lista separada de hospedaje con huellas demo.
 
 ## 19. Terminal, pestañas y selección
 
-Una pestaña tiene una sesión terminal SSH , más conchas locales en macOS y Windows ), o hasta cuatro lado a lado cuando se dividen en paneles. Los teléfonos tienen una barra especial; los ordenadores tienen atajos y un menú contextual.
+En Windows, macOS y Linux puedes abrir hasta nueve paneles con sesiones SSH o terminales locales en una pestaña. En el teléfono tienes una barra de teclas especiales.
 
 1. En Windows , macOS y Linux , permite el modo Minimal con el botón de barra de herramientas terminal o Ctrl+Shift+M / latitud⇧M. Sólo quedan las pestañas terminales y superiores o izquierdas. Las sesiones, la salida y los paneles divididos permanecen intactos; Ctrl+K / solubleK abre la paleta de comandos habitual. El botón de salida o el mismo atajo restaura la interfaz. Este modo está ausente en los teléfonos.
 
@@ -969,13 +969,13 @@ Una pestaña tiene una sesión terminal SSH , más conchas locales en macOS y Wi
 
 8. Haga clic derecho en una pestaña para cambiar el nombre, duplicar, cerrarla, cerrar otros o cerrar pestañas a la derecha. Se destaca una pestaña de fondo con nueva salida, y la barra lateral muestra un recuento separado de tales pestañas al lado del recuento de pestañas. Ajustes → Terminal establece la fuente (de fuentes monoespaciales instaladas) y la pestaña subtítulo: el nombre de la lista, la dirección o el nombre de la computadora, o nada.
 
-9. En el escritorio se puede arrastrar una pestaña a otro lugar, en la tira en la parte superior y en la columna a la izquierda; en la columna Alt+↑ / Alt+↓ hacer lo mismo. La pestaña activa se mantiene activa. El botón de división en la barra de pestañas abre otra sesión al mismo objetivo a su lado — "Split right" (Cmd/Ctrl+Shift+\\) o "Split down" (Cmd/Ctrl+Shift+−), hasta cuatro paneles por pestaña; un clic o Cmd/Ctrl+\] mueve la entrada a otro panel, los separadores pueden cerrar el título
+9. Arrastra las pestañas por la barra superior o lateral. En la barra lateral también funcionan Alt+↑ y Alt+↓. Elige Dividir a la derecha (Cmd/Ctrl+Shift+\\) o Dividir hacia abajo (Cmd/Ctrl+Shift+−). Cada panel tiene su propio desplazamiento. Haz clic o pulsa Cmd/Ctrl+\] para cambiar de panel. Arrastra el borde para ajustar el tamaño.
 
 10. Después de una desconexión, utilice la reconexión en el banner de la pestaña. El búfer de salida permanece hasta que la pestaña cierra; el cierre termina esa sesión.
 
 11. “Configuración → Terminal → Colocación de la pestaña”: Parte superior o izquierda. Izquierda es una columna de pestañas con nombres y direcciones; arrastre su borde para cambiar el ancho o doblarlo a iconos. Mientras que la columna se muestra, la barra lateral de la aplicación permanece doblada hasta que la despliega. La elección se mantiene en este dispositivo.
 
-**En este capítulo** [Supervisar la carga del host durante una sesión SSH](#terminal-ssh-monitoring) · [Gestionar sesiones tmux por SSH](#terminal-tmux) · [Búsqueda, codificación y barra de estado](#terminal-session-tools) · [Tabletas Android y pantallas externas](#terminal-android-wide) · [Consultar cron en un servidor SSH](#terminal-cron) · [Agente de sesiones SSH propio de ConsoleCrypt · 1.5.6](#terminal-ssh-agent) · [Cómo retomar una sesión y qué conserva el servidor](#terminal-ssh-resume) · [Tareas, estado y acceso a la salida](#terminal-ssh-tasks)
+**En este capítulo** [Supervisar la carga del host durante una sesión SSH](#terminal-ssh-monitoring) · [Gestionar sesiones tmux por SSH](#terminal-tmux) · [Búsqueda, codificación y barra de estado](#terminal-session-tools) · [Tabletas Android y pantallas externas](#terminal-android-wide) · [Consultar cron en un servidor SSH](#terminal-cron) · [Agente de sesiones SSH propio de ConsoleCrypt](#terminal-ssh-agent) · [Cómo retomar una sesión y qué conserva el servidor](#terminal-ssh-resume) · [Tareas, estado y acceso a la salida](#terminal-ssh-tasks)
 
 <a id="terminal-ssh-monitoring"></a>
 
@@ -1033,7 +1033,7 @@ La tarea reports-sync se ejecuta a las 09:30 UTC de lunes a viernes. El panel SS
 
 <a id="terminal-ssh-agent"></a>
 
-### Agente de sesiones SSH propio de ConsoleCrypt · 1.5.6
+### Agente de sesiones SSH propio de ConsoleCrypt
 
 Para dejar una compilación en marcha y retomarla desde otro equipo, crea primero una sesión del agente. El intérprete y sus procesos siguen activos en la cuenta de Linux al perder la conexión. El trabajo de una pestaña SSH normal no se transfiere automáticamente.
 
@@ -1392,7 +1392,7 @@ Abre una carpeta en tu equipo o en un servidor SSH. Cambia de archivo, edita có
 
 2. Selecciona un archivo en el árbol del proyecto. Para ejecutar un comando, pulsa el icono del terminal debajo del archivo. En un proyecto local puedes elegir la shell. En uno remoto, el terminal se abre en el mismo servidor SSH.
 
-**En este capítulo** [Guardado automático de archivos](#editor-editor-autosave) · [Chat del proyecto y creación de archivos · 1.5.6](#editor-project-chat)
+**En este capítulo** [Guardado automático de archivos](#editor-editor-autosave) · [Chat del proyecto y creación de archivos](#editor-project-chat)
 
 <a id="editor-editor-autosave"></a>
 
@@ -1406,7 +1406,7 @@ Guardado automático de archivos
 
 <a id="editor-project-chat"></a>
 
-### Chat del proyecto y creación de archivos · 1.5.6
+### Chat del proyecto y creación de archivos
 
 Abre una carpeta en el editor y elige **Editor** en el chat de IA. La conversación del proyecto abierto se conserva al cambiar de archivo o cerrar el panel lateral. El chat general es independiente.
 
@@ -1556,11 +1556,11 @@ Selecciona el proveedor y revisa el contexto antes de enviar. Para diagnosticar 
 
 7. Respuestas render Markdown: encabezados, listas, énfasis y código; comandos en bloques de código aparecen como tarjetas con acciones. El icono en la parte inferior de la barra lateral muestra quién responde por defecto: el modelo incorporado (chip), un servidor local (servidor) o una API de nube (globe); haciendo clic en él abre Ajustes. El chip es verde sólo mientras que el modelo incorporado se ejecuta en realidad: azul mientras comienza, rojo después de un error y gris cuando no está funcionando todavía; comienza con la primera petición.
 
-**En este capítulo** [Diagnóstico desde el chat con $cc-cli · 1.5.6](#ai-cli-chat)
+**En este capítulo** [Diagnóstico desde el chat con $cc-cli](#ai-cli-chat)
 
 <a id="ai-cli-chat"></a>
 
-### Diagnóstico desde el chat con $cc-cli · 1.5.6
+### Diagnóstico desde el chat con $cc-cli
 
 El asistente integrado conecta el chat con las herramientas de ConsoleCrypt. Describe la tarea y la IA seleccionará las comprobaciones permitidas y mostrará los resultados en el chat. No es necesario instalar la habilidad en un cliente externo.
 
@@ -1618,7 +1618,7 @@ En macOS , Windows y Linux x64, el modelo responde en su computadora. Elija Ligh
 
 > **Ten en cuenta**
 >
-> Las solicitudes locales utilizan sólo 127.0.0.1 con un token aleatorio; el filtrado de contexto sigue activo. En los terminales locales, los comandos AI se insertan sin Enter y se ejecutan manualmente después de su revisión. Linux utiliza inferencia CPU x64; GPU/CUDA e instalación de modelos incorporadas en Android / iOS todavía no están soportados. En macOS , mantener el contenedor de datos anterior al actualizar 0.4.1 a 0.5: el perfil y el modelo se reutilizan en su lugar. Capturas de pantalla muestran estados sintéticos, no descargas reales o velocidades de respuesta.
+> Las solicitudes locales utilizan sólo 127.0.0.1 con un token aleatorio; el filtrado de contexto sigue activo. En los terminales locales, los comandos AI se insertan sin Enter y se ejecutan manualmente después de su revisión. Linux utiliza inferencia CPU x64; GPU/CUDA e instalación de modelos incorporadas en Android / iOS todavía no están soportados. En macOS , mantener el contenedor de datos anterior al actualizar: el perfil y el modelo se reutilizan en su lugar. Capturas de pantalla muestran estados sintéticos, no descargas reales o velocidades de respuesta.
 
 ![Linux x64: elegir e instalar un modelo de CPU local. Estado sintético antes de descargar.](../assets/guide/local-ai-linux-en.png)
 
@@ -1698,7 +1698,7 @@ Menú de una nota: pin, recordar en una hora, desprender del objeto y eliminar.
 
 ## 33. Automatización con Ansible
 
-Crea en la biblioteca un proyecto Ansible con playbooks y roles. Elige el ejecutor y revisa destinos y cambios antes de ejecutar. Las capturas muestran la versión 1.5.6.
+Crea en la biblioteca un proyecto Ansible con playbooks y roles. Elige el ejecutor y revisa destinos y cambios antes de ejecutar.
 
 1. Abre Automatización → Biblioteca. Crea un proyecto, importa un repositorio Git o elige un archivo .ccproject exportado desde ConsoleCrypt. Si está cifrado, introduce la contraseña de exportación.
 
@@ -1712,7 +1712,7 @@ Crea en la biblioteca un proyecto Ansible con playbooks y roles. Elige el ejecut
 
 6. En Biblioteca, la barra superior reúne las acciones de ejecución, importación y configuración del proyecto. Después de iniciar un playbook, abra Tareas para consultar el resultado o Programaciones para configurar una ejecución periódica.
 
-**En este capítulo** [Destinos y modo de ejecución](#automation-automation-targets) · [Proyectos de la biblioteca · 1.5.6](#automation-projects) · [Instalar el agente de ConsoleCrypt para la automatización](#automation-runner-install) · [Conectar un ejecutor de otro dispositivo](#automation-runner-sync) · [Comprobar un trabajo tras una desconexión](#automation-background-jobs)
+**En este capítulo** [Destinos y modo de ejecución](#automation-automation-targets) · [Proyectos de la biblioteca](#automation-projects) · [Instalar el agente de ConsoleCrypt para la automatización](#automation-runner-install) · [Conectar un ejecutor de otro dispositivo](#automation-runner-sync) · [Comprobar un trabajo tras una desconexión](#automation-background-jobs)
 
 <a id="automation-automation-targets"></a>
 
@@ -1726,7 +1726,7 @@ Destinos y modo de ejecución
 
 <a id="automation-projects"></a>
 
-### Proyectos de la biblioteca · 1.5.6
+### Proyectos de la biblioteca
 
 Pulsa **+** junto al nombre del proyecto abierto y elige **Nuevo proyecto**. Asígnale un nombre y guárdalo. También funciona al consultar un proyecto de solo lectura. Si hay cambios pendientes, decide si quieres guardarlos antes de cambiar de proyecto.
 
@@ -1830,7 +1830,7 @@ Dividir el panel activo
 
 ## 35. Equipos
 
-Un equipo es una bóveda compartida por varias cuentas en el mismo servidor. Todos los miembros ven a sus anfitriones, grupos, credenciales y francotiradores; los roles deciden quién puede cambiarlos. Los nombres, configuraciones y recursos del equipo están cifrados de extremo a extremo: el servidor sólo ve quién es un miembro. Los equipos están disponibles en un perfil sincronizado en el servidor 0,2.1 o posterior (sinc.consolecrypt.dev público los soporta); un perfil local no tiene sección Equipos.
+Un equipo es una bóveda compartida por varias cuentas en el mismo servidor. Todos los miembros ven a sus anfitriones, grupos, credenciales y francotiradores; los roles deciden quién puede cambiarlos. Los nombres, configuraciones y recursos del equipo están cifrados de extremo a extremo: el servidor sólo ve quién es un miembro. Los equipos están disponibles en un perfil sincronizado (sinc.consolecrypt.dev público los soporta); un perfil local no tiene sección Equipos.
 
 | Límite de servidor | Default |
 | --- | --- |
@@ -1843,7 +1843,7 @@ Un equipo es una bóveda compartida por varias cuentas en el mismo servidor. Tod
 
 2. “Crear equipo”: establecer un nombre, una descripción y un color de la paleta o “Custom...”. El creador se convierte en el propietario, y el equipo aparece en todos sus dispositivos después de desbloquear. Si el servidor requiere un correo electrónico verificado, verifique su dirección primero.
 
-3. En “Miembros”, elija “Invitar miembro”: ingrese el correo electrónico, el papel y, opcionalmente, una nota. La nota no está encriptada — el servidor puede leerla. El servidor no revela si existe tal cuenta; sólo una cuenta con una dirección verificada recibe la invitación y el correo electrónico (servidor 0.2.4 y posterior), y el correo electrónico se envía sólo si el servidor ha configurado el correo. Una invitación es válida durante 7 días; las invitaciones pendientes pueden ser canceladas.
+3. En “Miembros”, elija “Invitar miembro”: ingrese el correo electrónico, el papel y, opcionalmente, una nota. La nota no está encriptada — el servidor puede leerla. El servidor no revela si existe tal cuenta; sólo una cuenta con una dirección verificada recibe la invitación y el correo electrónico, y el correo electrónico se envía sólo si el servidor ha configurado el correo. Una invitación es válida durante 7 días; las invitaciones pendientes pueden ser canceladas.
 
 4. El invitado ve la invitación en “Configuración → Equipos” y elige Aceptar (o Decline). Aparece un código de 6 grupos de 5 dígitos, leído al administrador en persona, por teléfono o en un mensajero. El código cubre la clave de administración: el equipo se abre sólo si el administrador le agrega; un equipo el servidor integrado no se abre y muestra “El equipo se detiene”.
 
@@ -1863,7 +1863,7 @@ Un equipo es una bóveda compartida por varias cuentas en el mismo servidor. Tod
 
 > **Ten en cuenta**
 >
-> Cada cambio de membresía es firmado por un administrador, y cada cliente verifica todo el registro en sí mismo. Si el servidor muestra a un miembro que nadie ha firmado, o una afiliación mayor, el equipo se detiene solo con una advertencia y no se entregan las llaves. La aplicación también recuerda la clave del equipo: si el servidor da otra llave para la misma época, o una nueva clave que no se encadene a la anterior, el equipo también se detiene. Con el servidor 0.2.4 y más tarde el propietario o un administrador firma la huella de la llave del equipo, y un nuevo miembro abre el equipo sólo si la clave coincide con ella. Un miembro eliminado mantiene sólo lo que ya habían descargado. La política “Clear copied secrets after” acorta cuánto tiempo la contraseña de un equipo credential permanece en el portapapeles; nunca extiende el entorno de seguridad local.
+> Cada cambio de membresía es firmado por un administrador, y cada cliente verifica todo el registro en sí mismo. Si el servidor muestra a un miembro que nadie ha firmado, o una afiliación mayor, el equipo se detiene solo con una advertencia y no se entregan las llaves. La aplicación también recuerda la clave del equipo: si el servidor da otra llave para la misma época, o una nueva clave que no se encadene a la anterior, el equipo también se detiene. El propietario o un administrador firma la huella de la llave del equipo, y un nuevo miembro abre el equipo sólo si la clave coincide con ella. Un miembro eliminado mantiene sólo lo que ya habían descargado. La política “Clear copied secrets after” acorta cuánto tiempo la contraseña de un equipo credential permanece en el portapapeles; nunca extiende el entorno de seguridad local.
 
 ![“Configuración → Equipos”: una invitación entrante con una nota y dos equipos con su rol y conteo de miembros; todas las direcciones son direcciones de demostración.](../assets/guide/teams-settings-en.png)
 
@@ -1935,7 +1935,7 @@ Compartir artículos individuales con dispositivos verificados de personas en el
 
 6. Si el servidor reporta más tarde otras teclas para un dispositivo conocido, se marca “Keys cambiados” y no consigue ningún acceso nuevo hasta que se verifica de nuevo. Secrets, Kubernetes contexts and database connections go only to verified devices by default — the “Sharing: verified recipients only” setting in “Settings → Vault” (también puede requerir verificación para hosts, groups and snippets). Se aplica a nuevos accesos y nuevos dispositivos; los receptores existentes mantienen los suyos.
 
-7. Mantener “Leer” para ver, o elegir explícitamente “Editar”. Revisa a los destinatarios y publica. En “Verificar y aceptar”, el destinatario ve al propietario y puede verificarlo de la misma manera; un artículo de un propietario unverificado se marca “Owner not verified” y sus anfitriones nunca se conectan automáticamente. Después de actualizar a 0.9.2, una lista única muestra a los destinatarios de secretos Kubernetes contextos y bases de datos que valen la pena verificar.
+7. Mantener “Leer” para ver, o elegir explícitamente “Editar”. Revisa a los destinatarios y publica. En “Verificar y aceptar”, el destinatario ve al propietario y puede verificarlo de la misma manera; un artículo de un propietario unverificado se marca “Owner not verified” y sus anfitriones nunca se conectan automáticamente. Una lista única muestra a los destinatarios de secretos Kubernetes contextos y bases de datos que valen la pena verificar.
 
 > **Ten en cuenta**
 >
@@ -1995,7 +1995,7 @@ El diálogo separado de publicación secreta: el valor está enmascarado y no se
 
 ## 38. Conexiones de bases de datos compartidas
 
-Una conexión de base de datos guardada se puede compartir con el dispositivo verificado de un colega, al igual que un host o un contexto Kubernetes. Necesita servidor de sincronización 0.1.15 o posterior con la función activada; sync.consolecrypt.dev lo tiene encendido. Con un servidor mayor, la acción está oculta. En su propio servidor la bandera CC\_SHARED\_DB\_CONNECTIONS\_ENABLED la enciende (ver “Su propio servidor: características, banderas y límites”).
+Una conexión de base de datos guardada se puede compartir con el dispositivo verificado de un colega, al igual que un host o un contexto Kubernetes. Necesita servidor de sincronización con la función activada; sync.consolecrypt.dev lo tiene encendido. Con un servidor mayor, la acción está oculta. En su propio servidor la bandera CC\_SHARED\_DB\_CONNECTIONS\_ENABLED la enciende (ver “Su propio servidor: características, banderas y límites”).
 
 1. En Bases de Datos, abra el menú “...” de la conexión y elija “Compartir”. “Lo que se compartirá” lista todo lo que recibe el colega: el nombre, motor, dirección, puerto, base de datos, usuario, tipo de ruta y marcador de producción. El modo y los límites TLS también son compartidos.
 
@@ -2029,7 +2029,7 @@ Compartiendo una conexión: lo que recibe el colega; la ruta no es compartida, y
 
 ## 39. Notas compartidas sobre objetos compartidos
 
-Un host compartido, conexión de bases de datos o Kubernetes contexto ha compartido notas que cada miembro ve. Esto necesita servidor de sincronización 0.2.0 o posterior con notas compartidas habilitadas por el administrador CC\_SHARED\_NOTES\_ENABLED . Un objeto contiene hasta 500 notas de hasta 288 KiB cada una, cifrado.
+Un host compartido, conexión de bases de datos o Kubernetes contexto ha compartido notas que cada miembro ve. Esto necesita servidor de sincronización con notas compartidas habilitadas por el administrador CC\_SHARED\_NOTES\_ENABLED . Un objeto contiene hasta 500 notas de hasta 288 KiB cada una, cifrado.
 
 1. Abra el objeto compartido y la herramienta Notas en la pestaña Objetos. Debajo de sus notas personales, aparece un bloque de “notas compartidas”; su “+” crea una nota compartida.
 
@@ -2039,7 +2039,7 @@ Un host compartido, conexión de bases de datos o Kubernetes contexto ha compart
 
 4. Hasta que el propietario haya abierto el panel de notas para el objeto una vez, los miembros ven un mensaje de espera. Después de que un miembro sea eliminado, el dispositivo del propietario mueve las notas a una nueva llave la próxima vez que se abra el panel.
 
-5. El enlace entre un objeto y su parte es recordado cuando lo publicas o guardas una copia personal. Para objetos publicados antes de 0.9.0 (excepto los anfitriones copiados), publicar o copiar el objeto de nuevo.
+5. Al publicar un elemento o guardar una copia personal se registra un enlace al original. Si falta, vuelve a publicar o guardar una copia.
 
 > **Ten en cuenta**
 >
@@ -2097,7 +2097,7 @@ El propietario administra a los participantes. Un editor cambia el contenido; el
 
 > **Ten en cuenta**
 >
-> Si un secreto puede haber filtrado, revocar el acceso en ConsoleCrypt no reemplaza cambiar la contraseña o SSH clave en el servidor de destino. Ni la inscripción manual ni automática borra los datos guardados de un receptor. Restaurar los elementos eliminados y dejar un servidor de sincronización de necesidades de acciones 0.1.17 o posterior; con un servidor antiguo estos botones están ocultos.
+> Al revocar el acceso, el destinatario conserva las copias guardadas. Si sospechas una filtración, cambia la contraseña o la clave SSH en el servidor de destino. Las opciones para restaurar o salir aparecen si el servidor las admite.
 
 ![Eliminado recientemente: los artículos compartidos pueden ser restaurados durante 30 días.](../assets/guide/sharing-deleted-en.png)
 
@@ -2183,11 +2183,11 @@ consolacrypt-cli es el cliente ConsoleCrypt de línea de comandos. Nave con los 
 
 3. El comando pide el passphrase y otros secretos en sí mismo; scripts pueden pasarlos en variables de entorno CC\_PASSPHRASE y los otros en docs/public/CLI.md). “Remove comandos CLI” elimina sólo lo que ConsoleCrypt creó.
 
-**En este capítulo** [Habilidad cc-cli y su versión · 1.5.6](#cli-skill) · [Acceso temporal a equipos concretos](#cli-access)
+**En este capítulo** [Instalar y actualizar la habilidad cc-cli](#cli-skill) · [Acceso temporal a equipos concretos](#cli-access)
 
 <a id="cli-skill"></a>
 
-### Habilidad cc-cli y su versión · 1.5.6
+### Instalar y actualizar la habilidad cc-cli
 
 Abre **Ajustes → Utilidad CLI** y comprueba la ruta y la versión. Si hay una actualización, reinstala la CLI y abre otra terminal. Compara `consolecrypt-cli --version` con la versión completa de **Acerca de**.
 
@@ -2372,9 +2372,9 @@ Acerca de: versión, autor y etiquetas de licencia cliente y servidor.
 
 ## 49. Actualizaciones del cliente
 
-En Windows , macOS , Android y Linux (una copia DEB o RPM, de 0.9.14), “Settings → Updates” ofrece cheques de inicio y un cheque manual. Un cheque no instala una actualización por sí mismo.
+En Windows , macOS , Android y Linux (una copia DEB o RPM), “Settings → Updates” ofrece cheques de inicio y un cheque manual. Un cheque no instala una actualización por sí mismo.
 
-1. El APK de descarga directa para Android cambia de firma. Antes de desinstalar la versión anterior, guarda una copia de seguridad cifrada fuera de la aplicación y comprueba que puedes restaurarla. Instala la versión 1.5.6 y recupera tus datos. Si instalaste la aplicación desde RuStore, actualízala en la tienda. Pulsa «Abrir RuStore» en Ajustes.
+1. El APK de descarga directa para Android cambia de firma. Antes de desinstalar la versión anterior, guarda una copia de seguridad cifrada fuera de la aplicación y comprueba que puedes restaurarla. Vuelve a instalar ConsoleCrypt y recupera tus datos. Si instalaste la aplicación desde RuStore, actualízala en la tienda. Pulsa «Abrir RuStore» en Ajustes.
 
 2. Apaga los cheques automáticos si prefieres los cheques manuales. Elija “Comprobar actualizaciones” y revisar la nueva versión y notas.
 
@@ -2382,11 +2382,11 @@ En Windows , macOS , Android y Linux (una copia DEB o RPM, de 0.9.14), “Settin
 
 4. En Windows , “Descargar e instalar” descarga y verifica el instalador; luego ConsoleCrypt cierra, el instalador actualiza la aplicación y la inicia de nuevo. SSH sesiones cerrar; perfiles y bóvedas se guardan. Una copia desempaquetada del archivo ZIP no puede actualizarse: descargar el instalador o un nuevo archivo de Descargas. El APK común Android utiliza el instalador APK del sistema; la variante RuStore utiliza la tienda.
 
-5. En Windows , la actualización de 0.8.5 o anterior a través de la aplicación puede fallar. Descargar 0.8.6 de Descargas una vez e instalarlo manualmente sobre la versión anterior; perfiles y bóvedas se guardan. Más tarde se instalan actualizaciones de la aplicación.
+5. Si falla la actualización de Windows, guarda una copia de la bóveda, descarga el instalador y ejecútalo sobre la instalación actual.
 
 6. En Linux , Descargue e instale comprueba el paquete contra el feed firmado Linux y SHA-256; el sistema entonces pide la contraseña del administrador, y apt, dnf o zypper lo instala. Elija reiniciar para abrir la nueva versión; se mantienen perfiles, bóvedas y el llavero. Cierre el diálogo de contraseña cancela. Sin pkexec, o en un error, instalar el DEB o RPM de Descargas manualmente (ver el capítulo de instalación Linux).
 
-7. Con ConsoleCrypt 0.2.2 o más reciente en macOS , elija un nuevo nombre de archivo DMG o carpeta en el diálogo “Guardar y abrir” después de descargar. Una vez que se abra el DMG, deje la aplicación, arrastre la nueva copia a Aplicaciones y confirme la sustitución.
+7. En macOS , elija un nuevo nombre de archivo DMG o carpeta en el diálogo “Guardar y abrir” después de descargar. Una vez que se abra el DMG, deje la aplicación, arrastre la nueva copia a Aplicaciones y confirme la sustitución.
 
 8. Cancelar el diálogo mantiene la descarga verificada lista para reingresar. Elija un nuevo nombre de archivo al guardar: un archivo existente nunca es sobrescrito.
 
@@ -2684,7 +2684,7 @@ Elegir la ruta en el formulario de conexión: SSH host, perfil de salto, Kuberne
 
 ## 58. Bases de datos: SQLite, Cassandra y ScyllaDB
 
-SQLite es un archivo, no un servidor; Cassandra y ScyllaDB hablan CQL. Ambos motores llegaron en 0.9.2. Desde 0.9.14, Cassandra / ScyllaDB y conexiones SQLite-through-a-host pueden entrar en la bóveda, mientras que un archivo SQLite en este equipo se queda aquí.
+SQLite guarda los datos en un archivo. Cassandra y ScyllaDB usan CQL. Puedes sincronizar las conexiones a Cassandra, ScyllaDB y SQLite por SSH con la bóveda. El archivo SQLite local permanece en el equipo.
 
 1. Para SQLite, elija “Nueva conexión de base de datos”, seleccione el motor “SQLite” y establezca “Ubicación de archivo” a “Este ordenador” macOS , Windows , Linux . Escriba la ruta o utilice “Elija el archivo...”. Sólo “Crear nueva base de datos...” crea un archivo vacío: la aplicación nunca se conecta a un archivo perdido y rechaza un archivo que no es una base de datos SQLite (o una cifrada).
 
@@ -2704,7 +2704,7 @@ SQLite es un archivo, no un servidor; Cassandra y ScyllaDB hablan CQL. Ambos mot
 
 > **Ten en cuenta**
 >
-> “Este dispositivo sólo”: en 0.9.2, SQLite y Cassandra / ScyllaDB no se sincronizan, se almacenan en la bóveda o sus copias de seguridad, o se comparten, y su historial de consultas permanece local, porque las versiones de aplicaciones hasta 0.9.1 no pueden abrirlas. La conexión y su contraseña se guardan en la base de datos local del perfil, cifrada con las claves de la bóveda. Desde 0.9.14 “Sync con la bóveda” mueve las conexiones Cassandra y SQLite-through-a-host en la bóveda una vez que cada dispositivo de la cuenta funciona 0.9.2 o posterior; un archivo SQLite en este equipo se queda aquí.
+> Con «Solo en este dispositivo», la conexión y la contraseña se cifran en el perfil local con las claves de la bóveda. No se pueden compartir ni se incluyen en las copias de la bóveda. El historial queda en el equipo. Comprueba la compatibilidad en todos los dispositivos antes de elegir «Sincronizar con la bóveda».
 
 ![Un archivo SQLite en este ordenador: la tabla de elementos con columnas de “nombre (TYPE), teclas extranjeras, referencias y un disparador; abajo, la secuencia, disparador de mesa y carpetas de tipo de datos. El período de sesiones es sólo de lectura.](../assets/guide/db-sqlite-tree-en.png)
 
@@ -3029,7 +3029,7 @@ Haga clic en un contenedor para abrir sus detalles a la derecha mientras mantien
 
 7. Un contenedor con un puerto de base de datos estándar tiene un botón “Conectar a la base de datos”. Si una conexión con la misma ruta ya se guarda, se abre en bases de datos a la vez. De lo contrario aparece un formulario con el motor, el puerto y la ruta llenados, más el nombre de la base de datos y el usuario cuando el entorno los tiene; sólo queda la contraseña. Un puerto publicado se guarda como una dirección ordinaria; para uno inédito, el adelante se restaura en cada conexión.
 
-**En este capítulo** [Desplegar un contenedor en Kubernetes](#docker-details-deploy-kubernetes) · [Revisar un plan de Docker desde la CLI · 1.5.6](#docker-details-cli-review)
+**En este capítulo** [Desplegar un contenedor en Kubernetes](#docker-details-deploy-kubernetes) · [Revisar un plan de Docker desde la CLI](#docker-details-cli-review)
 
 <a id="docker-details-deploy-kubernetes"></a>
 
@@ -3048,7 +3048,7 @@ Publicación desde /srv/shop-api en el servidor SSH con las plataformas Linux el
 
 <a id="docker-details-cli-review"></a>
 
-### Revisar un plan de Docker desde la CLI · 1.5.6
+### Revisar un plan de Docker desde la CLI
 
 Abre **Acceso CLI** en el equipo que concedió el permiso. Revisa servidor, usuario, nombre del contenedor y digest de la imagen. A la izquierda de la flecha se ven la dirección y el puerto del servidor. A la derecha está el puerto del contenedor. En el ejemplo solo se accede desde el propio servidor en 127.0.0.1:9001.
 
@@ -3124,7 +3124,7 @@ Un servidor permite sincronización y colaboración de dispositivos. El cliente 
 
 5. El Ingress debe pasar sólo /v1, /healthz y /readyz, adelante el /v1/events/ws WebSocket, aceptar los cuerpos de solicitud hasta 16 MiB y nunca reescribir el camino, la consulta o el cuerpo: se firman las solicitudes. No publique el puerto de métricas 9090 a través del Ingress.
 
-6. Check /readyz y /v1/meta: la respuesta muestra server\_version, protocol\_version y las capacidades del servidor. Los equipos necesitan servidor 0.2.1, firma corporativa y notas compartidas necesitan 0.2.0; si la versión es más antigua, indique un nuevo digest de imagen en sus valores (ver “Su propio servidor: copias de seguridad, actualizaciones y comandos”). En el cliente, elija una conexión del servidor e ingrese su dirección base HTTPS sin /v1. Inicie sesión o registre y pruebe sincronización en un segundo dispositivo.
+6. Comprueba /readyz y consulta en /v1/meta las funciones disponibles, como equipos, inicio corporativo y notas compartidas. En el cliente indica la dirección HTTPS sin /v1, inicia sesión o regístrate y comprueba la sincronización en otro dispositivo.
 
 7. Todos los ajustes de servidor en Helm provienen de bloques de valores: config (características, límites, cuotas, fichas, Argon2), auth (comerario corporativo), correo, base de datos (conexión y piscina), migraciones y métricas. El gráfico los convierte en variables CC\_\* en un ConfigMap; no se pasa un "" vacío y se aplica el defecto del servidor. Las claves sin su propio camino (por ejemplo CC\_TEAMS\_ENABLED y los límites del equipo) entran en extraEnv. La tabla de asignación está en “Su propio servidor: referencia de configuración” y “Su propio servidor: instalación y parámetros por método”.
 
@@ -3222,7 +3222,7 @@ Ejecutar ConsoleCrypt en un solo servidor Linux sin Kubernetes : una imagen prec
 
 5. En el cliente, elija su propio servidor e ingrese https://sync.example.com sin /v1. Crear una cuenta, comprobar la entrega de correo electrónico y sincronizar entre dos dispositivos. Este ejemplo requiere verificación de correo electrónico; sin SMTP (el generador con --mail-disabled ) el administrador verifica una dirección con admin verificar-email. Para cerrar el registro, establecer CC\_REGISTRATION\_OPEN =falso en server.env y recrear el servicio del servidor.
 
-6. Check server\_version in /v1/meta: el ejemplo marca una imagen probada y puede retrasarse detrás de la última versión. Los equipos necesitan servidor 0.2.1, firma corporativa y notas compartidas necesitan 0.2.0; “Tu propio servidor: copias de seguridad, actualizaciones y comandos” explica cambiar la imagen. Compartir banderas entra en server.env, mientras que los ajustes que componen.yaml no lista (límites de equipo, registro corporativo) entran en un compose separado.override.yaml; “Tu propio servidor: instalación y parámetros por método” explica qué clave va donde.
+6. Consulta las funciones en /v1/meta. El ejemplo de Compose fija la imagen por digest. Define las opciones de uso compartido en server.env. Añade a compose.override.yaml las que falten en compose.yaml, incluidos los límites de equipos y el inicio corporativo.
 
 7. Si el host ya ejecuta su propio HTTPS proxy inverso, gota --profile https y apunta el proxy en http://127.0.0.1:8080 CC\_HTTP\_PORT cambia el puerto. El proxy debe sobreescribir X-Forwarded-For, adelantar el /v1/events/ws WebSocket, aceptar cuerpos hasta 16 MiB y nunca cambiar el camino, la consulta o el cuerpo de solicitudes firmadas.
 
@@ -3648,7 +3648,7 @@ auth:
 
 ### Ejemplo: límite de solicitud de observación para hacer cumplir
 
-1. Por una semana después de actualizar a 0,2 reloj `cc_rate_limit_observed_total{limiter}`
+1. Por una semana después de actualizar `cc_rate_limit_observed_total{limiter}`
    (el puerto de métricas; el ejemplo Docker lo apaga - habilitar `CC_METRICS_LISTEN`
    en la anulación y publicar el puerto en `127.0.0.1` solamente) o
    `limit_exceeded` eventos de auditoría.
@@ -3740,7 +3740,7 @@ cuentas.
 
 ## 70. Su propio servidor: firma corporativa y notas compartidas
 
-Desde el servidor 0.2.0 (protocol 1.9) el servidor puede funcionar en modo de empresa: las cuentas se registran sólo a través de un OpenID Connect IdP o Active Directory / LDAP. Es parte del servidor de código abierto, sin construcción ni licencia separada. Encriptación, bóvedas, dispositivos, compartir y equipos (servidor 0.2.1) funcionan en ambos modos.
+El servidor puede funcionar en modo de empresa: las cuentas se registran sólo a través de un OpenID Connect IdP o Active Directory / LDAP. Es parte del servidor de código abierto, sin construcción ni licencia separada. Encriptación, bóvedas, dispositivos, compartir y equipos funcionan en ambos modos.
 
 | Llave (Helm) | Default | ¿Qué hace? |
 | --- | --- | --- |
@@ -3754,13 +3754,13 @@ Desde el servidor 0.2.0 (protocol 1.9) el servidor puede funcionar en modo de em
 | CC\_PUBLIC\_URL (config.publicUrl) | — | Obligatorio https://… para OIDC: el IdP devuelve el navegador a CC\_PUBLIC\_URL /v1/auth/oidc/callback |
 | CC\_OIDC\_ \* (auth.oidc.\*), CC\_LDAP\_ \* (auth.ldap.\*) | — | Ajustes del proveedor, ver el siguiente capítulo; ignorado en modo estándar |
 
-1. Actualizar el servidor a 0.2.0 y respaldar la base de datos primero: migración 0011 sólo agrega tablas. Revise las cuentas con los usuarios de listas de administración.
+1. Haz una copia de la base de datos antes de actualizar el servidor. La migración 0011 añade tablas. Comprueba las cuentas con admin list-users.
 
 2. OIDC: registre el servidor con su IdP como cliente confidencial con el redirección URI https:// &lt;server&gt; /v1/auth/oidc/callback, seleccione un preset (entra, adfs, keycloak, google, okta o genérico) y ponga el secreto del cliente y una llave de sellado de 32 bytes en un Secret. Establecer config.publicUrl.
 
 3. LDAP / AD: use ldaps:// (or ldap:// with STARTTLS), a service account for searches and Optionally a required group. Mantenga el límite de registro fallido del servidor debajo del umbral de bloqueo de la cuenta del dominio.
 
-4. Establecer auth.mode: empresa CC\_AUTH\_MODE = empresa) y reiniciar el servidor. Al principio comprueba el IdP o directorio y falla con un error claro; el estado de administración auth y la prueba de administración auth repiten los cheques. Los usuarios necesitan cliente 0.9.0 o posterior. Con Docker Componga, ponga el CC\_AUTH\_ \*, CC\_OIDC\_ \* y CC\_LDAP\_ \* llaves y archivos secretos en un compose separado.override.yaml; archivos secretos deben ser legibles por el usuario del contenedor (UID 65532), y necesidades OIDC CC\_PUBLIC\_URL .
+4. Establecer auth.mode: enterprise CC\_AUTH\_MODE=enterprise) y reiniciar el servidor. Al principio comprueba el IdP o directorio y falla con un error claro; el estado de administración auth y la prueba de administración auth repiten los cheques. Con Docker Componga, ponga el CC\_AUTH\_ \*, CC\_OIDC\_ \* y CC\_LDAP\_ \* llaves y archivos secretos en un compose separado.override.yaml; archivos secretos deben ser legibles por el usuario del contenedor (UID 65532), y necesidades OIDC CC\_PUBLIC\_URL .
 
 5. Después del interruptor, registro, inicio de sesión, restablecimiento de contraseñas y respuesta de cambio de contraseña empresa\_auth\_required, y las sesiones se abren con una contraseña para refrescar: cada usuario se inscribe una vez a través del IdP o AD. Una cuenta de contraseña existente se vincula automáticamente sólo si su dominio está permitidoDominios CC\_AUTH\_ALLOWED\_DOMAINS ); de lo contrario el registro falla con la identidad\_conflicto y el administrador lo vincula con el enlace de identidad de administrador (el sub OIDC o el objeto ADGUID). Vincular elimina la contraseña de la cuenta y termina sesiones anteriores; se mantienen dispositivos y bóvedas.
 
@@ -3830,7 +3830,7 @@ Cómo el cliente ve un servidor en modo de empresa con Active Directory.
 
 La guía completa del movimiento empresarial: lo que el servidor necesita del IdP, recetas paso a paso para Microsoft Entra ID, AD FS 2016+, Keycloak, Google Workspace, Okta y cualquier proveedor de OIDC, Active Directory over LDAPS o STARTTLS, cuenta que conecta al primer inicio de sesión, comandos, implementación, una tabla de solución de problemas y conmutación de nuevo al registro estándar. En los ejemplos el servidor es https://sync.acme.com y los corchetes de ángulo marcan sus propios valores; guardan secretos sólo en archivos y Secretos.
 
-**En este capítulo** [El cifrado no cambia](#server-idp-encryption) · [Cómo funciona](#server-idp-how) · [Lo que el servidor necesita del IdP](#server-idp-needs) · [Recetas de OIDC](#server-idp-oidc) · [Microsoft Entra ID](#server-idp-entra) · [AD FS 2016+](#server-idp-adfs) · [Keycloak](#server-idp-keycloak) · [Google Workspace](#server-idp-google) · [Okta](#server-idp-okta) · [Cualquier otro proveedor de OIDC](#server-idp-generic) · [Active Directory y LDAP](#server-idp-ldap) · [Primera entrada y conexión de cuenta](#server-idp-linking) · [Cambiar de estándar a empresa](#server-idp-switch) · [Controles de inicio y comandos de administración](#server-idp-commands) · [Despliegue](#server-idp-deployment) · [Solución de problemas](#server-idp-troubleshooting) · [Cambiar de nuevo al modo estándar](#server-idp-standard) · [Errores para aplicaciones (protocolo 1.9)](#server-idp-errors)
+**En este capítulo** [El cifrado no cambia](#server-idp-encryption) · [Cómo funciona](#server-idp-how) · [Lo que el servidor necesita del IdP](#server-idp-needs) · [Recetas de OIDC](#server-idp-oidc) · [Microsoft Entra ID](#server-idp-entra) · [AD FS 2016+](#server-idp-adfs) · [Keycloak](#server-idp-keycloak) · [Google Workspace](#server-idp-google) · [Okta](#server-idp-okta) · [Cualquier otro proveedor de OIDC](#server-idp-generic) · [Active Directory y LDAP](#server-idp-ldap) · [Primera entrada y conexión de cuenta](#server-idp-linking) · [Cambiar de estándar a empresa](#server-idp-switch) · [Controles de inicio y comandos de administración](#server-idp-commands) · [Despliegue](#server-idp-deployment) · [Solución de problemas](#server-idp-troubleshooting) · [Cambiar de nuevo al modo estándar](#server-idp-standard) · [Errores para aplicaciones](#server-idp-errors)
 
 <a id="server-idp-encryption"></a>
 
@@ -4221,7 +4221,7 @@ Una identidad sin un e-mail `email_missing` ) o con un dominio fuera
 
 ### Cambiar de estándar a empresa
 
-1. Actualizar al servidor 0.2.0 o más tarde y respaldar la base de datos (migración)
+1. Haz una copia de la base de datos antes de actualizar (migración)
    `0011_enterprise_auth` sólo añade tablas y hace `users.password_hash`
    opcional).
 2. Registrar la aplicación en el IdP o crear la cuenta de servicio AD (recetas arriba);
@@ -4230,7 +4230,7 @@ Una identidad sin un e-mail `email_missing` ) o con un dominio fuera
    `CC_AUTH_ALLOWED_DOMAINS` por lo que las cuentas existentes se vinculan.
 4. Set `CC_AUTH_MODE=enterprise` y reiniciar. Check `admin auth status` ,
    `admin auth test` y `"auth": {"mode": "enterprise", …}` en `/v1/meta`
-   Actualizar las aplicaciones a una versión con inicio de sesión empresarial (cliente 0.9.0).
+   Actualizar las aplicaciones a una versión con inicio de sesión empresarial.
 5. Inicie sesión con su propia cuenta y compruebe la columna `sign_in`
    `admin list-users`.
 
@@ -4347,7 +4347,7 @@ dejar entrar a la gente con contraseñas por un tiempo:
 
 <a id="server-idp-errors"></a>
 
-### Errores para aplicaciones (protocolo 1.9)
+### Errores para aplicaciones
 
 `enterprise_auth_required` (403), `identity_conflict` (409), `domain_not_allowed`
 (403), `group_required` (403), `mfa_required` (403), `idp_unavailable` (503),
@@ -4382,7 +4382,7 @@ Las funciones de su propio servidor se activan con variables CC\_\*. Con Docker 
 | Protección de nuevos dispositivos | CC\_DEVICE\_PROTECTION\_ENABLED (config.deviceProtection.enabled), cuarentena CC\_DEVICE\_QUARANTINE\_DAYS | apagado; cuarentena de 14 días |
 | Inscripción corporativa | CC\_AUTH\_MODE (auth.mode) | estándar |
 | Vaults por cuenta / tamaño de la bóveda | CC\_MAX\_VAULTS\_PER\_ACCOUNT / CC\_MAX\_VAULT\_BYTES (al menos 1 MiB; config.quotas.maxVaultsPerAccount / maxVaultBytes) | 50 / 1 GiB |
-| 0.2.2 cuotas: objetos, lápidas, dispositivos | CC\_QUOTAS\_V2\_ENABLED (config.quotas.v2Enabled) | on |
+| Cuotas: objetos, lápidas, dispositivos | CC\_QUOTAS\_V2\_ENABLED (config.quotas.v2Enabled) | on |
 | Objetos por bóveda / costo de lápida | CC\_MAX\_VAULT\_OBJECTS / CC\_TOMBSTONE\_COST\_BYTES (0–1048576) | 100.000 bytes / 256 bytes |
 | Dispositivos por cuenta / nuevos dispositivos por día | CC\_MAX\_DEVICES\_PER\_ACCOUNT (1–64) / CC\_NEW\_DEVICES\_PER\_ACCOUNT\_PER\_DAY (0 = no limit) | 20 / 10 |
 | Límites de solicitud | CC\_RATE\_LIMIT\_ENABLED , modo CC\_RATE\_LIMIT\_MODE : observar o hacer cumplir (config.rateLimit.enabled / modo) | sobre, observar |
@@ -4391,17 +4391,17 @@ Las funciones de su propio servidor se activan con variables CC\_\*. Con Docker 
 
 1. Compartir es por defecto. Cada extensión — grupos, secretos, Kubernetes , bases de datos, notas, nuevos dispositivos de un colega— necesita la bandera principal CC\_OBJECT\_SHARING\_ENABLED y las firmas de solicitud activadas, de lo contrario el servidor se niega a comenzar. Permite sólo lo que necesita; apagar una bandera oculta objetos compartidos y notas sin borrar su contenido cifrado. El cliente aprende las capacidades de los autenticados /v1/shares/capacidades, no de /v1/meta.
 
-2. Los equipos (servidor 0.2.1) están por defecto y no dependen de las banderas compartidas. Con CC\_TEAMS\_ENABLED =falso la respuesta de las rutas del equipo 404 y los clientes esconden la sección Equipos. Si se requiere verificación de correo electrónico, una cuenta sin una dirección verificada no puede crear un equipo. Las invitaciones duran 7 días, un equipo envía a la mayoría de 20 por hora, y sólo el propietario puede nombrar administradores.
+2. Los equipos están por defecto y no dependen de las banderas compartidas. Con CC\_TEAMS\_ENABLED =falso la respuesta de las rutas del equipo 404 y los clientes esconden la sección Equipos. Si se requiere verificación de correo electrónico, una cuenta sin una dirección verificada no puede crear un equipo. Las invitaciones duran 7 días, un equipo envía a la mayoría de 20 por hora, y sólo el propietario puede nombrar administradores.
 
 3. La protección de dispositivos nuevos envía correos electrónicos con un enlace “Esto no era yo” a la página de la cuenta en CC\_PUBLIC\_URL /cuenta. Publish such a page and configure mail before turn it on; without SMTP no emails are sent, while the rest of the protection works. En el ejemplo Docker CC\_PUBLIC\_URL está vacío y Caddy sólo sirve la API.
 
 4. Sin correo CC\_MAIL\_TRANSPORT =discapacitado) el administrador verifica las direcciones con admin verifique-email y emite un token de una sola vez de contraseña con el administrador de reinicio-token. En un servidor local o de prueba CC\_MAIL\_TRANSPORT =file escribe cada mensaje como &lt;time&gt; - &lt;kind&gt; - &lt;id&gt; .eml en CC\_MAIL\_DIR ; el código de confirmación se encuentra en check\_email, el código de reset en password\_reset (cómo leerlos: HOSTING.md, “Mail sin SMTP”). Para cerrar el servidor a los recién llegados, apague el registro; en una cuenta de servidor corporativo se crean en el primer registro a través del IdP o AD CC\_AUTH\_AUTO\_CREATE .
 
-5. Límites de solicitud (servidor 0.2.2) viven en PostgreSQL y son compartidos por todas las réplicas. En modo de observación (el defecto) las solicitudes de exceso sólo se contabilizan en la métrica cc\_rate\_limit\_observ\_total y el registro de auditoría (limit\_exceeded); en modo de ejecución la solicitud obtiene 429 rate\_limitado con Retry-After y detalles.limit. Inicie sesión y los límites de recuperación (auth\_ip, login\_email, login\_email\_total, recovery\_email, recovery\_email\_total) se aplican en ambos modos. Para cambiar: ver la métrica durante una semana, elevar los umbrales si es necesario, luego establecer el cumplimiento. CC\_RATE\_LIMIT\_ENABLED =falso desactiva cada límite de solicitud, pero no las cuotas.
+5. Límites de solicitud viven en PostgreSQL y son compartidos por todas las réplicas. En modo de observación (el defecto) las solicitudes de exceso sólo se contabilizan en la métrica cc\_rate\_limit\_observ\_total y el registro de auditoría (limit\_exceeded); en modo de ejecución la solicitud obtiene 429 rate\_limitado con Retry-After y detalles.limit. Inicie sesión y los límites de recuperación (auth\_ip, login\_email, login\_email\_total, recovery\_email, recovery\_email\_total) se aplican en ambos modos. Para cambiar: ver la métrica durante una semana, elevar los umbrales si es necesario, luego establecer el cumplimiento. CC\_RATE\_LIMIT\_ENABLED =falso desactiva cada límite de solicitud, pero no las cuotas.
 
 6. Cada límite tiene cuatro llaves: CC\_LIMIT\_ &lt;NAME&gt; \_RATE — N por el período natural del límite o N/s, N/min, N/hour, N/day (0 = no cubo principal); \_BURST — la capacidad, un número entero de al menos 1 (por defecto: un período de la tasa); \_PER\_HOUR y \_PER\_DAY — techos adicionales (0 = ninguno). Por ejemplo CC\_LIMIT\_PUSH\_ACCOUNT\_RATE = 600/min. El mayor CC\_RATE\_LIMIT\_AUTH\_PER\_IP\_PER\_MINUTE , CC\_RATE\_LIMIT\_LOGIN\_PER\_EMAIL\_PER\_MINUTE y CC\_RATE\_LIMIT\_RECOVERY\_PER\_EMAIL\_PER\_HOUR establece la tasa auth\_ip, login\_email y recovery\_email mientras que la nueva tecla \_RATE no está activada. Cada réplica también mantiene límites en memoria: CC\_RATE\_LIMIT\_AUTH\_PER\_IP\_PER\_MINUTE (30, la primera etapa de inicio de sesión), CC\_RATE\_LIMIT\_PROOF\_PER\_DEVICE\_PER\_MINUTE (20) y CC\_RATE\_LIMIT\_READ\_PER\_DEVICE\_PER\_MINUTE (1200 lecturas por minuto, 0 = off).
 
-7. Quotas ( CC\_QUOTAS\_V2\_ENABLED =true; false restores the 0.2.1 behaviour): ciphertext plus tombstones at CC\_TOMBSTONE\_COST\_BYTES each may not exceed CC\_MAX\_VAULT\_BYTES por bóveda (413 above\_quota), objetos vivos más lápidas CC\_MAX\_VAULT\_OBJECTS (413 objeto\_limit), dispositivos activos CC\_MAX\_DEVICES\_PER\_ACCOUNT (403 device\_limit), nuevos dispositivos por día CC\_NEW\_DEVICES\_PER\_ACCOUNT\_PER\_DAY (403 device\_daily\_limit). La eliminación de un objeto en vivo siempre es aceptada. límite de administración fijado --email ... clave=valor cambia los límites y cuotas para una cuenta (keys &lt;name&gt; \_rate, \_burst, \_per\_hour, \_per\_day y max\_vault\_bytes, max\_vault\_objects, max\_devices\_per\_account, new\_devices\_per\_account\_per\_day limits):
+7. Quotas ( CC\_QUOTAS\_V2\_ENABLED =true; false restores legacy accounting): ciphertext plus tombstones at CC\_TOMBSTONE\_COST\_BYTES each may not exceed CC\_MAX\_VAULT\_BYTES por bóveda (413 above\_quota), objetos vivos más lápidas CC\_MAX\_VAULT\_OBJECTS (413 objeto\_limit), dispositivos activos CC\_MAX\_DEVICES\_PER\_ACCOUNT (403 device\_limit), nuevos dispositivos por día CC\_NEW\_DEVICES\_PER\_ACCOUNT\_PER\_DAY (403 device\_daily\_limit). La eliminación de un objeto en vivo siempre es aceptada. límite de administración fijado --email ... clave=valor cambia los límites y cuotas para una cuenta (keys &lt;name&gt; \_rate, \_burst, \_per\_hour, \_per\_day y max\_vault\_bytes, max\_vault\_objects, max\_devices\_per\_account, new\_devices\_per\_account\_per\_day limits):
 
 8. Docker El registro pasa por el servidor sólo las variables enumeradas en compose.yaml: cambiar el registro, el correo, compartir banderas y la protección del dispositivo en server.env y recrear el servicio del servidor. Poner límites de equipo, el registro corporativo y otras teclas en un compose.override.yaml en su directorio privado y añadirlo como un segundo -f en el ayudante cc\_compose. En Helm las banderas viven en el bloque de config, y las variables sin su propia llave (como los límites de equipo) entran en extraEnv.
 
@@ -4679,7 +4679,7 @@ correos, advertencias de registro fallidas y invitaciones de equipo.
 
 | Variable | Helm | Default | Valores | Secret | ¿Qué hace? |
 |---|---|---|---|---|---|
-| `CC_REQUIRE_REQUEST_PROOF` | `config.requireRequestProof` | `true` | boolean | no | Requiere cada solicitud para ser firmada con la llave del dispositivo (protocolo 1.5): una señal robada es inútil sin la llave. `false` es una excepción temporal para los clientes antiguos: las pruebas inválidas todavía se niegan, las faltas sólo se cuentan `cc_request_proofs_total{result="missing"}` . Compartir requiere `true` . |
+| `CC_REQUIRE_REQUEST_PROOF` | `config.requireRequestProof` | `true` | boolean | no | Requiere cada solicitud para ser firmada con la llave del dispositivo: una señal robada es inútil sin la llave. `false` es una excepción temporal para los clientes antiguos: las pruebas inválidas todavía se niegan, las faltas sólo se cuentan `cc_request_proofs_total{result="missing"}` . Compartir requiere `true` . |
 | `CC_DEVICE_REQUEST_TTL_SECS` | `config.tokens.deviceRequestTtlSecs` | `86400` (24 h) | segundos, entero | no | La solicitud de confianza de un dispositivo nuevo espera la aprobación en un dispositivo de confianza. |
 | `CC_DEVICE_PROTECTION_ENABLED` | `config.deviceProtection.enabled` | `false` | boolean | no | Protección contra inscripciones de nuevos dispositivos: cuarentena, límites en el material de desbloqueo para dispositivos no conectados, correos "nuevo dispositivo", el evento `device_registered`, revocando dispositivos no utilizados en el reset de contraseñas. "Esto no era yo" enlaces apuntan a `CC_PUBLIC_URL/account` . Detalles: [“Protección contra las entradas de nuevos dispositivos”]#device-protection ). |
 | `CC_NEW_DEVICE_MAIL_ENABLED` | `config.deviceProtection.newDeviceMail` | `true` | boolean | no | Correos "Nuevo dispositivo" (con protección en y correo configurado). |
@@ -4696,7 +4696,7 @@ correos, advertencias de registro fallidas y invitaciones de equipo.
 | Variable | Helm | Default | Valores | Secret | ¿Qué hace? |
 |---|---|---|---|---|---|
 | `CC_SYNC_PAGE_BYTES` | `config.sync.pageBytes` | `8388608` (8 MiB) | bytes, ≥ 65536 | no | Presupuesto de byte de una página `changes` / `snapshot` y de listas compartidas, por lo menos 65536. |
-| `CC_QUOTAS_V2_ENABLED` | `config.quotas.v2Enabled` | `true` | boolean | no | Servidor 0,2 cuotas: tombstone y contabilidad de objetos, límites de dispositivo, eliminación de un objeto desconocido sin lápida. `false` restaura el comportamiento 0,2.1 (los contadores todavía se mantienen). |
+| `CC_QUOTAS_V2_ENABLED` | `config.quotas.v2Enabled` | `true` | boolean | no | Cuotas del servidor: tombstone y contabilidad de objetos, límites de dispositivo, eliminación de un objeto desconocido sin lápida. `false` restaura el comportamiento anterior (los contadores todavía se mantienen). |
 | `CC_MAX_VAULT_BYTES` | `config.quotas.maxVaultBytes` | `1073741824` (1 GiB) | bytes, ≥ 1048576 | no | Ciphertext más lápidas por bóveda, al menos 1 MiB. Más allá: `413` , `details.reason = "vault_quota"` . |
 | `CC_TOMBSTONE_COST_BYTES` | `config.quotas.tombstoneCostBytes` | `256` | bytes, 0–1048576 | no | Los bytes Quota cada tombstone (objeto eliminado) cuesta, 0–1048576. |
 | `CC_MAX_VAULT_OBJECTS` | `config.quotas.maxVaultObjects` | `100000` | entero ≥ 1 | no | Objetos vivos más lápidas por bóveda, al menos 1. Más allá: `413` , `object_limit` . |
@@ -4751,8 +4751,8 @@ cada réplica; tres límites de primera etapa viven en la memoria de cada répli
 | `CC_RATE_LIMIT_AUTH_PER_IP_PER_MINUTE` | `config.rateLimit.authPerIpPerMinute` | `30` | entero, por minuto | no | Primera etapa en memoria de réplica: registro público, solicitudes de registro y recuperación por IP IPv6 por /64) por minuto. Aunque `CC_LIMIT_AUTH_IP_RATE` es inestable, el mismo valor establece el límite compartido `auth_ip`. |
 | `CC_RATE_LIMIT_PROOF_PER_DEVICE_PER_MINUTE` | `config.rateLimit.proofPerDevicePerMinute` | `20` | entero, por minuto | no | En la memoria de réplica: intentos de prueba clave (aprueba/aprobar) por dispositivo por minuto. |
 | `CC_RATE_LIMIT_READ_PER_DEVICE_PER_MINUTE` | `config.rateLimit.readPerDevicePerMinute` | `1200` | entero, por minuto; `0` = apagado | no | En la memoria de réplica: lecturas autenticadas (GET) por dispositivo por minuto; `0` = apagado. Follows `CC_RATE_LIMIT_MODE` . |
-| `CC_RATE_LIMIT_LOGIN_PER_EMAIL_PER_MINUTE` | `config.rateLimit.loginPerEmailPerMinute` | `10` ) | entero, por minuto | no | Nombre pre-0.2.2: la tasa por minuto (y la capacidad) de `login_email` . Ignorado cuando `CC_LIMIT_LOGIN_EMAIL_RATE` está establecido. |
-| `CC_RATE_LIMIT_RECOVERY_PER_EMAIL_PER_HOUR` | `config.rateLimit.recoveryPerEmailPerHour` | `5` ) | entero, por hora | no | Pre-0.2.2 nombre: la tasa horaria de `recovery_email` . Ignorado cuando `CC_LIMIT_RECOVERY_EMAIL_RATE` está establecido. |
+| `CC_RATE_LIMIT_LOGIN_PER_EMAIL_PER_MINUTE` | `config.rateLimit.loginPerEmailPerMinute` | `10` ) | entero, por minuto | no | Nombre anterior: la tasa por minuto (y la capacidad) de `login_email` . Ignorado cuando `CC_LIMIT_LOGIN_EMAIL_RATE` está establecido. |
+| `CC_RATE_LIMIT_RECOVERY_PER_EMAIL_PER_HOUR` | `config.rateLimit.recoveryPerEmailPerHour` | `5` ) | entero, por hora | no | Nombre anterior: la tasa horaria de `recovery_email` . Ignorado cuando `CC_LIMIT_RECOVERY_EMAIL_RATE` está establecido. |
 
 <a id="server-reference-limits"></a>
 
@@ -4977,7 +4977,7 @@ Todos los datos del servidor persistentes viven en PostgreSQL . Una copia de seg
 
 4. Actualización: hacer y verificar una copia de seguridad, mantener el digesto anterior y la configuración. Actualizar el clon (git pull) y cambiar CC\_SERVER\_VERSION en servidor.env a la nueva versión — o establecer CC\_SERVER\_IMAGE con el digesto desde el servidor-image.json conectado a la versión en la página de lanzamiento del repositorio del servidor de consolas. En Helm la nueva versión llega con la aplicación gráficaVersion; pin image.digest para la reproducibilidad. La imagen reporta su propio enlace fuente: CC\_SOURCE\_CODE\_URL (config.sourceCodeUrl) es sólo para una construcción modificada, y una línea izquierda por el viejo generador debe ser eliminada. Luego comprobar /readyz, /v1/meta, correo y sincronización entre dos dispositivos.
 
-5. Las migraciones se construyen en el servidor y se ejecutan al principio; volver a una imagen antigua no los deshacer. Use CC\_RUN\_MIGRATIONS =false (migrations.runAtStartup: false and migrations.job.enabled: false in Helm) only for a rollback you have verified as compatible. Migraciones recientes: 0008 protección de dispositivos (0.1.16), 0009 eliminación del propietario de artículos compartidos (0.1.17), 0010 notas compartidas y 0011 firma corporativa (0.2.0), 0012 equipos (0.2.1), 0013\_quotas\_limits cuotas y límites de solicitud (0.2.2; recuenta objetos y lápidas de cada bóveda una vez, por lo que una gran base de datos comienza más lenta).
+5. Las migraciones se construyen en el servidor y se ejecutan al principio; volver a una imagen antigua no los deshacer. Use CC\_RUN\_MIGRATIONS =false (migrations.runAtStartup: false and migrations.job.enabled: false in Helm) only for a rollback you have verified as compatible. Migraciones recientes: 0008 protección de dispositivos, 0009 eliminación del propietario de artículos compartidos, 0010 notas compartidas y 0011 firma corporativa, 0012 equipos, 0013\_quotas\_limits cuotas y límites de solicitud (recuenta objetos y lápidas de cada bóveda una vez, por lo que una gran base de datos comienza más lenta).
 
 6. No cambie la versión principal PostgreSQL cambiando la etiqueta, y no utilice -v, docker volume prune o helm desinstalar, o eliminar PVCs para actualizar. /healthz respuestas sin tocar la base de datos (vivencia), /readyz comprueba la base de datos, /v1/meta muestra la versión, protocolo y capacidades; Prometheus métricas se sirven en un puerto separado 9090.
 

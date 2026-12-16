@@ -1,4 +1,4 @@
-# 自动化与执行器 · 1.5.6
+# 自动化与执行器
 
 ## 数据存储位置
 
@@ -10,7 +10,7 @@
 
 - **macOS。** Intel 和 Apple Silicon 版本共用应用内的八个 Runner 压缩包。安装或更新代理时，ConsoleCrypt 会根据目标 Linux 主机选择压缩包，并对照内置目录核验其 SHA-256。如果压缩包缺失或损坏，请使用已验证的 DMG 重新安装 ConsoleCrypt。
 
-[项目库 · 1.5.6](../../../guide/zh.md#automation-projects)
+[项目库](../../../guide/zh.md#automation-projects)
 
 ![Edge 只有项目信息，可打开文件夹或移除条目。](../../../assets/guide/library-missing-zh.png)
 

@@ -1,9 +1,13 @@
 # Справочник настроек сервера ConsoleCrypt
 
+[Свой сервер: справочник параметров](../../guide/ru.md#server-reference)
+
+![Синхронизация приостановлена сервером до указанного времени; изменения сверх предела объектов ждут «Повторить».](../../assets/guide/sync-limits-ru.png)
+
 > То же самое на сайте: [справочник параметров](https://consolecrypt.dev/guide#server-reference).
 > Same on the website: [configuration reference](https://consolecrypt.dev/guide#server-reference).
 
-Полный список параметров сервера синхронизации **0.2.4** (протокол **1.13**):
+Полный список параметров сервера синхронизации:
 что делает каждый ключ, какие значения он принимает, значение по умолчанию,
 путь в Helm и является ли значение секретом. Справочник составлен по коду загрузки
 конфигурации (`server/src/config.rs`, `server/src/config/*.rs`,
@@ -147,7 +151,7 @@ reverse proxy или Ingress перед ним. Proxy должен переда�
 
 | Переменная | Helm | По умолчанию | Значения | Секрет | Что делает |
 |---|---|---|---|---|---|
-| `CC_REQUIRE_REQUEST_PROOF` | `config.requireRequestProof` | `true` | логическое | нет | Требовать подпись каждого запроса ключом устройства (протокол 1.5): украденный токен бесполезен без ключа. `false` — временное исключение для старых клиентов: неверные подписи по-прежнему отклоняются, отсутствующие только считаются (`cc_request_proofs_total{result="missing"}`). Совместный доступ требует `true`. |
+| `CC_REQUIRE_REQUEST_PROOF` | `config.requireRequestProof` | `true` | логическое | нет | Требовать подпись каждого запроса ключом устройства: украденный токен бесполезен без ключа. `false` — временное исключение для старых клиентов: неверные подписи по-прежнему отклоняются, отсутствующие только считаются (`cc_request_proofs_total{result="missing"}`). Совместный доступ требует `true`. |
 | `CC_DEVICE_REQUEST_TTL_SECS` | `config.tokens.deviceRequestTtlSecs` | `86400` (24 ч) | секунды, целое | нет | Сколько живёт запрос доверия нового устройства, ожидающий одобрения на доверенном устройстве. |
 | `CC_DEVICE_PROTECTION_ENABLED` | `config.deviceProtection.enabled` | `false` | логическое | нет | Защита от входа с нового устройства: карантин, ограничение выдачи материала разблокировки неподтверждённым устройствам, письма «новое устройство», событие `device_registered`, отзыв неиспользованных устройств при сбросе пароля. Ссылки «Это не я» ведут на `CC_PUBLIC_URL/account`. Подробно — [HOSTING.md](HOSTING.md#защита-от-входа-с-нового-устройства). |
 | `CC_NEW_DEVICE_MAIL_ENABLED` | `config.deviceProtection.newDeviceMail` | `true` | логическое | нет | Письма о новом устройстве (действует при включённой защите и настроенной почте). |
@@ -159,12 +163,12 @@ reverse proxy или Ingress перед ним. Proxy должен переда�
 
 ## Синхронизация, WebSocket и квоты
 
-`CC_MONITORING_PRESERVATION_MINIMUM` задаёт минимальную стабильную версию клиента, например `1.2.0`, которую сервер предлагает владельцам личных хранилищ для добровольного включения совместимости настроек. По умолчанию предложение выключено. Указывайте опубликованный релиз без суффикса сборки и оставляйте подписи запросов включёнными. После подтверждения владельцем сервер блокирует доступ к защищённым операциям с несовместимых устройств его аккаунта.
+`CC_MONITORING_PRESERVATION_MINIMUM` задаёт минимальную стабильную версию клиента, например `<semver>`, которую сервер предлагает владельцам личных хранилищ для добровольного включения совместимости настроек. По умолчанию предложение выключено. Указывайте опубликованный релиз без суффикса сборки и оставляйте подписи запросов включёнными. После подтверждения владельцем сервер блокирует доступ к защищённым операциям с несовместимых устройств его аккаунта.
 
 | Переменная | Helm | По умолчанию | Значения | Секрет | Что делает |
 |---|---|---|---|---|---|
 | `CC_SYNC_PAGE_BYTES` | `config.sync.pageBytes` | `8388608` (8 MiB) | байты, ≥ 65536 | нет | Бюджет байт одной страницы `changes`/`snapshot` и списков общего доступа, не меньше 65536. |
-| `CC_QUOTAS_V2_ENABLED` | `config.quotas.v2Enabled` | `true` | логическое | нет | Квоты сервера 0.2.2: учёт надгробий и объектов, пределы устройств, удаление неизвестного объекта без надгробия. `false` возвращает поведение 0.2.1 (счётчики продолжают вестись). |
+| `CC_QUOTAS_V2_ENABLED` | `config.quotas.v2Enabled` | `true` | логическое | нет | Квоты сервера : учёт надгробий и объектов, пределы устройств, удаление неизвестного объекта без надгробия. `false` возвращает прежний способ подсчёта (счётчики продолжают вестись). |
 | `CC_MAX_VAULT_BYTES` | `config.quotas.maxVaultBytes` | `1073741824` (1 GiB) | байты, ≥ 1048576 | нет | Шифротекст плюс надгробия на одно хранилище, не меньше 1 MiB. Сверх — `413`, `details.reason = "vault_quota"`. |
 | `CC_TOMBSTONE_COST_BYTES` | `config.quotas.tombstoneCostBytes` | `256` | байты, 0–1048576 | нет | Сколько байт квоты стоит каждое надгробие (удалённый объект), 0–1048576. |
 | `CC_MAX_VAULT_OBJECTS` | `config.quotas.maxVaultObjects` | `100000` | целое ≥ 1 | нет | Живых объектов и надгробий в одном хранилище, не меньше 1. Сверх — `413`, `object_limit`. |
@@ -215,7 +219,7 @@ new_devices_per_account_per_day=…`. `CC_MAX_VAULTS_PER_ACCOUNT` так не
 | `CC_RATE_LIMIT_AUTH_PER_IP_PER_MINUTE` | `config.rateLimit.authPerIpPerMinute` | `30` | целое, в минуту | нет | Первая ступень в памяти реплики: публичные запросы входа, регистрации и восстановления с одного IP (IPv6 — по /64) в минуту. Пока не задан `CC_LIMIT_AUTH_IP_RATE`, это же значение задаёт общий лимит `auth_ip`. |
 | `CC_RATE_LIMIT_PROOF_PER_DEVICE_PER_MINUTE` | `config.rateLimit.proofPerDevicePerMinute` | `20` | целое, в минуту | нет | В памяти реплики: попыток подтверждения ключа (attest/approve) на устройство в минуту. |
 | `CC_RATE_LIMIT_READ_PER_DEVICE_PER_MINUTE` | `config.rateLimit.readPerDevicePerMinute` | `1200` | целое, в минуту; `0` — выкл. | нет | В памяти реплики: авторизованных чтений (GET) на устройство в минуту; `0` — без лимита. Подчиняется `CC_RATE_LIMIT_MODE`. |
-| `CC_RATE_LIMIT_LOGIN_PER_EMAIL_PER_MINUTE` | `config.rateLimit.loginPerEmailPerMinute` | не задан (`10`) | целое, в минуту | нет | Прежнее имя (до 0.2.2): частота лимита `login_email` в минуту (и его ёмкость). Если задан `CC_LIMIT_LOGIN_EMAIL_RATE`, игнорируется. |
+| `CC_RATE_LIMIT_LOGIN_PER_EMAIL_PER_MINUTE` | `config.rateLimit.loginPerEmailPerMinute` | не задан (`10`) | целое, в минуту | нет | Прежнее имя: частота лимита `login_email` в минуту (и его ёмкость). Если задан `CC_LIMIT_LOGIN_EMAIL_RATE`, игнорируется. |
 | `CC_RATE_LIMIT_RECOVERY_PER_EMAIL_PER_HOUR` | `config.rateLimit.recoveryPerEmailPerHour` | не задан (`5`) | целое, в час | нет | Прежнее имя: частота `recovery_email` в час. Если задан `CC_LIMIT_RECOVERY_EMAIL_RATE`, игнорируется. |
 
 ### Лимиты PostgreSQL: `CC_LIMIT_<ИМЯ>_*`
@@ -396,7 +400,7 @@ chart подставляет сам.
 
 ## English
 
-The complete parameter reference of the sync server **0.2.4** (protocol
+The complete parameter reference of the sync server (protocol
 **1.13**): what every key does, which values it accepts, its default, its Helm
 path and whether the value is a secret. It is derived from the configuration loader
 (`server/src/config.rs`, `server/src/config/*.rs`, `server/src/telemetry.rs`)
@@ -537,7 +541,7 @@ mails, failed sign-in warnings and team invitations.
 
 | Variable | Helm | Default | Values | Secret | What it does |
 |---|---|---|---|---|---|
-| `CC_REQUIRE_REQUEST_PROOF` | `config.requireRequestProof` | `true` | boolean | no | Require every request to be signed with the device key (protocol 1.5): a stolen token is useless without the key. `false` is a temporary exception for old clients: invalid proofs are still refused, missing ones are only counted (`cc_request_proofs_total{result="missing"}`). Sharing requires `true`. |
+| `CC_REQUIRE_REQUEST_PROOF` | `config.requireRequestProof` | `true` | boolean | no | Require every request to be signed with the device key: a stolen token is useless without the key. `false` is a temporary exception for old clients: invalid proofs are still refused, missing ones are only counted (`cc_request_proofs_total{result="missing"}`). Sharing requires `true`. |
 | `CC_DEVICE_REQUEST_TTL_SECS` | `config.tokens.deviceRequestTtlSecs` | `86400` (24 h) | seconds, integer | no | How long a new device's trust request waits for approval on a trusted device. |
 | `CC_DEVICE_PROTECTION_ENABLED` | `config.deviceProtection.enabled` | `false` | boolean | no | Protection against sign-ins from new devices: quarantine, limits on unlock material for untrusted devices, "new device" mails, the `device_registered` event, revoking unused devices on password reset. "This wasn't me" links point to `CC_PUBLIC_URL/account`. Details: [HOSTING.md](HOSTING.md#защита-от-входа-с-нового-устройства). |
 | `CC_NEW_DEVICE_MAIL_ENABLED` | `config.deviceProtection.newDeviceMail` | `true` | boolean | no | "New device" mails (with protection on and mail configured). |
@@ -549,12 +553,12 @@ mails, failed sign-in warnings and team invitations.
 
 ## Sync, WebSocket and quotas
 
-`CC_MONITORING_PRESERVATION_MINIMUM` sets the minimum stable client version, such as `1.2.0`, offered to personal vault owners for optional settings compatibility. The offer is disabled by default. Use a published release without a build suffix and keep request proofs enabled. Once the owner opts in, the server blocks protected operations by incompatible devices on that account.
+`CC_MONITORING_PRESERVATION_MINIMUM` sets the minimum stable client version, such as `<semver>`, offered to personal vault owners for optional settings compatibility. The offer is disabled by default. Use a published release without a build suffix and keep request proofs enabled. Once the owner opts in, the server blocks protected operations by incompatible devices on that account.
 
 | Variable | Helm | Default | Values | Secret | What it does |
 |---|---|---|---|---|---|
 | `CC_SYNC_PAGE_BYTES` | `config.sync.pageBytes` | `8388608` (8 MiB) | bytes, ≥ 65536 | no | Byte budget of one `changes`/`snapshot` page and of sharing lists, at least 65536. |
-| `CC_QUOTAS_V2_ENABLED` | `config.quotas.v2Enabled` | `true` | boolean | no | Server 0.2.2 quotas: tombstone and object accounting, device limits, deleting an unknown object without a tombstone. `false` restores the 0.2.1 behaviour (counters are still maintained). |
+| `CC_QUOTAS_V2_ENABLED` | `config.quotas.v2Enabled` | `true` | boolean | no | Server  quotas: tombstone and object accounting, device limits, deleting an unknown object without a tombstone. `false` restores the legacy accounting (counters are still maintained). |
 | `CC_MAX_VAULT_BYTES` | `config.quotas.maxVaultBytes` | `1073741824` (1 GiB) | bytes, ≥ 1048576 | no | Ciphertext plus tombstones per vault, at least 1 MiB. Beyond: `413`, `details.reason = "vault_quota"`. |
 | `CC_TOMBSTONE_COST_BYTES` | `config.quotas.tombstoneCostBytes` | `256` | bytes, 0–1048576 | no | Quota bytes each tombstone (deleted object) costs, 0–1048576. |
 | `CC_MAX_VAULT_OBJECTS` | `config.quotas.maxVaultObjects` | `100000` | integer ≥ 1 | no | Live objects plus tombstones per vault, at least 1. Beyond: `413`, `object_limit`. |
@@ -605,8 +609,8 @@ is `429 rate_limited` with `Retry-After` and `details.limit`.
 | `CC_RATE_LIMIT_AUTH_PER_IP_PER_MINUTE` | `config.rateLimit.authPerIpPerMinute` | `30` | integer, per minute | no | First stage in replica memory: public sign-in, registration and recovery requests per IP (IPv6 per /64) per minute. While `CC_LIMIT_AUTH_IP_RATE` is unset, the same value sets the shared `auth_ip` limit. |
 | `CC_RATE_LIMIT_PROOF_PER_DEVICE_PER_MINUTE` | `config.rateLimit.proofPerDevicePerMinute` | `20` | integer, per minute | no | In replica memory: key proof attempts (attest/approve) per device per minute. |
 | `CC_RATE_LIMIT_READ_PER_DEVICE_PER_MINUTE` | `config.rateLimit.readPerDevicePerMinute` | `1200` | integer, per minute; `0` = off | no | In replica memory: authenticated reads (GET) per device per minute; `0` = off. Follows `CC_RATE_LIMIT_MODE`. |
-| `CC_RATE_LIMIT_LOGIN_PER_EMAIL_PER_MINUTE` | `config.rateLimit.loginPerEmailPerMinute` | not set (`10`) | integer, per minute | no | Pre-0.2.2 name: the per-minute rate (and capacity) of `login_email`. Ignored when `CC_LIMIT_LOGIN_EMAIL_RATE` is set. |
-| `CC_RATE_LIMIT_RECOVERY_PER_EMAIL_PER_HOUR` | `config.rateLimit.recoveryPerEmailPerHour` | not set (`5`) | integer, per hour | no | Pre-0.2.2 name: the hourly rate of `recovery_email`. Ignored when `CC_LIMIT_RECOVERY_EMAIL_RATE` is set. |
+| `CC_RATE_LIMIT_LOGIN_PER_EMAIL_PER_MINUTE` | `config.rateLimit.loginPerEmailPerMinute` | not set (`10`) | integer, per minute | no | Legacy name: the per-minute rate (and capacity) of `login_email`. Ignored when `CC_LIMIT_LOGIN_EMAIL_RATE` is set. |
+| `CC_RATE_LIMIT_RECOVERY_PER_EMAIL_PER_HOUR` | `config.rateLimit.recoveryPerEmailPerHour` | not set (`5`) | integer, per hour | no | Legacy name: the hourly rate of `recovery_email`. Ignored when `CC_LIMIT_RECOVERY_EMAIL_RATE` is set. |
 
 ### PostgreSQL limits: `CC_LIMIT_<NAME>_*`
 
@@ -660,7 +664,7 @@ In `standard` mode the provider keys are neither read nor validated, so switchin
 back and forth is a change of `CC_AUTH_MODE` alone. Setup order, IdP and
 directory recipes, commands and troubleshooting: [ENTERPRISE.md](ENTERPRISE.md#english).
 In Helm this is the `auth:` block; secrets come from an existing Secret that the
-chart mounts read-only at `/run/secrets/consolecrypt-auth`, and the chart fills in
+chart mounts read-only at `/run/secrets/consolecrypt-auth`, and the chart fills
 the `*_FILE` paths itself.
 
 ### Common keys

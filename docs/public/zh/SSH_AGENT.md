@@ -1,10 +1,10 @@
 # ConsoleCrypt 自研 SSH 会话代理
 
-> 1.5.6。截图来自使用演示数据的客户端界面，测试构建号可能不同。
+>。截图来自使用演示数据的客户端界面，测试构建号可能不同。
 
 在服务器上创建命名会话，再启动耗时任务。合上笔记本、切换网络或重启 ConsoleCrypt 时，用户服务仍会维持终端。在另一台设备上使用同一 Linux 账户打开该会话即可。同一主机上的不同 Linux 账户拥有各自独立的会话。
 
-[ConsoleCrypt 自研 SSH 会话代理 · 1.5.6](../../../guide/zh.md#terminal-ssh-agent)
+[ConsoleCrypt 自研 SSH 会话代理](../../../guide/zh.md#terminal-ssh-agent)
 
 ## 输入与输出路径
 

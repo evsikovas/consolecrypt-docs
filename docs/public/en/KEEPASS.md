@@ -1,5 +1,9 @@
 # Passwords in KDBX, Vault and OpenBao
 
+[Passwords: KDBX, Vault and OpenBao](../../../guide/en.md#password-manager)
+
+![Folders, entry list and compact card with demo data.](../../../assets/guide/passwords-workspace-en.png)
+
 Translated reference · [Russian source](../KEEPASS.md)
 
 Open the **Passwords** section in the sidebar. Prior to the base's opening, available
@@ -15,7 +19,7 @@ to the records. The width of folders and cards can be changed by the mouse, pull
 separators. The width is limited so that adjacent panels remain accessible.
 Passwords and values of additional fields are not shown in the list.
 
-Starting with 1.0.1, the notes in the open card are always visible in plain text.
+the notes in the open card are always visible in plain text.
 including multi-line notes. Password and additional secret fields remain
 hidden. This only changes the display: the file KDBX is still encrypted.
 
@@ -139,7 +143,7 @@ Deletion requires confirmation and moves the record to the database basket.
 
 ## Rename and deletion of groups
 
-In version 1.0.4, the regular folder has a **.** menu, which is also available on PCM.
+the regular folder has a **.** menu, which is also available on PCM.
 Select **Rename **, enter a new name and save it. Records and attachments
 Folders store their identifiers; paths in cards are updated automatically.
 On the phone, first select the folder through the group button, then click **е** next to it.
@@ -152,7 +156,7 @@ Deletion of this folder is not available, and renaming is allowed. After removin
 to her parent or to all groups. Both operations are automatically saved.
 including databases through WebDAV; protection against external file changes remains active.
 
-## Recycle bin: cleaning and final disposal (1.0.6)
+## Recycle bin: cleaning and final disposal
 
 The system basket KDBX is indicated by the basket icon. Select it or the folder inside.
 Click on "Clear the basket" above the list. The team is also available through
@@ -197,7 +201,7 @@ Supported AES-256 / ChaCha20, AES-KDF / Argon2d / Argon2id; password, binary
 Mode only the key file. Attachments and history are saved when editing
 records; separate attachment interface, TOTP, change of master password
 And the KeePass challenge-response hardware keys are not implemented.
-Renaming and deleting groups is available from version 1.0.4. FIDO2 is used locally to open quickly, unchanged
+Renaming and deleting groups is available in the group menu. FIDO2 is used locally to open quickly, unchanged
 format KDBX.
 
 Limits: base 128 MiB, key file 1 MiB; Argon2 up to 256 MiB, 50 iterations
@@ -208,7 +212,7 @@ Used kdbx.dart 2.5.0, GPL-3.0. Sources, licenses and changes are
 c `client/flutter/vendor/kdbx` . Compatibility of test bases additionally
 It is verified by an independent PyKeePass reader.
 
-## Android and iOS at 1.0.0
+## Android and iOS
 
 Local KDBX from the system dialog is imported into the permanent private directory.
 Applications: A temporary copy of the picker may disappear after the dialog is closed.
@@ -227,7 +231,7 @@ The biometrics have not yet been implemented. Public iOS Package – Simulator o
 It does not confirm the physical scanner on the iPhone. More details:
 [поддержка платформ](PLATFORM_SUPPORT.md).
 
-## English: rename and delete groups (1.0.4)
+## English: rename and delete groups
 
 On desktop, right-click a normal folder or open its ** menu** menu. **Rename** keeps
 entry and subgroup IDs and refreshes their paths. On a phone, select the folder
@@ -238,7 +242,7 @@ A normal folder containing the system recycle bin can be renamed but cannot
 deleted be, avoiding a move into its own descendant. Both operations autosave to local files or WebDAV and retain external-change
 protection. After deletion, navigation returns to the parent or all groups.
 
-## English: recycle bin (1.0.6)
+## English: recycle bin
 
 The actual KDBX recycle bin has a trash icon. Select it or a recycled folder and
 use **Empty recycle bin**, or open the bin's **.**/right-click menu. On phones,

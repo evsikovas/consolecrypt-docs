@@ -17,7 +17,7 @@ consolecrypt-cli --help
 
 ![Check the installed CLI path and build number.](../../../assets/guide/settings-cli-en.png)
 
-## The cc-cli agent skill in 1.5.6
+## The cc-cli agent skill
 
 Choose the client under **Agent skill · cc-cli**. Installing instructions grants no host access. SKILL.md metadata uses the full app version including the build number. Update the installed copy separately. Compare `installed_version` with `bundled_version`.
 
@@ -32,7 +32,7 @@ Use `--project` for the project directory instead of the home directory. Without
 
 ![The list identifies older installed skills. Selecting a client grants no server access.](../../../assets/guide/cli-skill-en.png)
 
-[The cc-cli skill and its version · 1.5.6](../../../guide/en.md#cli-skill)
+[Install and update the cc-cli skill](../../../guide/en.md#cli-skill)
 
 ## Access profile and result lookup
 
@@ -52,9 +52,9 @@ consolecrypt-cli access result RUN --scope PROFILE --host HOST
 
 Individual tasks support `task status ID`, `task wait ID --seconds 30` and, with output access, `task result ID`. Check the task’s own exit code. Revocation, expiry, vault locking or quitting the app ends temporary access. Processes already started may continue.
 
-[Diagnostics in chat with $cc-cli · 1.5.6](../../../guide/en.md#ai-cli-chat)
+[Diagnostics in chat with $cc-cli](../../../guide/en.md#ai-cli-chat)
 
-[Review a Docker plan from the CLI · 1.5.6](../../../guide/en.md#docker-details-cli-review)
+[Review a Docker plan from the CLI](../../../guide/en.md#docker-details-cli-review)
 
 ## Other commands and profiles
 

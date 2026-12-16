@@ -1,5 +1,9 @@
 # Kubernetes
 
+[Kubernetes: connections and access](../../../guide/en.md#kubernetes-connections)
+
+![kubeconfig import: contexts of a demo file, their authentication, the Production switch and a certificate file that needs separate approval.](../../../assets/guide/kube-import-en.png)
+
 Translated reference · [Russian source](../KUBERNETES.md)
 
 ## Russian
@@ -19,7 +23,7 @@ It folds automatically.
 
 The cluster opens on the view: nodes, running pods, namespaces,
 Problems, CPU loading and memory with graphs and state pods. Metrics are taken
-from metrics-server. If not, the review will suggest installing the basic version in
+from metrics-server. If not, the review will suggest installing the basic version
 `kube-system`; for local clusters with self-signed kubelet certificates
 turn on `--kubelet-insecure-tls`. For a production cluster, open first
 recording window.

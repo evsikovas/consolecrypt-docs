@@ -22,3 +22,5 @@ jobs:
           node-version: '22'
       - name: Check all four languages and screenshot provenance
         run: node scripts/render-guide.mjs . . --check
+      - name: Check local references and guide anchors
+        run: python3 scripts/check-references.py

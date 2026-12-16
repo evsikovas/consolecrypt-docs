@@ -1,11 +1,15 @@
 # Enterprise mode: Sign in via IdP (OIDC) or Active Directory (LDAP)
 
+[Corporate sign-in: SSO and Active Directory](../../../guide/en.md#enterprise-sign-in)
+
+![A server with SSO sign-in: the “Corporate sign-in” block, an optional e-mail and the “Sign in with Acme SSO” button; the server is a demo one.](../../../assets/guide/enterprise-login-sso-en.png)
+
 Translated reference · [Russian source](../ENTERPRISE.md)
 
 > Same thing on the site: [корпоративный вход — рецепты](https://consolecrypt.dev/guide#server-idp).
 > Same on the website: [corporate sign-in recipes](https://consolecrypt.dev/guide#server-idp) .
 
-Starting with server **0.2.0** (protocol **1.9**) the synchronization server has two modes.
+the synchronization server has two modes.
 login to the account:
 
 - **standard** (as before) – registration and login by email and password
@@ -18,7 +22,6 @@ Changes ** Only the way you log in to your account** on the synchronization serv
 encryption, devices, login protection from a new device, sharing and
 The teams are working as before. Synchronization of directory, groups, roles, SCIM and
 No admin. Mode is part of an open server, without a separate build or license.
-Users need a client 0.9.0 or higher.
 
 Content: [как это работает](#как-это-работает) ·
 [что нужно серверу](#что-нужно-серверу-от-idp)
@@ -121,7 +124,7 @@ Reports `no IdP refresh token stored (request offline access)`.
 
 Like other settings: variables `CC_*`, private JSON file `--config`, or
 Helm (block `auth:`). Secrets - ** Files only** Kubernetes Secret, Docker
-secret, file with rights 0600; they are not included in the log. How to put the keys in
+secret, file with rights 0600; they are not included in the log. How to put the keys
 Docker Compose, Helm and systemd in [HOSTING.md](../HOSTING.md#как-задать-любой-параметр).
 
 ### Common keys
@@ -281,7 +284,7 @@ withdraws its session at the nearest recheck.
    Scope `allatclaims` is required to make these claims appear in the ID token.
 5. If the AD FS certificate is issued by an internal CA, put the root certificate (PEM) in.
    c `CC_OIDC_CA_FILE` .
-6. Issuer - `https://adfs.acme.com/adfs`: check the field `issuer` in
+6. Issuer - `https://adfs.acme.com/adfs`: check the field `issuer`
    `https://adfs.acme.com/adfs/.well-known/openid-configuration`.
 
 ```dotenv
@@ -409,7 +412,7 @@ CC_OIDC_REQUIRED_CLAIM=groups=consolecrypt-users
    Password to file `ldap-bind-password` and DN to file `CC_LDAP_BIND_DN`.
 2. **LDAPS**: Domain controllers must have a certificate (AD CS "Domain")
    Controller or Kerberos Authentication. Export CA Root Certificate
-   in PEM - `CC_LDAP_CA_FILE` . The name in `CC_LDAP_URL` must be the same as the name in
+   in PEM - `CC_LDAP_CA_FILE` . The name in `CC_LDAP_URL` must be the same as the name
    Controller Certificate (DNS name, not IP). You can check the chain from the host
    server: `openssl s_client -connect dc1.acme.local:636 -CAfile ad-ca.pem </dev/null`
    (expected `Verify return code: 0 (ok)`). If only port 389 is available,
@@ -462,7 +465,7 @@ The server is designed for Active Directory. With another LDAP directory, ask yo
 `LDAP_MATCHING_RULE_IN_CHAIN` which another directory may not support
 Check the entrance with the command `admin auth test --login`.
 
-**Protection of AD accounts from blocking through the server.** Unsuccessful binds are accounted for in
+**Protection of AD accounts from blocking through the server.** Unsuccessful binds are accounted for
 Domain blocking policy, so an attacker could block employees
 through `/v1/auth/ldap/login`. The server counts attempts in PostgreSQL (common to all)
 Remarks) – on the entered login and on the found user AD (different spellings)
@@ -492,7 +495,7 @@ At each login, the server searches for the account as follows:
    Address domain is in `CC_AUTH_ALLOWED_DOMAINS`; the account does not yet have an external
    IdP not reported `email_verified=false`; account not disabled Password.
    account is deleted, sessions opened with a password are terminated, devices and
-   The vaults are preserved. Otherwise, the input receives `409 identity_conflict` with a cause in
+   The vaults are preserved. Otherwise, the input receives `409 identity_conflict` with a cause
    journal: `linked_to_other_identity`, `link_requires_allowed_domain` or
    `email_not_verified` - tie by hand:
 
@@ -514,7 +517,7 @@ With an account without a mailing address `email_missing` or with a domain outsi
 
 ## Transition from standard to enterprise
 
-1. Upgrade the server to 0.2.0 or later and back up the database (migration)
+1. Upgrade the server and back up the database (migration)
    `0011_enterprise_auth` only adds tables and makes
    `users.password_hash` optional).
 2. Register the application in IdP or create a service account in AD (recipes)
@@ -523,9 +526,9 @@ With an account without a mailing address `email_missing` or with a domain outsi
    List in `CC_AUTH_ALLOWED_DOMAINS` to allow existing accounts
    They got attached.
 4. Turn on `CC_AUTH_MODE=enterprise` and restart the server. Check.
-   `admin auth status`, `admin auth test` and `"auth": {"mode": "enterprise", …}` in
+   `admin auth status`, `admin auth test` and `"auth": {"mode": "enterprise", …}`
    `/v1/meta`. Update applications to the version with support for enterprise login
-   (client 0.9.0).
+  .
 5. Test login with your account and check `admin list-users`
    (column `sign_in`).
 
@@ -583,7 +586,7 @@ Metrics: `cc_enterprise_logins_total{method,result}`
 
 ## Deployment
 
-Full examples for each installation method - in
+Full examples for each installation method -
 [HOSTING.md](../HOSTING.md#пример-корпоративный-вход-через-entra-id).
 
 ### Helm.
@@ -630,10 +633,10 @@ checks mandatory fields and rejects `ldap://` without `starttls: true` and OIDC 
 
 The main `compose.yaml` from the source does not change. Settings and secrets
 Enterprise mode keep in the **private ** directory of the installation next to
-`server.env` `$CC_INSTALL_DIR` of [HOSTING.md](../HOSTING.md#docker-compose) rather than in
+`server.env` `$CC_INSTALL_DIR` of [HOSTING.md](../HOSTING.md#docker-compose) rather than
 clone of the repository.
 
-1. Save OIDC secrets (or LDAP and CA directory service login password) in
+1. Save OIDC secrets (or LDAP and CA directory service login password)
    `$CC_INSTALL_DIR/secrets/`. Compose without Swarm mounts them as regular files
    The owner and host rights, and the server works as UID 65532 – make files
    readable only for him:
@@ -751,7 +754,7 @@ Temporarily pass people on the password:
    Only through IdP/AD, and the password is deleted the next time the user logs in.
    To remove the binding forever - `admin identity unlink --email …`
 
-## Errors for applications (Protocol 1.9)
+## Errors for applications
 
 | Code. | HTTP | When |
 |---|---|---|

@@ -78,7 +78,7 @@ APK是应用程序密钥 。
 ## GitHub行动
 
 工作流** AndroidRuStore 套件** 被一般的释放构建和保存调用
-APK/AAB试验文物`android-rustore`. 从1.1.0开始,没有它,这是常见的.
+APK/AAB试验文物`android-rustore`. 开始,没有它,这是常见的.
 发行时间不公布. 通常AndroidAPK和RuStore两个包都收到一个.
 Android - 集会,但使用不同的更新和签名通道.
 

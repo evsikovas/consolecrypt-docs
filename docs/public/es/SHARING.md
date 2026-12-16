@@ -1,5 +1,9 @@
 # Acceso público ConsoleCrypt
 
+[Compartir: empezar](../../../guide/es.md#sharing-start)
+
+![Compartir: la tarjeta de dispositivo, “Mi huella de la llave del dispositivo” y recibió elementos marcados “Owner no verificado”.](../../../assets/guide/sharing-main-en.png)
+
 Referencia traducida · [Original en ruso](../SHARING.md)
 
 Compartir se refiere a los anfitriones seleccionados, francotiradores, colecciones e individuales
@@ -15,7 +19,7 @@ Dispositivos. En su servidor, el administrador incluye estas características po
 [настройки Docker Compose и Helm](HOSTING.md). Habilitar la función no publica
 Datos personales: el envío del artículo seleccionado requiere una acción explícita del propietario.
 
-En el cliente **0.2.0 y más tarde ** click ** Compartir → Actualizar datos compartidos**,
+En el cliente y más tarde ** click ** Compartir → Actualizar datos compartidos**,
 para volver a comprobar las capacidades del servidor después de que se enciendan o la red
 errores. El botón está disponible para el perfil de sincronización desenlazado. Anexo
 muestra errores de conexión, autorización y almacenamiento seguro del sistema operativo;
@@ -24,7 +28,7 @@ Inactivo después de un chequeo no exitoso previamente – actualizar el cliente
 
 ## Navegación en el cliente
 
-En **0.2.2 y más tarde** pestaña **Disponible para mí** muestra los artículos recibidos, y
+En y más tarde** pestaña **Disponible para mí** muestra los artículos recibidos, y
 He compartido los elementos que controlas. Bloque de dispositivo
 Ubicación separada: **Agregue este dispositivo** lanza una solicitud de un nuevo dispositivo
 El dispositivo **Confirme el dispositivo ** se utiliza en el dispositivo ya verificado.
@@ -40,7 +44,7 @@ o la importación del paquete no da acceso en sí mismo.
    Que campos serán enviados, encontrar un colega por correo y nota
    **Den acceso a este dispositivo**. Las teclas del dispositivo se fijan en su
    El dispositivo con el estado "Seleccionado (no revisado)".
-3. Haga clic en **Ver ** al lado del dispositivo (cliente 0.9.2 y posterior):
+3. Haga clic en **Ver ** al lado del dispositivo (cliente y posterior):
    ** Código de seguridad** - 12 grupos de dígitos calculados a partir de claves
    Ambos dispositivos. Un colega abre el mismo cheque para tu dispositivo y
    dicta su código por teléfono o en persona, usted lo introduce (inserto deshabilitado).
@@ -52,7 +56,7 @@ o la importación del paquete no da acceso en sí mismo.
    El propietario toma el elemento de la misma manera. Conseguir un snippet nunca
    lanza el equipo.
 
-### Comprobación de las claves de los colegas (cliente 0.9.2)
+### Comprobación de las claves de los colegas
 
 - Estatus de dispositivo de coligueo: **Seleccionado (no verificado)**, **Verificado <дата> ** y
   Las llaves han cambiado. Si el servidor se comunica a otro dispositivo conocido
@@ -97,17 +101,13 @@ el predeterminado no se transmite, pero la ruta a través del host personal SSH,
 Un proxy, túnel o contexto es elegido por el destinatario cuando se guarda la copia.
 Los detalles se pueden encontrar en secciones Kubernetes y bases de datos.
 
-## RDP hosts (client 0.9.14)
+## RDP hosts
 
-host RDP se puede compartir de la misma manera que SSH host: **Share...** en el menú
-hosta. La tarjeta incluye dirección, puerto, usuario, dominio y etiquetas; notas y
-contraseña guardada - sólo en una marca separada (password - sólo verificada)
-Dispositivos. Servidor y protocolo no cambian, clientes hasta 0.9.14
-No se muestran. Detalles: [RDP.md](RDP.md) .
+Los hosts RDP se sincronizan entre dispositivos. Elige Compartir en el menú del host y selecciona un destinatario verificado. Se incluyen dirección, puerto, usuario y dominio. Marca las notas y la contraseña para incluirlas. En móviles no se redirigen carpetas. Las directivas de Windows pueden limitar las unidades y el portapapeles.
 
 ## Sus dispositivos.
 
-Desde 0.9.14, el dispositivo que el servidor pretende ser el tuyo no se convierte en el receptor.
+el dispositivo que el servidor pretende ser el tuyo no se convierte en el receptor.
 Secretos, Conexiones Kubernetes o Bases de Datos: Sus Dispositivos se comparten
 Solo acceda a través de una conexión confirmada (“Agregar este dispositivo”).
 Una búsqueda de su propia dirección de cuenta es rechazada.
@@ -159,11 +159,11 @@ Desactivar el permiso se mantiene localmente incluso cuando el servidor no está
 
 ## Remoción, salida y recuperación
 
-Sólo el propietario puede eliminar el elemento común: a partir del servidor **0.1.17**
+Sólo el propietario puede eliminar el elemento común: a partir del servidor
 El servidor rechaza la eliminación del editor `owner_only`, incluso de los antiguos.
 Los clientes, por lo tanto, no se pierden los datos del propietario. Los destinatarios pierden el acceso inmediatamente.
 El servidor almacena el último contenido cifrado del elemento eliminado.
-**30 días**: en el cliente **0.8.7** y más tarde abierto **Compartí →
+**30 días**: en el cliente y más tarde abierto **Compartí →
 Quitar ** y presionar ** Restaurar **. El artículo está reeditado con el mismo
 dispositivos distintos de los que no tienen acceso; los receptores lo aceptan de nuevo comparando
 Código del propietario. Después de 30 días, sólo queda la marca de eliminación firmada.

@@ -1,12 +1,11 @@
 # ConsoleCrypt 技术参考
 
-[图文使用指南](../../../guide/zh.md) · [下载 ConsoleCrypt 1.5.6](https://consolecrypt.dev/download?lang=zh)
+[图文使用指南](../../../guide/zh.md) · [下载 ConsoleCrypt](https://consolecrypt.dev/download?lang=zh)
 
-## 1.5.6
+## SSH、自动化和 CLI
 
-- [1.5.6 的变更](GUIDE_1_5_6.md)
 - [ConsoleCrypt 自研 SSH 会话代理](SSH_AGENT.md)
-- [自动化与执行器 · 1.5.6](AUTOMATION.md)
+- [自动化与执行器](AUTOMATION.md)
 - [ConsoleCrypt CLI 工具](CLI.md)
 - [平台支持](PLATFORM_SUPPORT.md)
 
@@ -14,7 +13,7 @@
 
 - [在 KeePass、Vault 和 OpenBao 中管理密码](KEEPASS.md)
 - [本地终端](LOCAL_TERMINALS.md)
-- [ConsoleCrypt Terminal 1.4.2](TERMINAL_WORKSPACE_1_4_2.md)
+- [ConsoleCrypt Terminal](TERMINAL_WORKSPACE.md)
 - [远程桌面 (RDP)](RDP.md)
 - [Docker](DOCKER.md)
 - [Kubernetes](KUBERNETES.md)
@@ -32,7 +31,7 @@
 - [服务器配置](CONFIGURATION.md)
 - [企业登录（OIDC 与 LDAP）](ENTERPRISE.md)
 - [支持的平台](PLATFORM_SUPPORT.md)
-- [与 1.0.0 版客户端的兼容性](COMPATIBILITY_1_0.md)
+- [兼容性与同步](COMPATIBILITY.md)
 
 ## 构建与发布
 
@@ -47,51 +46,6 @@
 - [版本发布流程](RELEASING.md)
 - [许可证](LICENSING.md)
 
-## 版本记录
+## GitHub Releases
 
-- [ConsoleCrypt 1.3.5](../RELEASE_1_3_5.md#简体中文)
-- [ConsoleCrypt 1.3.1](../RELEASE_1_3_1.md#简体中文)
-- [ConsoleCrypt 1.2.5](../RELEASE_1_2_5.md#简体中文)
-- [ConsoleCrypt 1.2.3](../RELEASE_1_2_3.md#简体中文)
-- [ConsoleCrypt 1.2.1](../RELEASE_1_2_1.md)
-- [ConsoleCrypt 1.2.0](../RELEASE_1_2_0.md)
-- [ConsoleCrypt 1.1.3](RELEASE_1_1_3.md)
-- [ConsoleCrypt 1.1.0](RELEASE_1_1_0.md)
-- [ConsoleCrypt 1.0.6](RELEASE_1_0_6.md)
-- [ConsoleCrypt 1.0.4](RELEASE_1_0_4.md)
-- [ConsoleCrypt 1.0.1](RELEASE_1_0_1.md)
-- [ConsoleCrypt 1.0.0](RELEASE_1_0_0.md)
-- [ConsoleCrypt 0.9.15](RELEASE_0_9_15.md)
-- [ConsoleCrypt 0.9.14](RELEASE_0_9_14.md)
-- [ConsoleCrypt 0.9.2](RELEASE_0_9_2.md)
-- [ConsoleCrypt 0.9.1](RELEASE_0_9_1.md)
-- [ConsoleCrypt 0.8.6](RELEASE_0_8_6.md)
-- [ConsoleCrypt 0.8.5](RELEASE_0_8_5.md)
-- [ConsoleCrypt 0.6.4](RELEASE_0_6_4.md)
-- [ConsoleCrypt 0.6.3](RELEASE_0_6_3.md)
-- [ConsoleCrypt 0.5.6](RELEASE_0_5_6.md)
-- [ConsoleCrypt 0.5.5](RELEASE_0_5_5.md)
-- [ConsoleCrypt 0.5.2](RELEASE_0_5_2.md)
-- [ConsoleCrypt 0.4.1](RELEASE_0_4_1.md)
-- [ConsoleCrypt 0.4.0](RELEASE_0_4_0.md)
-- [ConsoleCrypt 0.3.2](RELEASE_0_3_2.md)
-- [ConsoleCrypt 0.3.1](RELEASE_0_3_1.md)
-- [ConsoleCrypt 0.3.0](RELEASE_0_3_0.md)
-- [ConsoleCrypt 0.2.5](RELEASE_0_2_5.md)
-- [ConsoleCrypt 0.2.4](RELEASE_0_2_4.md)
-- [ConsoleCrypt 0.2.3](RELEASE_0_2_3.md)
-- [ConsoleCrypt 0.2.2](RELEASE_0_2_2.md)
-- [ConsoleCrypt 0.2.1](RELEASE_0_2_1.md)
-- [ConsoleCrypt 0.2.0](RELEASE_0_2_0.md)
-- [ConsoleCrypt 0.1.22](RELEASE_0_1_22.md)
-- [ConsoleCrypt 0.1.21](RELEASE_0_1_21.md)
-- [ConsoleCrypt 0.1.20](RELEASE_0_1_20.md)
-- [ConsoleCrypt 0.1.13](RELEASE_0_1_13.md)
-- [ConsoleCrypt 0.1.10](RELEASE_0_1_10.md)
-- [ConsoleCrypt 0.1.4](RELEASE_0_1_4.md)
-- [ConsoleCrypt Sync Server 0.2.12](RELEASE_SERVER_0_2_12.md)
-- [ConsoleCrypt Sync Server 0.2.10](../RELEASE_SERVER_0_2_10.md#简体中文)
-- [ConsoleCrypt Sync Server 0.2.8](../RELEASE_SERVER_0_2_8.md)
-
-- [ConsoleCrypt 1.5.6](RELEASE_1_5_6.md)
-- [ConsoleCrypt 1.4.2](RELEASE_1_4_2.md)
+[ConsoleCrypt](https://github.com/evsikovas/consolecrypt-client/releases) · [ConsoleCrypt Sync Server](https://github.com/evsikovas/consolecrypt-server/releases)

@@ -1,6 +1,6 @@
 # ConsoleCrypt 本地终端
 
-## 在服务器上保持任务运行 · 1.5.6
+## 在服务器上保持任务运行
 
 如需在 Linux 主机上执行耗时任务，请使用 ConsoleCrypt 自研代理创建会话，转入后台后可从其他电脑继续。普通本地 Shell 在当前设备上运行。
 
@@ -8,75 +8,44 @@
 
 ![可重新打开 Ops。Archive 已结束，可以从列表中移除。](../../../assets/guide/ssh-agent-zh.png)
 
-[ConsoleCrypt 1.4.2 终端与设置指南](TERMINAL_WORKSPACE_1_4_2.md)
+[ConsoleCrypt 终端与设置指南](TERMINAL_WORKSPACE.md)
 
 参考文档译文 · [俄文原文](../LOCAL_TERMINALS.md)
 
-## 俄罗斯语
+## 本地终端: zsh、 PowerShell 和 WSL
 
-在0.5系列中,局部壳在SSH部分会话旁开启.
-“ 终止 ” 。这是您计算机上的一个进程, 包含您的用户权利 。
-不需要同步服务器和SSH连接.
+在 macOS、Windows 和 Linux 上，你可以在 SSH 标签页旁打开本地终端。终端使用当前系统用户的权限。
 
-1. 打开“ Terminal ” , 点击 `Cmd+T` 或 macOS 上的新标签按钮 。
-   `Ctrl+T` at Windows 应用程序的普通“ +” 按钮仍然选择
-   保存SSH/RDP连接.
-2. 在本地贝壳组中,选择macOS上的**zsh**或
-   ** Windows PowerShell**,** Command Point** 或安装**PowerShell 7**
-   于Windows上进行. 以下为已保存的SSH主机.
-3. 在Windows上,每个安装的分布**WSL**分别显示.
-   可以同时打开Ubuntu,Debian和数个同一 shell 的标签.
-   ConsoleCrypt不自动安装WSL和发行版.
-4. 请检查date=中的日期值 (帮助) 标签名称: 本地 shell 被签名为 “此计算机 ” 。
-   WSL保留了发行名称. 输入、 调整大小、 控制密钥
-   互动程序通过PTY(ConPTY at Windows)运行.
-5. 关闭标签完成进程 。 “ 重置 shell ” 打开 。
-   这不是旧计划的延续。 关上保险库
-   (包括自动)不关闭终端:解锁后
-   当地和SSH塔卡继续工作,以及保存的SSH隧道.
-   RDP会话和会话Kubernetes 变换配置和退出关闭.
+1. 在Cmd+K / Ctrl+K调色板中,选择新的本地终端. macOS立即打开zsh; Windows提供PowerShell,cmd和单个WSL分布.
 
-关闭完成自己的外壳及其当前前景组.
-分离背景进程(例如,分别通过`nohup`)
-不想要;整个WSL发行并不停止.
+2. 开放终端并使用其新塔布按钮,Cmd+T在macOS或Ctrl+T在Windows. 在本地贝壳下选择zsh, WindowsPowerShell, Command Point 或安装PowerShell 7. 该应用程序的全球“+”仍然打开了SSH/RDP主机拾取器。
 
-对于本地标签,没有动作SFTP: SFTP运行通过SSH -host.
-本地 shells不创建假主机记录, 也不同步为
-SSH - 连接. 在0.5中,可在macOS和Windows,Linux,Android和iOS上查阅。
-它们继续使用现有的远程连接.
+3. 每个安装的WSL分布单独显示. 选择 Ubuntu, Debian 或其它可用的发行区;您可以为一个 shell 打开多个标签 。 客户端不安装WSL本身.
 
-[在 PowerShell 中粘贴多行文本](../../../guide/zh.md#local-terminals-powershell-paste)
+4. 在本地和 SSH 标签之间切换时,请检查此计算机标签和 WSL 分布名称 。 输入,调整大小,Ctrl+C和交互程序使用真实的PTY/ConPTY. SFTP是SSH-宿主动作,不在本地标签中.
 
-### AI和片断
+5. AI接收活性壳体方言,且仅明确选择上下文. AI命令和片段可以插入本地标签,而不包含 Enter;自动执行被禁用. 如果您想要运行,请按“ 输入” 键。请检查文本并按“ 输入” 键 。
 
-调色板和聊天接收选中的 shell 类型: zsh、 PowerShell、 cmd 或
-WSL 的 POSIX 外壳 。 本地终端不接收主机的假想地址SSH.
-输出文本只有在明确选择上下文时才会转发给AI;检查它.
-在发送到选定的提供者之前。
+6. 关闭标签结束其进程 。 重新启动 shell 启动新会话 。 配置切换并退出关闭 shell 及其当前前景处理组 。 锁定金库(也自动)保持终端开放:本地和SSH标签解锁后继续. 不搜索断层/ 背面进程,如 nohup 等, 并且不停止整个 WSL 分布 。
 
-对于可用的本地标签** “ 插入”不输入** 。 自动按钮
-AI命令和片段被禁用; 大规模发射计划为SSH.
-检查插入的文本,如果您想要执行,请单击 Enter yourself 。
-正常终端输入不受此规则的限制.
+在 Windows 上，本地终端选择器还会列出已安装的 WSL 发行版。
 
-### 最新情况macOS
+![选择本地 zsh 和 SSH主机: 与演示配置文件的真实接口 。](../../../assets/guide/terminal-local-picker-en.png)
 
-[从 DMG 安装两个应用](../../../guide/zh.md#first-start-macos-install)
+[本地终端: zsh、 PowerShell 和 WSL](../../../guide/zh.md#local-terminals)
 
-对于容器外的普通本地zsh会话,包0.5工作时没有App Sandbox.
-目前的建筑是临时签名的,没有公证. 硬化运行时间
-它仅在使用开发者ID构建时才被包含;这不是当前临时hoc软件包的属性. 更新时,应用程序会查找上一个
-容器0.4.1中的简介和本地AI数据,并在现场使用.
-不删除容器、 保险库、 模型文件或系统密钥链 。
-如果两个目录都包含数据或上一个目录不可用,则应用程序
-在创建配置文件前显示一个错误:它不合并不同的存储而不合并
-用空的来取代旧的简介 。 在更新前保存备份副本 。
+## 仅终端模式
 
-### 行政指导和核查
+在独立窗口中打开本地 Shell，选项卡可放置在左侧或顶部。
 
-[Глава со снимками RU](https://consolecrypt.dev/guide?lang=ru#local-terminals)
-[English guide](https://consolecrypt.dev/guide?lang=en#local-terminals)
-快照 0.5是真正的 Flutter 部件,有合成的贝壳和文本 。
-WSL屏幕在部件测试中显示Windows接口变体,而不是运行.
-Windows或WSL. 已安装软件包的检查在
-[заметках выпуска](RELEASE_0_5_2.md)
+1. Windows：从开始菜单打开 ConsoleCrypt Terminal，或运行便携 ZIP 中的 ConsoleCrypt Terminal.cmd。macOS：通过 Finder 或 Spotlight 打开 ConsoleCrypt Terminal。Linux：在应用程序菜单中选择 ConsoleCrypt Terminal，或运行 consolecrypt --terminal-only。
+
+2. 点击「+」或按 Ctrl+K（macOS 上为 ⌘K）打开命令面板，再选择已安装的 Shell。通过终端工具栏可更改选项卡位置。
+
+3. 打开新窗口位于 shell 列表末尾。放大镜可在当前窗格内搜索。
+
+![最小模式带有顶标签和左侧的SFTP按钮.](../../../assets/guide/terminal-minimal-top-en.png)
+
+[仅终端模式](../../../guide/zh.md#terminal-only)
+
+[终端、 标签和选择](../../../guide/zh.md#terminal) · [ConsoleCrypt Terminal](TERMINAL_WORKSPACE.md)

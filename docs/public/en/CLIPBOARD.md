@@ -1,5 +1,9 @@
 # Buffer Exchange / Clipboard
 
+[Settings: what is where](../../../guide/en.md#settings-overview)
+
+![“Clear clipboard”: from 30 seconds to 1 day after copying a secret.](../../../assets/guide/clipboard-settings-en.png)
+
 Translated reference · [Russian source](../CLIPBOARD.md)
 
 ## Russian

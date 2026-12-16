@@ -1,5 +1,9 @@
 # Security key (YubiKey, FIDO2)
 
+[Vault, recovery and biometrics](../../../guide/en.md#vault)
+
+![After the PIN the key blinks and waits for a touch; the app says so until the key answers.](../../../assets/guide/security-key-touch-en.png)
+
 Translated reference · [Russian source](../SECURITY_KEY.md)
 
 ## Russian

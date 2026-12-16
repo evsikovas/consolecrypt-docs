@@ -1,10 +1,14 @@
 # Account and synchronization
 
-## Moving SSH runners · 1.5.6
+[Sync and trusted devices](../../../guide/en.md#devices)
+
+![The new device: the pairing code with “Office Mac” and the mandatory match tick; demo codes.](../../../assets/guide/approval-pairing-en.png)
+
+## Moving SSH runners
 
 The personal vault syncs remote runner names, types and SSH host references. Verify the agent over SSH on the other device. Transfer project files using Git or .ccproject. Runner references exclude secrets and execution grants.
 
-[Connecting a runner from another device](../../../guide/en.md#automation-runner-sync) · [Automation and runners · 1.5.6](AUTOMATION.md)
+[Connecting a runner from another device](../../../guide/en.md#automation-runner-sync) · [Automation and runners](AUTOMATION.md)
 
 ![Adding saves a connection. Updating changes the component on the host.](../../../assets/guide/agent-existing-en.png)
 
@@ -38,7 +42,7 @@ The **Forget* button.
 
 Connections are saved in the encrypted personal vault. Enable password or token sync for each connection you want to share across your devices. After syncing a second device, select the connection and sign in. The client reads field values directly from Vault or OpenBao. Set up biometric sign-in separately on each device. [Walkthrough](../../../guide/en.md#password-manager-vault-openbao)
 
-### New device approval and storage key (0.9.2)
+### New device approval and storage key
 
 Each device remembers the fingerprint of the key of its storage and checks with it any
 received key - when unlocked with a password, recovery key, fingerprint
@@ -48,7 +52,7 @@ data on the device does not change, synchronization is stopped, accept "new"
 No key. Do not enter secrets on this device, copy the diagnosis and
 Notify the server administrator.
 
-With server 0.2.2 and newer, approval is as follows: on a trusted device.
+With server and newer, approval is as follows: on a trusted device.
 Open the query in **Devices** - the new device immediately shows the name
 Approving and the pair's **code. The code is computed from the keys of both devices and must
 match on both screens; mark the match on both. Signature of approval
@@ -59,18 +63,11 @@ The store is marked “not confirmed” – once enter the password of the store
 The other device in the account said a different key, and **Devices** will appear.
 A warning with a suggestion to withdraw it.
 
-### Deletion request (0.9.14, protocol 1.13)
+### Deletion request
 
-Server 0.2.4 allows an owner's not yet trusted device to
-The vault is unlocked, request removal of the vault. It's not a storage facility.
-Removed immediately: 7 days it waits in the state of "deletion planned" and
-It's still in sync. The Trusted Device shows in
-"Synchronization" Warning "Storage will be removed ..." with a button
-"Save storage" - it cancels the deletion. If you didn't make the request,
-Cancel deletion and change your account password. Removal from a trusted device
-It still happens right away.
+Deleting the vault from a device that is not trusted yet takes effect after 7 days. Trusted devices show “This vault will be deleted on …” with “Keep the vault”; if you did not ask for it, choose it and change the account password.
 
-### Remote storage and data verification (0.9.14)
+### Remote storage and data verification
 
 If the storage is removed on the server, the synchronization stops with the understandable
 The reason ("storage not found on the server") and does not repeat attempts indefinitely.
@@ -81,7 +78,7 @@ It's no longer accepted.
 
 ### Corporate Entry (Enterprise)
 
-Synchronization server 0.2.0 and later (Protocol 1.8) can work in
+Synchronization server can work
 Enterprise mode: login to the account is performed only through the corporate
 The organization's authorization server. Registration, account password and password reset
 There's no mail in this mode.

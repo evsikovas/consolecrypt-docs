@@ -1,11 +1,15 @@
 # Server Settings Directory ConsoleCrypt
 
+[Your own server: configuration reference](../../../guide/en.md#server-reference)
+
+![Sync paused by the server until the shown time; changes over the object limit wait for Retry.](../../../assets/guide/sync-limits-en.png)
+
 Translated reference · [Russian source](../CONFIGURATION.md)
 
 > Same thing on the site: [справочник параметров](https://consolecrypt.dev/guide#server-reference).
 > Same on the website: [configuration reference](https://consolecrypt.dev/guide#server-reference) .
 
-Full list of synchronization server parameters **0.2.4** (protocol **1.13**):
+Full list of synchronization server parameters:
 What each key does, what values it takes, the default value,
 The path to Helm and whether the meaning is a secret. The directory is compiled by download code
 configuration `server/src/config.rs`, `server/src/config/*.rs`
@@ -149,7 +153,7 @@ Devices, warnings about failed logins and invitations to teams.
 
 | Variable | Helm. | By default. | Meanings | Secret. | What's he doing? |
 |---|---|---|---|---|---|
-| `CC_REQUIRE_REQUEST_PROOF` | `config.requireRequestProof` | `true` | logical | no | Require the signature of each request with the device key (protocol 1.5): the stolen token is useless without the key. `false` - a temporary exception for old customers: incorrect signatures are still rejected, missing only count `cc_request_proofs_total{result="missing"}`. Shared access requires `true`. |
+| `CC_REQUIRE_REQUEST_PROOF` | `config.requireRequestProof` | `true` | logical | no | Require the signature of each request with the device key: the stolen token is useless without the key. `false` - a temporary exception for old customers: incorrect signatures are still rejected, missing only count `cc_request_proofs_total{result="missing"}`. Shared access requires `true`. |
 | `CC_DEVICE_REQUEST_TTL_SECS` | `config.tokens.deviceRequestTtlSecs` | `86400` (24 hours) | seconds, whole | no | How long does a trust request for a new device wait to be approved on a trusted device live? |
 | `CC_DEVICE_PROTECTION_ENABLED` | `config.deviceProtection.enabled` | `false` | logical | no | Protection against login from a new device: quarantine, restriction of release of unlock material to unconfirmed devices, letters "new device", event `device_registered`, recall of unused devices when resetting a password. The references to “It’s not me” are in `CC_PUBLIC_URL/account`. Details - [HOSTING.md](../HOSTING.md#защита-от-входа-с-нового-устройства). |
 | `CC_NEW_DEVICE_MAIL_ENABLED` | `config.deviceProtection.newDeviceMail` | `true` | logical | no | Letters about a new device (acts with on protection and configured mail). |
@@ -164,7 +168,7 @@ Devices, warnings about failed logins and invitations to teams.
 | Variable | Helm. | By default. | Meanings | Secret. | What's he doing? |
 |---|---|---|---|---|---|
 | `CC_SYNC_PAGE_BYTES` | `config.sync.pageBytes` | `8388608` (8 MiB) | bytes, ≥ 65536 | no | Budget bytes of one page `changes` / `snapshot` and lists of public access, not less than 65536. |
-| `CC_QUOTAS_V2_ENABLED` | `config.quotas.v2Enabled` | `true` | logical | no | Server Quotas 0.2.2: accounting for tombstones and objects, device limits, removal of an unknown object without a tombstone. `false` returns behavior 0.2.1 (counters continue to be maintained). |
+| `CC_QUOTAS_V2_ENABLED` | `config.quotas.v2Enabled` | `true` | logical | no | Server Quotas : accounting for tombstones and objects, device limits, removal of an unknown object without a tombstone. `false` returns behavior (counters continue to be maintained). |
 | `CC_MAX_VAULT_BYTES` | `config.quotas.maxVaultBytes` | `1073741824` (1 GiB) | bytes, ≥ 1048576 | no | Encrypted text plus tombstones per storage unit, at least 1 MiB. Over - `413`, `details.reason = "vault_quota"`. |
 | `CC_TOMBSTONE_COST_BYTES` | `config.quotas.tombstoneCostBytes` | `256` | bytes, 0–1048576 | no | How many bytes of quota costs each tombstone (remote object), 0–1048576. |
 | `CC_MAX_VAULT_OBJECTS` | `config.quotas.maxVaultObjects` | `100000` | whole ≥ 1 | no | Living objects and tombstones in one storage, at least 1. Over - `413`, `object_limit`. |
@@ -215,7 +219,7 @@ lines. In case of failure - `429 rate_limited` with `Retry-After` and `details.l
 | `CC_RATE_LIMIT_AUTH_PER_IP_PER_MINUTE` | `config.rateLimit.authPerIpPerMinute` | `30` | whole in a minute | no | The first step in replica memory: public login, login and recovery requests from one IP IPv6 to /64) per minute. Until given `CC_LIMIT_AUTH_IP_RATE`, the same value is given by the total limit `auth_ip`. |
 | `CC_RATE_LIMIT_PROOF_PER_DEVICE_PER_MINUTE` | `config.rateLimit.proofPerDevicePerMinute` | `20` | whole in a minute | no | Replica: Attempts to confirm the key (attest/approve) to the device per minute. |
 | `CC_RATE_LIMIT_READ_PER_DEVICE_PER_MINUTE` | `config.rateLimit.readPerDevicePerMinute` | `1200` | whole, per minute; `0` - off. | no | Replica memory: Authorized readings (GET) per device per minute; `0` - no limit. Submitted `CC_RATE_LIMIT_MODE`. |
-| `CC_RATE_LIMIT_LOGIN_PER_EMAIL_PER_MINUTE` | `config.rateLimit.loginPerEmailPerMinute` | unspecified `10` | whole in a minute | no | Former name (up to 0.2.2): frequency limit `login_email` per minute (and its capacity). If given `CC_LIMIT_LOGIN_EMAIL_RATE` it is ignored. |
+| `CC_RATE_LIMIT_LOGIN_PER_EMAIL_PER_MINUTE` | `config.rateLimit.loginPerEmailPerMinute` | unspecified `10` | whole in a minute | no | Former name (up to ): frequency limit `login_email` per minute (and its capacity). If given `CC_LIMIT_LOGIN_EMAIL_RATE` it is ignored. |
 | `CC_RATE_LIMIT_RECOVERY_PER_EMAIL_PER_HOUR` | `config.rateLimit.recoveryPerEmailPerHour` | unspecified `5` | whole in an hour | no | Former name: frequency `recovery_email` per hour. If given `CC_LIMIT_RECOVERY_EMAIL_RATE` it is ignored. |
 
 ### Limits PostgreSQL: `CC_LIMIT_<ИМЯ>_*`

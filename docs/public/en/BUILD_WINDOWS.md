@@ -63,7 +63,7 @@ Copies the entire Flutter folder and the distributed DLL Visual C++, then runs t
 The PE version's numerical field is limited to four 16-bit components: the latter
 The component contains the lower 16 bits of the build number. Full version `версия+сборка`
 saved in the application and installer text fields, file names and mechanism
-updates. The full version is used for comparison. CI checks in
+updates. The full version is used for comparison. CI checks
 installer on the border 65535/65536 and with the current number to a long native assembly.
 Rust and the built-in OpenSSL are assembled in `target\windows-rust` at the root of the repository:
 This shortens the paths for Perl by Windows. Save the short path of the clone itself.

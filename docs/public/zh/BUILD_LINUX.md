@@ -22,7 +22,7 @@
 
 ## RDP 的系统文件夹选择
 
-从 0.3 版起，本地文件夹选择器通过图形会话的 D-Bus 使用 **XDG Desktop Portal**。 DEB/RPM包需要服务`xdg-desktop-portal`.
+本地文件夹选择器通过图形会话的 D-Bus 使用 **XDG Desktop Portal**。 DEB/RPM包需要服务`xdg-desktop-portal`.
 对话本身由一个单独的提供者提供** FileChooser**
 桌面 : `xdg-desktop-portal-gnome` GNOME,
 `xdg-desktop-portal-kde` 用于 KDE Plasma 或 `xdg-desktop-portal-gtk` 用于环境
@@ -35,17 +35,13 @@ GTK(英语:GTK). 提供者通常是桌面的一部分. 如果他没有,
 这是被选中者[RFD XDG backend](https://docs.rs/rfd/0.15.4/rfd/#xdg-desktop-portal-backend)的要求。
 不要运行一个包含`sudo`的应用程序,或者从另一个用户中运行一个单独的D-Bus.
 
-以下0.2.5版本的安装和发射检查不能证实新版本的工作
-复兴党对话。 Linux中文件夹选择和文件共享 0.5.6 需要单独核查
-在带有工作门户的图形会话中准备客户端.
-
 ## 安装`.deb`
 
-下载软件包到[странице загрузки](https://consolecrypt.dev/download?lang=ru).
+下载软件包到[странице загрузки](https://consolecrypt.dev/download?lang=zh).
 在下载目录中打开终端并替换收到的文件的确切名称 :
 
 ```sh
-sudo apt install ./ConsoleCrypt-0.5.6+23013-linux-x64.deb
+sudo apt install ./ConsoleCrypt-*-linux-x64.deb
 consolecrypt
 ```
 
@@ -56,7 +52,7 @@ consolecrypt
 ## 安装`.rpm`
 
 ```sh
-sudo dnf install ./ConsoleCrypt-0.5.6+23013-linux-x64.rpm
+sudo dnf install ./ConsoleCrypt-*-linux-x64.rpm
 consolecrypt
 ```
 
@@ -65,14 +61,7 @@ consolecrypt
 
 ## 更新和删除
 
-使用0.9.14版,从应用程序中更新了DEB或RPM的拷贝:**Settings__.
-更新 → 下载和安装** 检查单独签名的磁带上的软件包
-Linux和SHA-256,询问管理员密码`pkexec`,然后通过
-`apt-get`, `dnf`, `zypper`或 `rpm`;新版本以按钮打开
-"重置"[UPDATES.md](UPDATES.md) 0.9.14,并抄本无.
-`pkexec`手动更新:下载新软件包并重复命令
-`apt install`或 `dnf install` 安装的版本包含组装号,
-因此,包管理器区分了一次发行的重新组装.
+先保存加密备份并结束重要的 SSH 会话。若使用 DEB 或 RPM 安装，请打开“设置 → 更新”，选择“下载并安装”，输入管理员密码并重启应用。若没有该按钮，请下载对应架构的安装包并覆盖安装。保留保险库和密钥环。
 
 ```sh
 # Debian/Ubuntu
@@ -124,53 +113,6 @@ c[GitHub Actions](GITHUB_ACTIONS.md)在单独的Linuxx64上使用Docker
 检查。 期刊只收录了固定阶段和结果.
 没有密码或恢复的词。
 
-## 检查和限制
+[Linux 安装: DEB、RPM和密钥环](../../../guide/zh.md#linux-install) · [客户端更新](../../../guide/zh.md#updates)
 
-目前[Linux job выпуска 0.5.6+23013](https://github.com/evsikovas/consolecrypt-client/actions/runs/39377995191/job/118480579580)
-2026年10月20日顺利完成 (UTC). 在一个孤立的环境中,他们通过了
-目前Rust桥`rust_core_test.dart`的两座集成桥,2/2,情景
-通过 UI 创建存储和重新启动/解锁
-`app_persistence_test.dart`,1/1)和特勤局往返.
-创建了DEB和RPM;用GitHub检查的已出版包的尺寸和SHA-256
-资产元数据和[SHA256SUMS-0.5.6.txt](https://github.com/evsikovas/consolecrypt-client/releases/download/v0.5.6/SHA256SUMS-0.5.6.txt)
-
-| 档案。 | 大小, 字节 | SHA-256 (英语). |
-| --- | ---: | --- |
-| [DEB](https://github.com/evsikovas/consolecrypt-client/releases/download/v0.5.6/ConsoleCrypt-0.5.6%2B23013-linux-x64.deb) | 26 693 850 | `c484f2b38832351f729ce8d15493004e4e6cd6613f330f09cab6ac21e0adf51a` |
-| [RPM](https://github.com/evsikovas/consolecrypt-client/releases/download/v0.5.6/ConsoleCrypt-0.5.6%2B23013-linux-x64.rpm) | 36 027 657 | `8066884c2940ea7efc1a6074365dc9a2355211b44e9a4922348c164cf63e5eb0` |
-
-土著融合是在单独的测试集会中进行的。 DEB/RPM准备就绪
-未通过已安装接口的视觉接受。 这跑步。
-不重复在 Debian/ Fedora 中安装软件包或检查此选项
-RDP会话,文件夹选择和通过门户网站的文件传输.
-
-历史运行0.2.5:吉特拉布[build-linux 1358](https://git.evsikov.net/publics/consolecrypt/-/jobs/1358)
-我经历了两个Rust Bridge集成 和一个完整的UI方案: 建造一个存储设施。
-保存主机,重启,并与真正的测试特勤局解锁.
-该运行的DEB/RPM在Debian 12和Fedora 43中分别安装:
-依附,更新`0.2.5-79 → 0.2.5-1358`,去除/重新安装,
-原生图书馆和欢迎屏. 使用的安全检查
-仅在单独的家用/连接器中进行合成标记;该标记不确认
-当前用户存储的迁移 。
-
-
-```sh
-python3 -m unittest discover -s client/scripts -p test_linux_packaging.py -v
-(cd client/rust && cargo test --locked -p cc-platform-core --features os-keychain)
-(cd client/flutter && flutter analyze && flutter test)
-```
-
-对真实键盘的测试只在单独的可支配环境中运行:
-`client/rust/platform-core/tests/run_linux_secret_service.py` 创建自己的
-D-Bus会话和测试键盘. 不要在用户的登录密钥板上运行它们 。
-
-主机SSH后端内置客户端. 可选后端** System OpenSSH**
-附加要求`ssh`; 其代理模式使用 OpenBSD 兼容性`nc`
-带有密钥`-X`/`-x`. Fedora Ncat和其他参数不同的变种`nc`
-不适合这个政权. 对于正常的连接,请选择主后端.
-
-LinuxARM64, Flatpak/Appimage, RHEL的 RPM, 物理GPU和Wayland 暂用
-未经核实,未纳入经确认的释放矩阵.
-
-完整的AGPL-3.0-只限许可证包含在包件中. 第三方部件许可证
-存储在Flustter通知和所附许可证文件中。
+![以单独的启动检查偏好更新检查 。](../../../assets/guide/updates-en.png)

@@ -1,89 +1,37 @@
 # Actualizaciones ConsoleCrypt
 
-> El APK de descarga directa para Android cambia de firma. Antes de desinstalar la versión anterior, guarda una copia de seguridad cifrada fuera de la aplicación y comprueba que puedes restaurarla. Instala la versión 1.5.6 y recupera tus datos. Si instalaste la aplicación desde RuStore, actualízala en la tienda.
-
-## Versiones del cliente, la habilidad y el agente · 1.5.6
+## Actualizar la habilidad y el agente
 
 La habilidad cc-cli incluida usa la compilación de la aplicación. Actualiza la copia instalada desde los ajustes de CLI. Verifica el servidor por separado. Añadir un ejecutor activo conserva el agente instalado.
 
-[Habilidad cc-cli y su versión · 1.5.6](../../../guide/es.md#cli-skill) · [Automatización y ejecutores · 1.5.6](AUTOMATION.md)
+[Instalar y actualizar la habilidad cc-cli](../../../guide/es.md#cli-skill) · [Automatización y ejecutores](AUTOMATION.md)
 
 ![La lista muestra las versiones anteriores. Seleccionar un cliente no concede acceso a los servidores.](../../../assets/guide/cli-skill-es.png)
 
-Referencia traducida · [Original en ruso](../UPDATES.md)
+## Actualizaciones del cliente
 
-De la versión 0.1.12 sobre Windows , macOS y Android (sobre Linux - a partir de 0.9.14, ver a continuación) en los ajustes hay una sección **Actualizaciones**:
+En Windows , macOS , Android y Linux (una copia DEB o RPM), “Settings → Updates” ofrece cheques de inicio y un cheque manual. Un cheque no instala una actualización por sí mismo.
 
-- **Comproba las actualizaciones en la puesta en marcha** - guardadas en este dispositivo
-  Interruptor. Cuando se apaga, no hay solicitudes en el lanzamiento.
-- ** Comprobar las actualizaciones** - funciona independientemente del interruptor.
-- **Descargar e instalar ** - aparece para la nueva versión. Muestra el movimiento.
-  Descargue y ejecute el instalador después de comprobar el archivo.
+1. El APK de descarga directa para Android cambia de firma. Antes de desinstalar la versión anterior, guarda una copia de seguridad cifrada fuera de la aplicación y comprueba que puedes restaurarla. Vuelve a instalar ConsoleCrypt y recupera tus datos. Si instalaste la aplicación desde RuStore, actualízala en la tienda. Pulsa «Abrir RuStore» en Ajustes.
 
-Las pruebas de inicio no establecen nada por sí mismas y no interrumpen SSH sesiones.
-Hay confirmación antes de la instalación. Los perfiles, el almacenamiento y la configuración se guardan.
+2. Apaga los cheques automáticos si prefieres los cheques manuales. Elija “Comprobar actualizaciones” y revisar la nueva versión y notas.
 
-**Switch from the old update address:** as of October 19, 2026
-`updates.consolecrypt.evsikov.net` no disponible. asambleas utilizando esta dirección,
-Usted no será capaz de obtener una nueva liberación a través de la verificación integrada. Descargar el instalador
-con [страницы загрузок](https://consolecrypt.dev/download?lang=ru) , cerca
-ConsoleCrypt y actualizar la instalación existente. Sobre macOS reemplazar la aplicación
-Aplicaciones. No borre la aplicación con sus datos, almacenamiento o sistema
-Paquete de llaves: Actualización manual las guarda. Se están utilizando nuevas asambleas
-`updates.consolecrypt.dev`. Primero, guarda el kit de respaldo y recuperación.
+3. Guardar una copia de seguridad y terminar sesiones importantes antes de la instalación. Cuando se descarga a través de la aplicación, el paquete se comprueba contra metadatos firmados y un chequesum; la instalación requiere su acción.
 
-En Windows , se inicia el instalador para el usuario actual; la aplicación
-Cierra la conexión y la base de datos antes de salir. Android es necesario
-Permite instalar actualizaciones desde ConsoleCrypt y confirmar la ventana del sistema.
-En macOS después de la descarga, seleccione una nueva carpeta o nombre DMG en el diálogo del sistema.
-**Guarda y abre. El archivo guardado es revisado por SHA-256 y se abre:
-Complete la aplicación, arrastre una nueva copia a Aplicaciones y confirme el reemplazo.
-La cancelación del diálogo no inicia la instalación; un intento repetido utiliza el verificado
-descarga. Los archivos existentes no están sobrescritos.
+4. En Windows , “Descargar e instalar” descarga y verifica el instalador; luego ConsoleCrypt cierra, el instalador actualiza la aplicación y la inicia de nuevo. SSH sesiones cerrar; perfiles y bóvedas se guardan. Una copia desempaquetada del archivo ZIP no puede actualizarse: descargar el instalador o un nuevo archivo de Descargas. El APK común Android utiliza el instalador APK del sistema; la variante RuStore utiliza la tienda.
 
-**Switch de ConsoleCrypt 0.2.1 y versiones anteriores a macOS :** si aparece después de la actualización
-"No puede abrir el programa", descargar el DMG actual con
-[сайта через браузер](https://consolecrypt.dev/download?lang=ru)
-y reemplazar la aplicación una vez en Aplicaciones. El viejo cargador de arranque etiquetado DMG como
-creado sin el consentimiento del usuario; esta etiqueta fue transferida a la aplicación.
-Esto también es posible para una copia de la nueva versión descargada por el viejo descargador.
-Re-downloading the botón in the old application repeats the problem even with
-nuevo instalador: la fijación del cargador de arranque comienza a funcionar sólo después
-La primera edición de la copia corregida. En versiones desde 0.2.2 se utiliza
-Autorización del sistema para guardar el instalador. Protección
-macOS y la caja de arena permanecen en, el almacenamiento y el paquete clave no se debe eliminar.
+5. Si falla la actualización de Windows, guarda una copia de la bóveda, descarga el instalador y ejecútalo sobre la instalación actual.
 
-La lista de lanzamientos está firmada Ed25519 ; el cliente contiene sólo la clave de verificación pública.
-Los archivos se verifican en SHA-256 después de la descarga y otra vez antes del lanzamiento.
-Incorrect signature, corrupted file, expired list and attempted rollback
-Están bloqueando la instalación. No se envían almacenamiento, contraseñas y fichas de cuenta
-Actualizar servidor. No tiene acceso al servidor de sincronización ni a su base de datos.
+6. En Linux , Descargue e instale comprueba el paquete contra el feed firmado Linux y SHA-256; el sistema entonces pide la contraseña del administrador, y apt, dnf o zypper lo instala. Elija reiniciar para abrir la nueva versión; se mantienen perfiles, bóvedas y el llavero. Cierre el diálogo de contraseña cancela. Sin pkexec, o en un error, instalar el DEB o RPM de Descargas manualmente (ver el capítulo de instalación Linux).
 
-La clave de publicación y firma se gestiona fuera del repositorio público. Actualización
-se pone a disposición después de la publicación del paquete de plataforma soportada,
-Cheques y metadatos firmados.
-El espejo de actualización muestra cada 15 minutos. Antes de los dos
-listas firmadas de la nueva versión conserva la versión verificada anterior.
+7. En macOS , elija un nuevo nombre de archivo DMG o carpeta en el diálogo “Guardar y abrir” después de descargar. Una vez que se abra el DMG, deje la aplicación, arrastre la nueva copia a Aplicaciones y confirme la sustitución.
 
-## Linux y iOS
+8. Cancelar el diálogo mantiene la descarga verificada lista para reingresar. Elija un nuevo nombre de archivo al guardar: un archivo existente nunca es sobrescrito.
 
-0.9.14 copia instalada de DEB o RPM (paquete `consolecrypt`
-`/opt/consolecrypt` ), actualizado de la misma manera que otros ordenadores: cheque
-En el lanzamiento, “Check Updates” y “Download and Install.” Linux tiene su propia cinta.
-`https://updates.consolecrypt.dev/linux-stable.json` , firmado por un
-clave Ed25519 ; clave Windows , macOS y Android no lo firma, y viceversa.
-El paquete es verificado por la firma y SHA-256, entonces el sistema pide una contraseña.
-el administrador `pkexec` , polkit , y el administrador del paquete lo coloca: `apt-get` (o
-`dpkg` for DEB, `dnf` , `zypper` or `rpm` for RPM. Perfiles, repositorios y sistema
-El teclado se guarda; la nueva versión se abre con el botón "Reset". Si.
-cerrar la ventana de contraseña, la instalación se cancela, y el paquete verificado permanece para
-Inténtalo de nuevo. Sin `pkexec` o con un error de administrador de paquetes, instalar el paquete
-manualmente con [страницы загрузок](https://consolecrypt.dev/download?lang=ru) como
-descrito en [инструкции Linux](BUILD_LINUX.md) .
+![Actualizar la comprobación con una preferencia de arranque independiente.](../../../assets/guide/updates-en.png)
 
-Versión 0.9.14 en Linux instalar manualmente una vez: versiones anteriores de la cinta
-Linux no leas. Una copia no lanzada del paquete (sembly de la fuente),
-La carpeta copiada todavía muestra sólo la página de descarga.
+[Actualizaciones del cliente](../../../guide/es.md#updates)
 
-En iOS , el cargador de arranque de escritorio está deshabilitado. El nuevo Simulator ZIP está instalado
-[инструкции](BUILD_IOS.md) ; un iPhone real requiere una firma separada.
+Si macOS no abre la aplicación actualizada, descarga el DMG en el navegador y sustituye la aplicación en Aplicaciones.
+
+[ConsoleCrypt](https://consolecrypt.dev/download?lang=es) · [Linux](BUILD_LINUX.md) · [iOS Simulator](BUILD_IOS.md) · [RuStore](ANDROID_RUSTORE.md)

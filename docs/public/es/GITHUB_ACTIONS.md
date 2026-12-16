@@ -138,7 +138,7 @@ liberación; un fallo posterior de envío alimentado por actualización no impid
 ya publicados. Carga completa de artefactos y GitHub troncos permanecen.
 
 Esta política se aplica a las etiquetas que contienen estos cambios de flujo de trabajo. El inmutable
-`v0.5.2` flujo de trabajo todavía contiene la limpieza anterior por trabajo `always()`. Hosted
+`v<semver>` flujo de trabajo todavía contiene la limpieza anterior por trabajo `always()`. Hosted
 Mac máquinas virtuales y Linux ARC `emptyDir` espacios de trabajo son efímeros; retenimiento
 Los archivos en un trabajo no los preservan después de que la máquina o la vaina es destruida.
 Un corredor persistente abruptamente terminado también puede perder su trabajo final de limpieza.
@@ -187,12 +187,13 @@ ficheros). El checkout no debe borrarse
 Archivos desconocidos antes de que la limpieza vigilada funcione.
 
 ```sh
-gh workflow run runner-cleanup.yml --ref main -f platform=macos -f published_tag=v0.5.2
-gh workflow run runner-cleanup.yml --ref main -f platform=windows -f published_tag=v0.5.2
+PUBLISHED_TAG="$(gh release view --json tagName --jq .tagName)"
+gh workflow run runner-cleanup.yml --ref main -f platform=macos -f published_tag="$PUBLISHED_TAG"
+gh workflow run runner-cleanup.yml --ref main -f platform=windows -f published_tag="$PUBLISHED_TAG"
 
 # Explicit one-time cleanup of known old Windows CI GGUF/download/runtime files.
 gh workflow run runner-cleanup.yml --ref main \
-  -f platform=windows -f published_tag=v0.5.2 -f legacy_windows_ai_cache=true
+  -f platform=windows -f published_tag="$PUBLISHED_TAG" -f legacy_windows_ai_cache=true
 ```
 
 La opción legado-cache predetermina a falso, no acepta ningún camino arbitrario, rechaza
@@ -225,11 +226,10 @@ creado por el propietario: Canal de telegramas del proyecto `TELEGRAM_BOT_TOKEN`
 enlace a consolacrypt.dev. Fuera de esta tarea, los scripts no se publican; localmente,
 `--dry-run`.
 
-
 ### Etiquetas diagnósticas Windows
 
 Para la verificación aislada de ConPTY antes de crear una nueva liberación estable
-etiqueta invariable `check-windows-0.5.2-1` (seguir intentos es un nuevo número).
+etiqueta invariable `check-windows-<semver>-1` (seguir intentos es un nuevo número).
 `windows-native-check.yml` en el formato de la etiqueta del corredor anfitrión y la afiliación
 commit `main` , luego lanzamientos `ci-windows.ps1 -NativeOnly` a Windows .
 Este modo compila y realiza sólo pruebas nativas; no retrocede

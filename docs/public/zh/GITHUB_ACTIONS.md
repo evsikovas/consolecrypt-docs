@@ -136,7 +136,7 @@ the checkout's current `HEAD` The persistent Windows runner keeps its
 已经发布。 已完成的文物上传和GitHub日志仍然保留。
 
 这项政策适用于包含这些工作流程变化的标记. 不可改变
-`v0.5.2`工作流程中仍包含较早的每工作`always()`清理. 托管
+`v<semver>`工作流程中仍包含较早的每工作`always()`清理. 托管
 Mac虚拟机和LinuxARC`emptyDir`工作空间为电平;保留
 任务中的文件在机器或吊舱被销毁后不会保存它们。
 突然终止的持久跑者也可能错过其最后的清理工作。
@@ -185,12 +185,13 @@ Linux records of its job ownership under `RUNNER_TEMP` before starting Docker an
 守护清理运行前未知文件 。
 
 ```sh
-gh workflow run runner-cleanup.yml --ref main -f platform=macos -f published_tag=v0.5.2
-gh workflow run runner-cleanup.yml --ref main -f platform=windows -f published_tag=v0.5.2
+PUBLISHED_TAG="$(gh release view --json tagName --jq .tagName)"
+gh workflow run runner-cleanup.yml --ref main -f platform=macos -f published_tag="$PUBLISHED_TAG"
+gh workflow run runner-cleanup.yml --ref main -f platform=windows -f published_tag="$PUBLISHED_TAG"
 
 # Explicit one-time cleanup of known old Windows CI GGUF/download/runtime files.
 gh workflow run runner-cleanup.yml --ref main \
-  -f platform=windows -f published_tag=v0.5.2 -f legacy_windows_ai_cache=true
+  -f platform=windows -f published_tag="$PUBLISHED_TAG" -f legacy_windows_ai_cache=true
 ```
 
 遗留缓存选项默认为虚假, 不接受任意路径, 拒绝
@@ -222,11 +223,10 @@ iOS 预览版会在 Mac 上的 Xcode Simulator 中接受测试。
 链接到 Copercrypt.dev 。 除此任务外, 脚本不出版; 本地 ,
 `--dry-run`
 
-
 ### 诊断标记Windows
 
 在创建新的稳定释放之前对 ConPTY 进行孤立的校验
-不可更改标记`check-windows-0.5.2-1`(之后的尝试是新数字).
+不可更改标记`check-windows-<semver>-1`(之后的尝试是新数字).
 `windows-native-check.yml`关于主机跑车检查标记格式和隶属关系
 实施`main`,然后在Windows发射`ci-windows.ps1 -NativeOnly`.
 此模式只编译并进行本地测试;它不备份

@@ -71,14 +71,9 @@ Do not add `dist/`, tokens, Android keystore or private signature keys.
 
 ## Switching from the old update server
 
-Customers up to 0.3.2 trust only `git.evsikov.net` and
-`updates.consolecrypt.evsikov.net`, including each redirect. Old `stable.json`
-Must point to the real files under the old trusted domain, with the former
-Signature. Redirect to GitHub or a new domain will not update an old client.
-After installation 0.3.2 is used `https://updates.consolecrypt.dev/stable.json`
-And the same public key.
-
 Do not change the syncs saved URL in the profiles: they are included in the local sync.
 Share access trust binding. Maintain an old API domain as alias
 Same server instance and same database; conventional redirect or second independent
 An empty server is no substitute for this compatibility.
+
+Keep the notes file in the client build repository. Publish history on GitHub Releases and maintain task instructions in the documentation.

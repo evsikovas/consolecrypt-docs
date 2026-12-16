@@ -15,7 +15,7 @@ Revisa todas las plataformas y guarda paquetes de CI sin publicación y anuncios
 
 Workflow `Client tag release` comprueba la etiqueta, corre Windows , macOS , Android .
 Linux y iOS Simulador, luego publica siete paquetes en uno GitHub Lanzamiento con SHA-256.
-Comenzando con 1.0.0 iOS , el Simulador es una parte obligatoria de la liberación.
+Comenzando con iOS , el Simulador es una parte obligatoria de la liberación.
 Windows usos GitHub - hospedado `windows-2025` , Linux - `ubuntu-24.04`
 Aislante Docker constructor. Android y iOS uso `cc-macos-arm64`
 con Xcode completo. Para macOS , el mismo Mac se utiliza por defecto.
@@ -161,7 +161,7 @@ el propietario y la fecha de la revisión; el período no es más de tres meses.
 
 - SSH y RDP usan `rsa` 0.10.0 sin excepciones. El agente y las dependencias de
   Runner se verifican antes de publicar.
-- `RUSTSEC-2026-0543` solo cubre `chrono` 0.4.45, que ya no recibe mantenimiento.
+- `RUSTSEC-2026-0543` solo cubre `chrono`, que ya no recibe mantenimiento.
   Revisar antes del 21 de enero de 2027 tras verificar las fechas y las firmas.
 - `RUSTSEC-2024-0429` (glib 0.17.10 en el plugin GTK3): local
   en el puerto de arriba. Su código fuente, conexión de construcción y archivo de bloqueo están protegidos

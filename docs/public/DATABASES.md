@@ -1,11 +1,15 @@
 # Базы данных / Databases
 
+[Базы данных: структура, запросы и результаты](../../guide/ru.md#databases-queries)
+
+![Рабочая область: раскрытая таблица orders, запрос с подсветкой и результат на демонстрационных данных; в шапке — статус TLS и «Разблокировать прод».](../../assets/guide/db-workspace-ru.png)
+
 ## Русский
 
 Раздел «Базы данных» работает с PostgreSQL, MySQL и MariaDB, ClickHouse, Redis,
 MongoDB, Apache Cassandra и ScyllaDB, а также с файлами SQLite. В нём структура базы,
 редактор запросов с вкладками и историей, таблица результатов, EXPLAIN, правка ячеек,
-конструктор таблиц, копирование и экспорт, а также ИИ-помощник. Драйверы встроены в
+конструктор таблиц, копирование и экспорт, а также ИИ-помощник. Драйверы встроены
 приложение, поэтому `psql`, `mysql`, `clickhouse-client`, `redis-cli`, `mongosh` и `cqlsh`
 устанавливать не нужно. Раздел
 доступен на macOS, Windows, Linux и Android. Для iOS релизный CI собирает ZIP и проверяет запуск приложения в Xcode Simulator на Mac.
@@ -34,7 +38,7 @@ MongoDB, Apache Cassandra и ScyllaDB, а также с файлами SQLite. �
    - «Требовать шифрование» — шифрование без проверки сертификата. В
      PostgreSQL пароль тогда используется только через SCRAM-SHA-256-PLUS
      (channel binding): подменивший сертификат перехватчик не получит пароль.
-     Если сервер не умеет SCRAM-PLUS (старые версии, `md5`/`password` в
+     Если сервер не умеет SCRAM-PLUS (старые версии, `md5`/`password`
      `pg_hba.conf`), появится ошибка и переключатель «Разрешить вход без
      привязки к TLS (менее безопасно)», по умолчанию выключен. MySQL/MariaDB
      такой привязки не имеют: от активного перехватчика пароль защищает только
@@ -53,7 +57,7 @@ MongoDB, Apache Cassandra и ScyllaDB, а также с файлами SQLite. �
 
 В блоке «Группа» задаются группа, метки и цвет. Цвет виден на плитке
 подключения и в шапке рабочей области. Список подключений показывается
-плитками или компактным списком — переключатель справа от поиска, как в
+плитками или компактным списком — переключатель справа от поиска, как
 разделе «Хосты»; выбор запоминается на этом устройстве. Поиск находит
 подключение по имени, адресу, базе, движку и меткам, метки над списком
 работают как фильтры.
@@ -75,87 +79,7 @@ MongoDB, Apache Cassandra и ScyllaDB, а также с файлами SQLite. �
 Движок «Cassandra / ScyllaDB» говорит на CQL (нативный протокол, порт 9042)
 и работает с Apache Cassandra 3.11+, 4.x, 5.x и ScyllaDB.
 
-- **Только на этом устройстве.** В версии 0.9.2 подключения Cassandra /
-  ScyllaDB хранятся только на устройстве, где их создали: они не
-  синхронизируются, ими нельзя поделиться, они не попадают в резервную копию
-  хранилища, а история запросов к ним остаётся локальной. Причина — версии
-  ConsoleCrypt до 0.9.1 включительно не умеют читать такие подключения.
-  Подключение и его пароль хранятся в локальной базе профиля, зашифрованные
-  ключами хранилища. На карточке видна метка «Только на этом устройстве».
-  С версии 0.9.14 пункт меню «Синхронизировать через хранилище» переносит
-  подключение и его пароль в хранилище: дальше оно синхронизируется и
-  попадает в резервные копии, как остальные. Перенос возможен, когда все
-  активные устройства аккаунта работают на 0.9.2 или новее (их версии
-  сообщает сервер 0.2.4, протокол 1.13); иначе приложение перечислит
-  устройства, которые нужно обновить. Обратно «только на устройство»
-  подключение не возвращается. Поделиться им с другими людьми по-прежнему
-  нельзя, история запросов остаётся локальной.
-- **Поля.** «Хост» — первый контактный узел; в параметрах можно добавить
-  другие контактные узлы (через запятую, тот же порт), локальный дата-центр,
-  уровни согласованности чтения (по умолчанию `LOCAL_ONE`) и записи
-  (`LOCAL_QUORUM`) и размер страницы CQL (500 строк). «Keyspace» — keyspace по
-  умолчанию (точное имя). Тайм-аут запроса — «Тайм-аут запроса» из лимитов.
-- **Узлы кластера.** Полноценная работа с кластером — только при прямом
-  подключении из той же сети, что и узлы. Тогда приложение берёт адреса узлов
-  из `system.peers` и подключается к каждому узлу дата-центра первого
-  ответившего контактного узла (с тем же TLS): запросы распределяются по узлам
-  с учётом токенов, а при отказе узла переходят на другие. Узлы других
-  дата-центров не используются. С ScyllaDB драйвер подключается к узлам сам,
-  по одному соединению на каждый шард, через shard-aware порт (19042, должен
-  быть доступен; иначе используется обычный порт). Для проверки TLS сертификат
-  узла должен быть выдан на имя из поля «Хост» (или имя TLS) либо на IP-адрес
-  узла. Если узлы недоступны по адресам, которые сообщают о себе (например,
-  проброшен только один порт), остаётся работа через один узел.
-- **Через туннели — один узел.** Через SSH, jump-профиль, прокси, SSH-туннель,
-  проброс Kubernetes или Docker сеанс работает через один узел — первый
-  ответивший (без распределения по узлам и shard-aware); при его
-  недоступности используется следующий контактный узел.
-  Если указан локальный дата-центр, контактный узел должен быть в нём, иначе —
-  ошибка «узел в другом дата-центре» (уровни `LOCAL_*` считаются по
-  дата-центру координатора).
-- **TLS.** Шифрование выполняет само приложение (rustls) с теми же режимами:
-  «Проверять» — цепочка и имя сервера (можно указать свой CA и клиентский
-  сертификат), «Требовать» — только шифрование, «Предпочитать» — без TLS
-  только через туннель или на этом компьютере, по сети — ошибка «Сервер не
-  поддерживает TLS». Вход по паролю в CQL передаёт пароль как есть, поэтому
-  без TLS по сети пароль не отправляется (ошибка про пароль открытым текстом).
-- **Только чтение.** У CQL нет сеанса «только чтение», поэтому защита прода —
-  разбор каждого запроса в приложении: SELECT, `DESCRIBE`, `LIST …` и `USE` —
-  чтение; INSERT/UPDATE/DELETE и `BEGIN … APPLY BATCH` — изменение;
-  CREATE/ALTER — изменение схемы; TRUNCATE, DROP, `ALTER TABLE … DROP`,
-  `ALTER KEYSPACE` и функции/триггеры — опасные (с подтверждением); GRANT,
-  REVOKE и управление ролями — опасные и на проде запрещены даже в окне
-  записи. Неизвестные команды не выполняются. Комментарии не доходят до
-  сервера: выполняется текст, собранный из проверенных токенов. Для прода
-  используйте роль только с правом SELECT.
-- **Предупреждения о сканировании.** Перед SELECT с `ALLOW FILTERING` и перед
-  SELECT без WHERE и LIMIT появляется подтверждение. Предупреждения сервера
-  (например, о tombstones) видны в «Сообщениях».
-- **Результаты.** Данные читаются страницами CQL: следующая страница
-  запрашивается только при «Загрузить ещё». Коллекции (list/set/map),
-  кортежи, векторы и UDT показываются как JSON, blob — как двоичные данные
-  (hex в просмотре), varint/decimal без потери точности, uuid/timeuuid, inet,
-  duration — текстом. Остановка запроса прерывает чтение.
-- **Структура и DDL.** Keyspace (с репликацией) → таблицы, материализованные
-  представления, пользовательские типы, функции и агрегаты → колонки с
-  пометками PARTITION KEY / CLUSTERING ASC|DESC / STATIC и вторичные индексы.
-  DDL — серверный `DESCRIBE` (Cassandra 4+, новые ScyllaDB), иначе собирается
-  из `system_schema`. «Сведения об объекте»: репликация, уплотнение, сжатие,
-  `gc_grace_seconds`, TTL по умолчанию, оценка числа партиций и среднего
-  размера (`system.size_estimates`). Автодополнение — keyspace, таблицы,
-  колонки и ключевые слова CQL.
-- **Правка ячеек** доступна для результата SELECT одной таблицы, в котором
-  есть весь первичный ключ (ключ партиции и кластерные колонки). Каждая
-  строка обновляется через `UPDATE … IF EXISTS` (лёгкая транзакция), поэтому
-  удалённая строка не будет создана заново. Строки одной партиции меняются
-  одним условным `BEGIN BATCH … APPLY BATCH`: если хотя бы одной из них уже
-  нет, не меняется ни одна. Разные партиции меняются по очереди и не вместе —
-  об этом предупреждает окно проверки. Колонки ключа и счётчики не
-  редактируются, строки не добавляются и не удаляются (в CQL запись — это
-  upsert). Для keyspace ScyllaDB с tablets лёгкие транзакции поддерживаются
-  не во всех версиях.
-- **Экспорт** в CSV/JSON и «INSERT» — как `INSERT INTO … JSON '…';`, что
-  сохраняет все типы CQL.
+- В режиме «Только на этом устройстве» подключение и пароль зашифрованы ключами хранилища в локальной базе профиля. Они не попадают в резервные копии хранилища и недоступны для общего доступа. История запросов остаётся локальной. Чтобы перенести подключение, проверьте поддержку на всех устройствах и выберите «Синхронизировать через хранилище».
 
 ### Маршруты
 
@@ -195,7 +119,7 @@ SQLite — это файл, а не сервер. В форме подключе
   что файл не найден. Перед открытием проверяется заголовок: другой файл
   (или зашифрованная база) не открывается. Поддерживается режим WAL.
 - **SSH-хост**, **Docker-контейнер** или **Под Kubernetes** — запросы
-  выполняет программа `sqlite3` (версии 3.16 или новее) на хосте, в
+  выполняет программа `sqlite3` (версии 3.16 или новее) на хосте,
   контейнере или поде; файл никуда не копируется. Запрос передаётся через
   стандартный ввод, а не в командной строке. Если `sqlite3` нет, приложение
   так и скажет. Для продакшн-контекста Kubernetes нужно разрешение на
@@ -218,20 +142,13 @@ SQLite — это файл, а не сервер. В форме подключе
 ROWID), план `EXPLAIN QUERY PLAN` деревом, подсказки, экспорт (в т. ч.
 INSERT с литералами SQLite) и правка ячеек по первичному ключу или `rowid`.
 
-Подключения SQLite хранятся **только на этом устройстве** (значок «Только на
-этом устройстве»): они не синхронизируются, не попадают в хранилище и
-резервные копии и не передаются другим — версии приложения до 0.9.1 не умеют
-их читать. История их запросов тоже остаётся локальной. Подключение к файлу
-через хост (SSH, Docker, Kubernetes) с 0.9.14 можно перенести в хранилище
-пунктом «Синхронизировать через хранилище» (условия — как у Cassandra);
-файл на этом компьютере остаётся только здесь: на другом устройстве его путь
-ничего не значит.
+SQLite хранит данные в файле. Cassandra и ScyllaDB используют CQL. В хранилище можно перенести подключения к Cassandra, ScyllaDB и к SQLite через SSH-хост. Локальный файл SQLite остаётся на компьютере.
 
 ### Режим «Прод»
 
 Прод-подключение открывается только на чтение, и защита у него в два слоя:
 
-- **На сервере.** PostgreSQL и MySQL/MariaDB выполняют каждый запрос в
+- **На сервере.** PostgreSQL и MySQL/MariaDB выполняют каждый запрос
   транзакции только для чтения. ClickHouse получает `readonly=2` в каждом
   запросе. У Redis серверного переключателя нет. Для MongoDB проверяются роли
   пользователя.
@@ -241,7 +158,7 @@ INSERT с литералами SQLite) и правка ячеек по перв�
 
 Когда изменить прод всё же нужно, кнопка **«Разблокировать прод»** в шапке
 рабочей области открывает временное окно записи. Нужно ввести пароль хранилища
-(он проверяется в ядре приложения) и выбрать срок: 5, 15 или 30 минут. Пока окно открыто, в шапке горит красная метка «Запись в
+(он проверяется в ядре приложения) и выбрать срок: 5, 15 или 30 минут. Пока окно открыто, в шапке горит красная метка «Запись
 прод до ЧЧ:ММ» с обратным отсчётом и кнопкой «Заблокировать». Каждый
 изменяющий запрос по-прежнему показывается на проверку, и для него нужно
 ввести пароль хранилища; ячейки результата можно редактировать. Окно
@@ -256,7 +173,7 @@ INSERT с литералами SQLite) и правка ячеек по перв�
 
 Кнопка «Проверить права» в шапке рабочей области сообщает, подтверждена ли
 защита на сервере и есть ли у роли права записи. Для прода лучше использовать роль только для
-чтения: в PostgreSQL — `SELECT` или `pg_read_all_data`, в MySQL — `SELECT`, в
+чтения: в PostgreSQL — `SELECT` или `pg_read_all_data`, в MySQL — `SELECT`,
 ClickHouse — профиль `readonly=1`, в Redis — ACL `+@read -@write`, в MongoDB —
 роль `read`.
 
@@ -271,13 +188,7 @@ ClickHouse — профиль `readonly=1`, в Redis — ACL `+@read -@write`, �
 
 ### Общий доступ
 
-Если сервер синхронизации поддерживает общий доступ к подключениям баз данных
-(сервер 0.1.15 и новее с включённой функцией), в меню подключения появляется
-**Поделиться**. Перед отправкой показывается, какие поля уйдут коллеге:
-движок, адрес, порт, база, пользователь, TLS, лимиты и режим «Прод». Группа,
-история запросов, настройки ИИ и разрешения сеанса не передаются. Пароль и ключ
-клиента передаются только при явной отметке и только если сервер поддерживает
-общие секреты.
+Сохранённым подключением к базе можно поделиться с проверенным устройством коллеги — так же, как хостом или контекстом Kubernetes. Нужен сервер синхронизации с включённой функцией; на sync.consolecrypt.dev она включена. Со старым сервером пункт не показывается. На своём сервере функцию включает флаг CC_SHARED_DB_CONNECTIONS_ENABLED (глава «Свой сервер: возможности, флаги и лимиты»). [Общие подключения баз данных](../../guide/ru.md#databases-sharing)
 
 Маршрут через SSH-хост, профиль переходов, прокси или туннель не передаётся:
 получатель выбирает свой. Для проброса Kubernetes сохраняются пространство
@@ -295,7 +206,7 @@ ClickHouse — профиль `readonly=1`, в Redis — ACL `+@read -@write`, �
 ### Рабочая область
 
 Нажмите на подключение: слева откроется структура, справа — вкладки
-запросов, редактор и результаты. Границы панелей перетаскиваются, кнопки в
+запросов, редактор и результаты. Границы панелей перетаскиваются, кнопки
 шапке скрывают структуру и открывают историю и ИИ-помощника.
 
 Структура загружается по мере раскрытия и раскладывает объекты по папкам.
@@ -348,7 +259,7 @@ MongoDB описание показывается как JSON. Пункт скр
 Сгенерированный текст — DDL из «Открыть в редакторе», запрос из истории,
 черновик помощника, предложенный `SCAN` — добавляется в текущую вкладку
 ниже уже написанного, через пустую строку; курсор встаёт в начало вставки,
-ничего не выполняется. Если открыта вкладка просмотра, текст уходит в
+ничего не выполняется. Если открыта вкладка просмотра, текст уходит
 последнюю вкладку редактора; новая вкладка создаётся, только если других нет.
 
 ### Редактор и выполнение
@@ -400,7 +311,7 @@ ANALYZE, трассировка выполняет запрос, поэтому 
 
 Результат — компактная таблица с номерами строк: сортировка и фильтр по
 колонке, закрепление и скрытие колонок, просмотр полного значения. Сетка
-сначала загружает часть строк (по умолчанию 1000, лимит задаётся в
+сначала загружает часть строк (по умолчанию 1000, лимит задаётся
 «Ограничениях» подключения), остальное подгружается кнопкой «Загрузить ещё».
 На телефоне результат показывается карточками записей. Значения колонок с
 именами вроде `password`, `token`, `secret` скрыты, а при копировании буфер
@@ -412,7 +323,7 @@ ANALYZE, трассировка выполняет запрос, поэтому 
 состояния видно «Выбрано строк: N»; копирование, экспорт и ИИ-помощник
 работают с выбранными строками, если они есть.
 
-Копировать можно ячейку, строку, выделение или весь загруженный результат в
+Копировать можно ячейку, строку, выделение или весь загруженный результат
 CSV, TSV, JSON, NDJSON, Markdown или как SQL `INSERT`. «Экспорт результата»
 заново выполняет запрос и записывает все строки без лимита сетки, с
 прогрессом и отменой. Экспортируются только запросы на чтение: изменяющий
@@ -500,7 +411,7 @@ Redis и MongoDB, а также на телефоне кнопки измене�
 Для PostgreSQL, MySQL, MariaDB, SQLite, ClickHouse и Cassandra/ScyllaDB на компьютере
 данные из CSV можно загрузить в таблицу, для MongoDB — в коллекцию, для Redis —
 в базу или папку ключей: «Импорт данных…» на панели результата (в таблицу
-результата, если это запрос к одной таблице с ключом) или «Импорт из CSV…» в
+результата, если это запрос к одной таблице с ключом) или «Импорт из CSV…»
 меню таблицы, коллекции, базы Redis или папки ключей в дереве. Нужна разрешённая запись (на проде — открытое окно записи). Мастер:
 
 1. **Файл** — CSV, TSV или текст до 200 МБ; файл читается потоком и никуда,
@@ -582,7 +493,7 @@ Cassandra этого пункта нет: таблице CQL нужен перв
 
 ### Конструктор таблиц
 
-Таблицу можно создать или изменить без ручного SQL. «Создать таблицу…» есть в
+Таблицу можно создать или изменить без ручного SQL. «Создать таблицу…» есть
 меню схемы (PostgreSQL), базы данных (MySQL/MariaDB, ClickHouse, SQLite), keyspace (Cassandra/ScyllaDB) и папки
 «Таблицы», а также кнопкой в заголовке рабочей области; для MongoDB пункт
 называется «Создать коллекцию…» и доступен у базы данных подключения.
@@ -624,7 +535,7 @@ INTEGER, REAL, TEXT, BLOB и ANY) или `WITHOUT ROWID` (нужен перви�
 время отключается, чтобы удаление старой таблицы не затронуло строки других
 таблиц. Если в таблице есть то, что конструктор не переносит (триггеры,
 вычисляемые столбцы, COLLATE, индексы по выражениям, частичные или с порядком),
-изменения, требующие пересоздания, не выполняются — их нужно сделать в
+изменения, требующие пересоздания, не выполняются — их нужно сделать
 редакторе; переименования и новые столбцы по-прежнему работают.
 
 **Cassandra и ScyllaDB.** Первичный ключ обязателен: первые N его столбцов —
@@ -673,7 +584,7 @@ UNLOGGED (при создании и через `SET LOGGED/UNLOGGED`); в Click
 без обратной косой черты). Ограничения: параметры, задаваемые при создании
 (движок, ключ сортировки ClickHouse, секционирование), здесь не меняются;
 переход между serial и identity в PostgreSQL делается в редакторе. TTL и
-SETTINGS ClickHouse приложение не выполняет ни в конструкторе, ни в
+SETTINGS ClickHouse приложение не выполняет ни в конструкторе, ни
 редакторе: их не разбирает анализатор SQL, через который проходит каждый
 запрос, — используйте `clickhouse-client` в терминале.
 
@@ -693,7 +604,7 @@ SETTINGS ClickHouse приложение не выполняет ни в кон�
 запросов: «SQL · PostgreSQL» (20), «SQL · MySQL/MariaDB» (20),
 «SQL · ClickHouse» (20), «Redis» (15), «MongoDB» (15), «SQLite» (15) и «Cassandra / ScyllaDB»
 (17: схема из `system_schema`, узлы кластера, оценки размера, партиции, TTL,
-токены, роли и права, создание таблицы временного ряда и `INSERT … JSON`). Они добавляются в
+токены, роли и права, создание таблицы временного ряда и `INSERT … JSON`). Они добавляются
 хранилище только по нажатию кнопки, после чего их можно править и удалять как
 обычные сниппеты. В наборах: активные и долгие запросы, дерево блокировок,
 размеры таблиц и баз, использование индексов, мёртвые строки и autovacuum,
@@ -812,80 +723,7 @@ server never sees them.
 The “Cassandra / ScyllaDB” engine speaks CQL (native protocol, port 9042) and
 works with Apache Cassandra 3.11+, 4.x, 5.x and ScyllaDB.
 
-- **This device only.** In 0.9.2, Cassandra / ScyllaDB connections stay on the
-  device that created them: they are not synced, cannot be shared, are not in
-  vault backups, and their query history stays local, because ConsoleCrypt
-  0.9.1 and earlier cannot read them. The connection and its password are
-  kept in the profile's local database, encrypted with the vault's keys; the
-  card shows “This device only”. Since 0.9.14 **Sync with the vault** in the
-  menu moves the connection and its password into the vault: from then on it
-  syncs and is backed up like the others. It works once every active device
-  of the account runs 0.9.2 or later (server 0.2.4, protocol 1.13, reports
-  their versions); otherwise the app lists the devices to update. It does
-  not go back to this device only. It still cannot be shared with other
-  people, and its query history stays local.
-- **Fields.** “Host” is the first contact point; the options add more contact
-  points (comma-separated, same port), the local data center, read
-  (`LOCAL_ONE` by default) and write (`LOCAL_QUORUM`) consistency and the CQL
-  page size (500 rows). “Keyspace” is the default keyspace (exact name). The
-  request timeout is the statement timeout from the limits.
-- **Cluster nodes.** Directly, the app reads node addresses from
-  `system.peers` and connects to every node in the data center of the first
-  contact point that answers (with the same TLS): requests are spread over the
-  nodes by token and move to other nodes when one fails. Nodes of other data
-  centers are not used. Through an SSH host, jump profile, proxy, SSH tunnel,
-  Kubernetes or Docker forward the session works through one node, the first
-  that answers (a forward reaches one endpoint); the next contact point takes
-  over when it is down. Full cluster use therefore needs a direct connection
-  from the nodes' own network. There, with ScyllaDB, the driver dials the
-  nodes itself with one connection per shard through the shard-aware port
-  (19042 must be reachable, else the regular port is used); with TLS
-  verification a node's certificate must name the “Host” (or TLS name) or the
-  node's IP address. Nodes that cannot be reached at the addresses they
-  announce (only one port forwarded, say) leave the session on one node. With a local
-  data center set, the contact point must be in it (`LOCAL_*` levels follow
-  the coordinator's data center).
-- **TLS** is done by the app (rustls) with the usual modes: “Verify” checks the
-  chain and name (custom CA and client certificates supported), “Require” only
-  encrypts, “Prefer” goes without TLS only through a tunnel or on this
-  computer and fails with “The server does not support TLS” over the network.
-  CQL password authentication sends the password as is, so it is never sent
-  without TLS over the network.
-- **Read-only.** CQL has no read-only session, so production is protected by
-  the app's own statement classification: SELECT, `DESCRIBE`, `LIST …` and
-  `USE` read; INSERT/UPDATE/DELETE and `BEGIN … APPLY BATCH` write;
-  CREATE/ALTER change the schema; TRUNCATE, DROP, `ALTER TABLE … DROP`, `ALTER
-  KEYSPACE` and functions/triggers are destructive (confirmed); GRANT, REVOKE
-  and role management are destructive and refused on production even in a
-  write window. Unknown statements never run, and comments never reach the
-  server: the executed text is rebuilt from the inspected tokens. Use a
-  SELECT-only role for production.
-- **Scan warnings.** A SELECT with `ALLOW FILTERING`, or without WHERE and
-  LIMIT, asks for confirmation first. Server warnings (tombstones and the
-  like) appear under “Messages”.
-- **Results** are read page by page; the next CQL page is fetched only on
-  “Load more”. Collections, tuples, vectors and UDTs show as JSON, blobs as
-  binary (hex in the viewer), varint/decimal keep every digit, uuid/timeuuid,
-  inet and duration are text. Stopping a query stops the reading.
-- **Structure and DDL.** Keyspaces (with replication) → tables, materialized
-  views, user types, functions and aggregates → columns marked PARTITION KEY /
-  CLUSTERING ASC|DESC / STATIC, and secondary indexes. DDL comes from the
-  server's `DESCRIBE` (Cassandra 4+, recent ScyllaDB) or is built from
-  `system_schema`. Object details: replication, compaction, compression,
-  `gc_grace_seconds`, default TTL, estimated partitions and mean partition
-  size (`system.size_estimates`). Completion covers keyspaces, tables, columns
-  and CQL keywords.
-- **Cell editing** works on a single-table SELECT that returns the whole
-  primary key (partition and clustering columns). Rows are updated with
-  `UPDATE … IF EXISTS` (a lightweight transaction), so a deleted row is not
-  recreated. Rows of one partition change in one conditional
-  `BEGIN BATCH … APPLY BATCH`: if any of them is gone, none changes.
-  Different partitions change one after another, not together — the review
-  warns about it. Key columns and counters are not editable, and rows are not
-  added or deleted (a CQL write is an upsert). ScyllaDB keyspaces with tablets
-  support lightweight transactions only in recent versions.
-- **Export** to CSV/JSON, and “INSERT” as `INSERT INTO … JSON '…';`, which
-  keeps every CQL type.
+- В режиме «Только на этом устройстве» подключение и пароль зашифрованы ключами хранилища в локальной базе профиля. Они не попадают в резервные копии хранилища и недоступны для общего доступа. История запросов остаётся локальной. Чтобы перенести подключение, проверьте поддержку на всех устройствах и выберите «Синхронизировать через хранилище».
 
 ### Routes
 
@@ -939,13 +777,7 @@ point here) and Triggers. DDL, object details (file size, row estimate from
 completion, export (including INSERT with SQLite literals) and cell editing by
 primary key or `rowid` work as for the other engines.
 
-SQLite connections are kept **on this device only** (“This device only”
-badge): they are not synced, stored in the vault or its backups, or shared,
-because app versions up to 0.9.1 cannot read them. Their query history stays
-local too. Since 0.9.14 a file reached through a host (SSH, Docker,
-Kubernetes) can move into the vault with **Sync with the vault** (same
-conditions as Cassandra); a file on this computer stays here, as its path
-means nothing on another device.
+SQLite хранит данные в файле. Cassandra и ScyllaDB используют CQL. В хранилище можно перенести подключения к Cassandra, ScyllaDB и к SQLite через SSH-хост. Локальный файл SQLite остаётся на компьютере.
 
 ### Production
 
@@ -981,13 +813,7 @@ Redis `KEYS` never runs; the equivalent `SCAN` is offered for the editor.
 
 ### Sharing
 
-When the sync server supports database connection sharing (server 0.1.15 or
-later with the feature enabled), the connection menu offers **Share**. The
-preview lists exactly what a colleague receives: engine, address, port,
-database, user, TLS, limits and the production marker. Groups, query history,
-AI settings and session permissions are never shared. The password and client
-key are included only when explicitly selected and only if the server also
-supports shared secrets.
+Сохранённым подключением к базе можно поделиться с проверенным устройством коллеги — так же, как хостом или контекстом Kubernetes. Нужен сервер синхронизации с включённой функцией; на sync.consolecrypt.dev она включена. Со старым сервером пункт не показывается. На своём сервере функцию включает флаг CC_SHARED_DB_CONNECTIONS_ENABLED (глава «Свой сервер: возможности, флаги и лимиты»). [Общие подключения баз данных](../../guide/ru.md#databases-sharing)
 
 A route through an SSH host, jump profile, proxy or tunnel is not shared: the
 recipient selects their own. A Kubernetes forward keeps its namespace and
@@ -1113,7 +939,7 @@ The status line shows the rows fetched, the elapsed time, the date and time
 the query finished, “more available” when rows are left on the server, and
 the selected rows and pending changes.
 
-On desktop, sessions with writes allowed (non-production, or production in
+On desktop, sessions with writes allowed (non-production, or production
 its write window) can change, add and delete rows of a simple single-table
 `SELECT`. Rows are identified by the primary key or, without one, by the
 first unique key of NOT NULL columns (physical row addresses such as `ctid`
@@ -1193,7 +1019,7 @@ are left out. Skip-existing and insert-or-update key on `_id` (its column must
 be mapped; 24 hex digits into an objectId field become an ObjectId); updates
 are `update` with `$set` and `upsert: true`. A date or timestamp without a time
 zone is UTC. “Delete every document first” is a `delete` with an empty
-filter. **Redis:** one column is the `key` (a key folder's prefix goes in
+filter. **Redis:** one column is the `key` (a key folder's prefix goes
 front). One more column mapped to `value` makes a string (`SET`); several
 columns named as fields make a hash (`HSET`, empty fields left out). Insert
 and skip-existing never overwrite a key: a string is written with `SET … NX`,
@@ -1215,7 +1041,7 @@ turned off, and any entry can become a snippet.
 
 ### Table designer
 
-Tables can be created and changed without writing SQL. «Create table…» is in
+Tables can be created and changed without writing SQL. «Create table…» is
 the menu of a schema (PostgreSQL), a database (MySQL/MariaDB, ClickHouse, SQLite), a keyspace (Cassandra/ScyllaDB) and
 the Tables folder, and in the workspace header; for MongoDB it is «Create
 collection…» on the connection's database. «Edit structure…» on a table loads
@@ -1226,7 +1052,7 @@ database, comment, and the sections Columns, Keys, Foreign keys, Indexes,
 Checks, Options and DDL. Columns have a name, a type (the engine's type list
 with search, or any type typed in), length and scale, NOT NULL, a default
 (with presets such as `now()`, `CURRENT_TIMESTAMP`, `gen_random_uuid()`),
-auto increment (identity or `serial` in PostgreSQL, `AUTO_INCREMENT` in
+auto increment (identity or `serial` in PostgreSQL, `AUTO_INCREMENT`
 MySQL), primary key, unique and comment; rows can be dragged, duplicated and
 removed. Plain text in the default field becomes a string (`active` →
 `'active'`); expressions and numbers stay as written. Foreign keys pick the
@@ -1249,7 +1075,7 @@ and indexes change in place with `ALTER TABLE`. Anything else — dropping a
 column, changing a type, NULL or default, keys, checks, foreign keys or
 options — rebuilds the table the way the SQLite documentation describes: a
 new table under a temporary name, the rows copied over, the old table
-dropped, the new one renamed and the indexes recreated. The script runs in
+dropped, the new one renamed and the indexes recreated. The script runs
 one transaction (for a file on this computer and through `sqlite3` on a
 host), with foreign key enforcement off for its duration so dropping the old
 table never touches rows of other tables. When the table has what the
@@ -1270,7 +1096,7 @@ renamed; columns are added and dropped, indexes and options change. CQL
 statements run one by one, without a transaction.
 
 Nothing runs on the server while you design: changes stay in a draft. The
-tab, new and changed rows are marked; a new table and its columns appear in
+tab, new and changed rows are marked; a new table and its columns appear
 the tree right away in green, changed ones in orange (with a dot marker), and
 clicking them returns to the designer. Undo and «Revert all» are there.
 Validation runs as you type: empty or duplicate names, unknown key columns,
@@ -1285,7 +1111,7 @@ script (highlighting, line numbers, wrap switch) and «Open in editor»,
 data is dropped or the table is rewritten, asks for the vault passphrase, and
 the run goes through the usual query review and production guard (a
 production connection needs an open write window). PostgreSQL applies the
-script in one transaction, so a failure changes nothing; so does SQLite. DDL in
+script in one transaction, so a failure changes nothing; so does SQLite. DDL
 MySQL/MariaDB, ClickHouse, MongoDB and Cassandra is not transactional: the dialog says
 so and, on failure, shows which statements were already applied. After a
 successful run the tree refreshes and the designer keeps working on the
@@ -1294,13 +1120,13 @@ save / Cancel».
 
 When editing an existing table the designer compares the draft with the
 server structure and generates ALTER statements: added, dropped and renamed
-columns, type, NULL and default changes, keys, indexes and checks; in
+columns, type, NULL and default changes, keys, indexes and checks;
 PostgreSQL also dropping an identity and switching ALWAYS ↔ BY DEFAULT, and
 UNLOGGED (at creation and through `SET LOGGED/UNLOGGED`); in ClickHouse
 renaming the table (`RENAME TABLE`) and removing a column default or comment.
 Comments may contain an apostrophe (in MySQL/MariaDB without a backslash).
 Limits: options set at creation (engine, ClickHouse sorting key,
-partitioning) are not changed here; switching between serial and identity in
+partitioning) are not changed here; switching between serial and identity
 PostgreSQL is done in the editor. The app runs ClickHouse TTL and SETTINGS
 neither in the designer nor in the editor: the SQL parser every query goes
 through cannot read them — use `clickhouse-client` in a terminal.

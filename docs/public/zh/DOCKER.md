@@ -1,10 +1,14 @@
 # Docker
 
-## 审核聊天中的操作 · 1.5.6
+[Docker:主机和集装箱](../../../guide/zh.md#docker-containers)
+
+![按编曲项目分组的Demo容器,带有州过滤器.](../../../assets/guide/docker-containers-en.png)
+
+## 审核聊天中的操作
 
 批准前核对主机、用户、镜像和绑定地址。更改端口前检查原容器 ID 和数据位置。断线后通过原运行 ID 查询结果。
 
-[审核来自 CLI 的 Docker 计划 · 1.5.6](../../../guide/zh.md#docker-details-cli-review) · [ConsoleCrypt CLI 工具](CLI.md)
+[审核来自 CLI 的 Docker 计划](../../../guide/zh.md#docker-details-cli-review) · [ConsoleCrypt CLI 工具](CLI.md)
 
 ![确认前核对镜像和 127.0.0.1:9001 → 8000/tcp 端口映射。](../../../assets/guide/cli-review-zh.png)
 

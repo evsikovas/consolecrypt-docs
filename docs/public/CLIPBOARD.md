@@ -1,5 +1,9 @@
 # Буфер обмена / Clipboard
 
+[Настройки: что где находится](../../guide/ru.md#settings-overview)
+
+![«Очищать буфер обмена»: от 30 секунд до 1 дня после копирования секрета.](../../assets/guide/clipboard-settings-ru.png)
+
 ## Русский
 
 ConsoleCrypt копирует данные тремя способами.

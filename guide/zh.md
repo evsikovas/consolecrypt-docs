@@ -2,7 +2,7 @@
 
 [Русский](ru.md) · [English](en.md) · [Español](es.md) · [README](../README.md) · [网站](https://consolecrypt.dev/guide?lang=zh)
 
-分步操作指南附有真实界面截图，截图使用演示数据。部分历史截图以英语显示。版本详见[清单](../assets/guide/manifest.json)。
+本指南使用演示数据，部分截图为英文界面。
 
 ## 常用操作
 
@@ -157,7 +157,7 @@
 
 4. 设备密钥需要使用特勤局运行,解锁的系统密钥环,如GNOME密钥环. 启动客户端前, 使用您的桌面工具创建并解锁默认密钥环 。 密钥环密码与您的ConsoleCrypt 账户密码和金库密码隔开 。
 
-5. 对于 Linux x64，从 0.9.14 开始,一个 DEB 或 RPM 复制的应用程序更新: 设置 → 更新 → 下载和安装,管理员密码,然后重新启动. 更新0.9.14本身和没有从包中手动安装的复制品:从下载器中下载新的DEB或RPM,并以同样的方式安装. 更新前, 保存加密备份并完成重要会话SSH ; 保留您的金库和密钥环 。
+5. 先保存加密备份并结束重要的 SSH 会话。若使用 DEB 或 RPM 安装，请打开“设置 → 更新”，选择“下载并安装”，输入管理员密码并重启应用。若没有该按钮，请下载对应架构的安装包并覆盖安装。保留保险库和密钥环。
 
 ### Ubuntu / Debian – DEB 软件包
 
@@ -208,6 +208,10 @@ ConsoleCrypt有单独的访问层. 通过电子邮件重置您的账户密码不
 > **注意**
 >
 > 不要只为删除一个提示而重设密钥链:这样做可能会删除设备密钥. 先保留你的复原套件和加密备份
+
+![解锁屏幕:密码句、系统解锁、“解锁安全密钥”、“忘记密码句?” 和配置动作。](../assets/guide/unlock-en.png)
+
+解锁屏幕:密码句、系统解锁、“解锁安全密钥”、“忘记密码句?” 和配置动作。
 
 <a name="vault"></a>
 
@@ -269,10 +273,6 @@ ConsoleCrypt有单独的访问层. 通过电子邮件重置您的账户密码不
 
 手机上的回收 Kit:下面有QR代码的整词. 插图仅包含演示数据.
 
-![解锁屏幕:密码句、系统解锁、“解锁安全密钥”、“忘记密码句?” 和配置动作。](../assets/guide/unlock-en.png)
-
-解锁屏幕:密码句、系统解锁、“解锁安全密钥”、“忘记密码句?” 和配置动作。
-
 ![该应用程序要求安全密钥PINmacOS;在Windows,Windows上要求.](../assets/guide/security-key-pin-en.png)
 
 该应用程序要求安全密钥PINmacOS;在Windows,Windows上要求.
@@ -303,7 +303,7 @@ PIN之后,键会眨眼,等待触摸;应用程序说直到键解答.
 
 2. 选择待决设备, 选择“ 验证和批准 ” , 并通过一个独立的通道比较两个设备上显示的全部代码 。
 
-3. 在服务器0.2.2之后,一旦请求在一个可信任的设备上打开,新设备就显示从两个设备的密钥中计算出该设备的名称和相同的配对代码。 在新设备上, 将“ 代码匹配“ ...” 上的代码并选择“ 代码匹配 ” ;没有勾选,您无法确认 。 批准签名覆盖了金库钥匙,新设备用你确认的钥匙检查. 一旦服务器显示这个配对代码,它就不能回到旧的不受限制的方式——应用程序拒绝批准.
+3. 一旦请求在一个可信任的设备上打开,新设备就显示从两个设备的密钥中计算出该设备的名称和相同的配对代码。 在新设备上, 将“ 代码匹配“ ...” 上的代码并选择“ 代码匹配 ” ;没有勾选,您无法确认 。 批准签名覆盖了金库钥匙,新设备用你确认的钥匙检查. 一旦服务器显示这个配对代码,它就不能回到旧的不受限制的方式——应用程序拒绝批准.
 
 4. 使用一个较老的服务器,批准工作与以前一样,金库钥匙标记为“未确认的故障钥匙”。 在设备中选择“用密码句确认”或“地址 → 空格” , 并输入一次金库密码句 。 如果账户的另一个设备报告不同的密钥,设备会显示“一个设备收到不同的金库密钥”并带有“撤销”按钮。
 
@@ -319,7 +319,7 @@ PIN之后,键会眨眼,等待触摸;应用程序说直到键解答.
 
 10. 当您从新设备上签字时,服务器可能会回答“到达的装置限制(N)——撤销你不再使用的装置,然后再次签字”或“今天有太多的新装置”。 在...之后再试一次......”。 同事查询、 共享和添加您的设备, 显示请求有限时等待的秒数 。
 
-11. 随着服务器0.2.4,从一个尚未信任的设备中删除金库,在7天后生效. 信任的设备显示“这个金库将被删除......”,并显示“保存金库”;如果你没有要求,请选择它并更改账户密码。
+11. 从一个尚未信任的设备中删除金库,在7天后生效. 信任的设备显示“这个金库将被删除......”,并显示“保存金库”;如果你没有要求,请选择它并更改账户密码。
 
 12. 在服务器上删除金库时,同步停止并命名原因( “在服务器上找不到错误 ” ) , 而不是永远重试 。 服务器上的数据如果无法进行真实性检查,则永远不会替换设备上的最后一份解密副本.
 
@@ -363,7 +363,7 @@ Demo设备列表;访问批准是一个单独的步骤.
 
 ## 6. 防止在新设备上签字
 
-如果有人从新设备中签入你的账户,你马上发现,设备被暂时限制. 这种保护需要同步服务器0.116或稍后.
+如果有人从新设备中签入你的账户,你马上发现,设备被暂时限制.
 
 1. 对于每个新设备,服务器都会向您的账户地址发送电子邮件. 电子邮件包含一个“不是我”的链接。
 
@@ -387,7 +387,7 @@ Demo设备列表;访问批准是一个单独的步骤.
 
 ## 7. 公司注册:SSO和主动目录
 
-同步服务器 0. 2. 0 , 以后只能通过您的组织授权服务器录用账户 。 客户端 0. 9. 0 检测服务器的模式并显示匹配表单 。 只有账户的注册更改 :您的金库密码句仍然打开金库 。
+客户端会自动识别企业登录方式并显示相应表单。登录后，仍需使用保险库密码解锁。
 
 1. 选择“ 连接到服务器” ,请从您的管理员中输入地址HTTPS 并按下检查 。 公司服务器显示一个“公司登录”块,命名授权服务器;该模式不提供注册、账户密码和“忘却密码”。
 
@@ -511,7 +511,7 @@ ConsoleCrypt现在支持RDP连接. 它直接连接到标准的微软RDP服务器
 
 > **注意**
 >
-> 在创建RDP主机之前,将每个工作空间设备更新到0.3版本或稍后版本. 年长的客户端无法看到RDP主机,但可以更改其相关的证书和组. RDP主机在运行当前客户端的设备之间同步 。 一个RDP主机可以和经核实的同事共享:主机菜单中的"共享"只在选中时发送地址,端口,用户和域名,以及注释和密码;0.9.14之前的客户端不会显示这样的卡. 无法在移动中重定向文件夹 。 剪贴板和驱动器的可用性也取决于Windows服务器政策.
+> RDP 主机会在设备间同步。在主机菜单中选择“共享”，选择已验证的接收者。默认发送地址、端口、用户和域，仅勾选时发送备注和密码。移动端不支持文件夹重定向。Windows 策略可能限制驱动器和剪贴板。
 
 ![创建 RDP主机:Windows - 特定字段并保存密码在金库中 。 Demo数据.](../assets/guide/rdp-host-editor-en.png)
 
@@ -665,7 +665,7 @@ Demo会话权限:文本剪贴板和带有单独写权限的选定文件夹. 未�
 
 在「密码」中可以打开 KeePass KDBX 3/4 数据库，也可以连接 Vault 或 OpenBao 机密服务器。SSH 和 RDP 凭据有单独的栏目。
 
-1. 自1.1.0起,左下方列表只显示解锁的数据库. +旁的小锁按钮打开其他记忆中的数据库. 选择一个可以解锁;其...菜单和WebDAV设置仍然在该拾取器中可用.
+1. 左下方列表只显示解锁的数据库. +旁的小锁按钮打开其他记忆中的数据库. 选择一个可以解锁;其...菜单和WebDAV设置仍然在该拾取器中可用.
 
 2. 所有条目和无文件夹都是条目过滤器,从实际文件夹树中分离出来. 没有文件夹显示存储在数据库根上的条目,因此无法将其重新命名为文件夹 。 回收桶与活动组分离. 字段卡比较紧凑,同时能容纳长的值和更大的文本.
 
@@ -675,11 +675,11 @@ Demo会话权限:文本剪贴板和带有单独写权限的选定文件夹. 未�
 
 5. 添加条目并添加组创建内容 。 条目支持标题,用户名,URL,密码,注释和自定义字段. 确认一个表单立即保存加密文件;数据库名称旁边的状态显示结果.
 
-6. 自1.0.4起, 使用文件夹的... 菜单或右键单击,在确认后重命名或删除 。 删除将文件夹,分组和条目移动到 KDBX 回收本; root 组和系统 bin本身被保护不被删除. 包含系统回收本的文件夹只能重新命名 。 在电话中,选择带有分组按钮的文件夹,然后打开相邻的... 菜单。 两者都改变自动保存,包括WebDAV数据库.
+6. 使用文件夹的... 菜单或右键单击,在确认后重命名或删除 。 删除将文件夹,分组和条目移动到 KDBX 回收本; root 组和系统 bin本身被保护不被删除. 包含系统回收本的文件夹只能重新命名 。 在电话中,选择带有分组按钮的文件夹,然后打开相邻的... 菜单。 两者都改变自动保存,包括WebDAV数据库.
 
-7. 在1.0.6中,系统回收箱有一个垃圾图标. 选择它或回收的文件夹并使用空回收桶, 也可以从本菜单中找到 。 确认在保存活动数据的同时删除所有回收组,子组和条目. 回收组或条目也经确认后永久删除。 空系统 binstay; 更改自动保存, 包括 WebDAV .
+7. 系统回收箱有一个垃圾图标. 选择它或回收的文件夹并使用空回收桶, 也可以从本菜单中找到 。 确认在保存活动数据的同时删除所有回收组,子组和条目. 回收组或条目也经确认后永久删除。 空系统 binstay; 更改自动保存, 包括 WebDAV .
 
-8. 从1.0.1开始,开放式卡片中的音符总是作为纯文本可见,包括多行. 密码和自定义的秘密字段保持遮掩;KDBX文件保持加密.
+8. 开放式卡片中的音符总是作为纯文本可见,包括多行. 密码和自定义的秘密字段保持遮掩;KDBX文件保持加密.
 
 9. 右键单击一个条目打开其卡片,移动到另一个组或删除它. 您也可以将条目拖放到文件夹中 。 在电话上,用... ... 按钮或一个长的按键。
 
@@ -837,7 +837,7 @@ KDBX欢迎:创建,开放或连接WebDAV.
 
 5. 保存错误或冲突后,更改会留在开放数据库中。 在解决冲突前保存本地副本 。 重试保存手柄会临时出现网络错误,而不解除覆盖保护功能.
 
-6. 在添加WebDAV连接之前,将每个设备更新到1.0.0. 设置存在于加密金库设置和密码中单独的加密密钥中。 较老的客户端在保存设置时可以放下一个不熟悉的字段.
+6. 在添加WebDAV连接之前,将每个设备更新. 设置存在于加密金库设置和密码中单独的加密密钥中。 较老的客户端在保存设置时可以放下一个不熟悉的字段.
 
 7. 在电脑上连接 WebDAV 并同步配置。在手机上打开相同的配置，然后选择 WebDAV 数据库。「最近打开的数据库」最多显示此设备上最近打开的五个数据库。
 
@@ -845,7 +845,7 @@ KDBX欢迎:创建,开放或连接WebDAV.
 
 > **注意**
 >
-> ConsoleCrypt服务器0.2.4 / 协议 1.13已经传输这些加密对象;不需要新的API或数据库迁移. 它不会传输KDBX,密钥文件或快速解锁密钥.
+> 服务器同步加密的 WebDAV 设置和密码，不传输 KDBX 文件、密钥文件或快速解锁密钥。
 
 ![用一个完整HTTPS文件的例子连接设置URL.](../assets/guide/passwords-webdav-en.png)
 
@@ -951,7 +951,7 @@ KDBX欢迎:创建,开放或连接WebDAV.
 
 ## 19. 终端、 标签和选择
 
-标签会有一个终端会话SSH,加上macOS和Windows的本地贝壳,或者在分裂成扇形时,最多可以并排四个. 电话有一个特殊的键条;计算机有快捷键和上下文菜单.
+在 Windows、macOS 和 Linux 上，一个标签页最多可分为九个面板，用于 SSH 会话或本地终端。手机上提供特殊按键栏。
 
 1. 在 Windows、macOS 或 Linux 上，点击终端工具栏按钮或按 Ctrl+Shift+M / ⌘⇧M 开启极简模式。屏幕只显示终端和顶部或左侧的标签，现有会话、输出和分屏都会保留。按 Ctrl+K / ⌘K 可打开命令面板。点击退出按钮或再次按相同的快捷键可恢复原界面。手机端没有此模式。
 
@@ -969,13 +969,13 @@ KDBX欢迎:创建,开放或连接WebDAV.
 
 8. 右键单击标签以重命名、复制、关闭、关闭其他标签或关闭右边的标签。 突出显示带有新输出的背景标签,侧边栏显示在标签计数旁边的此类标签的单独计数. 设置 → 终端设置字体(来自已安装的单空间字体)和标签字幕:列表名称,地址或计算机名称,或无.
 
-9. 在桌面上可以拖曳标签到另一个地方,在左上方的条形带和列中;在列中的Alt+↑ / Alt+↓ 做同样的事情. 活动标签仍为活动 。 标签栏中的拆分按钮打开另一个会话到旁边的同一目标——“右侧”(Cmd/Ctrl+Shift+\\)或“下方”(Cmd/Ctrl+Shift+−),每个标签最多4个平板块;点击或Cmd/Ctrl+\]将输入移到另一个平板块,可以拖动分隔器,一个平板块标题中的十字会关闭它.
+9. 在顶部或左侧标签栏中拖动标签。左侧也可用 Alt+↑ 或 Alt+↓ 排序。选中面板后，选择向右拆分 (Cmd/Ctrl+Shift+\\) 或向下拆分 (Cmd/Ctrl+Shift+−)。每个面板可独立滚动。单击面板或按 Cmd/Ctrl+\] 切换焦点，拖动分隔线调整大小。
 
 10. 断开后,请在标签旗下重新连接 。 输出缓冲直到标签关闭; 关闭结束该会话 。
 
 11. “安排 · 终端 · 标签放置”:上端或左端。 左侧是带有名称和地址的标签的列;拖动它的边缘以更改宽度或折叠到图标中. 当列显示时, 应用程序侧边栏会一直折叠,直到您展开它 。 选择保留在这个设备上 。
 
-**本章内容** [监控 SSH 会话中的主机负载](#terminal-ssh-monitoring) · [通过 SSH 管理 tmux 会话](#terminal-tmux) · [搜索、字符编码和状态栏](#terminal-session-tools) · [Android 平板和外接显示器](#terminal-android-wide) · [通过 SSH 查看服务器的 cron 计划](#terminal-cron) · [ConsoleCrypt 自研 SSH 会话代理 · 1.5.6](#terminal-ssh-agent) · [重新连接与服务器保存的内容](#terminal-ssh-resume) · [任务、状态与输出权限](#terminal-ssh-tasks)
+**本章内容** [监控 SSH 会话中的主机负载](#terminal-ssh-monitoring) · [通过 SSH 管理 tmux 会话](#terminal-tmux) · [搜索、字符编码和状态栏](#terminal-session-tools) · [Android 平板和外接显示器](#terminal-android-wide) · [通过 SSH 查看服务器的 cron 计划](#terminal-cron) · [ConsoleCrypt 自研 SSH 会话代理](#terminal-ssh-agent) · [重新连接与服务器保存的内容](#terminal-ssh-resume) · [任务、状态与输出权限](#terminal-ssh-tasks)
 
 <a id="terminal-ssh-monitoring"></a>
 
@@ -1033,7 +1033,7 @@ reports-sync 在工作日 UTC 09:30 运行。SSH 面板中可查看命令和接�
 
 <a id="terminal-ssh-agent"></a>
 
-### ConsoleCrypt 自研 SSH 会话代理 · 1.5.6
+### ConsoleCrypt 自研 SSH 会话代理
 
 如果想让构建任务在服务器上继续运行，稍后再从另一台电脑接入，请先创建代理会话。客户端断开后，Shell 及其进程仍在相应的 Linux 账户下运行。普通 SSH 标签页中已启动的进程不会自动转入代理会话。
 
@@ -1392,7 +1392,7 @@ reports 文件夹中 monthly-report.pdf 的文件菜单。旁边的 Team NAS 标
 
 2. 在项目文件树中选择文件。要运行命令，请点击文件下方的终端图标。本地项目可以选择 shell，SSH 项目的终端会连接到同一台服务器。
 
-**本章内容** [文件自动保存](#editor-editor-autosave) · [项目聊天与创建文件 · 1.5.6](#editor-project-chat)
+**本章内容** [文件自动保存](#editor-editor-autosave) · [项目聊天与创建文件](#editor-project-chat)
 
 <a id="editor-editor-autosave"></a>
 
@@ -1406,7 +1406,7 @@ reports 文件夹中 monthly-report.pdf 的文件菜单。旁边的 Team NAS 标
 
 <a id="editor-project-chat"></a>
 
-### 项目聊天与创建文件 · 1.5.6
+### 项目聊天与创建文件
 
 在编辑器中打开文件夹，进入 AI 聊天的“编辑器”页。切换文件或关闭侧栏后，已打开项目的对话仍会保留。通用聊天与项目聊天相互独立。
 
@@ -1556,11 +1556,11 @@ reports 文件夹中 monthly-report.pdf 的文件菜单。旁边的 Team NAS 标
 
 7. Answers使Markdown:标题,列表,强调和代码;代码块中的命令作为有动作的牌出现. 侧边栏底部的图标显示默认答案:内置模型(芯片),本地服务器(服务器)或云API(globe);点击它打开设置. 芯片只在内置模型实际运行时为绿色:启动时为蓝色,出错后为红色,尚未运行时为灰色;开始为第一个请求.
 
-**本章内容** [在聊天中使用 $cc-cli 诊断 · 1.5.6](#ai-cli-chat)
+**本章内容** [在聊天中使用 $cc-cli 诊断](#ai-cli-chat)
 
 <a id="ai-cli-chat"></a>
 
-### 在聊天中使用 $cc-cli 诊断 · 1.5.6
+### 在聊天中使用 $cc-cli 诊断
 
 内置的轻量执行框架将聊天与 ConsoleCrypt 工具连接起来。描述任务后，AI 会选择已获授权的检查操作，并在聊天中显示结果。此流程无需在外部 AI 客户端中安装技能。
 
@@ -1618,7 +1618,7 @@ reports 文件夹中 monthly-report.pdf 的文件菜单。旁边的 Team NAS 标
 
 > **注意**
 >
-> 本地请求只使用127.0.0.1带有随机符号;上下文过滤仍然活跃. 在本地终端中, AI 命令会不输入而插入, 并在您审查后手动执行 。 Linux使用x64 CPU推论;GPU/CUDA和内置型号安装在Android/iOS上尚未支持. 在macOS上,在将0.4.1升级到0.5时保留先前的数据容器:配置图和模型被重新使用。 屏幕截图显示的是合成状态,而非真实的下载或响应速度.
+> 本地请求只使用127.0.0.1带有随机符号;上下文过滤仍然活跃. 在本地终端中, AI 命令会不输入而插入, 并在您审查后手动执行 。 Linux使用x64 CPU推论;GPU/CUDA和内置型号安装在Android/iOS上尚未支持. 在macOS上,在时保留先前的数据容器:配置图和模型被重新使用。 屏幕截图显示的是合成状态,而非真实的下载或响应速度.
 
 ![Linuxx64:选择并安装本地CPU模型. 下载前合成状态.](../assets/guide/local-ai-linux-en.png)
 
@@ -1698,7 +1698,7 @@ Linuxx64:选择并安装本地CPU模型. 下载前合成状态.
 
 ## 33. Ansible 自动化
 
-在库中使用剧本和角色创建 Ansible 项目。运行前选择执行器，并核对目标和更改。下图展示 1.5.6。
+在库中使用剧本和角色创建 Ansible 项目。运行前选择执行器，并核对目标和更改。
 
 1. 打开「自动化 → 库」。创建项目、导入 Git 仓库，或选择从 ConsoleCrypt 导出的 .ccproject 归档。加密归档需要输入导出时设置的密码。
 
@@ -1712,7 +1712,7 @@ Linuxx64:选择并安装本地CPU模型. 下载前合成状态.
 
 6. 在资料库中，运行、导入和项目设置都位于顶部工具栏。启动剧本后，在任务页查看结果，或打开调度页设置周期性运行。
 
-**本章内容** [运行目标和模式](#automation-automation-targets) · [项目库 · 1.5.6](#automation-projects) · [安装用于自动化的 ConsoleCrypt 代理](#automation-runner-install) · [连接其他设备上的执行器](#automation-runner-sync) · [断线后检查作业](#automation-background-jobs)
+**本章内容** [运行目标和模式](#automation-automation-targets) · [项目库](#automation-projects) · [安装用于自动化的 ConsoleCrypt 代理](#automation-runner-install) · [连接其他设备上的执行器](#automation-runner-sync) · [断线后检查作业](#automation-background-jobs)
 
 <a id="automation-automation-targets"></a>
 
@@ -1726,7 +1726,7 @@ Linuxx64:选择并安装本地CPU模型. 下载前合成状态.
 
 <a id="automation-projects"></a>
 
-### 项目库 · 1.5.6
+### 项目库
 
 点击当前项目名旁的“+”，选择“新建项目”，输入名称并保存。即使当前项目只读，也能新建其他项目。切换前请按提示处理尚未保存的更改。
 
@@ -1830,7 +1830,7 @@ Noble 已支持 SSH 会话，运行 Ansible 还需安装自动化组件。
 
 ## 35. 团队
 
-一个团队是同一服务器上几个账户共享的金库. 所有成员都可以看到其主机,组,证书和片段;角色决定谁可以更改它们. 团队名称,设置和资源是端到端加密的:服务器只看到谁是成员. Teams在服务器0.2.1或稍后的同步配置中可以提供(public syndate.consolecrypt.dev支持它们);一个本地配置中没有Teams部分.
+一个团队是同一服务器上几个账户共享的金库. 所有成员都可以看到其主机,组,证书和片段;角色决定谁可以更改它们. 团队名称,设置和资源是端到端加密的:服务器只看到谁是成员. Teams在同步配置中可以提供(public syndate.consolecrypt.dev支持它们);一个本地配置中没有Teams部分.
 
 | 服务器限制 | 默认 |
 | --- | --- |
@@ -1843,7 +1843,7 @@ Noble 已支持 SSH 会话，运行 Ansible 还需安装自动化组件。
 
 2. “创建团队”:设置调色板或“海关......”的名称、描述和颜色。 创作者成为主人,团队在解锁后出现在所有设备上. 如果服务器需要经过核实的电子邮件,请先核实您的地址 。
 
-3. 在“成员”上,选择“邀请成员”:输入电子邮件、角色和可选的注解。 注释没有加密——服务器可以读取. 服务器不显示是否存在这样的账户;只有一个有经过核实的地址的账户才能得到邀请和电子邮件(服务器0.2.4及以后),并且邮件只有在服务器已经配置了邮件的情况下才能发送. 邀请书有效期为7天;待发邀请书可以取消.
+3. 在“成员”上,选择“邀请成员”:输入电子邮件、角色和可选的注解。 注释没有加密——服务器可以读取. 服务器不显示是否存在这样的账户;只有一个有经过核实的地址的账户才能得到邀请和电子邮件,并且邮件只有在服务器已经配置了邮件的情况下才能发送. 邀请书有效期为7天;待发邀请书可以取消.
 
 4. 受邀者在“Settings → Teams”中看到邀请,并选择接受(或下降)。 出现了6组5位数的代码——当面、电话或信使向管理员宣读。 代码覆盖了管理员的密钥:团队只有在管理员添加你时才会打开;服务器组成的团队没有打开,并显示"团队被暂停".
 
@@ -1863,7 +1863,7 @@ Noble 已支持 SSH 会话，运行 Ansible 还需安装自动化组件。
 
 > **注意**
 >
-> 每一次会员变更都由一位管理员签名,每个客户端都会验证整个日志本身. 如果服务器显示一个成员无人签名,或者一个更年长的成员,则团队只暂停读取,并带有警告,没有发出密钥. 该应用程序也记得团队密钥:如果服务器为同一个时代交出另一个密钥,或者一个不连锁回前一个时代的新密钥,团队也被暂停. 使用服务器0.2.4,后来的主人或管理员在团队钥匙的指纹上签名,新成员只有在钥匙与之匹配的情况下才能打开团队. 一个被除名的成员只保留他们已经下载的东西. “事后保密”政策缩短了团队证书密码在剪贴板上停留的时间;它从未扩展本地安全设置。
+> 每一次会员变更都由一位管理员签名,每个客户端都会验证整个日志本身. 如果服务器显示一个成员无人签名,或者一个更年长的成员,则团队只暂停读取,并带有警告,没有发出密钥. 该应用程序也记得团队密钥:如果服务器为同一个时代交出另一个密钥,或者一个不连锁回前一个时代的新密钥,团队也被暂停. 所有者或管理员在团队钥匙的指纹上签名,新成员只有在钥匙与之匹配的情况下才能打开团队. 一个被除名的成员只保留他们已经下载的东西. “事后保密”政策缩短了团队证书密码在剪贴板上停留的时间;它从未扩展本地安全设置。
 
 ![“安排-小组”:收到邀请函时附有说明,两个小组由你和成员计数;所有地址均为演示地址。](../assets/guide/teams-settings-en.png)
 
@@ -1935,7 +1935,7 @@ History标签:签名的添加日志,角色更改,删除和密钥旋转.
 
 6. 如果服务器后来报告已知设备的其他密钥,则标记为“已更改的密钥”,在再次核实之前不会获得新的访问权限。 密件,Kubernetes上下文和数据库连接只到默认情况下的已验证设备——“Settings – Vault”中的“共享:仅验证的收件人”(还可以要求对主机,组和片段进行校验). 它适用于新接入和新设备;现有接收者保留其功能。
 
-7. 保留“阅读”供观看,或明确选择“编辑”。 检查收件人并发布. 在“验证和接受”中,接收方看到所有者,可以以同样方式加以核实;未验证的拥有者的物品被标记为“未核实的Owner”,其主机从未自动连接。 在更新到0.9.2之后,一份一次性清单显示了需要核实的秘密接收者Kubernetes的背景和数据库。
+7. 保留“阅读”供观看,或明确选择“编辑”。 检查收件人并发布. 在“验证和接受”中,接收方看到所有者,可以以同样方式加以核实;未验证的拥有者的物品被标记为“未核实的Owner”,其主机从未自动连接。 一份一次性清单显示了需要核实的秘密接收者Kubernetes的背景和数据库。
 
 > **注意**
 >
@@ -1995,7 +1995,7 @@ History标签:签名的添加日志,角色更改,删除和密钥旋转.
 
 ## 38. 共享数据库连接
 
-保存的数据库连接可以和同事的验证设备共享,就像主机或Kubernetes上下文一样. 它需要同步服务器0.1.15或稍后启用该特性;同步.consolecrypt.dev已打开. 有了更古老的服务器,动作就被隐藏了. 在您自己的服务器上, CC\_SHARED\_DB\_CONNECTIONS\_ENABLED 旗帜打开它(参见“您自己的服务器: 特性、 旗帜和限制 ” )。
+保存的数据库连接可以和同事的验证设备共享,就像主机或Kubernetes上下文一样. 它需要同步服务器启用该特性;同步.consolecrypt.dev已打开. 有了更古老的服务器,动作就被隐藏了. 在您自己的服务器上, CC\_SHARED\_DB\_CONNECTIONS\_ENABLED 旗帜打开它(参见“您自己的服务器: 特性、 旗帜和限制 ” )。
 
 1. 在数据库中,打开连接的 " ... " 菜单并选择 " 共享 " 。 " 将共享什么 " 列出了同事收到的所有信息:名称、引擎、地址、端口、数据库、用户、路线类型和生产标记。 TLS模式和限制也共享.
 
@@ -2029,7 +2029,7 @@ History标签:签名的添加日志,角色更改,删除和密钥旋转.
 
 ## 39. 关于共享对象的共享注释
 
-共享主机,数据库连接或Kubernetes上下文共享了每个成员都看到的音符. 这需要同步服务器0.2.0或稍后与管理员允许的共享注释CC\_SHARED\_NOTES\_ENABLED同步. 物体最多可容纳500个音符,每个音符最多可容纳288个KiB,加密.
+共享主机,数据库连接或Kubernetes上下文共享了每个成员都看到的音符. 这需要同步服务器与管理员允许的共享注释CC\_SHARED\_NOTES\_ENABLED同步. 物体最多可容纳500个音符,每个音符最多可容纳288个KiB,加密.
 
 1. 在对象标签上打开共享对象和 Notes 工具。 在您的个人笔记下,出现了一个“共享笔记”块;其“+”产生一个共享笔记。
 
@@ -2039,7 +2039,7 @@ History标签:签名的添加日志,角色更改,删除和密钥旋转.
 
 4. 在所有者为对象打开了一次音符面板之前,成员会看到一个等待的消息. 在成员被移除后,所有者设备会在小组下次打开时将笔记移动到一个新的密钥上.
 
-5. 当您发布或保存个人副本时,会记住一个对象与其份额之间的链接. 对于在0.9.0前(除复制主机外)发布的对象,要再次发布或复制对象.
+5. 发布对象或保存个人副本时会记录与原对象的关联。若缺少关联，请重新发布或保存副本。
 
 > **注意**
 >
@@ -2097,7 +2097,7 @@ History标签:签名的添加日志,角色更改,删除和密钥旋转.
 
 > **注意**
 >
-> 如果一个秘密可能已经泄露,在ConsoleCrypt中撤销访问并不能取代更改密码或SSH目标服务器上的密钥. 无论是手动还是自动登录, 都无法删除收件人保存的数据 。 恢复已删除的项目, 并留下共享同步服务器 0.17 或稍后; 使用更旧的服务器,这些按钮会被隐藏 。
+> 撤销访问后，接收者仍保留已保存的副本。如有泄露风险，请更换目标服务器的密码或 SSH 密钥。服务器支持时才会显示恢复和退出共享按钮。
 
 ![最近删除:共享项目可恢复30天.](../assets/guide/sharing-deleted-en.png)
 
@@ -2183,11 +2183,11 @@ History标签:签名的添加日志,角色更改,删除和密钥旋转.
 
 3. 命令要求密码句和其他秘密本身;脚本可以在环境变量CC\_PASSPHRASE中传递,其他则在docs/public/CLI.md中传递. “删除 CLI 命令”只删除创建的内容ConsoleCrypt。
 
-**本章内容** [cc-cli 技能及版本 · 1.5.6](#cli-skill) · [临时访问指定主机](#cli-access)
+**本章内容** [安装和更新 cc-cli 技能](#cli-skill) · [临时访问指定主机](#cli-access)
 
 <a id="cli-skill"></a>
 
-### cc-cli 技能及版本 · 1.5.6
+### 安装和更新 cc-cli 技能
 
 打开“设置 → CLI 工具”查看命令路径和版本。若有更新，请重新安装 CLI 并打开新的终端。将 `consolecrypt-cli --version` 的结果与“关于”中的完整版本号对照。
 
@@ -2217,9 +2217,9 @@ History标签:签名的添加日志,角色更改,删除和密钥旋转.
 >
 > 电话没有命令线 当~/.local/bin没有在Linux的PATH上时,该节会这样说;在您的 shell 设置中添加它.
 
-![在 1.5.6 中查看已安装的 CLI 路径和构建号。](../assets/guide/settings-cli-zh.png)
+![查看已安装的 CLI 路径和构建号。](../assets/guide/settings-cli-zh.png)
 
-在 1.5.6 中查看已安装的 CLI 路径和构建号。
+查看已安装的 CLI 路径和构建号。
 
 <a name="appearance"></a>
 
@@ -2372,9 +2372,9 @@ Windows:“从屏幕捕捉中隐藏窗口”——永远不要,尽管秘密被�
 
 ## 49. 客户端更新
 
-在Windows、macOS、Android和Linux(从0.9.14开始的DEB或RPM副本)上,“Settings – Updates”提供启动检查和人工检查。 检查本身不会安装更新 。
+在Windows、macOS、Android和Linux(DEB或RPM副本)上,“Settings – Updates”提供启动检查和人工检查。 检查本身不会安装更新 。
 
-1. Android 直装 APK 已更换签名。卸载旧版前，请将加密备份保存在应用之外，并确认备份可以恢复。重新安装 1.5.6 后恢复数据。通过 RuStore 安装的用户请在商店内更新。在设置中选择“打开 RuStore”。
+1. Android 直装 APK 已更换签名。卸载旧版前，请将加密备份保存在应用之外，并确认备份可以恢复。重新安装 ConsoleCrypt 后恢复数据。通过 RuStore 安装的用户请在商店内更新。在设置中选择“打开 RuStore”。
 
 2. 如果你喜欢人工检查,请关闭自动检查。 选择“ 检查更新” 并审查新版本和注释 。
 
@@ -2382,11 +2382,11 @@ Windows:“从屏幕捕捉中隐藏窗口”——永远不要,尽管秘密被�
 
 4. 在Windows上,“下载和安装”下载并验证安装器;然后ConsoleCrypt关闭,安装器更新应用程序并再次启动。 SSH会议结束;保存概况和金库。 从 ZIP 归档中解开的复制件无法更新自己:从下载下载下载安装器或一个新的归档. 普通AndroidAPK使用系统APK安装器;RuStore变体使用商店.
 
-5. 在Windows上,从0.8.5或更早通过应用更新可能失败. 从下载器上下载0.8.6次,并在上一个版本上手动安装;配置图和金库保存. 后期更新从应用程序安装.
+5. 若 Windows 更新失败，请先备份保险库，再从下载页获取安装程序并覆盖安装。
 
 6. 在Linux上,下载并安装包与单独签名的Linuxfeed和SHA-256核对;系统然后要求管理员密码,然后pt,dnf或zypper安装. 选择重新开始打开新版本; 配置文件、 保险库和密钥环被保存 。 关闭密码对话框取消 。 没有pkexec,或者在错误中,手动从下载中安装DEB或RPM(见Linux安装章).
 
-7. 使用ConsoleCrypt0.2.2或更新macOS,在下载后在系统“保存和打开”对话框中选择一个新的 DMG文件名或文件夹。 一旦DMG打开,退出应用程序,将新副本拖至应用程序,并确认替换.
+7. 在 macOS 上,在下载后在系统“保存和打开”对话框中选择一个新的 DMG文件名或文件夹。 一旦DMG打开,退出应用程序,将新副本拖至应用程序,并确认替换.
 
 8. 取消对话框可以让已核实的下载准备进行重试 。 保存时选择新文件名: 已经存在的文件永远不会被覆盖 。
 
@@ -2684,7 +2684,7 @@ Demo连接:路由图标,彩色标签,PROD徽章,标签过滤器以及SQLite和Ca
 
 ## 58. 数据库:SQLite、Cassandra和ScyllaDB
 
-SQLite是一个文件,不是服务器;Cassandra和ScyllaDB会讲CQL. 两台发动机均以0.9.2到达. 从0.9.14起,Cassandra / ScyllaDB和SQLite通过-a-host连接可以移动到金库,而这个计算机上的SQLite文件则停留在这里.
+SQLite 使用文件，Cassandra 和 ScyllaDB 使用 CQL。可通过保险库同步 Cassandra、ScyllaDB 及经 SSH 访问的 SQLite 连接。本地 SQLite 文件保留在此电脑上。
 
 1. 对于SQLite,选择“新数据库连接”,选择“SQLite”引擎,并将“文件位置”设置为“此计算机”macOS,Windows,Linux......)。 键入路径或使用“选择文件...”。 只有“ 创建新数据库... ” 才会创建空文件: app从未连接到缺失的文件, 拒绝一个不是 SQLite 数据库( 或加密数据库) 的文件 。
 
@@ -2704,7 +2704,7 @@ SQLite是一个文件,不是服务器;Cassandra和ScyllaDB会讲CQL. 两台发�
 
 > **注意**
 >
-> “ 仅此设备” :在 0. 9.2 中, SQLite 和 Cassandra / ScyllaDB 连接不同步, 存储在金库或其备份中, 或共享,而他们的查询历史则保持本地状态,因为最多 0. 9.1 的 app 版本无法打开 。 连接及其密码保存在配置文件的本地数据库中,用金库的密钥加密。 自0.9.14起,“与金库同步”一旦账户的每个设备运行0.9.2或以后,就会将卡桑德拉和SQLite-通过-a-host连接移入金库;该计算机上的SQLite文件将留在此处。
+> 选择“仅此设备”时，连接和密码以保险库密钥加密，存入本地配置数据库，无法共享，也不包含在保险库备份中。查询历史保留在本地。确认所有设备均支持后，选择“通过保险库同步”。
 
 ![此计算机上的 SQLite文件: 带有“ 姓名( TYPE) ” 列、 外来密钥、 引用和触发器的项目表;以下为序列、 表格触发器和数据类型文件夹 。 会话为只读.](../assets/guide/db-sqlite-tree-en.png)
 
@@ -3029,7 +3029,7 @@ web-01 引擎按四类展示的磁盘占用情况。
 
 7. 一个装有标准数据库端口的容器有一个“连接到数据库”按钮。 如果已经保存了与同一路由的连接,它会立刻在数据库中打开 。 否则会出现一个带有引擎,端口和填充的路由的表单,加上环境存在时的数据库名称和用户;只有密码才存在. 已公布的端口作为普通地址保存;对于未公布的端口,在每个连接上恢复前端.
 
-**本章内容** [将容器部署到 Kubernetes](#docker-details-deploy-kubernetes) · [审核来自 CLI 的 Docker 计划 · 1.5.6](#docker-details-cli-review)
+**本章内容** [将容器部署到 Kubernetes](#docker-details-deploy-kubernetes) · [审核来自 CLI 的 Docker 计划](#docker-details-cli-review)
 
 <a id="docker-details-deploy-kubernetes"></a>
 
@@ -3048,7 +3048,7 @@ web-01 引擎按四类展示的磁盘占用情况。
 
 <a id="docker-details-cli-review"></a>
 
-### 审核来自 CLI 的 Docker 计划 · 1.5.6
+### 审核来自 CLI 的 Docker 计划
 
 在授予权限的电脑上打开“CLI 访问权限”。核对部署主机、用户、容器名称和镜像摘要。箭头左侧是主机地址和端口，右侧是容器端口。示例服务只能从服务器本机通过 127.0.0.1:9001 访问。
 
@@ -3124,7 +3124,7 @@ JSON标签:命令中的密码是蒙面的;全文需要库口令.
 
 5. 入侵者应只通过/v1,/healthz和/readyz,转发/v1/events/ws WebSocket,接受16米以下的请求机构,绝不重写路径,查询或正文:请求是签名的. 不要通过入侵号发布公尺端口9090.
 
-6. 请检查access-readyz和/v1/meta:答复显示服务器\_version,协议\_version和服务器的能力. 团队需要服务器0.2.1,企业签名和共享笔记需要0.2.0;如果版本更老,请在您的值中刻上更新的图像摘要(见“你的服务器:备份、升级和命令”)。 在客户端中,选择一个服务器连接并输入其基址HTTPS,不设/v1. 在第二个设备上签名或注册并测试同步 。
+6. 通过 /readyz 检查服务是否就绪，在 /v1/meta 确认团队、企业登录和共享备注等功能。在客户端输入不含 /v1 的 HTTPS 地址，登录或注册后在第二台设备上检查同步。
 
 7. Helm 中的服务器设置来自 values 文件的 config（功能、限制、配额、令牌和 Argon2）、auth（企业登录）、mail、database（连接与连接池）、migrations 和 metrics 配置块。Chart 将它们转换为 ConfigMap 中的 CC\_\* 变量。空字符串 "" 会省略，服务器使用默认值。没有单独配置路径的键（如 CC\_TEAMS\_ENABLED 和团队限制）放在 extraEnv 中。映射表见自托管服务器的配置参考和安装参数章节。
 
@@ -3222,7 +3222,7 @@ Run ConsoleCrypt on a single Linux server without Kubernetes : a prebuilt server
 
 5. 在客户端中,选择自己的服务器并输入https://sync.example.com,不使用/v1. 创建一个账户, 检查电子邮件发送和两个设备之间的同步 。 这个例子需要电子邮件验证;没有SMTP(拥有--mail-disabled的生成器),管理员用管理员验证电子邮件验证一个地址. 要关闭注册, set CC\_REGISTRATION\_OPEN = 假在 server.env 并重新创建服务器服务.
 
-6. 请检查access-date=中的日期值 (帮助) /v1/meta中的服务器版本:示例将一个已测试的图像标定,并可能落后于最新发布的版本. 团队需要服务器0.2.1,企业登录和共享笔记需要0.2.0;"你的自己的服务器:备份,升级和命令"解释改变图像. 共享旗帜进入 server.env,而构成. yaml 的设置则不列出(团队限制, 公司签名) 进入一个单独的 compose. override. yaml; “您自己的服务器:通过方法的安装和参数” 解释哪个键会到哪里 。
+6. 在 /v1/meta 查看可用功能。Compose 示例通过摘要固定镜像。请在 server.env 设置共享选项。团队限制、企业登录等 compose.yaml 未列出的配置应写入 compose.override.yaml。
 
 7. 如果主机已经运行了自己的HTTPS反向代理,请放下--profilehttps并指示代理机在http://127.0.0.1:8080CC\_HTTP\_PORT更改端口. 代理必须覆盖X- Forwarded-For,转发 /v1/events/ws WebSocket,接受最多16 MiB 的天体,并且永远不改变所签名请求的路径,查询或正文.
 
@@ -3648,7 +3648,7 @@ auth:
 
 ### 示例:从观察到执行的请求限制
 
-1. 升级到0.2.2表`cc_rate_limit_observed_total{limiter}`后一周
+1. 升级后一周内监控指标 `cc_rate_limit_observed_total{limiter}`后一周
    (度量衡端口;Docker实例将其关闭——启用`CC_METRICS_LISTEN`
    或仅公布于`127.0.0.1`或
    `limit_exceeded` 审计活动。
@@ -3740,7 +3740,7 @@ cc_compose exec -T server /usr/local/bin/consolecrypt-server admin limits show -
 
 ## 70. 您自己的服务器: 公司登录和共享便条
 
-由于服务器0.2.0(protocol 1.9),服务器可以在企业模式下运行:账户签名只能通过OpenID Connection IdP或Active Directory / LDAP进行. 它是开源服务器的一部分,没有单独的构建或许可证. 加密、金库、设备、共享和团队(服务器0.2.1)在两种模式中都起作用。
+服务器可以在企业模式下运行:账户签名只能通过OpenID Connection IdP或Active Directory / LDAP进行. 它是开源服务器的一部分,没有单独的构建或许可证. 加密、金库、设备、共享和团队在两种模式中都起作用。
 
 | 密钥 (赫尔姆) | 默认 | 它会做什么? |
 | --- | --- | --- |
@@ -3754,13 +3754,13 @@ cc_compose exec -T server /usr/local/bin/consolecrypt-server admin limits show -
 | CC\_PUBLIC\_URL publicUrl. | — | OIDC的强制操作https://…: IdP 返回浏览器为 CC\_PUBLIC\_URL /v1/auth/oidc/ callback |
 | CC\_OIDC\_\* (auth.oidc.\*), CC\_LDAP\_\* (auth.ldap.\*) | — | 提供者设置, 参见下一章;在标准模式中忽略 |
 
-1. 将服务器升级到0.2.0,并首先备份数据库:迁移0011只添加表格. 与管理列表用户审查账户。
+1. 先备份数据库，再更新服务器。迁移 0011 会添加表。运行 admin list-users 检查账户。
 
 2. OIDC: 将服务器与您的 IdP 注册为机密客户端, 重定向 URI https:// &lt;server&gt; /v1/auth/oidc/ callback, 选择一个预设( entra, adfs, keycloak, google, okta 或通用), 并将客户端的密钥和一个32字节的刷新密钥插入一个密钥中. 设定配置. publicUrl.
 
 3. LDAP / AD:使用ldaps://(或ldap:// with SSTATLS),是一个用于搜索的服务账户,可选择需要的组. 将服务器失败的登录限制控制在域名关闭阈值以下 。
 
-4. 设置 auth.mode:企业CC\_AUTH\_MODE=企业,并重新启动服务器. 它在启动时检查 IDP 或目录, 并出现明显的错误失败; 管理认证状态和 管理认证测试 重复检查 。 用户需要客户端0.9.0或更晚. 用Docker编译,将CC\_AUTH\_\*,CC\_OIDC\_\*和CC\_LDAP\_\* 密钥和秘密文件放入单独的编曲.override.yaml;秘密文件必须由容器用户(UID 65532)读取,OIDC需要CC\_PUBLIC\_URL.
+4. 设置 auth.mode: enterpriseCC\_AUTH\_MODE=enterprise,并重新启动服务器. 它在启动时检查 IDP 或目录, 并出现明显的错误失败; 管理认证状态和 管理认证测试 重复检查 。 用Docker编译,将CC\_AUTH\_\*,CC\_OIDC\_\*和CC\_LDAP\_\* 密钥和秘密文件放入单独的编曲.override.yaml;秘密文件必须由容器用户(UID 65532)读取,OIDC需要CC\_PUBLIC\_URL.
 
 5. 开关后,注册,签入,密码重置和密码更改回答企业\_auth\_required,会话开通后密码停止刷新:每一次通过IDP或AD的用户标志. 现有的密码账户只有在其域为允许域CC\_AUTH\_ALLOWED\_DOMAINS时才会自动链接;否则登录失败与身份\_冲突,管理员将它与管理员身份链接(OIDC子或AD对象GUID). 链接会删除账户密码并结束较早的会话;设备与金库会保存.
 
@@ -4218,7 +4218,7 @@ CC_LDAP_FAILURE_WINDOW_MINUTES=30
 
 ### 从标准切换到企业
 
-1. 升级到服务器0.2.0或稍后,并备份数据库(迁移)
+1. 先备份数据库，再升级服务器(迁移)
    `0011_enterprise_auth`只增加表格和制作`users.password_hash`
    (可选)).
 2. 在 IDP 注册应用程序或创建 AD 服务账户(见上文);
@@ -4227,7 +4227,7 @@ CC_LDAP_FAILURE_WINDOW_MINUTES=30
    `CC_AUTH_ALLOWED_DOMAINS`因此,现有的账户相互连接。
 4. 设定`CC_AUTH_MODE=enterprise` 并重新启动 。 检查`admin auth status`,
    `admin auth test`和`"auth": {"mode": "enterprise", …}`,载于`/v1/meta`.
-   将应用程序更新为有企业签名的版本(客户端0.9.0).
+   将应用程序更新为有企业签名的版本.
 5. 使用自己的账户签名并检查`sign_in`栏
    `admin list-users`
 
@@ -4379,7 +4379,7 @@ The log and `audit_events` record sign-ins ( `login` , `metadata.method` ), acco
 | 新设备保护 | CC\_DEVICE\_PROTECTION\_ENABLED(配置.device Protection.university),检疫CC\_DEVICE\_QUARANTINE\_DAYS | 关闭;14天隔离 |
 | 公司注册 | CC\_AUTH\_MODE(auth.mode) (英语). | 标准 |
 | 每个账户/保险库大小的空档 | CC\_MAX\_VAULTS\_PER\_ACCOUNT/CC\_MAX\_VAULT\_BYTES(至少1 MiB;config.quotas.maxVaultsPercount / maxVaultBytes) | 50 / 1 吉贝 |
-| 6.2.2 配额:物品、墓碑、装置 | CC\_QUOTAS\_V2\_ENABLED(config.quotas.v2Enabled) | 打开 |
+| 配额:物品、墓碑、装置 | CC\_QUOTAS\_V2\_ENABLED(config.quotas.v2Enabled) | 打开 |
 | 每个金库/墓碑费用 | CC\_MAX\_VAULT\_OBJECTS/CC\_TOMBSTONE\_COST\_BYTES (0–1048576) | 100 000 / 256 字节 |
 | 每天每个账户/新设备的装置 | CC\_MAX\_DEVICES\_PER\_ACCOUNT(1-64)/CC\_NEW\_DEVICES\_PER\_ACCOUNT\_PER\_DAY(0=无限制) | 20 / 10 |
 | 请求限制 | CC\_RATE\_LIMIT\_ENABLED,模式CC\_RATE\_LIMIT\_MODE:观察或执行(config.rateLimit.suplied / 模式) | 上,观察 |
@@ -4388,17 +4388,17 @@ The log and `audit_events` record sign-ins ( `login` , `metadata.method` ), acco
 
 1. 分享是默认关闭的。 每个扩展——团体,秘密,Kubernetes,数据库,笔记,同事的新设备——都需要主旗CC\_OBJECT\_SHARING\_ENABLED并请求打开签名,否则服务器拒绝启动. 只启用您需要的东西; 关闭一个旗子会隐藏共享的对象和注释而不删除其加密内容 。 客户从经认证的/v1/shares/能力而不是从/v1/meta学习能力.
 
-2. 团队(server 02.1)默认上线,不依赖于共享旗. 与CC\_TEAMS\_ENABLED=假 团队路线答404 客户隐藏团队部分. 如果需要电子邮件验证,一个没有经过核实的地址的账户不能创建团队. 请柬持续7天,一个团队每小时最多发送20个,只有所有者可以指定管理员.
+2. 团队默认上线,不依赖于共享旗. 与CC\_TEAMS\_ENABLED=false 团队路线答404 客户隐藏团队部分. 如果需要电子邮件验证,一个没有经过核实的地址的账户不能创建团队. 请柬持续7天,一个团队每小时最多发送20个,只有所有者可以指定管理员.
 
 3. New-device protection sends emails with a “This wasn’t me” link to the account page at CC\_PUBLIC\_URL /account. 在打开前公布这样的页面并配置邮件;没有SMTP,则不会发送电子邮件,而其余的保护工作也正常进行. 在Docker例子中CC\_PUBLIC\_URL是空的,凯迪只服务API.
 
 4. 没有邮件(CC\_MAIL\_TRANSPORT = 残废),管理员用管理员校验-电子邮件验证地址,并用管理员重置-taken发布一次性密码重置令牌. 在本地服务器或测试服务器上CC\_MAIL\_TRANSPORT=file将每条消息写成&lt;time&gt;-&lt;kind&gt;-&lt;id&gt;.eml输入CC\_MAIL\_DIR;确认代码在验证\_电子邮件中,重新设置密码在密码\_重置中(如何读取:HOSting.md,“没有SMTP的邮件”). 要关闭服务器到新来者,请关闭注册;在公司服务器账户上,通过IDP或ADCC\_AUTH\_AUTO\_CREATE在首次登录时创建.
 
-5. 请求限制(服务器0.2.2)生活在PostgreSQL,由所有复制品共享. 在观察模式(默认)中,过量请求只计算在cc\_rate\_limit\_oboaded\_total rimit和审计日志(limit\_excovered)中;在执行模式中,请求得到429 rate\_limit,并附带Retry-after和细节.limit. 签名和恢复限制(auth\_ip,登录\_email,登录\_email\_total,恢复\_email,恢复\_email\_total)在两种模式中都适用. 要切换: 监视度量表一周, 必要时提高阈值,然后设置执行 。 CC\_RATE\_LIMIT\_ENABLED = 假关闭每一次请求限制,但不关闭配额.
+5. 请求限制生活在PostgreSQL,由所有复制品共享. 在观察模式(默认)中,过量请求只计算在cc\_rate\_limit\_oboaded\_total rimit和审计日志(limit\_excovered)中;在执行模式中,请求得到429 rate\_limit,并附带Retry-after和细节.limit. 签名和恢复限制(auth\_ip,登录\_email,登录\_email\_total,恢复\_email,恢复\_email\_total)在两种模式中都适用. 要切换: 监视度量表一周, 必要时提高阈值,然后设置执行 。 CC\_RATE\_LIMIT\_ENABLED = 假关闭每一次请求限制,但不关闭配额.
 
 6. 每个限制有四个键:CC\_LIMIT\_&lt;NAME&gt;\_RATE——每个限制的自然期N或N/s,N/min,N/hour,N/day(0=无主桶);\_BURST——容量,整数至少为1(默认:率的1期);\_PER\_HOUR和\_PER\_DAY——额外上限(0=无). 例如CC\_LIMIT\_PUSH\_ACCOUNT\_RATE = 600/min. 较老的CC\_RATE\_LIMIT\_AUTH\_PER\_IP\_PER\_MINUTE,CC\_RATE\_LIMIT\_LOGIN\_PER\_EMAIL\_PER\_MINUTE和CC\_RATE\_LIMIT\_RECOVERY\_PER\_EMAIL\_PER\_HOUR设置了auth\_ip,登录\_email和recovery\_email率,而新的\_RATE密钥则未设置. 每部复制品还保留内膜限制:CC\_RATE\_LIMIT\_AUTH\_PER\_IP\_PER\_MINUTE(30,第一个登录阶段),CC\_RATE\_LIMIT\_PROOF\_PER\_DEVICE\_PER\_MINUTE(20)和CC\_RATE\_LIMIT\_READ\_PER\_DEVICE\_PER\_MINUTE(1200读每分钟,0=关闭).
 
-7. 定额CC\_QUOTAS\_V2\_ENABLED=真;假还原0.2.1行为:密码加墓碑,每座金库CC\_TOMBSTONE\_COST\_BYTES不得超过CC\_MAX\_VAULT\_BYTES,活物加墓碑CC\_MAX\_VAULT\_OBJECTS,活体装置CC\_MAX\_DEVICES\_PER\_ACCOUNT,活体装置(403),日新装置CC\_NEW\_DEVICES\_PER\_ACCOUNT\_PER\_DAY,(403)天新装置(403)天新装置. 删除活对象总是被接受的. admin limits--email... key=值变化限制和1个账户的配额(键&lt;name&gt;\_rate,\_burst,\_per\_hour,\_per\_fault\_bytes, max\_vault\_objects, max\_devices\_per\_count, new\_devices\_per\_count\_per\_pay):运行中的服务器在30秒内应用它们,登录限制不能这样更改,admin limits 重置取消覆盖.
+7. 定额CC\_QUOTAS\_V2\_ENABLED=true;假还原旧的计算方式:密码加墓碑,每座金库CC\_TOMBSTONE\_COST\_BYTES不得超过CC\_MAX\_VAULT\_BYTES,活物加墓碑CC\_MAX\_VAULT\_OBJECTS,活体装置CC\_MAX\_DEVICES\_PER\_ACCOUNT,活体装置(403),日新装置CC\_NEW\_DEVICES\_PER\_ACCOUNT\_PER\_DAY,(403)天新装置(403)天新装置. 删除活对象总是被接受的. admin limits--email... key=值变化限制和1个账户的配额(键&lt;name&gt;\_rate,\_burst,\_per\_hour,\_per\_fault\_bytes, max\_vault\_objects, max\_devices\_per\_count, new\_devices\_per\_count\_per\_pay):运行中的服务器在30秒内应用它们,登录限制不能这样更改,admin limits 重置取消覆盖.
 
 8. Docker Compose只通过 compose.yaml 中列出的变量: 更改注册,邮件,在 Server.env 中共享旗帜和设备保护,并重新创建服务器服务. 在您的私人目录中将团队限制, 公司签名和其他密钥插入一个 compose. override. yaml , 并在 cc\_ compose 帮助器中添加为 second -f 。 在赫尔姆,旗帜生活在配置块中,没有自己密钥(如团队限制)的变量会进入extraEnv.
 
@@ -4676,7 +4676,7 @@ JWKS, 或目录连接, TLS 和绑定(见
 
 | 变量 | 赫尔姆 | 默认 | 数值 | 秘密( A) | 它会做什么? |
 |---|---|---|---|---|---|
-| `CC_REQUIRE_REQUEST_PROOF` | `config.requireRequestProof` | `true` | 布尔 | 无 | 要求每一份请求都要与设备密钥(protocol 1.5):没有密钥,一个被盗的令牌是无用的. `false`是对老客户的临时例外:无效的证明仍然被拒绝,缺失的只是计算`cc_request_proofs_total{result="missing"}`. 分享需要`true`. |
+| `CC_REQUIRE_REQUEST_PROOF` | `config.requireRequestProof` | `true` | 布尔 | 无 | 要求每一份请求都要与设备密钥:没有密钥,一个被盗的令牌是无用的. `false`是对老客户的临时例外:无效的证明仍然被拒绝,缺失的只是计算`cc_request_proofs_total{result="missing"}`. 分享需要`true`. |
 | `CC_DEVICE_REQUEST_TTL_SECS` | `config.tokens.deviceRequestTtlSecs` | `86400`(24小时) | 秒, 整数 | 无 | 新设备的信托请求要等多久才能在可信设备上获得批准. |
 | `CC_DEVICE_PROTECTION_ENABLED` | `config.deviceProtection.enabled` | `false` | 布尔 | 无 | 防范新设备的签入:隔离,限制未信任设备的解锁材料,"新设备"邮件,`device_registered`事件,在密码重置上取消未使用的设备,"这不是我"链接指`CC_PUBLIC_URL/account`. 详细情况:[“防止新装置的登录”#device-protection]。 |
 | `CC_NEW_DEVICE_MAIL_ENABLED` | `config.deviceProtection.newDeviceMail` | `true` | 布尔 | 无 | "新设备"邮件(有保护并配置了邮件). |
@@ -4693,7 +4693,7 @@ JWKS, 或目录连接, TLS 和绑定(见
 | 变量 | 赫尔姆 | 默认 | 数值 | 秘密( A) | 它会做什么? |
 |---|---|---|---|---|---|
 | `CC_SYNC_PAGE_BYTES` | `config.sync.pageBytes` | `8388608`(8个米B) | 字节, {} 65536 | 无 | 1`changes`/`snapshot`页的字节预算和共享列表,至少65536. |
-| `CC_QUOTAS_V2_ENABLED` | `config.quotas.v2Enabled` | `true` | 布尔 | 无 | 服务器0.2.2配额:墓碑和物品核算,装置限制,删除一个没有墓碑的不明物品. `false`恢复0.2.1行为(计数器仍保留). |
+| `CC_QUOTAS_V2_ENABLED` | `config.quotas.v2Enabled` | `true` | 布尔 | 无 | 服务器配额:墓碑和物品核算,装置限制,删除一个没有墓碑的不明物品. `false`恢复旧的计算方式(计数器仍保留). |
 | `CC_MAX_VAULT_BYTES` | `config.quotas.maxVaultBytes` | `1073741824`(1个GiB) | 字节,\ 1048576 | 无 | 每个保险库的密码加上墓碑,至少1米B. 超越: `413`, `details.reason = "vault_quota"`. |
 | `CC_TOMBSTONE_COST_BYTES` | `config.quotas.tombstoneCostBytes` | `256` | 字节, 0–1048576 | 无 | 0–1048576,每块墓碑(删除对象)成本定额字节. |
 | `CC_MAX_VAULT_OBJECTS` | `config.quotas.maxVaultObjects` | `100000` | 整数% 1 | 无 | 活物加墓碑每个金库,至少1个. 超越: `413`, `object_limit`. |
@@ -4748,8 +4748,8 @@ new_devices_per_accounts_per_day=`. `CC_MAX_VAULTS_PER_ACCOUNT ‘不能为 .
 | `CC_RATE_LIMIT_AUTH_PER_IP_PER_MINUTE` | `config.rateLimit.authPerIpPerMinute` | `30` | 每分钟整数 | 无 | 复制内存的第一阶段:每分钟IP(IPv6 per/64)公开登录,注册和恢复请求. 虽然`CC_LIMIT_AUTH_IP_RATE`是未设置的,但相同的值设定了共享`auth_ip`的限度. |
 | `CC_RATE_LIMIT_PROOF_PER_DEVICE_PER_MINUTE` | `config.rateLimit.proofPerDevicePerMinute` | `20` | 每分钟整数 | 无 | 在复制内存中:每分钟每个设备的关键证明尝试(测试/认可). |
 | `CC_RATE_LIMIT_READ_PER_DEVICE_PER_MINUTE` | `config.rateLimit.readPerDevicePerMinute` | `1200` | 整数,每分钟; `0`=关闭 | 无 | 在复制内存中:每个设备每分钟经认证的读数(GET); `0`=关闭. 追随`CC_RATE_LIMIT_MODE`. |
-| `CC_RATE_LIMIT_LOGIN_PER_EMAIL_PER_MINUTE` | `config.rateLimit.loginPerEmailPerMinute` | 未设置 `10` ) | 每分钟整数 | 无 | 前0.2.2 名称:每分钟的速率(和容量)为`login_email`. 设定`CC_LIMIT_LOGIN_EMAIL_RATE` 时被忽略 。 |
-| `CC_RATE_LIMIT_RECOVERY_PER_EMAIL_PER_HOUR` | `config.rateLimit.recoveryPerEmailPerHour` | 未设置 `5` ) | 整数,每小时 | 无 | 0.2.2前名:小时费率为`recovery_email`. 设定`CC_LIMIT_RECOVERY_EMAIL_RATE` 时被忽略 。 |
+| `CC_RATE_LIMIT_LOGIN_PER_EMAIL_PER_MINUTE` | `config.rateLimit.loginPerEmailPerMinute` | 未设置 `10` ) | 每分钟整数 | 无 | 旧名称:每分钟的速率(和容量)为`login_email`. 设定`CC_LIMIT_LOGIN_EMAIL_RATE` 时被忽略 。 |
+| `CC_RATE_LIMIT_RECOVERY_PER_EMAIL_PER_HOUR` | `config.rateLimit.recoveryPerEmailPerHour` | 未设置 `5` ) | 整数,每小时 | 无 | 旧名称:小时费率为`recovery_email`. 设定`CC_LIMIT_RECOVERY_EMAIL_RATE` 时被忽略 。 |
 
 <a id="server-reference-limits"></a>
 
@@ -4974,7 +4974,7 @@ admin... ` or ` kubectl 执行部署/ -- -- -- /usr/local/bin/consocrypt-server 
 
 4. 升级:制作并验证备份,保留之前的文摘和配置. 更新服务器.env中的克隆(git pull)和更改CC\_SERVER\_VERSION为新版本——或设置CC\_SERVER\_IMAGE,将服务器-图像.json的文摘附在控制台crypt-server寄存器的发行页面上. 在Helm中,新版本与图表 appVersion; pin image.digest 一起到达,用于复制. 图像报告自己的源链接:CC\_SOURCE\_CODE\_URL (config.sourceCodeUrl)仅用于修改的构造,旧生成器留下的一条线应该删除. 然后检查/readyz,/v1/meta,两个设备之间的邮件和同步.
 
-5. 迁移被安装在服务器中,并在启动时运行;回到旧的图像并不能消除它们。 使用CC\_RUN\_MIGRATIONS=false(migrations.runAtStartup: false andmigrations.job.complied: false in Helm)只为您已经验证为兼容的回滚. 近期迁移:0008设备保护(0.1.16),0009所有者删除共享物品(0.1.17),0010共享笔记和0011公司签注(0.2.0),0012团队(0.2.1),0013\_quotas\_限制配额和请求限制(0.2.2;它盘点每个金库的物件和墓碑一次,所以大型数据库开始较慢).
+5. 迁移被安装在服务器中,并在启动时运行;回到旧的图像并不能消除它们。 使用CC\_RUN\_MIGRATIONS=false(migrations.runAtStartup: false andmigrations.job.complied: false in Helm)只为您已经验证为兼容的回滚. 近期迁移:0008设备保护,0009所有者删除共享物品,0010共享笔记和0011公司签注,0012团队,0013\_quotas\_限制配额和请求限制(它盘点每个金库的物件和墓碑一次,所以大型数据库开始较慢).
 
 6. 不要通过切换标记来更改PostgreSQL主要版本,并且不要使用下-v, docker vole prune 或 draw uninstall,或者删除PVC来升级. /health answers不触碰数据库(liveness),/readyz检查数据库,/v1/meta显示版本,协议和能力;Prometheus 度量衡在单独的端口9090上服务.
 

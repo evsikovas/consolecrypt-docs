@@ -11,13 +11,13 @@ Copyright © 2026 Alexander Evsikov · [i@evsikov.net](mailto:i@evsikov.net)
 и распространения определяет полный текст лицензии. При распространении
 сборок сохраняйте лицензию и уведомления об авторских правах, предоставляйте
 соответствующий исходный код по условиям AGPL. Для изменённого сервера,
-доступного пользователям по сети, учитывайте требования раздела 13. Клиент в
+доступного пользователям по сети, учитывайте требования раздела 13. Клиент
 профиле с синхронизацией показывает в «О программе» ссылку на исходный код
 сервера, которую тот сообщает о себе (`CC_SOURCE_CODE_URL`).
 
 Сторонние зависимости и включённые компоненты сохраняют собственные лицензии
 и уведомления. Этот выбор применяется к текущему коду и новым выпускам
-клиента начиная с **0.1.22**. Старые теги и сборки сохраняют ранее опубликованные
+клиента. Старые теги и сборки сохраняют ранее опубликованные
 лицензии; они не переиздаются под другой лицензией.
 
 ---
@@ -35,5 +35,5 @@ with section 13. In a synced profile the client's About dialog shows the source
 link the server reports about itself (`CC_SOURCE_CODE_URL`).
 
 Third-party dependencies and vendored components retain their own licenses
-and notices. This decision applies to current sources and new client releases
-from **0.1.22**. Earlier tags and binaries retain their published licenses.
+and notices. This decision applies to current sources and new client releases.
+Earlier tags and binaries retain their published licenses.

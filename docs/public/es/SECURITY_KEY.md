@@ -1,5 +1,9 @@
 # Clave de seguridad (YubiKey, FIDO2)
 
+[Vault, recuperación y biometría](../../../guide/es.md#vault)
+
+![Después del PIN los parpadeos clave y espera un toque; la aplicación lo dice hasta que las respuestas clave.](../../../assets/guide/security-key-touch-en.png)
+
 Referencia traducida · [Original en ruso](../SECURITY_KEY.md)
 
 ## Ruso
@@ -21,7 +25,7 @@ PIN. Linux y las plataformas móviles todavía no están soportadas.
 3. Insertar la clave, introducir su código PIN FIDO2 y pulsar la tecla dos veces: primero
    El toque registra la llave, la segunda recibe el secreto para el sobre.
 
-La clave debe tener un FIDO2 PIN. Si no lo es, Windows ofrecerá crear un PIN en
+La clave debe tener un FIDO2 PIN. Si no lo es, Windows ofrecerá crear un PIN
 Primera inscripción; en macOS , pídaselo a Yubico Authenticator. Después de las ocho.
 FIDO está bloqueado en la llave - sólo puede quitar la cerradura
 Reset FIDO, mientras borra todos los registros en la clave.

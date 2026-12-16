@@ -1,10 +1,10 @@
 # ConsoleCrypt’s own SSH session agent
 
-> 1.5.6. Screenshots use the client UI with demo data. Build numbers can differ.
+> ConsoleCrypt. Screenshots use the client UI with demo data. Build numbers can differ.
 
 Start a long-running task in a named session on the host. The user service keeps the terminal running when you close your laptop, change networks or restart ConsoleCrypt. On a second device, open the same session as the same Linux user. Different Linux accounts on that host have separate sessions.
 
-[ConsoleCrypt’s own SSH session agent · 1.5.6](../../../guide/en.md#terminal-ssh-agent)
+[ConsoleCrypt’s own SSH session agent](../../../guide/en.md#terminal-ssh-agent)
 
 ## How input and output travel
 

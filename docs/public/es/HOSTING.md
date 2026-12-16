@@ -1,5 +1,9 @@
 # Instalación de un servidor propio ConsoleCrypt
 
+[Su propio servidor: Kubernetes](../../../guide/es.md#server-setup)
+
+![Sincronización y cola para el perfil demo.](../../../assets/guide/sync-en.png)
+
 Referencia traducida · [Original en ruso](../HOSTING.md)
 
 Lo mismo en el sitio: [Docker Compose](https://consolecrypt.dev/guide#server-docker) , [Kubernetes](https://consolecrypt.dev/guide#server-setup) .
@@ -16,7 +20,7 @@ c PostgreSQL y SMTP. Dominio `sync.example.org` , dirección de la base de datos
 Los ejemplos deben ser reemplazados por los suyos. Todos los comandos se ejecutan desde la raíz de origen.
 a menos que se indique otra cosa.
 
-Los ejemplos se asignan a la versión **current server release ** - la misma versión que en
+Los ejemplos se asignan a la versión **current server release ** - la misma versión que
 `server/Cargo.toml` ramas `main` . En Docker es una variable.
 `CC_SERVER_VERSION` , en el gráfico Helm - `appVersion`; cuando una nueva versión es lanzada, ellos
 Ellos cambian con él (verificado en CI). Imagen
@@ -71,7 +75,7 @@ Para Docker , tomar ** corriente `main` **. El generador escribe a un privado
 `server.env` versión del servidor de ejemplo, por ejemplo:
 
 ```text
-CC_SERVER_VERSION=0.2.8
+CC_SERVER_VERSION=<etiqueta del servidor sin v>
 ```
 
 La composición toma la imagen `ghcr.io/evsikovas/consolecrypt-server:$CC_SERVER_VERSION` .
@@ -140,7 +144,7 @@ PostgreSQL y la API se convertirá `healthy` ; Caddy `running` .
 El servidor utiliza la verificación integrada `/readyz` en el archivo binario: instalar
 `curl` o la cáscara no es necesaria. En el primer inicio PostgreSQL crea
 Un papel `consolecrypt` que posee su base pero no es un superusuario.
-La API aplica entonces las migraciones. Las dependencias con `service_healthy` se describen en
+La API aplica entonces las migraciones. Las dependencias con `service_healthy` se describen
 [документации Compose](https://docs.docker.com/compose/how-tos/startup-order/).
 
 Caddy recibe y renueva un certificado de confianza automáticamente. Por eso, DNS,
@@ -181,7 +185,7 @@ curl --fail --silent --show-error "$CC_API_ORIGIN/v1/meta" | python3 -m json.too
 ```
 
 `ok` , `ready` , `server_version` , igual a `CC_SERVER_VERSION` , y
-`protocol_version` de esta versión (por ejemplo, `1.11` en el servidor 0.2.2).
+`protocol_version`.
 Comprobar HTTPS sin `curl -k` , incluyendo de otra máquina. En el cliente, cree.
 perfil con `https://sync.example.org` ** sin `/v1` **. Comprueba, revisa.
 Entrega el correo electrónico y confirma el código a través de la API como se describe en la sección 6 a continuación.
@@ -281,7 +285,7 @@ curl --fail --silent --show-error "$CC_API_ORIGIN/readyz"
 curl --fail --silent --show-error "$CC_API_ORIGIN/v1/meta"
 ```
 
-Mantenga su configuración (entrada de entrada, límites, notas generales, etc.) no en
+Mantenga su configuración (entrada de entrada, límites, notas generales, etc.) no
 `compose.yaml` de la fuente, y en el privado `compose.override.yaml` cerca de la
 `server.env`. Explicit `-f` deshabilita la búsqueda automática de un archivo override.
 Conéctelo a la función `cc_compose` con el segundo `-f` :
@@ -310,7 +314,7 @@ Un coche con Docker . Sólo crea un proyecto de composición temporal único.
 Utiliza puertos de retroceso aleatorios y sólo elimina sus contenedores y volúmenes.
 
 ```sh
-export CC_SERVER_VERSION=0.2.8   # версия примера (server/deploy/docker/.env.example)
+export CC_SERVER_VERSION="${CC_SERVER_VERSION:?set the verified server tag without v}"   # версия примера (server/deploy/docker/.env.example)
 docker pull "ghcr.io/evsikovas/consolecrypt-server:$CC_SERVER_VERSION"
 docker pull postgres:16-alpine
 docker pull caddy:2-alpine
@@ -342,7 +346,7 @@ Se recogen imágenes para `linux/amd64` y `linux/arm64` , base - PostgreSQL 16.
 git clone --branch main --single-branch https://github.com/evsikovas/consolecrypt-server.git
 cd consolecrypt-server
 helm show chart server/helm/consolecrypt-server
-export CC_SERVER_VERSION=0.2.8   # = appVersion из вывода выше
+export CC_SERVER_VERSION="${CC_SERVER_VERSION:?set the verified server tag without v}"   # = appVersion из вывода выше
 ```
 
 Para una instalación reproducible, segura `image.digest` de `server-image.json`
@@ -831,7 +835,7 @@ Kubernetes. Disabling the flag hides the common object, preservation its ciphert
 
 ### Conexiones de bases de datos compartidas
 
-Empezando con el servidor 0.1.15 (Protocol 1.6), una bandera separada
+Empezando con el servidor, una bandera separada
 `CC_SHARED_DB_CONNECTIONS_ENABLED=true` Permite el intercambio de cifrados
 conexión a bases de datos. Helm se utiliza en `config.sharedDbConnectionsEnabled` .
 Básico `CC_OBJECT_SHARING_ENABLED` y verificación rigurosa de las firmas de solicitudes
@@ -847,7 +851,7 @@ No cambia; la migración básica no es necesaria para esta expansión.
 
 ### Notas generales
 
-Empezando con el servidor 0.2.0 (protocol 1.9), bandera `CC_SHARED_NOTES_ENABLED=true`
+Empezando con el servidor, bandera `CC_SHARED_NOTES_ENABLED=true`
 (en Helm - `config.sharedNotesEnabled` ) permite
 participantes de un objeto común (host, base de datos, contexto Kubernetes )
 Anota a él. Requisitos `CC_OBJECT_SHARING_ENABLED` y verificación estricta de las firmas
@@ -863,7 +867,7 @@ Oculta notas sin borrarlas.
 
 ### Protección contra la entrada desde un nuevo dispositivo
 
-Inicio con servidor 0.1.16 (protocolo 1.7), bandera `CC_DEVICE_PROTECTION_ENABLED=true`
+Inicio con servidor, bandera `CC_DEVICE_PROTECTION_ENABLED=true`
 (en Helm – `config.deviceProtection.enabled` ) protege la cuenta de aquellos que han aprendido
 Sólo la contraseña de la cuenta o el acceso al correo:
 
@@ -902,7 +906,7 @@ El resto de la defensa está funcionando.
 
 ### Modo de la empresa: Ingrese IdP o Active Directory
 
-Empezando con el servidor 0.2.0 (protocol 1.9) `CC_AUTH_MODE=enterprise` (en Helm -)
+Empezando con el servidor `CC_AUTH_MODE=enterprise` (en Helm -)
 bloque `auth:` transfiere el servidor a la entrada sólo a través de la fuente corporativa
 Cuentas: IdP by OIDC (Entra ID, AD FS, Keycloak, Google Workspace, Okta, etc.)
 cualquier OIDC) o Active Directory/LDAP. Registro, inicio de sesión y restablecimiento de contraseñas
@@ -913,12 +917,12 @@ El servidor no recibe nada que pueda abrir los datos. Modo predeterminado
 `standard` y el servidor se comporta como antes.
 
 Configuración, Recetas para ID de entrada, AD FS 2016+, Keycloak, Google Workspace, Okta y
-AD para LDAPS, comandos de acceso de emergencia y protección de la cuenta AD de bloqueo - en
+AD para LDAPS, comandos de acceso de emergencia y protección de la cuenta AD de bloqueo -
 [ENTERPRISE.md](ENTERPRISE.md).
 
 ### Equipos.
 
-Empezando con el servidor 0.2.1 (protocolo 1.10), las cuentas pueden mantener ** almacenamiento compartido.
+Empezando con el servidor, las cuentas pueden mantener ** almacenamiento compartido.
 comandos** `CC_TEAMS_ENABLED` , default on; declared in `/v1/meta`
 como `capabilities.teams` . El participante recibe la clave de almacenamiento a través de un sobre.
 sellado en la clave del miembro del equipo; el servidor no descifra nada.
@@ -937,17 +941,17 @@ Firmas y derechos de autor, los clientes revisan toda la revista.
 - Funciona en ambos modos de entrada. Migración requerida `0012_teams` ; clientes antiguos
   `/v1/vaults` da sólo bóvedas personales.
 
-Para desactivar los comandos, pregunte `CC_TEAMS_ENABLED=false` (en Docker – en
+Para desactivar los comandos, pregunte `CC_TEAMS_ENABLED=false` (en Docker –
 `server.env` , en Helm – `extraEnv` ): las rutas `/v1/teams/*` responderán `404` .
 Se conservarán los datos del equipo.
 
 ### Cuotas y límites de solicitudes
 
-Empezando con el servidor 0.2.2 (protocolo 1.11), una cuenta o dispositivo no puede
+Empezando con el servidor, una cuenta o dispositivo no puede
 Recursos del servidor de escape: líneas de base, lugar, CPU, correo u otros límites.
 
 **Quotas** `CC_QUOTAS_V2_ENABLED` , default `true` ; `false` returns
-comportamiento 0,2.1:
+comportamiento anterior:
 
 | Clave clave | Por defecto. | Respuesta cuando se exceda |
 |---|---|---|
@@ -972,7 +976,7 @@ Las lecturas (pull, listas) son limitadas sólo por un límite generoso en la me
 
 `CC_RATE_LIMIT_MODE` :
 
-- `observe` (por defecto a 0.2.2) – las solicitudes no son rechazadas, por encima de sólo
+- `observe` (por defecto) – las solicitudes no son rechazadas, por encima de sólo
   son considerados en la métrica `cc_rate_limit_observed_total{limiter}` y en la revista de auditoría
   `limit_exceeded` , no más de una vez por hora por cuenta y límite;
 - `enforce` - los excesos se desvían de `429` .
@@ -1020,7 +1024,7 @@ No se limita a los límites del correo en absoluto – sólo el límite de la di
 entrada. Una carta de reajuste de contraseña de una red donde el propietario ha iniciado sesión en los últimos 90 días
 También es superior a `recovery_email_total` . No hay bloqueo permanente de la cuenta.
 
-A partir de 0,2.5, cancelación HTTP una solicitud no libera la ranura Argon2 hasta que se ha cancelado.
+La cancelación HTTP una solicitud no libera la ranura Argon2 hasta que se ha cancelado.
 El cálculo de funcionamiento no terminará realmente. Retiene la limitación.
 Carga paralela en interruptores de conexión. Respuestas al descubrimiento/token/JWKS
 OIDC se limita a 512 KiB mientras lee el flujo, incluyendo respuestas sin Contenido-Length.
@@ -1071,8 +1075,8 @@ Registro, confirmación de correo, modo de inicio de sesión, comandos y protecc
 ### Docker Compose
 
 Compuesto sólo transmite variables desde el bloque de servicio `environment:` al servidor.
-`server`. El archivo `server.env` se sustituye en `compose.yaml` `--env-file` , pero sí mismo en
-contenedor no cae: línea `CC_LIMIT_PUSH_ACCOUNT_RATE=600/min` en
+`server`. El archivo `server.env` se sustituye en `compose.yaml` `--env-file` , pero sí mismo
+contenedor no cae: línea `CC_LIMIT_PUSH_ACCOUNT_RATE=600/min`
 `server.env` no cambiará nada si `compose.yaml` no lo usa.
 
 **1. Llaves que cambian en `server.env`.** En `compose.yaml` se escriben como
@@ -1090,7 +1094,7 @@ Además de estos `server.env` contiene las variables del Compose en sí: `CC_SER
 Valores con signos `$` , `#` , espacios o comillas escriben en un solo
 En citas.
 
-**2. Todas las otras llaves están en `compose.override.yaml` .** Esto y las llaves que no están en
+**2. Todas las otras llaves están en `compose.override.yaml` .** Esto y las llaves que no están
 `compose.yaml` (limites `CC_LIMIT_*` , `CC_MAX_VAULT_BYTES` , `CC_MAX_TEAM_MEMBERS`
 `CC_AUTH_*` , `CC_OIDC_*` , `CC_LDAP_*` , la vida de estante ...), y las llaves que
 `compose.yaml` define rígidamente: `CC_DATABASE_URL`, `CC_DATABASE_CONNECT_TIMEOUT_SECS` .
@@ -1326,7 +1330,7 @@ El cliente ve soporte para notas en `/v1/shares/capabilities` `supports_notes_v1
 
 ### Ejemplo: Entra ID Enterprise Login
 
-El registro de la solicitud en el ID de entrada se describe en
+El registro de la solicitud en el ID de entrada se describe
 [ENTERPRISE.md](../ENTERPRISE.md#microsoft-entra-id). Redirect URI -
 `https://sync.example.org/v1/auth/oidc/callback`.
 
@@ -1408,7 +1412,7 @@ Archivos con derechos `0400` pertenecientes al usuario del servicio, por ejemplo
 ### Ejemplo: Active Directory Login (LDAP)
 
 Preparación de contabilidad y certificado - [ENTERPRISE.md](../ENTERPRISE.md#active-directory-и-ldap) .
-Docker Compose , `compose.override.yaml` (files `ldap-bind-password` y `ad-ca.pem` en
+Docker Compose , `compose.override.yaml` (files `ldap-bind-password` y `ad-ca.pem`
 `$CC_INSTALL_DIR/secrets` , propietario 65532, derechos `0400` :
 
 ```yaml
@@ -1467,7 +1471,7 @@ auth:
 
 ### Ejemplo: límite de las solicitudes de observación para hacer cumplir
 
-1. Una semana después de actualizar a 0.2.2, vea la métrica
+1. Una semana después de actualizar, vea la métrica
    `cc_rate_limit_observed_total{limiter}` (Metrices de puertos; por ejemplo Docker
    apagado – encender `CC_METRICS_LISTEN` en un archivo de anulación y publicar el puerto
    Sólo en `127.0.0.1` o eventos de auditoría `limit_exceeded` .
@@ -1476,7 +1480,7 @@ auth:
    equipo `admin limits set` .
 3. Modo de conmutación.
 
-Docker Compose : en `server.env` – `CC_RATE_LIMIT_MODE=enforce` , límites elevados – en
+Docker Compose : en `server.env` – `CC_RATE_LIMIT_MODE=enforce` , límites elevados –
 `compose.override.yaml` :
 
 ```yaml

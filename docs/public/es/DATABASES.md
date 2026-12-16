@@ -1,5 +1,9 @@
 # Bases de datos / Bases de datos
 
+[Bases de datos: estructura, consultas y resultados](../../../guide/es.md#databases-queries)
+
+![El espacio de trabajo: la tabla de órdenes ampliadas, una consulta destacada y su resultado en datos demo; el encabezado muestra el estado de TLS y la producción de desbloqueo.](../../../assets/guide/db-workspace-en.png)
+
 Referencia traducida · [Original en ruso](../DATABASES.md)
 
 ## Ruso
@@ -35,7 +39,7 @@ Probar esta función en un iPhone físico requiere una ejecución aparte.
    - “Require Encryption” – Encryption sin comprobar el certificado. V.
      PostgreSQL пароль тогда используется только через SCRAM-SHA-256-PLUS
      (channel binding): подменивший сертификат перехватчик не получит пароль.
-     Если сервер не умеет SCRAM-PLUS (старые версии, `md5`/`password` в
+     Если сервер не умеет SCRAM-PLUS (старые версии, `md5`/`password`
      `pg_hba.conf`), появится ошибка и переключатель «Разрешить вход без
      привязки к TLS (менее безопасно)», по умолчанию выключен. MySQL/MariaDB
      такой привязки не имеют: от активного перехватчика пароль защищает только
@@ -54,7 +58,7 @@ Probar esta función en un iPhone físico requiere una ejecución aparte.
 
 En el bloque "Group", el grupo, las etiquetas y el color se establecen. El color es visible en la baldosa.
 conexión y en el encabezado de la zona de trabajo. La lista de conexiones se muestra
-azulejos o una lista compacta - un cambio a la derecha de la búsqueda, como en
+azulejos o una lista compacta - un cambio a la derecha de la búsqueda, como
 Sección "Hosts"; la selección se recuerda en este dispositivo. Averigüen.
 conexión por nombre, dirección, base, motor y etiquetas, etiquetas por encima de la lista
 Funcionan como filtros.
@@ -76,87 +80,7 @@ base en la ruta seleccionada; el servidor de sincronización no los ve.
 El motor Cassandra/ScyllaDB habla CQL (protocolo nativo, puerto 9042)
 Funciona con Apache Cassandra 3.11+, 4.x, 5.x y ScyllaDB.
 
-- **Sólo en este dispositivo.** En la versión 0.9.2 de la conexión Cassandra /
-  Los ScyllaDB sólo se almacenan en el dispositivo donde fueron creados: no son
-  Están sincronizados, no pueden ser compartidos, no caen en la copia de seguridad.
-  Las bases de datos y la historia de las solicitudes a ellos siguen siendo locales. Razones - versiones
-  ConsoleCrypt hasta 0.9.1 inclusive no pueden leer tales conexiones.
-  La conexión y su contraseña se almacenan en la base de datos de perfil local, encriptada
-  Bóvedas. En la tarjeta se puede ver la etiqueta “Sólo en este dispositivo”.
-  Desde la versión 0.9.14, el menú de transferencias “Sincronizar a través del almacenamiento”
-  conexión y su contraseña en el almacenamiento: entonces se sincroniza y
-  Se recupera como los otros. Transferencia es posible cuando todo es posible
-  Los dispositivos de cuenta activa son 0.9.2 o posterior (sus versiones)
-  reporta servidor 0.2.4, protocolo 1.13; de lo contrario, la aplicación listará
-  Dispositivos que necesitan ser actualizados. Volver a "sólo en el dispositivo"
-  La conexión no vuelve. Compártelo con otras personas todavía
-  No es posible, la historia de la solicitud sigue siendo local.
-- **Fields.** El host es el primer nodo de contacto; puede añadir los parámetros.
-  otros nodos de contacto (por coma, el mismo puerto), centro de datos local,
-  Niveles de consistencia de lectura (por defecto `LOCAL_ONE` ) y escritura
-  `LOCAL_QUORUM` y el tamaño de la página CQL (500 líneas).
-  Predeterminado (nombre de salida). Horario de consulta – “Tiempo fuera de petición” desde límites.
-- **Nodos de racimo.** Trabajo completo con el clúster - sólo con directo
-  Conectando desde la misma red que los nodos. Luego la aplicación toma las direcciones del nodo.
-  desde `system.peers` y se conecta a cada nodo del centro de datos del primero
-  Respondiendo Nodo de Contacto (con el mismo TLS): Las solicitudes se distribuyen a nodos
-  teniendo en cuenta las fichas, y cuando el nodo falla, se cambian a otros. Otros nudos
-  No se están utilizando centros de datos. Con ScyllaDB, el conductor se conecta a los propios nodos.
-  Una conexión por shard, a través del puerto de shard-aware (19042), debe ser
-  estar disponible; de lo contrario se utiliza un puerto convencional. Para verificar el certificado TLS
-  El host debe recibir un nombre del campo Host (o nombre TLS) o una dirección IP.
-  nudo. Si los nodos no están disponibles en las direcciones que se informan (por ejemplo,
-  Sólo un puerto es lanzado, y el trabajo permanece a través de un nodo.
-- **A través de túneles - un nodo.** A través de SSH, perfil de salto, proxy, SSH - túnel,
-  Kubernetes ) o Docker sesión se ejecuta a través de un único nodo - el primero
-  La respuesta (sin distribución a los nodos y con cuidado duro);
-  La inaccesibilidad es utilizada por el siguiente nodo de contacto.
-  Si se especifica un centro de datos local, el nodo de contacto debe estar en él, de lo contrario -
-  Error "nodo en otro centro de datos" (niveles `LOCAL_*` se cuentan como
-  Centro de datos del Coordinador).
-- **TLS.** El cifrado se realiza por la aplicación misma (rustls) con los mismos modos:
-  “Verificar” – nombre de cadena y servidor (puede especificar su CA y cliente)
-  Certificado), “Requiere” – sólo encriptación, “Prefer” – sin TLS
-  sólo a través del túnel o en este ordenador, sobre la red - el error "El servidor no
-  “apoya a TLS”. Contraseña login a CQL transmite la contraseña como es, por lo que
-  sin TLS, la contraseña no se envía a través de la red (un error sobre la contraseña en texto plano).
-- **Read only.** CQL no tiene una sesión de sólo lectura, por lo que la protección de las ventas es
-  análisis de cada solicitud en la aplicación: SELECT, `DESCRIBE`, `LIST …` y `USE` –
-  INSERT/UPDATE/DELETE and `BEGIN … APPLY BATCH` – change
-  CREATE/ALTER - cambio de esquema; TRUNCATE, DROP, `ALTER TABLE … DROP`
-  `ALTER KEYSPACE` y funciones/triggers —hazardous (confirmed); GRANT
-  REVOKE y gestión de roles – peligroso y prohibido incluso en la ventana
-  registros. Los comandos desconocidos no se ejecutan. Los comentarios no llegan a
-  servidores: texto recogido de fichas verificadas se ejecuta. En venta.
-  Utilice el papel sólo con el SELECT correcto.
-- **Scanning Advertencias.** Antes de SELECT con `ALLOW FILTERING` y antes
-  SELECT sin WHERE y LIMIT está confirmado. Avisos del servidor
-  (por ejemplo, lápidas) se ven en "Messages".
-- **Resultados.** Datos leídos por páginas CQL: siguiente página
-  Sólo se solicita cuando “descarga más”. Colecciones (lista/set/map),
-  tuples, vectores y UDT se muestran como JSON , bloque como datos binarios.
-  (hex en vista), varint/decimal sin pérdida de precisión, uuid/timeuid, inet,
-  Duración - texto. Parar la solicitud interrumpe la lectura.
-- ** Estructura y DDL.** Keyspace (con replicación) → tablas materializadas
-  representaciones, tipos de usuario, funciones y agregados → columnas con
-  PARTITION KEY/CLUSTERING ASC sometidaDESC/STATIC and secondary indices.
-  DDL - servidor `DESCRIBE` (Cassandra 4+, nuevo ScyllaDB), de lo contrario se va
-  de `system_schema` "Información objetiva": replicación, compactación, compresión,
-  `gc_grace_seconds` , TTL por defecto, estimación del número de partes y el promedio
-  tamaño `system.size_estimates` . Autocompletion - keyspace, tables,
-  Columnas CQL y palabras clave.
-- **Cell editing** está disponible para el resultado de SELECT de una tabla en la que
-  Hay toda la clave principal (la clave de la participación y las columnas de racimo). Cada uno
-  la cadena se actualiza a través de `UPDATE … IF EXISTS` (transmisión fácil), por lo que
-  La línea eliminada no será re-creada. Las líneas de un cambio de partido
-  `BEGIN BATCH … APPLY BATCH` : si al menos uno de ellos ya está
-  No, ninguno de ellos cambia. Diferentes partidos cambian a su vez y no juntos.
-  Esto se indica en la ventana de inspección. Las columnas clave y los contadores no son
-  No se agregan ni eliminan cadenas (en CQL, un registro es
-  Subtítulo. Keyspace ScyllaDB con tabletas soporta transacciones fáciles
-  No en todas las versiones.
-- **Informe** en CSV/ JSON y "INSERT" - como `INSERT INTO … JSON '…';`
-  Retiene todo tipo de CQL.
+- Con «Solo en este dispositivo», la conexión y la contraseña se cifran en el perfil local con las claves de la bóveda. No se pueden compartir ni se incluyen en las copias de la bóveda. El historial queda en el equipo. Comprueba la compatibilidad en todos los dispositivos antes de elegir «Sincronizar con la bóveda».
 
 ### Rutas
 
@@ -164,7 +88,7 @@ Funciona con Apache Cassandra 3.11+, 4.x, 5.x y ScyllaDB.
 - ** SSH -host** o ** perfil SSH -transiciones** - a través de anfitriones salvados
   ConsoleCrypt , incluyendo sus cadenas de salto.
 - ** SSH - Tunel** - a través de un túnel de propagación local preservado. Address and
-  el puerto es tomado del objetivo del túnel; si el túnel no se inicia, comienza en
+  el puerto es tomado del objetivo del túnel; si el túnel no se inicia, comienza
   conexión - siempre en 127.0.0.1, incluso si el túnel indica una red
   dirección para que la base de datos no sea accesible a otros ordenadores. Si el formulario es especificado
   localhost con un puerto de túnel ahorrado, la forma sugerirá utilizar este
@@ -219,14 +143,7 @@ objeto (tamaño del archivo, puntuación de la fila de `sqlite_stat1` , STRICT ,
 ROWID), plan `EXPLAIN QUERY PLAN` madera, consejos, exportación (incluyendo:
 INSERT con literales SQLite) y edición de celdas por clave primaria o `rowid` .
 
-Las conexiones SQLite se almacenan **sólo en este dispositivo** (sólo en este icono del dispositivo)
-este dispositivo”): no sincronizan, no entran en el almacenamiento y
-backups y no transferidos a otros - versiones de la aplicación hasta 0.9.1 no puede
-Léelos. La historia de sus solicitudes también sigue siendo local. Conexión de archivo
-via host SSH , Docker , Kubernetes de 0.9.14 se puede transferir al almacenamiento
-el artículo "Sincronizar a través del almacenamiento" (condiciones - como Cassandra);
-El archivo en este ordenador se queda sólo aquí: en el otro dispositivo su ruta
-No significa nada.
+SQLite guarda los datos en un archivo. Cassandra y ScyllaDB usan CQL. Puedes sincronizar las conexiones a Cassandra, ScyllaDB y SQLite por SSH con la bóveda. El archivo SQLite local permanece en el equipo.
 
 ### El régimen de Produs
 
@@ -272,13 +189,7 @@ El comando Redis `KEYS` nunca se ejecuta; en cambio, se ofrece el mismo comando.
 
 ### Acceso público
 
-Si el servidor de sincronización soporta compartir conexiones de bases de datos
-(servidor 0.1.15 y nuevo con función habilitada), aparece el menú de conexión
-Comparta. Antes de enviar, se muestra qué campos irán a un colega:
-motor, dirección, puerto, base, usuario, TLS, límites y modo Prod. Grupo,
-Solicitar historia, configuración de IA y permisos de sesión no son compartidos. Contraseña y clave
-el cliente se transmite sólo cuando está explícitamente marcado y sólo si el servidor admite
-secretos compartidos.
+Una conexión de base de datos guardada se puede compartir con el dispositivo verificado de un colega, al igual que un host o un contexto Kubernetes. Necesita servidor de sincronización con la función activada; sync.consolecrypt.dev lo tiene encendido. Con un servidor mayor, la acción está oculta. En su propio servidor la bandera CC_SHARED_DB_CONNECTIONS_ENABLED la enciende (ver “Su propio servidor: características, banderas y límites”). [Conexiones de bases de datos compartidas](../../../guide/es.md#databases-sharing)
 
 La ruta a través del host SSH, perfil de transición, proxy o túnel no se transmite:
 El destinatario elige el suyo. El espacio se mantiene para el paso Kubernetes
@@ -296,7 +207,7 @@ bases de datos.
 ### Área de trabajo
 
 Haga clic en la conexión: la estructura se abrirá a la izquierda, las pestañas a la derecha
-peticiones, editor y resultados. Los límites de los paneles se arrastran, los botones en
+peticiones, editor y resultados. Los límites de los paneles se arrastran, los botones
 Las tapas ocultan la estructura y revelan la historia y el asistente de inteligencia artificial.
 
 La estructura se carga a medida que abre y difunde objetos en carpetas.
@@ -318,7 +229,7 @@ Enrolla todo el árbol.
 Haga doble clic en una tabla, vista, colección o clave Redis y elemento
 Las primeras 100 líneas muestran inmediatamente los datos en la parte inferior. Hay uno para eso.
 pestaña de navegación ("artículos - datos"): el siguiente objeto se abre en él,
-Las nuevas pestañas no crecen. Si cambias el texto de esta pestaña, se convierte en
+Las nuevas pestañas no crecen. Si cambias el texto de esta pestaña, se convierte
 Es normal y ya no está sobrescrito.
 
 En el menú objeto: "Primeras 100 líneas", "Mostrar DDL" (para Redis - descripción)
@@ -401,7 +312,7 @@ conexiones de no producción y requieren confirmación.
 
 El resultado es una tabla compacta con números de fila: clasificación y filtro por
 columna, fijación y escondiendo columnas, viendo el valor total. Grid.
-primero carga una parte de las líneas (por defecto 1000, el límite se establece en
+primero carga una parte de las líneas (por defecto 1000, el límite se establece
 “Limitaciones” de conexión, el resto está cargado con el botón “Descargar más”.
 Por teléfono, el resultado se muestra con tarjetas de grabación. Valores de las columnas con
 nombres como `password` , `token` , `secret` están ocultos, y al copiar el búfer
@@ -413,7 +324,7 @@ haciendo clic en el número de línea selecciona la línea, Shift + click amplí
 estado visto "Líneas seleccionadas: N"; copia, exportación y asistente de IA
 Trabajar con líneas seleccionadas, si las hay.
 
-Usted puede copiar una célula, cadena, resaltar o el resultado descargado completo en
+Usted puede copiar una célula, cadena, resaltar o el resultado descargado completo
 CSV, TSV, JSON, NDJSON, Markdown o SQL `INSERT` .
 Re-execorta la consulta y registra todas las líneas sin el límite de la red, con
 progreso y derogación. Solicitudes de lectura Sólo exportadas: Modificación
@@ -497,7 +408,7 @@ Cambios, la aplicación pide: guardar, cancelar o quedarse.
 Para PostgreSQL , MySQL, MariaDB, SQLite, ClickHouse y Cassandra/ScyllaDB en su computadora
 Los datos CSV se pueden cargar en una tabla, MongoDB a una colección, y Redis a una tabla.
 a la base de datos o carpeta clave: “Data Import...” en el panel de resultados (en la tabla)
-el resultado, si es una solicitud a una tabla con una clave) o "Import from CSV ..." en
+el resultado, si es una solicitud a una tabla con una clave) o "Import from CSV ..."
 tablas de menús, colecciones, bases de datos Redis o carpetas clave en un árbol. Se requiere grabación permitida (en la venta - una ventana de grabación abierta). Maestro:
 
 1. ** Archivo** - CSV, TSV o texto de hasta 200 MB; el archivo es legible por flujo y en ninguna parte.
@@ -708,7 +619,7 @@ El tipo y el dialecto del snippet son los mismos que los utilizados por la histo
 `postgresql` , MySQL/MariaDB y ClickHouse – `sql` con dialecto `mysql` /
 `clickhouse` , Redis `redis_cli` , MongoDB `shell` con `mongosh` . Por lo tanto,
 snippets también son adecuados para el terminal SSH: correr en la sesión psql, mysql,
-clickhouse-client, redis-cli o mongosh y seleccionar un snippet – después de llenar en
+clickhouse-client, redis-cli o mongosh y seleccionar un snippet – después de llenar
 Entrará en la pestaña activa como un texto (no una confirmación de riesgo).
 via `sh -c` ); una solicitud multilínea se envía con un solo inserto en modo
 pasta entre corchetes, si el cliente lo ha habilitado. Nuevo SSH período de sesiones para tal snippet

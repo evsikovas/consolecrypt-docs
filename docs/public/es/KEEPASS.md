@@ -1,5 +1,9 @@
 # Contraseñas en KDBX, Vault y OpenBao
 
+[Contraseñas: KDBX, Vault y OpenBao](../../../guide/es.md#password-manager)
+
+![Carpetas, lista de entrada y tarjeta compacta con datos demo.](../../../assets/guide/passwords-workspace-en.png)
+
 Referencia traducida · [Original en ruso](../KEEPASS.md)
 
 Abra la sección **Passwords** en la barra lateral. Antes de la apertura de la base, disponible
@@ -15,7 +19,7 @@ a los registros. El ancho de carpetas y tarjetas se puede cambiar por el ratón,
 separadores. El ancho es limitado para que los paneles adyacentes sigan siendo accesibles.
 Las contraseñas y los valores de los campos adicionales no se muestran en la lista.
 
-Comenzando con 1.0.1, las notas en la tarjeta abierta son siempre visibles en texto plano.
+Comenzando con, las notas en la tarjeta abierta son siempre visibles en texto plano.
 incluyendo notas multilíneas. Contraseña y otros campos secretos siguen siendo
 escondido. Esto sólo cambia la pantalla: el archivo KDBX todavía está encriptado.
 
@@ -139,7 +143,7 @@ La eliminación requiere confirmación y traslada el registro a la cesta de la b
 
 ## Renombramiento y supresión de grupos
 
-En la versión 1.0.4, la carpeta regular tiene un menú **.**, que también está disponible en PCM.
+En la versión, la carpeta regular tiene un menú **.**, que también está disponible en PCM.
 Seleccione **Renombre **, introduzca un nuevo nombre y guárdalo. Registros y archivos adjuntos
 Las carpetas almacenan sus identificadores; los caminos en las tarjetas se actualizan automáticamente.
 En el teléfono, primero seleccione la carpeta a través del botón del grupo, luego haga clic en **е** al lado.
@@ -152,7 +156,7 @@ La eliminación de esta carpeta no está disponible, y se permite renombrar. Des
 a su padre o a todos los grupos. Ambas operaciones se guardan automáticamente.
 incluyendo bases de datos a través de WebDAV; la protección contra los cambios de archivos externos sigue siendo activa.
 
-## Papelera de reciclaje: limpieza y eliminación final (1.0.6)
+## Papelera de reciclaje: limpieza y eliminación final
 
 La cesta del sistema KDBX está indicada por el icono de la cesta. Seleccione o la carpeta dentro.
 Haga clic en "Clear la cesta" por encima de la lista. El equipo también está disponible a través de
@@ -197,7 +201,7 @@ Supported AES-256 / ChaCha20, AES-KDF / Argon2d / Argon2id; password, binario
 Modo sólo el archivo clave. Los adjuntos y la historia se guardan al editar
 archivos; interfaz de acceso independiente, TOTP, cambio de contraseña maestra
 Y las teclas de hardware de respuesta de desafío KeePass no se implementan.
-Los grupos de renombramiento y eliminación están disponibles en la versión 1.0.4. FIDO2 se utiliza localmente para abrir rápidamente, sin cambios
+Los grupos de renombramiento y eliminación están disponibles en el menú del grupo. FIDO2 se utiliza localmente para abrir rápidamente, sin cambios
 formato KDBX .
 
 Límites: base 128 MiB, archivo clave 1 MiB; Argon2 hasta 256 MiB, 50 iteraciones
@@ -208,7 +212,7 @@ kdbx.dart 2.5.0, GPL-3.0. Fuentes, licencias y cambios son
 c `client/flutter/vendor/kdbx` Compatibilidad de las bases de prueba adicionalmente
 Es verificada por un lector independiente de PyKeePass.
 
-## Android y iOS a 1.0.0
+## Android y iOS
 
 Local KDBX del diálogo del sistema se importa en el directorio privado permanente.
 Aplicaciones: Una copia temporal del selector puede desaparecer después de que el diálogo esté cerrado.
@@ -227,7 +231,7 @@ La biometría aún no se ha aplicado. Público iOS Paquete – Simulador sólo e
 No confirma el escáner físico en el iPhone. Más detalles:
 [поддержка платформ](PLATFORM_SUPPORT.md).
 
-## Inglés: renombrar y eliminar grupos (1.0.4)
+## Inglés: renombrar y eliminar grupos
 
 En el escritorio, haga clic con el botón derecho en una carpeta normal o abra su menú ****. **Renombre** mantiene
 entrada y subgrupo IDs y refresca sus caminos. En un teléfono, seleccione la carpeta
@@ -238,7 +242,7 @@ Una carpeta normal que contiene el cubo de reciclaje del sistema puede ser renom
 borrado sea, evitando un movimiento en su propio descendiente. Ambas operaciones autosalden a los archivos locales o WebDAV y retengan el cambio externo
 protección. Después de la eliminación, la navegación vuelve al padre o a todos los grupos.
 
-## Inglés: papelera de reciclaje (1.0.6)
+## Inglés: papelera de reciclaje
 
 El cubo de reciclaje real KDBX tiene un icono de basura. Seleccione o una carpeta reciclado y
 use **Bot de reciclaje de vacío**, o abra el menú ** de la papelera.**/click derecho. Por teléfono,

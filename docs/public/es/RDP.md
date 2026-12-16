@@ -1,4 +1,8 @@
-# RDP at ConsoleCrypt 0.5.5
+# RDP at ConsoleCrypt
+
+[RDP: Windows remoto escritorio](../../../guide/es.md#rdp)
+
+![Crear un host RDP: Windows - campos específicos y guardar su contraseña en la bóveda. Datos de demo.](../../../assets/guide/rdp-host-editor-en.png)
 
 Referencia traducida · [Original en ruso](../RDP.md)
 
@@ -23,21 +27,7 @@ o "+" junto a las pestañas y seleccione el host RDP guardado. Botón general "+
 El panel superior muestra ambos SSH y los hosts RDP. Si el anfitrión aún no está ahí,
 Seleccione **Nuevo host**; desde la sección RDP, el formulario se abre inmediatamente con el tipo RDP.
 
-Los escritorios abiertos se encuentran en las pestañas de la sección **Remote escritorio**.
-Puede mantener hasta cuatro sesiones, cambiar entre ellas y cerrar por separado.
-Guardado RDP hosts sincronización entre sus dispositivos con la nueva versión
-cliente. Un host RDP puede compartirse con el dispositivo de un colega de confianza: "Joint"
-acceso" en el menú host transmite la tarjeta - nombre, dirección, puerto, usuario, dominio y
-Etiquetas; notas y contraseña guardada - sólo por marca (password requiere soporte)
-Secretos en el servidor y, como cualquier secreto, receptores verificados. Recipiente
-Él guarda una copia y decide si tomar la contraseña. Clientes hasta 0.9.14 tales
-No muestran la tarjeta.
-
-Antes de utilizar hosts RDP sincronizados, actualice **todos los dispositivos
-Este almacenamiento es de hasta 0,3 o posterior. Los clientes mayores no muestran anfitriones RDP y no
-tener en cuenta sus vínculos al eliminar los grupos comunes y las credenciales de contraseña.
-Tal eliminación desde el dispositivo antiguo puede interrumpir la conexión RDP almacenada.
-Esta limitación de compatibilidad no transmite contraseñas al servidor de sincronización.
+Los hosts RDP se sincronizan entre dispositivos. Elige Compartir en el menú del host y selecciona un destinatario verificado. Se incluyen dirección, puerto, usuario y dominio. Marca las notas y la contraseña para incluirlas. En móviles no se redirigen carpetas. Las directivas de Windows pueden limitar las unidades y el portapapeles.
 
 ## Pantalla completa
 
@@ -52,7 +42,7 @@ Pantalla completa y cierre de la sesión actual. Salir de la pantalla completa t
 el mismo tamaño de la ventana, y el plegado retiene la conexión. Teclado **Escape **
 Se transmite de forma remota Windows .
 
-## Control de RDP desde el teléfono - 0.5.5
+## Control de RDP desde el teléfono
 
 En el teléfono, una sesión activa automáticamente toma la pantalla completa. El único.
 control permanente - botón flotante: arrástrelo a un borde conveniente
@@ -102,12 +92,12 @@ Muestran widgets reales con un escritorio sintético. teclado del sistema
 En estas imágenes, la zona queda bajo ella. iOS
 Es como un archivo para Simulator en un Mac. La redirección de carpetas en el teléfono no está disponible.
 
-### Controles telefónicos - 0,5.5 (en inglés)
+### Controles telefónicos
 
 Las sesiones de teléfono abren pantalla completa con un botón de control flotante arrastrable.
 Touchpad es el defecto del teléfono: mover un dedo para mover el puntero relativamente
 y llevarlo a la reposición sin mover el puntero. Las tablas son directas
-entrada por defecto y pantalla completa manual. Opciones de modo se almacenan por host en
+entrada por defecto y pantalla completa manual. Opciones de modo se almacenan por host
 este dispositivo; un ratón adjunto utiliza entrada directa.
 
 Pulsa para hacer clic izquierdo, doble pulsación para hacer doble clic, y doble toma y mantén
@@ -156,7 +146,7 @@ Ingrese en la barra de direcciones:
 ```
 
 En Linux , el diálogo necesita `xdg-desktop-portal` y su proveedor de selección de archivos.
-Escritorio en la actual sesión de D-Bus. El ajuste se describe en
+Escritorio en la actual sesión de D-Bus. El ajuste se describe
 [инструкции Linux](../BUILD_LINUX.md#системный-выбор-папки-для-rdp).
 
 La carpeta también puede aparecer en la sección “Este ordenador” como una carpeta redireccionada.

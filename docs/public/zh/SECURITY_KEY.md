@@ -1,5 +1,9 @@
 # 安全密钥( YubiKey, FIDO2)
 
+[断层、恢复和生物鉴别](../../../guide/zh.md#vault)
+
+![PIN之后,键会眨眼,等待触摸;应用程序说直到键解答.](../../../assets/guide/security-key-touch-en.png)
+
 参考文档译文 · [俄文原文](../SECURITY_KEY.md)
 
 ## 俄罗斯语

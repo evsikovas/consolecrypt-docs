@@ -1,25 +1,27 @@
-# Local AI / Local AI - 1.0.0
+# Local AI / Local AI
 
-## Chat del proyecto y diagnóstico de equipos · 1.5.6
+[AI local: modelos, su propio GGUF y actualizaciones](../../../guide/es.md#local-ai)
+
+![Tres modelos, tamaños y guía RAM. La estrella 9B utiliza hardware sintético 16 GiB, no una medición del ordenador del usuario.](../../../assets/guide/local-ai-catalog-en.png)
+
+## Chat del proyecto y diagnóstico de equipos
 
 En el chat del editor autoriza solo la carpeta necesaria y revisa los borradores. El historial permanece con el proyecto al cambiar de archivo. El diagnóstico con $cc-cli requiere permisos temporales. Elegir un modelo local no concede acceso.
 
-[Chat del proyecto y creación de archivos · 1.5.6](../../../guide/es.md#editor-project-chat) · [Diagnóstico desde el chat con $cc-cli · 1.5.6](../../../guide/es.md#ai-cli-chat)
+[Chat del proyecto y creación de archivos](../../../guide/es.md#editor-project-chat) · [Diagnóstico desde el chat con $cc-cli](../../../guide/es.md#ai-cli-chat)
 
 ![La carpeta elegida limita dónde puede crear archivos este chat.](../../../assets/guide/project-ai-es.png)
 
 Referencia traducida · [Original en ruso](../LOCAL_AI.md)
-
-## Ruso
 
 En Windows , macOS y Linux x64, abra Ajustes → Incorporación de la IA local.
 Está disponible una selección de tres modelos Q4_K_M:
 
 | Opción | Modelo | Descargar GGUF | Punto de referencia de RAM general |
 | --- | --- | --- | --- |
-| Tranquila. | Qwen2.5-Coder 1.5B Instrucciones | 1.117.320.768 bytes, aproximadamente 1.1 GB | 4 conciertos. |
-| Medio. | Qwen3.5 4B | 2,740,937,888 bytes, cerca de 2.7GB | 8 conciertos |
-| Pesado. | Qwen3.5 9B | 5,680,522,464 bytes, cerca de 5,7GB | 16 conciertos. |
+| Tranquila. | Qwen2.5-Coder 1.5B Instrucciones | 1.117.320.768 bytes, aproximadamente 1.1 GB | 4 GiB. |
+| Medio. | Qwen3.5 4B | 2,740,937,888 bytes, cerca de 2.7GB | 8 GiB |
+| Pesado. | Qwen3.5 9B | 5,680,522,464 bytes, cerca de 5,7GB | 16 GiB. |
 
 La estrella recomienda la variante más grande correspondiente a la memoria total.
 ordenador (4/8/16 GB). Si la memoria es desconocida o menos de 4 GB, no hay estrella.
@@ -52,7 +54,7 @@ Después de instalar el modelo local, cuando el defecto está habilitado, selecc
 El modelo no descargado conyet conduce a una oferta para instalarlo: no envía la solicitud al proveedor de la nube.
 Es invisible para el usuario. Elegir un modelo e instalarlo son acciones diferentes.
 
-### Actualización de 0.4.1
+### macOS
 
 El nombre de archivo, ID y SHA-256 Qwen2.5-Coder 1.5B se guardan. Los modelos se encuentran
 un directorio permanente de datos de usuario fuera del paquete de aplicación reemplazable.
@@ -60,7 +62,7 @@ GGUF compatible verificado se reutiliza cuando se actualiza o se repara
 El motor, sin recargar. Modelo seleccionado y configuración predeterminada
 El nuevo modelo recomendado no los reemplaza.
 
-A macOS 0,5 carreras sin una App Sandbox para una cáscara local convencional, pero
+En macOS, ConsoleCrypt funciona sin una App Sandbox para una cáscara local convencional, pero
 Utiliza los catálogos de contenedores rellenados anteriores en su lugar. No remueva el contenedor.
 modelo, bóveda o llavero del sistema. Con dos catálogos diferentes llenos
 o error de acceso, el lanzamiento se detiene con una explicación; los datos no se combinan
@@ -95,7 +97,7 @@ Carga o medición real de la velocidad del modelo.
   Modelo Qwen, cuantificación GGUF y distribución de Unsloth, Apache-2.0,
   Auditoría `3885219b6810b007914f3a7950a8d1b469d598a5`
 
-Exacto URL , dimensiones y SHA-256 están en
+Exacto URL , dimensiones y SHA-256 están
 `client/flutter/lib/ai/local/local_ai_catalog.dart`. El texto está disponible en la configuración
 "Fuentes y licencias de modelos", incluyendo licencias sin conexión a Internet.
 Para Qwen3.5, el motor está configurado sin una respuesta de razonamiento separada. Paquete CUDA aún no

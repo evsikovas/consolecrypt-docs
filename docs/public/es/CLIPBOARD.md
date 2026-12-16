@@ -1,5 +1,9 @@
 # Buffer Exchange / Clipboard
 
+[Ajustes: ¿qué es dónde](../../../guide/es.md#settings-overview)
+
+![“Clear portapapeles”: de 30 segundos a 1 día después de copiar un secreto.](../../../assets/guide/clipboard-settings-en.png)
+
 Referencia traducida · [Original en ruso](../CLIPBOARD.md)
 
 ## Ruso

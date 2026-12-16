@@ -1,10 +1,14 @@
 # Docker
 
-## Reviewing actions from chat · 1.5.6
+[Docker: hosts and containers](../../../guide/en.md#docker-containers)
+
+![Demo containers grouped by compose project, with the state filter.](../../../assets/guide/docker-containers-en.png)
+
+## Reviewing actions from chat
 
 Before approval check the host, user, image and bind address. For a port change, check the original container ID and data location. Use the saved run ID to retrieve the result after a disconnect.
 
-[Review a Docker plan from the CLI · 1.5.6](../../../guide/en.md#docker-details-cli-review) · [ConsoleCrypt CLI utility](CLI.md)
+[Review a Docker plan from the CLI](../../../guide/en.md#docker-details-cli-review) · [ConsoleCrypt CLI utility](CLI.md)
 
 ![Verify the image and the 127.0.0.1:9001 → 8000/tcp binding before confirming.](../../../assets/guide/cli-review-en.png)
 
@@ -137,7 +141,7 @@ Traffic and shutdown. The panel opens itself after starting the throw.
 ### Connection to the database
 
 A container with a standard database port PostgreSQL, MySQL, MariaDB,
-ClickHouse, Redis, MongoDB) has a button "Connect to the database" - in the line, in
+ClickHouse, Redis, MongoDB) has a button "Connect to the database" - in the line,
 menu and information. If the connection with such a route is already saved, it
 It will immediately open in the "Databases" section. Otherwise, the form of a new one will open.
 connection with the engine, address and route, as well as the base and user,
@@ -163,7 +167,7 @@ mice:
 - **Stop everything** and **Reset everything** show how many containers there are
   It will affect the action, and await confirmation.
 - **Show YAML ** opens project files with tabs with line numbers and
-  backlight; at the top is the project folder and the environment files. Secrets in
+  backlight; at the top is the project folder and the environment files. Secrets
   `environment`, `labels`, `command`, `entrypoint`, `healthcheck.test`.
   Passwords in addresses and keys are hidden, line numbers are saved.
   Fully" after the password, the storage displays the source text. The file that

@@ -22,7 +22,7 @@ Vi en su ausencia. Comience ConsoleCrypt desde su usuario.
 
 ## Selección de carpetas basada en el sistema para RDP
 
-Empezando con la versión 0.3, seleccionando una carpeta local utiliza **XDG Desktop Portal** en D-Bus
+Seleccionar una carpeta local utiliza **XDG Desktop Portal** en D-Bus
 tu sesión de gráficos. Los paquetes DEB/RPM requieren servicio `xdg-desktop-portal` .
 El diálogo en sí mismo es proporcionado por un proveedor separado **FileChooser**
 escritorio: `xdg-desktop-portal-gnome` para GNOME,
@@ -36,17 +36,13 @@ Carpetas: Necesita un proveedor adicional con FileChooser, como GTK.
 Este es el requisito de los elegidos [RFD XDG backend](https://docs.rs/rfd/0.15.4/rfd/#xdg-desktop-portal-backend) .
 No ejecute una aplicación con `sudo` o un D-Bus separado de otro usuario.
 
-Los cheques de instalación y lanzamiento de la versión 0.2.5 abajo no confirman el trabajo de la nueva versión
-Diálogo RDP. Selección de carpetas y distribución de archivos en Linux 0.5.6 requieren verificación separada
-Cliente listo en sesión gráfica con un portal de trabajo.
-
 ## Instalación `.deb`
 
-Descargar el paquete a [странице загрузки](https://consolecrypt.dev/download?lang=ru) .
+Descargar el paquete a [странице загрузки](https://consolecrypt.dev/download?lang=es) .
 Abra el terminal en el directorio de descargas y sustituya el nombre exacto del archivo recibido:
 
 ```sh
-sudo apt install ./ConsoleCrypt-0.5.6+23013-linux-x64.deb
+sudo apt install ./ConsoleCrypt-*-linux-x64.deb
 consolecrypt
 ```
 
@@ -57,7 +53,7 @@ director del programa. Si no tiene un proveedor del Servicio Secreto,
 ## Instalación `.rpm`
 
 ```sh
-sudo dnf install ./ConsoleCrypt-0.5.6+23013-linux-x64.rpm
+sudo dnf install ./ConsoleCrypt-*-linux-x64.rpm
 consolecrypt
 ```
 
@@ -66,14 +62,7 @@ No use `rpm --nodeps` : se deben realizar cheques de biblioteca `dnf` .
 
 ## Actualización y eliminación
 
-Con la versión 0.9.14, se actualiza una copia de DEB o RPM de la aplicación: **Ajustes →
-Actualizaciones → Descargar e instalar ** comprueba el paquete en una cinta firmada separada
-Linux y SHA-256, pide la contraseña del administrador `pkexec` y la pone a través de
-`apt-get` , `dnf` , `zypper` o `rpm` ; nueva versión se abre con un botón
-"Reset" [UPDATES.md](UPDATES.md) . 0.9.14, y una copia sin
-`pkexec` actualización manual: descargar un nuevo paquete y repetir el comando
-`apt install` o `dnf install` . La versión instalada contiene el número de montaje,
-Por lo tanto, el gestor de paquetes distingue conjuntos de una liberación.
+Guarda una copia cifrada y termina las sesiones SSH importantes. Para DEB y RPM, abre Ajustes → Actualizaciones, elige Descargar e instalar, introduce la contraseña de administrador y reinicia la aplicación. Si falta el botón, descarga el paquete para tu arquitectura e instálalo encima del actual. Conserva la bóveda y el llavero.
 
 ```sh
 # Debian/Ubuntu
@@ -125,53 +114,6 @@ Xvfb separado, D-Bus y teclado de prueba cifrado que se eliminan después de
 cheques. Sólo se incluyen etapas fijas y resultados en la revista.
 sin contraseñas o palabras de recuperación.
 
-## Comprobaciones y limitaciones
+[Linux instalación: DEB, RPM y llavero](../../../guide/es.md#linux-install) · [Actualizaciones del cliente](../../../guide/es.md#updates)
 
-Corriente [Linux job выпуска 0.5.6+23013](https://github.com/evsikovas/consolecrypt-client/actions/runs/39377995191/job/118480579580)
-Terminado exitosamente el 20 de octubre de 2026 (UTC). En un entorno aislado, pasaron
-dos integraciones del actual puente Rust `rust_core_test.dart` , 2/2, escenario
-Crear almacenamiento y reiniciar/desbloquear a través de la UI
-`app_persistence_test.dart` , 1/1) y ida y vuelta al Servicio Secreto.
-Creado DEB y RPM; dimensiones y SHA-256 de paquetes publicados verificados con GitHub
-metadatos de activos y [SHA256SUMS-0.5.6.txt](https://github.com/evsikovas/consolecrypt-client/releases/download/v0.5.6/SHA256SUMS-0.5.6.txt)
-
-| Archivo. | Tamaño, byte | SHA-256 |
-| --- | ---: | --- |
-| [DEB](https://github.com/evsikovas/consolecrypt-client/releases/download/v0.5.6/ConsoleCrypt-0.5.6%2B23013-linux-x64.deb) | 26 693 850 | `c484f2b38832351f729ce8d15493004e4e6cd6613f330f09cab6ac21e0adf51a` |
-| [RPM](https://github.com/evsikovas/consolecrypt-client/releases/download/v0.5.6/ConsoleCrypt-0.5.6%2B23013-linux-x64.rpm) | 36 027 657 | `8066884c2940ea7efc1a6074365dc9a2355211b44e9a4922348c164cf63e5eb0` |
-
-Las integraciones nativas se realizaron en una asamblea de pruebas separada. DEB/RPM
-no pasó la aceptación visual de la interfaz instalada. Esta carrera.
-no repite la instalación de paquetes en Debian/Fedora o comprueba esto
-Sesión RDP, selección de carpetas y transferencia de archivos a través del portal.
-
-Corrida histórica 0.2.5: GitLab [build-linux 1358](https://git.evsikov.net/publics/consolecrypt/-/jobs/1358)
-Pasé por dos integraciones de Rust Bridge y un escenario completo de la UI: la construcción de un almacén.
-Guardar el host, reiniciar y desbloquear con el verdadero Servicio Secreto de Pruebas.
-El DEB/RPM de esa ejecución se instala por separado en Debian 12 y Fedora 43: verificada
-dependencia, actualización `0.2.5-79 → 0.2.5-1358` , eliminación/reinstalación,
-Bibliotecas nativas y la pantalla de bienvenida. El cheque de seguridad utilizado
-sólo marcadores sintéticos en un hogar/conector separado; no confirma
-migración del almacenamiento actual del usuario.
-
-
-```sh
-python3 -m unittest discover -s client/scripts -p test_linux_packaging.py -v
-(cd client/rust && cargo test --locked -p cc-platform-core --features os-keychain)
-(cd client/flutter && flutter analyze && flutter test)
-```
-
-Las pruebas del teclado real se ejecutan sólo en un entorno desechable separado:
-`client/rust/platform-core/tests/run_linux_secret_service.py` Crea Su Propio
-Sesiones D-Bus y teclados de prueba. No los ejecute en el teclado de acceso del usuario.
-
-El backend principal SSH está integrado en el cliente. Backend opcional **System OpenSSH**
-adicionalmente requiere `ssh` ; su modo proxy utiliza OpenBSD-compatible `nc`
-con llaves `-X` / `-x` . Fedora Ncat y otras variantes `nc` con diferentes parámetros
-No es adecuado para este régimen. Para conexiones normales, elija el backend principal.
-
-Linux ARM64, Flatpak/AppImage, RPM para RHEL, GPU física y Wayland por ahora
-No se verifica y no se incluye en la matriz confirmada de esta liberación.
-
-La licencia completa AGPL-3.0 solo se incluye en el paquete. Licencias de componentes de terceros
-almacenados en avisos de Flutter y archivos de licencia adjuntos.
+![Actualizar la comprobación con una preferencia de arranque independiente.](../../../assets/guide/updates-en.png)

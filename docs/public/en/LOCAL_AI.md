@@ -1,16 +1,18 @@
-# Local AI / Local AI - 1.0.0
+# Local AI / Local AI
 
-## Project chat and host diagnostics · 1.5.6
+[Local AI: models, your own GGUF and upgrades](../../../guide/en.md#local-ai)
+
+![Three models, sizes and RAM guidance. The 9B star uses synthetic 16 GiB hardware, not a measurement of the user’s computer.](../../../assets/guide/local-ai-catalog-en.png)
+
+## Project chat and host diagnostics
 
 In editor chat, allow file creation only in the intended folder and review drafts before saving. Conversation history stays with the open project as you change files. Grant temporary rights separately for $cc-cli diagnostics. Selecting a local model grants no host access.
 
-[Project chat and file creation · 1.5.6](../../../guide/en.md#editor-project-chat) · [Diagnostics in chat with $cc-cli · 1.5.6](../../../guide/en.md#ai-cli-chat)
+[Project chat and file creation](../../../guide/en.md#editor-project-chat) · [Diagnostics in chat with $cc-cli](../../../guide/en.md#ai-cli-chat)
 
 ![The folder picker limits where this project chat can create files.](../../../assets/guide/project-ai-en.png)
 
 Translated reference · [Russian source](../LOCAL_AI.md)
-
-## Russian
 
 At Windows, macOS and Linux x64, open Settings → Built-in Local AI.
 A selection of three Q4_K_M models is available:
@@ -52,15 +54,15 @@ After installing the local model, when the default is enabled, select another on
 The not-yet-downloaded model leads to an offer to install it: it does not forward the request to the cloud provider.
 It's invisible to the user. Choosing a model and installing it are different actions.
 
-### Update from 0.4.1
+### macOS
 
-The file name, ID and SHA-256 Qwen2.5-Coder 1.5B are saved. The models lie in
+The file name, ID and SHA-256 Qwen2.5-Coder 1.5B are saved. The models lie
 a permanent directory of user data outside the replaceable application package.
 Verified compatible GGUF is reused when upgraded or repaired
 The engine, without re-downloading. Selected model and default setting
 The new recommended model does not replace them.
 
-At macOS 0.5 runs without an App Sandbox for a conventional local shell, but
+On macOS ConsoleCrypt runs without an App Sandbox for a conventional local shell, but
 Uses the previous filled container catalogues in place. Don't remove the container.
 model, vault or system keychain. With two different catalogs filled out
 or an access error, the launch stops with an explanation; the data is not combined
@@ -95,7 +97,7 @@ Real loading or measuring the speed of the model.
   Qwen model, GGUF quantization and distribution of Unsloth, Apache-2.0,
   Audit `3885219b6810b007914f3a7950a8d1b469d598a5`.
 
-Exact URL , dimensions and SHA-256 are in
+Exact URL , dimensions and SHA-256 are
 `client/flutter/lib/ai/local/local_ai_catalog.dart`. Text is available in the settings
 "Sources and licenses of models", including licenses without Internet connection.
 For Qwen3.5, the engine is configured without a separate reasoning response. CUDA package not yet

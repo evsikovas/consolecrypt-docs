@@ -1,5 +1,9 @@
 # Общий доступ ConsoleCrypt
 
+[Совместный доступ: с чего начать](../../guide/ru.md#sharing-start)
+
+![Совместный доступ: карточка устройств, «Отпечаток ключей моего устройства» и полученные элементы с пометкой «Владелец не проверен».](../../assets/guide/sharing-main-ru.png)
+
 Общий доступ относится к выбранным хостам, сниппетам, коллекциям и отдельным
 секретам. Ваше личное хранилище и его ключ не передаются коллегам. Участники
 должны использовать один сервер синхронизации; он должен поддерживать и
@@ -13,7 +17,7 @@
 [настройки Docker Compose и Helm](HOSTING.md). Включение функции не публикует
 личные данные: отправка выбранного элемента требует явного действия владельца.
 
-В клиенте **0.2.0 и новее** нажмите **Совместный доступ → Обновить общие данные**,
+В клиенте нажмите **Совместный доступ → Обновить общие данные**,
 чтобы повторно проверить возможности сервера после их включения или сетевой
 ошибки. Кнопка доступна для разблокированного профиля синхронизации. Приложение
 показывает отдельно ошибки соединения, авторизации и защищённого хранилища ОС;
@@ -22,7 +26,7 @@
 
 ## Навигация в клиенте
 
-В **0.2.2 и новее** вкладка **Доступно мне** показывает полученные элементы, а
+Вкладка **Доступно мне** показывает полученные элементы, а
 **Я поделился** — элементы, доступом к которым вы управляете. Блок устройств
 расположен отдельно: **Добавить это устройство** запускает запрос с нового
 устройства, **Подтвердить устройство** используется на уже проверенном.
@@ -38,7 +42,7 @@
    какие именно поля будут отправлены, найдите коллегу по почте и отметьте
    **Дать доступ этому устройству**. Ключи устройства закрепляются на вашем
    устройстве со статусом «Выбран (не проверен)».
-3. Нажмите **Проверить** рядом с устройством (клиент 0.9.2 и новее): сверьте
+3. Нажмите **Проверить** рядом с устройством: сверьте
    с коллегой **код безопасности** — 12 групп цифр, вычисленных из ключей
    обоих устройств. Коллега открывает такую же проверку для вашего устройства и
    диктует свой код по телефону или лично, вы вводите его (вставка отключена).
@@ -50,7 +54,7 @@
    владельца тем же способом и принимает элемент. Получение сниппета никогда не
    запускает команду.
 
-### Проверка ключей коллег (клиент 0.9.2)
+### Проверка ключей коллег
 
 - Статусы устройства коллеги: **Выбран (не проверен)**, **Проверен <дата>** и
   **Ключи изменились**. Если сервер сообщает для известного устройства другие
@@ -95,17 +99,13 @@
 прокси, туннель или контекст получатель выбирает свой при сохранении копии.
 Подробности — в разделах Kubernetes и «Базы данных».
 
-## RDP-хосты (клиент 0.9.14)
+## RDP-хосты
 
-RDP-хостом можно поделиться так же, как SSH-хостом: **Поделиться…** в меню
-хоста. В карточку входят адрес, порт, пользователь, домен и метки; заметки и
-сохранённый пароль — только по отдельной отметке (пароль — только проверенным
-устройствам). Сервер и протокол не меняются, клиенты до 0.9.14 такую карточку
-не показывают. Подробнее — [RDP.md](RDP.md).
+RDP-хосты синхронизируются между устройствами. В меню хоста выберите «Поделиться» и укажите проверенного получателя. Адрес, порт, пользователь и домен передаются вместе, заметки и пароль — только по отметке. На мобильных устройствах нет перенаправления папок. Доступ к дискам и буферу обмена зависит от политик Windows.
 
 ## Свои устройства
 
-С 0.9.14 устройство, которое сервер выдаёт за ваше, не становится получателем
+Устройство, которое сервер выдаёт за ваше, не становится получателем
 секрета, подключения Kubernetes или базы данных: свои устройства получают общий
 доступ только через подтверждённое подключение («Добавить это устройство»).
 Поиск по адресу собственного аккаунта отклоняется.
@@ -157,11 +157,11 @@ RDP-хостом можно поделиться так же, как SSH-хос�
 
 ## Удаление, выход и восстановление
 
-Удалить общий элемент может только его владелец: начиная с сервера **0.1.17**
+Удалить общий элемент может только его владелец:
 сервер отклоняет удаление от редактора (`owner_only`), в том числе от старых
 клиентов, поэтому данные владельца не теряются. Получатели теряют доступ сразу.
 Сервер хранит последнее зашифрованное содержимое удалённого элемента
-**30 дней**: в клиенте **0.8.7** и новее откройте **Я поделился → Недавно
+**30 дней**: в клиенте откройте **Я поделился → Недавно
 удалённые** и нажмите **Восстановить**. Элемент публикуется заново с теми же
 устройствами, кроме вышедших из доступа; получатели снова принимают его, сравнив
 код владельца. Через 30 дней остаётся только подписанная отметка удаления.
@@ -201,7 +201,7 @@ RDP-хостом можно поделиться так же, как SSH-хос�
 
 ## English
 
-In **0.2.2 and later**, **Available to me** lists received items and
+In, **Available to me** lists received items and
 **Shared by me** lists items whose access you manage. A separate device card
 offers **Add this device**, **Confirm another device** and **Device requests**.
 **More actions** contains **Continue adding a device** and signed history
@@ -210,14 +210,14 @@ Switching tabs or importing a packet does not grant access by itself.
 
 The public server at `https://sync.consolecrypt.dev` enables selective sharing,
 collections, individual secrets and verified enrollment of additional devices.
-Enabling support does not publish personal items automatically. In client **0.2.0
+Enabling support does not publish personal items automatically. In client
 and later**, use **Sharing → Refresh shared data** after support is enabled or a
 connection fails. Connection and authentication errors are shown separately from
 unavailable support. Upgrade an older client if its refresh button stays disabled.
 
 Share selected hosts, snippets, collections or individual secrets with verified
 devices on the same compatible server. Choosing a colleague's device pins its
-keys on your device ("Chosen (not verified)"). In client **0.9.2** and later,
+keys on your device ("Chosen (not verified)"). In client and later,
 **Verify** compares a 12-group **safety number** computed from both devices'
 keys: your colleague opens the same check and reads their number out by phone
 or in person, you type it (pasting is disabled); in person you may scan their
@@ -237,12 +237,9 @@ supports them; an older server keeps these actions hidden. Credentials are
 excluded by default, and a route through a personal SSH host, jump profile,
 proxy, tunnel or context is chosen by the recipient when saving a copy.
 
-**RDP hosts (client 0.9.14)** are shared like SSH hosts with **Share…** in the host
-menu: address, port, user, domain and tags; the notes and the saved password only
-when ticked (the password only to verified devices). Neither the server nor the
-protocol changes; clients before 0.9.14 do not show such a card. See RDP.md.
+RDP-хосты синхронизируются между устройствами. В меню хоста выберите «Поделиться» и укажите проверенного получателя. Адрес, порт, пользователь и домен передаются вместе, заметки и пароль — только по отметке. На мобильных устройствах нет перенаправления папок. Доступ к дискам и буферу обмена зависит от политик Windows.
 
-**Your own devices.** From 0.9.14 a device the server presents as yours never
+**Your own devices.** a device the server presents as yours never
 becomes a recipient of a secret, a Kubernetes or database connection: your own
 devices get shared items only through a verified enrollment. Looking up your own
 account's address is refused.
@@ -266,16 +263,16 @@ is shared separately and is never attached automatically.
 An item's original owner may explicitly allow a verified colleague's device to
 endorse that colleague's new devices, within a role ceiling, expiry and quota.
 Manual acceptance is the default. The full signed request code (6 groups of 5
-digits since 0.9.2) is typed on each device from the other device's screen. The original owner must stay online and unlocked to complete the
+digits ) is typed on each device from the other device's screen. The original owner must stay online and unlocked to complete the
 encrypted possession challenge and rotate the item key. Optional automatic
 acceptance processes only already endorsed requests covered by an explicit
 Automatic grant. Public pairing packets contain no private keys or item values;
 import alone does not establish trust.
 
-Only the owner can delete a shared item: from server **0.1.17** an editor's
+Only the owner can delete a shared item: an editor's
 delete is rejected (`owner_only`), including from older clients, so the owner's
 data is never lost. Recipients lose access immediately. The server keeps the
-last encrypted content of a deleted item for **30 days**; in client **0.8.7**
+last encrypted content of a deleted item for **30 days**; in client
 and later use **Shared by me → Recently deleted → Restore**. The item is shared
 again with the same devices except those who left, and recipients accept it
 again after comparing the owner code. Restorable items count toward the shared

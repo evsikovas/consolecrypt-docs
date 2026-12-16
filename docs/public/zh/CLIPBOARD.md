@@ -1,5 +1,9 @@
 # 缓冲交换/ 剪贴板
 
+[设置: 在哪里](../../../guide/zh.md#settings-overview)
+
+![“清除剪贴板”:复制一个秘密后30秒至1天。](../../../assets/guide/clipboard-settings-en.png)
+
 参考文档译文 · [俄文原文](../CLIPBOARD.md)
 
 ## 俄罗斯语

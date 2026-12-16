@@ -1,10 +1,14 @@
 # Cuenta y sincronización
 
-## Trasladar ejecutores SSH · 1.5.6
+[Dispositivos sincronizados y de confianza](../../../guide/es.md#devices)
+
+![El nuevo dispositivo: el código de emparejamiento con “Office Mac” y la garrapata de partido obligatorio; códigos de demostración.](../../../assets/guide/approval-pairing-en.png)
+
+## Trasladar ejecutores SSH
 
 La bóveda personal sincroniza nombre, tipo y referencia al equipo SSH. Verifica el agente por SSH en el otro dispositivo. Para los archivos usa Git o .ccproject. La lista excluye secretos y permisos de ejecución.
 
-[Conectar un ejecutor de otro dispositivo](../../../guide/es.md#automation-runner-sync) · [Automatización y ejecutores · 1.5.6](AUTOMATION.md)
+[Conectar un ejecutor de otro dispositivo](../../../guide/es.md#automation-runner-sync) · [Automatización y ejecutores](AUTOMATION.md)
 
 ![Añadir guarda la conexión. Actualizar modifica el componente del servidor.](../../../assets/guide/agent-existing-es.png)
 
@@ -38,7 +42,7 @@ El botón **Forget*.
 
 Las conexiones se guardan en la bóveda personal cifrada. Para cada conexión puedes activar la sincronización de su contraseña o token. Tras sincronizar un segundo dispositivo, selecciona la conexión e inicia sesión. El cliente consulta los valores de los campos directamente en Vault u OpenBao. Configura el acceso biométrico en cada dispositivo. [Instrucciones](../../../guide/es.md#password-manager-vault-openbao)
 
-### Nuevo dispositivo de aprobación y clave de almacenamiento (0.9.2)
+### Nuevo dispositivo de aprobación y clave de almacenamiento
 
 Cada dispositivo recuerda la huella dactilar de la llave de su almacenamiento y comprueba con ella cualquier
 recibido clave - cuando se desbloquea con una contraseña, clave de recuperación, huella dactilar
@@ -48,7 +52,7 @@ los datos en el dispositivo no cambian, se detiene la sincronización, se acepta
 No hay llave. No introduzca secretos en este dispositivo, copie el diagnóstico y
 Notificar al administrador del servidor.
 
-Con el servidor 0.2.2 y el nuevo, la aprobación es la siguiente: en un dispositivo de confianza.
+Con el servidor y el nuevo, la aprobación es la siguiente: en un dispositivo de confianza.
 Abrir la consulta en **Dispositivos** - el nuevo dispositivo muestra inmediatamente el nombre
 Aprobando y el código del par. El código se calcula a partir de las teclas de ambos dispositivos y debe
 coincida en ambas pantallas; marque el partido en ambas. Firma de la aprobación
@@ -59,18 +63,11 @@ La tienda está marcada “no confirmada” – una vez ingrese la contraseña d
 El otro dispositivo en la cuenta dijo una clave diferente, y **Los dispositivos** aparecerán.
 Una advertencia con una sugerencia de retirarla.
 
-### Solicitud de eliminación (0.9.14, protocolo 1.13)
+### Solicitud de eliminación
 
-Servidor 0.2.4 permite que un dispositivo de confianza del propietario aún no
-La bóveda está desbloqueada, solicita la eliminación de la bóveda. No es un almacén.
-Retirado inmediatamente: 7 días espera en el estado de "despertación planeada" y
-Todavía está en sincronización. El Dispositivo Confiado aparece en
-"Sincronización" Advertencia "El almacenamiento se eliminará ..." con un botón
-"Guardar almacenamiento" - cancela la eliminación. Si no hiciste la solicitud,
-Cancele la eliminación y cambie la contraseña de su cuenta. Eliminación de un dispositivo de confianza
-Todavía sucede de inmediato.
+Eliminar la bóveda de un dispositivo que no se confía todavía tiene efecto después de 7 días. Los dispositivos de confianza muestran “Esta bóveda se eliminará en ...” con “Mantenga la bóveda”; si no lo pidió, elija y cambie la contraseña de la cuenta.
 
-### Almacenamiento remoto y verificación de datos (0.9.14)
+### Almacenamiento remoto y verificación de datos
 
 Si el almacenamiento se elimina en el servidor, la sincronización se detiene con lo comprensible
 La razón ("storage not found on the server") y no repite los intentos indefinidamente.
@@ -81,7 +78,7 @@ Ya no es aceptado.
 
 ### Entrada corporativa (Enterprise)
 
-servidor de sincronización 0.2.0 y posterior (Protocol 1.8) puede trabajar en
+servidor de sincronización y posterior puede trabajar
 Modo de empresa: iniciar sesión en la cuenta solo se realiza a través de la empresa
 El servidor de autorización de la organización. Registro, contraseña de cuenta y restablecimiento de contraseñas
 No hay correo en este modo.

@@ -1,5 +1,9 @@
 # Kubernetes
 
+[Kubernetes : conexiones y acceso](../../../guide/es.md#kubernetes-connections)
+
+![kubeconfig importación: contextos de un archivo demo, su autenticación, el interruptor de producción y un archivo de certificado que necesita aprobación separada.](../../../assets/guide/kube-import-en.png)
+
 Referencia traducida · [Original en ruso](../KUBERNETES.md)
 
 ## Ruso
@@ -19,7 +23,7 @@ Se dobla automáticamente.
 
 El clúster se abre a la vista: nodos, vainas de funcionamiento, espacios de nombres,
 Problemas, carga de CPU y memoria con gráficos y vainas estatales. Se toman métricas
-del servidor de métricas. Si no, la revisión sugerirá instalar la versión básica en
+del servidor de métricas. Si no, la revisión sugerirá instalar la versión básica
 `kube-system`; para grupos locales con certificados de kubelet auto-firmados
 encendido `--kubelet-insecure-tls` . Para un grupo de producción, abra primero
 ventana de grabación.

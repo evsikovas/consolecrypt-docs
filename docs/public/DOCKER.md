@@ -1,10 +1,14 @@
 # Docker
 
-## Проверка операций из чата · 1.5.6
+[Docker: хосты и контейнеры](../../guide/ru.md#docker-containers)
+
+![Демонстрационные контейнеры по compose-проектам с фильтром состояния.](../../assets/guide/docker-containers-ru.png)
+
+## Проверка операций из чата
 
 Перед подтверждением сверьте хост, пользователя, образ и адрес публикации. При смене привязки порта проверьте исходный ID контейнера и расположение данных. Для получения результата после обрыва связи используйте сохранённый ID запуска.
 
-[Как проверить план Docker из CLI · 1.5.6](../../guide/ru.md#docker-details-cli-review) · [CLI-утилита ConsoleCrypt](CLI.md)
+[Как проверить план Docker из CLI](../../guide/ru.md#docker-details-cli-review) · [CLI-утилита ConsoleCrypt](CLI.md)
 
 ![Перед подтверждением проверьте образ и привязку 127.0.0.1:9001 → 8000/tcp.](../../assets/guide/cli-review-ru.png)
 
@@ -135,7 +139,7 @@ SSH-хоста проброс идёт через SSH-подключение, л
 ### Подключение к базе данных
 
 У контейнера со стандартным портом базы данных (PostgreSQL, MySQL, MariaDB,
-ClickHouse, Redis, MongoDB) есть кнопка «Подключиться к БД» — в строке, в
+ClickHouse, Redis, MongoDB) есть кнопка «Подключиться к БД» — в строке,
 меню и в сведениях. Если подключение с таким маршрутом уже сохранено, оно
 сразу откроется в разделе «Базы данных». Иначе откроется форма нового
 подключения с движком, адресом и маршрутом, а также базой и пользователем,
@@ -161,7 +165,7 @@ ClickHouse, Redis, MongoDB) есть кнопка «Подключиться к 
 - **Остановить все** и **Перезапустить все** показывают, сколько контейнеров
   затронет действие, и ждут подтверждения.
 - **Показать YAML** открывает файлы проекта вкладками с номерами строк и
-  подсветкой; вверху — папка проекта и файлы окружения. Секреты в
+  подсветкой; вверху — папка проекта и файлы окружения. Секреты
   `environment`, `labels`, `command`, `entrypoint`, `healthcheck.test`,
   пароли в адресах и ключи скрыты, номера строк сохраняются. «Показать
   полностью» после пароля хранилища показывает исходный текст. Файл, который
@@ -317,7 +321,7 @@ opens by itself when a forward starts.
 
 A container with a standard database port (PostgreSQL, MySQL, MariaDB,
 ClickHouse, Redis, MongoDB) has a “Connect to database” button in its row, its
-menu and its details. A saved connection with the same route opens in
+menu and its details. A saved connection with the same route opens
 Databases at once. Otherwise a new connection form appears with the engine,
 address and route filled in, plus the database and user when the container
 environment has them; only the password is left.

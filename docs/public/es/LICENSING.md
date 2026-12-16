@@ -13,13 +13,13 @@ El programa se proporciona sin garantías. Términos de uso, cambios
 La distribución está determinada por el texto completo de la licencia. Durante la distribución
 Las asambleas conservan los avisos de licencia y derechos de autor, proporcionan
 correspondiente código fuente bajo los términos de la AGPL. Para un servidor modificado,
-Disponible para los usuarios de la red, considere los requisitos de la sección 13. Cliente en
+Disponible para los usuarios de la red, considere los requisitos de la sección 13. Cliente
 Perfil de sincronización muestra en “Acerca del Programa” un enlace al código fuente
 El servidor que reporta sobre sí mismo `CC_SOURCE_CODE_URL` .
 
 Las dependencias de terceros y los componentes incluidos conservan sus propias licencias
 y notificaciones. Esta opción se aplica al código actual y a las nuevas versiones.
-desde el cliente comenzando con **0.1.22**. Old tags and builds keep previously published
+desde el cliente comenzando con. Old tags and builds keep previously published
 licencias; no son repetidas bajo otra licencia.
 
 ---
@@ -38,4 +38,4 @@ enlace el servidor informa sobre sí mismo `CC_SOURCE_CODE_URL` .
 
 Las dependencias de terceros y los componentes proveedores conservan sus propias licencias
 y avisos. Esta decisión se aplica a las fuentes actuales y a las nuevas versiones de clientes
-de **0.1.22**. Las etiquetas anteriores y los binarios conservan sus licencias publicadas.
+de. Las etiquetas anteriores y los binarios conservan sus licencias publicadas.

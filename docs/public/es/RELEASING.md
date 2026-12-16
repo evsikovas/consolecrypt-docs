@@ -71,14 +71,9 @@ No añadir `dist/` , fichas, Android llavero o claves de firma privada.
 
 ## Cambiar desde el antiguo servidor de actualización
 
-Clientes hasta 0,3.2 confianza solamente `git.evsikov.net` y
-`updates.consolecrypt.evsikov.net` , incluyendo cada redirección. Viejo `stable.json`
-Debe apuntar a los archivos reales bajo el antiguo dominio de confianza, con el anterior
-Firma. Redirección a GitHub o un nuevo dominio no actualizará a un cliente viejo.
-Después de la instalación se utiliza 0.3.2 `https://updates.consolecrypt.dev/stable.json`
-Y la misma llave pública.
-
 No cambie las sincronizaciones guardadas URL en los perfiles: se incluyen en la sincronización local.
 Compartir acceso a la confianza vinculante. Mantener un antiguo dominio de API como alias
 La misma instancia del servidor y la misma base de datos; redireccion convencional o segunda independiente
 Un servidor vacío no es sustituto de esta compatibilidad.
+
+El archivo de notas pertenece al repositorio de compilación del cliente. Publica el historial en GitHub Releases y conserva las instrucciones en la documentación.

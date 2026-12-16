@@ -12,16 +12,16 @@ const checkOnly = args.includes('--check');
 const languages = {
   ru: { name: 'Русский', title: 'Руководство ConsoleCrypt', website: 'Сайт', contents: 'Оглавление', tasks: 'С чего начать',
     chapter: 'В этой главе', note: 'Обратите внимание',
-    intro: 'Пошаговое руководство со снимками приложения и демонстрационными данными. Версии снимков указаны в [манифесте](../assets/guide/manifest.json).' },
+    intro: 'Пошаговые инструкции со снимками приложения на демонстрационных данных.' },
   en: { name: 'English', title: 'ConsoleCrypt guide', website: 'Website', contents: 'Contents', tasks: 'Common tasks',
     chapter: 'In this chapter', note: 'Keep in mind',
-    intro: 'Step-by-step instructions with screenshots of the app and demonstration data. The [manifest](../assets/guide/manifest.json) records the source versions.' },
+    intro: 'Step-by-step instructions with screenshots using demo data.' },
   es: { name: 'Español', title: 'Guía de ConsoleCrypt', website: 'Sitio web', contents: 'Índice', tasks: 'Tareas frecuentes',
     chapter: 'En este capítulo', note: 'Ten en cuenta',
-    intro: 'Instrucciones paso a paso con capturas de la aplicación y datos de demostración. Algunas capturas históricas se muestran en inglés. Consulta las versiones en el [manifiesto](../assets/guide/manifest.json).' },
+    intro: 'Instrucciones paso a paso con datos de demostración. Algunas capturas se muestran en inglés.' },
   zh: { name: '简体中文', title: 'ConsoleCrypt 使用指南', website: '网站', contents: '目录', tasks: '常用操作',
     chapter: '本章内容', note: '注意',
-    intro: '分步操作指南附有真实界面截图，截图使用演示数据。部分历史截图以英语显示。版本详见[清单](../assets/guide/manifest.json)。' },
+    intro: '本指南使用演示数据，部分截图为英文界面。' },
 };
 const locales = Object.keys(languages);
 const paths = args.filter(arg => arg !== '--check');

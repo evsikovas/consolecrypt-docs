@@ -1,5 +1,9 @@
 # Public access ConsoleCrypt
 
+[Sharing: getting started](../../../guide/en.md#sharing-start)
+
+![Sharing: the device card, “My device key fingerprint” and received items marked “Owner not verified”.](../../../assets/guide/sharing-main-en.png)
+
 Translated reference · [Russian source](../SHARING.md)
 
 Sharing refers to selected hosts, snippets, collections, and individual
@@ -15,7 +19,7 @@ devices. In its server, the administrator includes these features separately:
 [настройки Docker Compose и Helm](HOSTING.md). Enabling the function does not publish
 Personal data: sending the selected item requires explicit action by the owner.
 
-In client **0.2.0 and later ** click **Sharing → Update Shared Data**,
+In client click **Sharing → Update Shared Data**,
 to re-check the capabilities of the server after they are turned on or the network
 mistakes. The button is available for the unlocked synchronization profile. Annex
 shows separately connection, authorization and secure OS storage errors;
@@ -24,7 +28,7 @@ Inactive after a previously unsuccessful check-up – update the client first.
 
 ## Navigation in the client
 
-In **0.2.2 and later** tab **Available to me** shows the received items, and
+The **Available to me** tab shows the received items, and
 **I have shared the elements that you control. Device block
 Separately located: **Add this device** launches a request from a new device
 The device **Confirm the device ** is used on the already verified device.
@@ -40,7 +44,7 @@ or the import of the package does not in itself give access.
    Which fields will be sent, find a colleague by mail and note
    **Give access to this device**. The keys of the device are fixed on your
    The device with the status "Selected (not checked)".
-3. Click **Check ** next to the device (client 0.9.2 and later):
+3. Click **Check ** next to the device:
    ** Security code** - 12 groups of digits calculated from keys
    both devices. A colleague opens the same check for your device and
    dictates your code by phone or in person, you enter it (insert disabled).
@@ -52,7 +56,7 @@ or the import of the package does not in itself give access.
    The owner takes the element in the same way. Getting a snippet never
    launches the team.
 
-### Checking the keys of colleagues (client 0.9.2)
+### Checking the keys of colleagues
 
 - Colleague device statuses: **Selected (unverified)**, **Verified <дата> ** and
   The keys have changed. If the server communicates to a known device other
@@ -97,17 +101,13 @@ the default is not transmitted, but the route through the personal SSH host, the
 A proxy, tunnel, or context is chosen by the recipient when the copy is saved.
 Details can be found in sections Kubernetes and Databases.
 
-## RDP hosts (client 0.9.14)
+## RDP hosts
 
-RDP host can be shared in the same way as SSH host: **Share...** in the menu
-hosta. The card includes address, port, user, domain and tags; notes and
-saved password - only at a separate mark (password - only verified)
-devices. Server and protocol do not change, clients up to 0.9.14
-They don't show. Details: [RDP.md](RDP.md).
+RDP hosts sync across devices. Choose Share in the host menu and select a verified recipient. The address, port, user and domain are included. Tick notes and password to include them. Folder redirection is unavailable on mobile. Windows policies may restrict drives and clipboard access.
 
 ## Their devices.
 
-From 0.9.14, the device that the server pretends to be yours does not become the recipient.
+The device that the server pretends to be yours does not become the recipient.
 Secrets, Connections Kubernetes or Databases: Their Devices Get Shared
 Access only through a confirmed connection (“Add This Device”).
 A search for your own account address is rejected.
@@ -159,11 +159,11 @@ Disabling the permission is maintained locally even when the server is not avail
 
 ## Removal, exit and recovery
 
-Only the owner can delete the common element: starting from the server **0.1.17**
+Only the owner can delete the common element: starting from the server
 The server rejects deletion from the editor `owner_only`, including from the old ones.
 Customers, therefore, the owner’s data is not lost. Recipients lose access immediately.
 The server stores the last encrypted content of the deleted item.
-**30 days**: in client **0.8.7** and later open **I shared → Recently
+**30 days**: in the client open **I shared → Recently
 Remove ** and press **Restore **. The item is re-published with the same
 devices other than those out of access; recipients accept it again by comparing
 owner's code. After 30 days, only the signed deletion mark remains.

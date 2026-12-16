@@ -26,7 +26,7 @@ installer. Tests generate ephemeral keys at runtime and do not read the secret.
 
 The publisher:
 
-1. Reads the latest non-draft, non-prerelease `vX.Y.Z` release in
+1. Reads the latest non-draft, non-prerelease `vX.Y.Z` release
    `evsikovas/consolecrypt-client`, and refuses a latest tag below another stable
    release. At most 99 historical releases and 32 assets per release are accepted;
    larger histories require an operator to review and extend the bound.

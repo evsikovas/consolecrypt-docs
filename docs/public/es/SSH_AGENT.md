@@ -1,10 +1,10 @@
 # Agente de sesiones SSH propio de ConsoleCrypt
 
-> 1.5.6. Las capturas muestran la interfaz con datos de demostración. Los números de compilación pueden variar.
+> ConsoleCrypt. Las capturas muestran la interfaz con datos de demostración. Los números de compilación pueden variar.
 
 Inicia una tarea larga en una sesión con nombre en el servidor. El servicio de usuario mantiene la terminal activa aunque cierres el portátil, cambies de red o reinicies ConsoleCrypt. En otro dispositivo abre la misma sesión con la misma cuenta de Linux. Las cuentas distintas mantienen sesiones independientes.
 
-[Agente de sesiones SSH propio de ConsoleCrypt · 1.5.6](../../../guide/es.md#terminal-ssh-agent)
+[Agente de sesiones SSH propio de ConsoleCrypt](../../../guide/es.md#terminal-ssh-agent)
 
 ## Cómo se transmiten la entrada y la salida
 

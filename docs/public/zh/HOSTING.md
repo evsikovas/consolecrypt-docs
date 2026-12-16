@@ -1,5 +1,9 @@
 # 安装自己的服务器ConsoleCrypt
 
+[您自己的服务器 : Kubernetes](../../../guide/zh.md#server-setup)
+
+![同步演示配置的状态和队列 。](../../../assets/guide/sync-en.png)
+
 参考文档译文 · [俄文原文](../HOSTING.md)
 
 >网站内容相同:[Docker Compose](https://consolecrypt.dev/guide#server-docker),[Kubernetes](https://consolecrypt.dev/guide#server-setup).
@@ -71,7 +75,7 @@ UDP 443被Caddy用于(HTTP/3);当它被屏蔽时,它仍然停留在HTTPSTCP之�
 `server.env`版本的示例服务器,例如:
 
 ```text
-CC_SERVER_VERSION=0.2.8
+CC_SERVER_VERSION=<服务器标签，省略 v>
 ```
 
 编曲取景`ghcr.io/evsikovas/consolecrypt-server:$CC_SERVER_VERSION`.
@@ -181,7 +185,7 @@ curl --fail --silent --show-error "$CC_API_ORIGIN/v1/meta" | python3 -m json.too
 ```
 
 预期`ok`,`ready`,`server_version`,等于`CC_SERVER_VERSION`,以及
-`protocol_version`,此发布(如`1.11`服务器0.2.2).
+`protocol_version`.
 检查HTTPS,不检查`curl -k`,包括从另一台机器。 在客户端中,创建.
 配置文件,其中`https://sync.example.org`**没有`/v1`**。 报到 报到
 如下文第6节所述,通过API发送电子邮件和确认代码。
@@ -310,7 +314,7 @@ cc_compose() {
 使用随机回转端口,只删除其容器和体积.
 
 ```sh
-export CC_SERVER_VERSION=0.2.8   # версия примера (server/deploy/docker/.env.example)
+export CC_SERVER_VERSION="${CC_SERVER_VERSION:?set the verified server tag without v}"   # версия примера (server/deploy/docker/.env.example)
 docker pull "ghcr.io/evsikovas/consolecrypt-server:$CC_SERVER_VERSION"
 docker pull postgres:16-alpine
 docker pull caddy:2-alpine
@@ -342,7 +346,7 @@ SMTP-mail –这些检查必须针对您的安装进行。
 git clone --branch main --single-branch https://github.com/evsikovas/consolecrypt-server.git
 cd consolecrypt-server
 helm show chart server/helm/consolecrypt-server
-export CC_SERVER_VERSION=0.2.8   # = appVersion из вывода выше
+export CC_SERVER_VERSION="${CC_SERVER_VERSION:?set the verified server tag without v}"   # = appVersion из вывода выше
 ```
 
 为可复制安装,安全性`image.digest`为`server-image.json`
@@ -831,7 +835,7 @@ Kubernetes 阻断旗帜隐藏常见对象,保存其密码文字.
 
 ### 共享数据库连接
 
-从服务器0.1.15(Protocol 1.6)开始,一个单独的旗帜
+开始,一个单独的旗帜
 `CC_SHARED_DB_CONNECTIONS_ENABLED=true` 允许交换加密
 连接到数据库。 Helm在`config.sharedDbConnectionsEnabled`中被使用.
 基本`CC_OBJECT_SHARING_ENABLED`和严格核查请求签名
@@ -847,7 +851,7 @@ Kubernetes 阻断旗帜隐藏常见对象,保存其密码文字.
 
 ### 一般说明
 
-从服务器0.2.0(protocol 1.9)开始,旗帜`CC_SHARED_NOTES_ENABLED=true`
+开始,旗帜`CC_SHARED_NOTES_ENABLED=true`
 (helm - `config.sharedNotesEnabled`)允许
 共同对象的参与者(主机、数据库、上下文Kubernetes)
 给他的笔记。 要求`CC_OBJECT_SHARING_ENABLED`和严格核查签字
@@ -863,7 +867,7 @@ Kubernetes 阻断旗帜隐藏常见对象,保存其密码文字.
 
 ### 防止从新设备进入
 
-从服务器0.1.16(protocol 1.7)开始,旗帜`CC_DEVICE_PROTECTION_ENABLED=true`
+开始,旗帜`CC_DEVICE_PROTECTION_ENABLED=true`
 (在赫尔姆—`config.deviceProtection.enabled`)保护账户不受那些已经学习过的人的伤害.
 只有账户密码或访问邮件 :
 
@@ -902,7 +906,7 @@ Kubernetes 阻断旗帜隐藏常见对象,保存其密码文字.
 
 ### 企业模式: 输入 IDP 或活动目录
 
-从服务器0.2.0(protocol 1.9)开始`CC_AUTH_MODE=enterprise`(在Helm -)
+开始`CC_AUTH_MODE=enterprise`(在Helm -)
 块`auth:` 仅通过公司来源将服务器转入输入
 账号:IDC的IDP(Entra ID,AD FS,Keycloak,Google工作空间,Okta等)
 任意 OIDC)或活动目录/LDAP. 登记、登录和密码重置
@@ -913,12 +917,12 @@ IDP/AD中已停用的员工失去同步功能
 `standard`,服务器的行为也和以前一样.
 
 设置、Entra ID的食谱、AD FS 2016+、Keycloak、Google工作空间、Okta和
-LDAPS 的 AD, 紧急访问命令和 AD 账户保护, 防止屏蔽 - in
+LDAPS 的 AD, 紧急访问命令和 AD 账户保护, 防止屏蔽 -
 [ENTERPRISE.md](ENTERPRISE.md)
 
 ### 队伍.
 
-从服务器0.2.1(protocol 1.10)开始,账户可以维护**共享存储.
+开始,账户可以维护**共享存储.
 命令**`CC_TEAMS_ENABLED`,默认为;在`/v1/meta`中声明
 作为`capabilities.teams`. 参与者通过信封接收存储密钥.
 密封在团队成员的密钥上; 服务器不解密任何内容 。
@@ -943,11 +947,11 @@ LDAPS 的 AD, 紧急访问命令和 AD 账户保护, 防止屏蔽 - in
 
 ### 请求的配额和限制
 
-从服务器0.2.2(protocol 1.11)开始,一个账户或设备不能
+开始,一个账户或设备不能
 Exhaust服务器资源:基线,位置,CPU,邮件或其他限制.
 
 **配额**由 `CC_QUOTAS_V2_ENABLED` 控制, 默认值 `true` ; `false` 返回
-行为0.2.1:
+原有行为:
 
 | 密钥 | 以默认. | 超过时的反应 |
 |---|---|---|
@@ -972,7 +976,7 @@ Exhaust服务器资源:基线,位置,CPU,邮件或其他限制.
 
 `CC_RATE_LIMIT_MODE`
 
-- `observe` (违约至0.2.2) - 请求不被驳回,仅超过
+- `observe`（默认） - 请求不被驳回,仅超过
   在衡量尺度`cc_rate_limit_observed_total{limiter}`和审计日记账中考虑。
   `limit_exceeded`,每个账户和限额不超过每小时一次;
 - `enforce` - 过度偏离`429`.
@@ -1020,7 +1024,7 @@ Exhaust服务器资源:基线,位置,CPU,邮件或其他限制.
 进入。 密码重置信件, 由所有者在过去90天中登录的网络
 也超过了`recovery_email_total`. 账户没有永久封存。
 
-从0.2.8起,取消HTTP请求在取消前不会释放Argon2位.
+取消HTTP请求在取消前不会释放Argon2位.
 运行中的计算不会真的结束 。 它保留了这一限制。
 连接中断时平行加载 。 对发现/发现/JWKS的答复
 OIDC在读溪流时限定为512 KiB,包括没有Content-Length的响应.
@@ -1467,7 +1471,7 @@ auth:
 
 ### 实例:对观察者请求执行的限制
 
-1. 升级到0.2.2一周后,请参见衡量标准。
+1. 升级后的一周内,请参见衡量标准。
    `cc_rate_limit_observed_total{limiter}`(端口度量衡;例如Docker)
    关闭— 打开`CC_METRICS_LISTEN` 覆盖文件并公布端口
    仅在`127.0.0.1`或审计事项`limit_exceeded`上进行.

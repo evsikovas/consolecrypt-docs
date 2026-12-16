@@ -1,4 +1,8 @@
-# RDP at ConsoleCrypt 0.5.5
+# RDP at ConsoleCrypt
+
+[RDP: Windows remote desktop](../../../guide/en.md#rdp)
+
+![Creating an RDP host: Windows-specific fields and saving its password in the vault. Demo data.](../../../assets/guide/rdp-host-editor-en.png)
 
 Translated reference · [Russian source](../RDP.md)
 
@@ -23,21 +27,7 @@ or "+" next to the tabs and select the saved RDP host. General "+" button
 The top panel shows both SSH and RDP hosts. If the host isn't there yet,
 Select **New Host**; from the RDP section, the form opens immediately with the RDP type.
 
-Open desktops are located in the tabs of the **Remote desktop** section.
-You can hold up to four sessions, switch between them and close separately.
-Saved RDP hosts sync between your devices with the new version
-client. An RDP host can be shared with a trusted colleague's device: "Joint"
-access" in the host menu transmits the card - name, address, port, user, domain and
-Labels; notes and saved password - only by mark (password requires support)
-Secrets on the server and, like any secret, verified recipients. Recipient
-He keeps a copy and decides whether to take the password. Customers up to 0.9.14 such
-They don't show the card.
-
-Before using synchronized RDP hosts, update **all devices
-This storage is up to 0.3 or later. Older clients don't show RDP hosts and don't
-take their links into account when removing common groups and password credentials.
-Such deletion from the old device may disrupt the stored RDP connection.
-This compatibility limitation does not transmit passwords to the synchronization server.
+RDP hosts sync across devices. Choose Share in the host menu and select a verified recipient. The address, port, user and domain are included. Tick notes and password to include them. Folder redirection is unavailable on mobile. Windows policies may restrict drives and clipboard access.
 
 ## Full screen
 
@@ -52,7 +42,7 @@ Full screen and closing of the current session. Exiting from the full screen bri
 the same size of the window, and the folding retains the connection. Keyboard **Escape **
 It is transmitted remotely Windows.
 
-## Control of RDP from phone - 0.5.5
+## Control of RDP from phone
 
 On the phone, an active session automatically takes up the full screen. The only one.
 permanent control - floating button: drag it to a convenient edge
@@ -102,7 +92,7 @@ They show real widgets with a synthetic desktop. System keyboard
 In these pictures, the area is left under it. iOS
 It's like an archive for Simulator on a Mac. Redirection of folders on the phone is not available.
 
-### Phone controls - 0.5.5 (English)
+### Phone controls - (English)
 
 Phone sessions open fullscreen with one draggable floating control button.
 Touchpad is the phone default: move a finger to move the pointer relatively
@@ -156,7 +146,7 @@ Enter in the address bar:
 ```
 
 In Linux, the dialog needs `xdg-desktop-portal` and your file selection provider.
-Desktop in the current D-Bus session. The setting is described in
+Desktop in the current D-Bus session. The setting is described
 [инструкции Linux](../BUILD_LINUX.md#системный-выбор-папки-для-rdp).
 
 The folder can also appear in the “This Computer” section as a redirected folder.

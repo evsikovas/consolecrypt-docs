@@ -1,5 +1,9 @@
 # Kubernetes
 
+[Kubernetes:连接和接入](../../../guide/zh.md#kubernetes-connections)
+
+![kubeconfig 导入:演示文件的上下文,它们的认证,生产开关和需要单独批准的证书文件.](../../../assets/guide/kube-import-en.png)
+
 参考文档译文 · [俄文原文](../KUBERNETES.md)
 
 ## 俄罗斯语
