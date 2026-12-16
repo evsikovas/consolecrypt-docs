@@ -1,5 +1,13 @@
 # Cuenta y sincronización
 
+## Trasladar ejecutores SSH · 1.5.6
+
+La bóveda personal sincroniza nombre, tipo y referencia al equipo SSH. Verifica el agente por SSH en el otro dispositivo. Para los archivos usa Git o .ccproject. La lista excluye secretos y permisos de ejecución.
+
+[Conectar un ejecutor de otro dispositivo](../../../guide/es.md#automation-runner-sync) · [Automatización y ejecutores · 1.5.6](AUTOMATION.md)
+
+![Añadir guarda la conexión. Actualizar modifica el componente del servidor.](../../../assets/guide/agent-existing-es.png)
+
 Referencia traducida · [Original en ruso](../SYNC_ACCOUNT.md)
 
 ## Ruso

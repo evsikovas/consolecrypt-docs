@@ -2951,6 +2951,78 @@ export const guideSections = [
         ],
         "width": 1280,
         "height": 820
+      },
+      {
+        "name": "ssh-install",
+        "caption": {
+          "ru": "Перед установкой проверьте, для какой учётной записи Linux будет запущена служба.",
+          "en": "Check which Linux account will own the service before installing it.",
+          "es": "Comprueba qué cuenta de Linux ejecutará el servicio antes de instalarlo.",
+          "zh": "安装前核对运行服务的 Linux 账户。"
+        },
+        "width": 1280,
+        "height": 800,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "part": "ssh-agent"
+      },
+      {
+        "name": "ssh-active",
+        "caption": {
+          "ru": "Вкладка Ops подключена к процессу на сервере. «Оставить в фоне» возвращает в обычную SSH-вкладку.",
+          "en": "The Ops tab is attached to a server process. Leave running returns to the regular SSH tab.",
+          "es": "La pestaña Ops está conectada al proceso remoto. Dejar en segundo plano vuelve a la pestaña SSH normal.",
+          "zh": "Ops 标签页已连接服务器上的进程。“转到后台”会返回普通 SSH 标签页。"
+        },
+        "width": 1280,
+        "height": 800,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "part": "ssh-agent"
+      },
+      {
+        "name": "ssh-agent",
+        "caption": {
+          "ru": "Ops можно открыть повторно. Archive завершена, её можно убрать из списка.",
+          "en": "Ops can be reopened. Archive has ended and can be removed from the list.",
+          "es": "Puedes volver a abrir Ops. Archive ha terminado y puedes quitarla de la lista.",
+          "zh": "可重新打开 Ops。Archive 已结束，可以从列表中移除。"
+        },
+        "width": 1280,
+        "height": 800,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "part": "ssh-resume"
+      },
+      {
+        "name": "ssh-tasks",
+        "caption": {
+          "ru": "Выполненная команда hostname и поиск сохранённого результата по ID.",
+          "en": "A finished hostname task and the option to look up a result by ID.",
+          "es": "Tarea hostname finalizada y búsqueda de resultados por ID.",
+          "zh": "已完成的 hostname 任务和按 ID 查询结果的入口。"
+        },
+        "width": 1280,
+        "height": 800,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "part": "ssh-tasks"
       }
     ],
     "image": {
@@ -3038,6 +3110,51 @@ export const guideSections = [
           "en": "Connect to a Linux host over SSH and open Scheduler in the session tools. In User crontab, select an entry or use the plus to add one. Enter a cron expression and command. For example, `30 9 * * 1-5` means 09:30 Monday through Friday. Check Upcoming runs against the server’s time zone, then save. You can pause a user job and enable it again.\n\nIn System tasks, select an entry to see its source file, schedule and command. System entries are read-only. For `@reboot`, the next run depends on when the server restarts.",
           "es": "Conéctese a un servidor Linux por SSH y abra Programador en las herramientas de la sesión. En Crontab del usuario, seleccione una entrada o pulse el signo más para añadirla. Introduzca la expresión cron y el comando. Por ejemplo, `30 9 * * 1-5` significa a las 09:30 de lunes a viernes. Compruebe las próximas ejecuciones en la zona horaria del servidor y guarde la entrada. Puede pausar una tarea de usuario y volver a activarla.\n\nEn Tareas del sistema, abra una entrada para ver el archivo de origen, el horario y el comando. Estas entradas son de solo lectura. Para `@reboot`, la próxima ejecución depende del siguiente arranque del servidor.",
           "zh": "通过 SSH 连接 Linux 主机，在会话工具中打开“计划任务”。在“用户任务”中选择已有条目，或点击加号新建。填写 cron 表达式和命令。例如，`30 9 * * 1-5` 表示周一至周五的 09:30。按服务器时区核对“下次运行”后保存。用户任务可以暂停，也可以重新启用。\n\n在“系统任务”中点击条目，可查看来源文件、计划和命令。这些条目为只读。对于 `@reboot`，下次运行取决于服务器何时重启。"
+        }
+      },
+      {
+        "id": "ssh-agent",
+        "title": {
+          "ru": "Собственный агент SSH-сессий ConsoleCrypt · 1.5.6",
+          "en": "ConsoleCrypt’s own SSH session agent · 1.5.6",
+          "es": "Agente de sesiones SSH propio de ConsoleCrypt · 1.5.6",
+          "zh": "ConsoleCrypt 自研 SSH 会话代理 · 1.5.6"
+        },
+        "body": {
+          "ru": "Если нужно оставить сборку на сервере и вернуться с другого компьютера, сначала создайте сессию агента. Запущенная в ней оболочка и её процессы остаются у пользователя Linux, даже когда соединение с клиентом прерывается. Уже работающая обычная SSH-вкладка в такую сессию автоматически не переносится.\n\nНа компьютере откройте правую панель, на телефоне — инструменты активного SSH-терминала. Агент соединяет клиент с оболочкой через Unix-сокет по SSH. На одну оболочку нужен один псевдотерминал (PTY). В обычной интерактивной связке SSH и tmux второй PTY обслуживает клиент tmux.\n\n1. Подключитесь по SSH к Linux x86-64 или ARM64. Откройте «Агент ConsoleCrypt». Сверьте хост и пользователя. Для терминала достаточно действия «Установить только SSH-сессии».\n\n2. Проверьте запрос на запуск пользовательской службы. Если предложено включить linger, учтите, что после выхода смогут работать и другие службы этого пользователя. Настройка останется после удаления агента.\n\n3. В разделе «Сессии» нажмите «+», задайте имя и запустите команду в новой вкладке. Для проверки выполните `echo $$`, запомните PID оболочки и нажмите «Оставить в фоне».",
+          "en": "To leave a build running on the server and return from another computer, first create an agent session. Its shell and processes keep running under your Linux account when the client disconnects. Existing work in a regular SSH tab stays in that tab.\n\nOn a computer, open the right sidebar. On a phone, use the tools in the active SSH terminal. The agent connects the client to the shell through a Unix socket over SSH. Each shell needs one pseudoterminal (PTY). A typical interactive SSH connection to tmux also uses a second PTY for the tmux client.\n\n1. Connect over SSH to an x86-64 or ARM64 Linux host. Open **ConsoleCrypt agent** and check the host and account. For terminal use, choose **Install SSH sessions only**.\n\n2. Review the user service prompt. Enabling linger also lets other services of this account continue after logout. Removing the agent leaves that setting in place.\n\n3. In **Sessions**, click **+**, enter a name and run your command in the new tab. To test reconnection, run `echo $$`, note the shell PID and choose **Leave running**.",
+          "es": "Para dejar una compilación en marcha y retomarla desde otro equipo, crea primero una sesión del agente. El intérprete y sus procesos siguen activos en la cuenta de Linux al perder la conexión. El trabajo de una pestaña SSH normal no se transfiere automáticamente.\n\nEn el ordenador, abre el panel derecho. En el teléfono, usa las herramientas de la terminal SSH activa. El agente conecta el cliente al intérprete de comandos mediante un socket Unix a través de SSH. Cada intérprete necesita un pseudoterminal (PTY). Una conexión SSH interactiva típica con tmux utiliza otro PTY para el cliente de tmux.\n\n1. Conéctate por SSH a Linux x86-64 o ARM64. Abre **Agente de ConsoleCrypt** y comprueba el equipo y la cuenta. Para la terminal basta con **Instalar solo sesiones SSH**.\n\n2. Revisa la solicitud para iniciar el servicio de usuario. Activar linger permite que otros servicios de esa cuenta sigan activos al cerrar sesión. La opción se conserva al quitar el agente.\n\n3. En **Sesiones**, pulsa **+**, asigna un nombre y ejecuta la orden en la pestaña nueva. Prueba con `echo $$`, anota el PID del intérprete y pulsa **Dejar en segundo plano**.",
+          "zh": "如果想让构建任务在服务器上继续运行，稍后再从另一台电脑接入，请先创建代理会话。客户端断开后，Shell 及其进程仍在相应的 Linux 账户下运行。普通 SSH 标签页中已启动的进程不会自动转入代理会话。\n\n在电脑上打开右侧面板，在手机上打开当前 SSH 终端的工具菜单。代理通过 SSH 上的 Unix 套接字将客户端连接到 shell。每个 shell 只需一个伪终端 (PTY)。常规的 SSH 交互式 tmux 连接还需要为 tmux 客户端分配一个 PTY。\n\n1. 通过 SSH 连接 x86-64 或 ARM64 Linux 主机。打开“ConsoleCrypt 代理”，核对主机和用户。若只使用终端，选择“仅安装 SSH 会话”。\n\n2. 确认用户服务的启动请求。启用 linger 后，该用户的其他服务也能在注销后继续运行。卸载代理不会撤销此设置。\n\n3. 在“会话”中点击“+”并命名，在新标签页中运行命令。可先执行 `echo $$`，记下 Shell 的 PID，再点“转到后台”。"
+        }
+      },
+      {
+        "id": "ssh-resume",
+        "title": {
+          "ru": "Как вернуться к сессии и что хранится на сервере",
+          "en": "Reconnecting and understanding what the server keeps",
+          "es": "Cómo retomar una sesión y qué conserva el servidor",
+          "zh": "重新连接与服务器保存的内容"
+        },
+        "body": {
+          "ru": "После обрыва связи или перезапуска клиента откройте тот же хост под тем же пользователем Linux. В «Агент ConsoleCrypt → Сессии» обновите список и нажмите «Открыть» у работающей сессии. Снова выполните `echo $$`. У той же оболочки PID сохранится. Создание новой сессии запустит другую оболочку.\n\nНесколько устройств могут открыть одну сессию. Каждое отсоединяется отдельно, но все видят один процесс и ввод попадает в общую оболочку. Договоритесь, кто вводит команды. Старый агент может разрешать только одно подключение.\n\nАгент хранит журнал вывода и изменений размера терминала на хосте. «Завершить сессию» останавливает процесс на всех устройствах. «Убрать из списка» скрывает завершённую запись. В обоих случаях журнал остаётся. История не восстанавливает завершённый процесс после перезагрузки сервера.\n\nВ «Настройках агента» включите «Большой вывод» перед следующим подключением к сессии с длинным журналом. Если сервер выбрал обычный режим, панель сообщит об этом. Перед обновлением или удалением компонента завершите работающие сессии. Удаление службы сохраняет журналы.",
+          "en": "After a disconnect or client restart, reconnect to the same host as the same Linux user. Refresh **ConsoleCrypt agent → Sessions** and select **Open** on the running session. Run `echo $$` again. The same shell keeps its PID. Creating a new session starts a different shell.\n\nSeveral devices can open one session. Each can detach independently, but everyone sees the same process and input goes to the same shell. Coordinate who types. Older agents may accept only one connection.\n\nThe agent journals terminal output and resize events on the host. **End session** stops the process for every device. **Remove from list** hides a finished entry. Both leave the journal on the server. History cannot revive a process after a server reboot.\n\nFor heavy terminal output, enable **Large output** in **Agent settings** before reopening the session. The panel reports when the server uses normal output instead. End active sessions before updating or removing the component. Removing the service preserves journals.",
+          "es": "Tras una desconexión o un reinicio del cliente, vuelve al mismo equipo con el mismo usuario de Linux. Actualiza **Agente de ConsoleCrypt → Sesiones** y pulsa **Abrir** en la sesión activa. Repite `echo $$`. El mismo intérprete conserva su PID. Crear otra sesión inicia otro intérprete.\n\nVarios dispositivos pueden abrir la misma sesión y desconectarse por separado. Todos ven el mismo proceso y escriben en el mismo intérprete. Acordad quién escribe. Un agente antiguo puede admitir una sola conexión.\n\nEl agente guarda en el servidor la salida y los cambios de tamaño de la terminal. **Finalizar sesión** detiene el proceso para todos. **Quitar de la lista** oculta una entrada finalizada. Ambas acciones conservan el registro. El historial no recupera un proceso tras reiniciar el servidor.\n\nPara una salida extensa, activa **Salida de gran volumen** en **Ajustes del agente** antes de volver a abrir la sesión. El panel avisa si el servidor usa el modo normal. Finaliza las sesiones antes de actualizar o eliminar el componente. Los registros se conservan al quitar el servicio.",
+          "zh": "断线或重启客户端后，用同一 Linux 用户连接原主机。在“ConsoleCrypt 代理 → 会话”中刷新列表，点击运行中会话的“打开”。再次执行 `echo $$`，同一个 Shell 的 PID 会保持不变。新建会话会启动另一个 Shell。\n\n多台设备可以连接同一会话，也可各自断开。所有设备看到的是同一个进程，输入会发往同一个 Shell，请协调操作。旧版代理可能只允许一个连接。\n\n代理在主机上记录终端输出和窗口大小变化。“结束会话”会为所有设备停止进程，“从列表移除”仅隐藏已结束的条目。两种操作都会保留日志。服务器重启后，日志无法恢复已终止的进程。\n\n若输出量较大，请在“代理设置”中启用“大量输出”，下次打开会话时生效。如果服务器使用普通模式，面板会提示。更新或移除组件前请结束活动会话。移除服务后仍会保留日志。"
+        }
+      },
+      {
+        "id": "ssh-tasks",
+        "title": {
+          "ru": "Задачи, статус и доступ к выводу",
+          "en": "Tasks, status and output access",
+          "es": "Tareas, estado y acceso a la salida",
+          "zh": "任务、状态与输出权限"
+        },
+        "body": {
+          "ru": "Управление задачами агента доступно в настольном клиенте. Эта вкладка показывает команды агента. Запуски Ansible находятся в разделе «Автоматизация → Задания».\n\nНа вкладке «Задачи» выберите запись или нажмите «Найти задачу по ID» и вставьте 32-символьный идентификатор. Проверьте хост, состояние и код завершения. Если после подтверждения связь прервалась, проверьте этот ID до повторного запуска.\n\nДля отдельной задачи можно разрешить CLI только проверку статуса или дополнительно чтение вывода. Проверьте команду и аргументы до подтверждения. Журнал может содержать данные приложения. Передача ID сама по себе не даёт прав на чтение.",
+          "en": "The desktop client shows commands run by the agent in the Tasks tab. To inspect an Ansible run, open **Automation → Jobs**.\n\nIn **Tasks**, select an entry or choose **Find a task by ID** and paste the 32-character ID. Check the host, state and exit code. If the connection dropped after approval, look up that ID before running anything again.\n\nFor an individual task, allow CLI status checks only or also share output. Review the command and arguments before approval. Logs can contain application data. A task ID alone grants no read access.",
+          "es": "En el cliente de escritorio, la pestaña **Tareas** muestra los comandos del agente. Para consultar una ejecución de Ansible, abre **Automatización → Tareas**.\n\nEn **Tareas**, selecciona una entrada o pulsa **Buscar tarea por ID** y pega el ID de 32 caracteres. Comprueba el equipo, el estado y el código de salida. Si se perdió la conexión tras confirmar, consulta ese ID antes de repetir la operación.\n\nEn cada tarea puedes permitir a la CLI consultar solo el estado o también leer la salida. Revisa la orden y los argumentos antes de confirmar. Los registros pueden incluir datos de la aplicación. El ID por sí solo no da acceso.",
+          "zh": "桌面客户端的“任务”选项卡显示代理执行的命令。要查看 Ansible 运行记录，请打开“自动化 → 任务”。\n\n在“任务”中选择记录，或点击“按 ID 查找任务”并粘贴 32 位任务 ID。检查主机、状态和退出码。若确认后连接中断，先查询原 ID 再考虑重试。\n\n每个任务可仅授权 CLI 查看状态，也可额外允许读取输出。确认前检查命令和参数，日志中可能包含应用数据。仅凭任务 ID 无法获得读取权限。"
         }
       }
     ],
@@ -4073,6 +4190,24 @@ export const guideSections = [
           "es",
           "zh"
         ]
+      },
+      {
+        "name": "project-ai",
+        "caption": {
+          "ru": "Выбор папки ограничивает область создания файлов для чата проекта.",
+          "en": "The folder picker limits where this project chat can create files.",
+          "es": "La carpeta elegida limita dónde puede crear archivos este chat.",
+          "zh": "所选文件夹限定了项目聊天可创建文件的范围。"
+        },
+        "width": 1280,
+        "height": 800,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "part": "project-chat"
       }
     ],
     "parts": [
@@ -4089,6 +4224,21 @@ export const guideSections = [
           "en": "Open Settings → Editor, turn on autosave and select how long to wait after the last edit. The initial interval is five minutes. If the file changed on disk or on the server, review the conflict before saving.",
           "es": "Abre Ajustes → Editor, activa el guardado automático y elige cuánto tiempo esperar desde la última edición. El intervalo inicial es de cinco minutos. Si el archivo cambió en el disco o el servidor, revisa el conflicto antes de guardar.",
           "zh": "打开设置 → 编辑器，启用自动保存并选择最后一次编辑后等待的时间。初始间隔为五分钟。如果磁盘或服务器上的文件已更改，请在保存前检查冲突。"
+        }
+      },
+      {
+        "id": "project-chat",
+        "title": {
+          "ru": "Чат проекта и создание файлов · 1.5.6",
+          "en": "Project chat and file creation · 1.5.6",
+          "es": "Chat del proyecto y creación de archivos · 1.5.6",
+          "zh": "项目聊天与创建文件 · 1.5.6"
+        },
+        "body": {
+          "ru": "Откройте папку в редакторе и выберите вкладку «Редактор» в ИИ-чате. Переключение файлов и закрытие боковой панели сохраняют переписку открытого проекта. Общий чат ведётся отдельно.\n\nПопросите создать README.md. Выберите папку, где разрешено создавать файлы для этого чата. Проверьте пути и каждый черновик, устраните конфликты с существующими файлами и сохраните нужные изменения. Разрешение на папку можно отозвать.",
+          "en": "Open a folder in the editor and select **Editor** in AI chat. When you switch files or close the side panel, the open project keeps its conversation. General chat is separate.\n\nAsk for a README.md. Select the folder where this chat may create files. Check paths and drafts, resolve conflicts with existing files and save the changes you want. You can revoke folder access.",
+          "es": "Abre una carpeta en el editor y elige **Editor** en el chat de IA. La conversación del proyecto abierto se conserva al cambiar de archivo o cerrar el panel lateral. El chat general es independiente.\n\nPide un README.md. Elige la carpeta donde este chat puede crear archivos. Revisa las rutas y los borradores, resuelve los conflictos con archivos existentes y guarda los cambios deseados. Puedes revocar el permiso.",
+          "zh": "在编辑器中打开文件夹，进入 AI 聊天的“编辑器”页。切换文件或关闭侧栏后，已打开项目的对话仍会保留。通用聊天与项目聊天相互独立。\n\n请助手创建 README.md。选择允许当前聊天创建文件的文件夹。检查路径和草稿，解决与已有文件的冲突，再保存所需更改。可随时撤销文件夹权限。"
         }
       }
     ]
@@ -4447,13 +4597,31 @@ export const guideSections = [
         },
         "width": 1440,
         "height": 900
+      },
+      {
+        "name": "cli-hint",
+        "caption": {
+          "ru": "Подсказка появляется над текстом. Кнопки вложений и выбора модели остаются на месте.",
+          "en": "The suggestion appears above the input. Attachment and model controls stay in place.",
+          "es": "La sugerencia aparece sobre el texto sin desplazar los controles de adjuntos y modelo.",
+          "zh": "建议出现在输入框上方，附件和模型选择控件保持原位。"
+        },
+        "width": 1280,
+        "height": 800,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "part": "cli-chat"
       }
     ],
     "intro": {
-      "ru": "Вы сами выбираете провайдера, контекст и последующее действие. Ответ модели не запускает команды.",
-      "en": "You choose the provider, context and subsequent action. A model’s answer does not execute commands.",
-      "es": "Elija el proveedor, el contexto y la acción posterior. La respuesta de un modelo no ejecuta comandos.",
-      "zh": "您选择提供者、 上下文及随后的动作 。 模型的答案不会执行命令 。"
+      "ru": "Выберите провайдера и проверьте контекст перед отправкой сообщения. Для диагностики хостов через $cc-cli нужны отдельные разрешения.",
+      "en": "Select a provider and review the context before sending. Host diagnostics with $cc-cli require separate permissions.",
+      "es": "Selecciona el proveedor y revisa el contexto antes de enviar. Para diagnosticar equipos con $cc-cli hacen falta permisos específicos.",
+      "zh": "发送前选择提供方并检查上下文。使用 $cc-cli 诊断主机需要单独授权。"
     },
     "steps": [
       {
@@ -4515,7 +4683,24 @@ export const guideSections = [
       },
       "width": 1440,
       "height": 900
-    }
+    },
+    "parts": [
+      {
+        "id": "cli-chat",
+        "title": {
+          "ru": "Диагностика из чата с $cc-cli · 1.5.6",
+          "en": "Diagnostics in chat with $cc-cli · 1.5.6",
+          "es": "Diagnóstico desde el chat con $cc-cli · 1.5.6",
+          "zh": "在聊天中使用 $cc-cli 诊断 · 1.5.6"
+        },
+        "body": {
+          "ru": "Встроенный мини-харнес связывает чат с инструментами ConsoleCrypt. Вы описываете задачу, ИИ выбирает разрешённые проверки и показывает результаты в чате. Устанавливать скилл во внешний ИИ-клиент для этого не нужно.\n\nНа компьютере откройте «Доступ CLI» и выдайте временное разрешение для нужных хостов. В чате введите `$cc`. Подсказка появится над полем ввода. Выберите её мышью, нажмите Tab или Enter для дополнения. Esc закроет подсказку. Дополнение само по себе не отправляет сообщение.\n\nПопробуйте запрос `$cc-cli покажи загрузку CPU, памяти и диска на staging-web`. Проверьте перечень хостов. Доступны разрешённые для них операции с метриками, службами, журналами и контейнерами. Для внешней модели перед каждым запросом проверьте адрес провайдера и состав отправляемых данных. В этом сценарии вывод терминала и история чата остаются в ConsoleCrypt.\n\nСкрепка добавляет файл или скрипт. Перед передачей проверьте назначение в плане SFTP. Запуск скрипта, изменение служб, удаление образов и ротация журналов требуют проверки действия и цели. Если нужно уточнить запрос, исправьте последнее сообщение или ответьте на вопрос чата.",
+          "en": "The built-in mini harness connects chat to ConsoleCrypt tools. Describe the task and the AI selects permitted checks and reports the results in chat. You can use this workflow without installing the skill in an external AI client.\n\nOn desktop, grant temporary access to the intended hosts in **CLI access**. Type `$cc` in chat. Click the suggestion above the input or press Tab or Enter to complete it. Esc dismisses it. Completion leaves the message unsent.\n\nTry `$cc-cli show CPU, memory and disk usage on staging-web`. Check the host list. Available operations depend on the granted permissions for metrics, services, logs and containers. Review the provider address and shared data for each external model request. In this flow terminal output and chat history stay in ConsoleCrypt.\n\nUse the paperclip to attach a file or script. Check the destination in the SFTP plan before transfer. Review the action and target for script execution, service changes, image removal and log rotation. To clarify a request, edit your last message or answer the follow-up question.",
+          "es": "El asistente integrado conecta el chat con las herramientas de ConsoleCrypt. Describe la tarea y la IA seleccionará las comprobaciones permitidas y mostrará los resultados en el chat. No es necesario instalar la habilidad en un cliente externo.\n\nEn el escritorio, concede acceso temporal a los equipos en **Acceso CLI**. Escribe `$cc` en el chat. Pulsa la sugerencia que aparece encima del campo o usa Tab o Intro para completarla. Esc la cierra. Completar el texto no envía el mensaje.\n\nPrueba `$cc-cli muestra el uso de CPU, memoria y disco en staging-web`. Revisa la lista de equipos. Las operaciones sobre métricas, servicios, registros y contenedores dependen de los permisos. En cada solicitud a un modelo externo, revisa el proveedor y los datos enviados. En este flujo la salida de terminal y el historial quedan en ConsoleCrypt.\n\nUsa el clip para adjuntar un archivo o script. Comprueba el destino en el plan SFTP. Revisa la acción y el destino antes de ejecutar scripts, cambiar servicios, eliminar imágenes o rotar registros. Puedes editar el último mensaje o contestar a la pregunta de aclaración.",
+          "zh": "内置的轻量执行框架将聊天与 ConsoleCrypt 工具连接起来。描述任务后，AI 会选择已获授权的检查操作，并在聊天中显示结果。此流程无需在外部 AI 客户端中安装技能。\n\n在桌面端通过“CLI 访问权限”为所需主机授权。在聊天中输入 `$cc`，点击输入框上方的建议，或按 Tab 或回车补全。按 Esc 关闭建议。补全不会发送消息。\n\n可尝试 `$cc-cli 查看 staging-web 的 CPU、内存和磁盘使用情况`。核对主机列表。可用的指标、服务、日志及容器操作取决于权限。每次向外部模型发送请求前，检查提供方地址和待发送的数据。此流程中的终端输出和聊天历史保留在 ConsoleCrypt 内。\n\n可用回形针添加文件或脚本。传输前核对 SFTP 计划中的目标。运行脚本、修改服务、删除镜像和轮转日志都需核对操作及对象。若要补充信息，可编辑上一条消息或回答追问。"
+        }
+      }
+    ]
   },
   {
     "id": "local-ai",
@@ -4910,10 +5095,10 @@ export const guideSections = [
       "zh": "Ansible 自动化"
     },
     "intro": {
-      "ru": "Создавайте проект из плейбука или роли, добавляйте файлы и проверяйте изменения ИИ перед запуском.",
-      "en": "Start a project from a playbook or a role, add files and review AI suggestions before running them.",
-      "es": "Crea un proyecto a partir de un playbook o un rol, añade archivos y revisa las propuestas de la IA antes de ejecutarlas.",
-      "zh": "从剧本或角色创建项目、添加文件，并在运行前审阅 AI 建议。"
+      "ru": "В библиотеке соберите проект Ansible из плейбуков и ролей. Перед запуском выберите Runner, проверьте цели и изменения. Ниже показан интерфейс версии 1.5.6.",
+      "en": "Build an Ansible project from playbooks and roles in the library. Choose a runner and review targets and changes before running. The screenshots show the 1.5.6.",
+      "es": "Crea en la biblioteca un proyecto Ansible con playbooks y roles. Elige el ejecutor y revisa destinos y cambios antes de ejecutar. Las capturas muestran la versión 1.5.6.",
+      "zh": "在库中使用剧本和角色创建 Ansible 项目。运行前选择执行器，并核对目标和更改。下图展示 1.5.6。"
     },
     "steps": [
       {
@@ -4935,10 +5120,10 @@ export const guideSections = [
         "zh": "打开任务设置，选择目标和 check 或 apply，然后验证参数。在任务列表中查看状态和结果。"
       },
       {
-        "ru": "Чтобы добавить Runner, откройте «Настройки → Окружения Runner», выберите окружение и нажмите «Найти окружение». Для Windows используйте WSL2, для поддерживаемых Mac — локальный Python. Для удалённого запуска укажите сохранённый SSH-хост.",
-        "en": "Open Settings → Runner environments, choose an environment and select Find environment. Use WSL2 on Windows, local Python on supported Macs and a saved SSH host for remote execution.",
-        "es": "Abre Ajustes → Entornos de Runner, elige un entorno y pulsa Buscar entorno. Usa WSL2 en Windows, Python local en los Mac compatibles y un host SSH guardado para la ejecución remota.",
-        "zh": "打开「设置 → Runner 环境」，选择环境并点击查找。Windows 使用 WSL2，受支持的 Mac 使用本地 Python，远程执行则选择已保存的 SSH 主机。"
+        "ru": "В «Настройки → Настройки Runner'ов» выберите локальное окружение или SSH-хост. На Windows локальный Runner работает в WSL2, на Linux и поддерживаемых Mac используется локальный Python.",
+        "en": "In Settings → Automation runners, select a local environment or SSH host. Local runners use WSL2 on Windows and local Python on Linux and supported Macs.",
+        "es": "En Ajustes → Ejecutores de automatización elige un entorno local o un equipo SSH. El ejecutor local usa WSL2 en Windows y Python local en Linux y Mac compatibles.",
+        "zh": "在“设置 → 自动化执行器”中选择本地环境或 SSH 主机。Windows 本地执行器使用 WSL2，Linux 和支持的 Mac 使用本地 Python。"
       },
       {
         "ru": "Для запуска с телефона используйте доступный вам удалённый Runner. Для расписаний при закрытом приложении подключите постоянный серверный Runner и создайте расписание на одноимённой вкладке.",
@@ -5011,6 +5196,96 @@ export const guideSections = [
           "es",
           "zh"
         ]
+      },
+      {
+        "name": "library-new",
+        "caption": {
+          "ru": "«Новый проект» доступен рядом с командами создания плейбука, роли и файла.",
+          "en": "New project appears alongside the playbook, role and file actions.",
+          "es": "Nuevo proyecto aparece junto a las opciones para crear un playbook, un rol o un archivo.",
+          "zh": "“新建项目”与新建剧本、角色和文件位于同一菜单。"
+        },
+        "width": 1400,
+        "height": 900,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "part": "projects"
+      },
+      {
+        "name": "library-missing",
+        "caption": {
+          "ru": "Для Edge доступны сведения о проекте. Можно открыть папку или убрать запись.",
+          "en": "Only metadata is available for Edge. Open a folder or remove the entry.",
+          "es": "Solo hay metadatos de Edge. Puedes abrir una carpeta o quitar la entrada.",
+          "zh": "Edge 只有项目信息，可打开文件夹或移除条目。"
+        },
+        "width": 1400,
+        "height": 900,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "part": "projects"
+      },
+      {
+        "name": "agent-install",
+        "caption": {
+          "ru": "На хосте Noble уже доступны SSH-сессии. Для Ansible нужно установить компонент автоматизации.",
+          "en": "Noble already supports SSH sessions. Ansible still needs the automation component.",
+          "es": "Noble ya admite sesiones SSH. Para Ansible aún hay que instalar el componente de automatización.",
+          "zh": "Noble 已支持 SSH 会话，运行 Ansible 还需安装自动化组件。"
+        },
+        "width": 820,
+        "height": 760,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "part": "runner-install"
+      },
+      {
+        "name": "agent-existing",
+        "caption": {
+          "ru": "Добавление сохраняет подключение. Обновление меняет установленный на сервере компонент.",
+          "en": "Adding saves a connection. Updating changes the component on the host.",
+          "es": "Añadir guarda la conexión. Actualizar modifica el componente del servidor.",
+          "zh": "添加操作保存连接，更新操作会更改主机上的组件。"
+        },
+        "width": 820,
+        "height": 760,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "part": "runner-sync"
+      },
+      {
+        "name": "agent-jobs",
+        "caption": {
+          "ru": "История содержит успешные, неудачные и отменённые задания. Панель действий остаётся на месте при прокрутке.",
+          "en": "The history shows successful, failed and cancelled jobs. The action bar stays in place while you scroll.",
+          "es": "El historial distingue trabajos correctos, fallidos y cancelados. La barra permanece fija al desplazarte.",
+          "zh": "历史记录区分成功、失败和已取消的作业。滚动时操作栏保持固定。"
+        },
+        "width": 1400,
+        "height": 900,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "part": "background-jobs"
       }
     ],
     "parts": [
@@ -5027,6 +5302,66 @@ export const guideSections = [
           "en": "In Job settings, select a Runner and a playbook. Select individual hosts or add hosts from a folder to include its nested groups. Use Hosts from INI/YAML for an external inventory. Select check or apply before validating the parameters. After a successful check, choose Apply in the result pane and confirm the parameters. If a submission loses its reply, check Jobs first.",
           "es": "En los parámetros de la tarea, elige el Runner y el playbook. Marca hosts individuales o añade los hosts de una carpeta y sus subgrupos. Para un inventario externo, elige Hosts de INI/YAML. Selecciona check o apply antes de validar. Tras una comprobación correcta, elige Ejecutar en el panel de resultados y confirma los parámetros. Si se perdió la respuesta al iniciar la tarea, consulta Tareas primero.",
           "zh": "在任务设置中选择 Runner 和 playbook。勾选单个主机，或从文件夹一次添加主机及其子组。外部清单可通过“从 INI/YAML 选择主机”打开。先选择 check 或 apply，再验证参数。检查成功后，在结果面板中选择执行并确认参数。若提交任务后未收到响应，请先查看任务列表。"
+        }
+      },
+      {
+        "id": "projects",
+        "title": {
+          "ru": "Проекты в библиотеке · 1.5.6",
+          "en": "Library projects · 1.5.6",
+          "es": "Proyectos de la biblioteca · 1.5.6",
+          "zh": "项目库 · 1.5.6"
+        },
+        "body": {
+          "ru": "Нажмите «+» рядом с именем открытого проекта и выберите «Новый проект». Задайте имя и сохраните. Это действие доступно даже при просмотре проекта только для чтения. Если редактор предлагает сохранить несохранённые изменения, решите, что с ними делать, перед переключением.\n\nЕсли после переноса видна только карточка проекта, откройте доступную локальную папку или восстановите файлы из Git либо архива .ccproject. При ошибке чтения проверьте доступ и повторите загрузку. Отсутствие файлов на устройстве не означает, что исходный проект пуст.\n\nЧтобы убрать недоступную запись, откройте контекстное меню проекта или нажмите «Удалить из библиотеки» в карточке. Сверьте имя перед подтверждением. Папка на диске и история заданий сохраняются. Удаление агента с хоста выполняется отдельно.",
+          "en": "Click **+** beside the open project's name and choose **New project**. Name and save it. This also works when viewing a read-only project. If the editor prompts you about unsaved changes, resolve them before switching.\n\nIf a project appears with metadata only after a move, open a local folder or recover its files from Git or a .ccproject archive. For a read error, check access and retry. Missing files on this device do not mean the original project is empty.\n\nTo clear a stale entry, open the project's context menu or choose **Remove from library** on its card. Verify the name before confirming. The folder and job history remain intact. Removing a host agent is a separate action.",
+          "es": "Pulsa **+** junto al nombre del proyecto abierto y elige **Nuevo proyecto**. Asígnale un nombre y guárdalo. También funciona al consultar un proyecto de solo lectura. Si hay cambios pendientes, decide si quieres guardarlos antes de cambiar de proyecto.\n\nSi tras una migración solo ves los datos del proyecto, abre una carpeta local o recupera los archivos desde Git o un archivo .ccproject. Ante un error de lectura, revisa el acceso y vuelve a cargar. Que falten archivos en el dispositivo no significa que el proyecto esté vacío.\n\nPara quitar una entrada inaccesible, usa el menú contextual o **Eliminar de la biblioteca** en la ficha. Comprueba el nombre antes de confirmar. Se conservan la carpeta y el historial de trabajos. El agente del equipo se elimina por separado.",
+          "zh": "点击当前项目名旁的“+”，选择“新建项目”，输入名称并保存。即使当前项目只读，也能新建其他项目。切换前请按提示处理尚未保存的更改。\n\n迁移后若只能看到项目信息，请打开本地文件夹，或从 Git 或 .ccproject 归档恢复文件。若读取失败，请检查访问权限后重试。本机缺少文件并不代表原项目为空。\n\n要移除无法访问的条目，可打开项目右键菜单，或点击详情中的“从库中删除”。确认前核对名称。磁盘文件夹和作业历史会保留。卸载主机代理是另一项操作。"
+        }
+      },
+      {
+        "id": "runner-install",
+        "title": {
+          "ru": "Установка агента ConsoleCrypt для автоматизации",
+          "en": "Installing the ConsoleCrypt agent for automation",
+          "es": "Instalar el agente de ConsoleCrypt para la automatización",
+          "zh": "安装用于自动化的 ConsoleCrypt 代理"
+        },
+        "body": {
+          "ru": "На компьютере откройте «Автоматизация → Настройки → Настройки Runner'ов». Добавьте Runner, выберите агент ConsoleCrypt под Linux и сохранённый SSH-хост. Сверьте имя, адрес и пользователя. Нажмите «Проверить агент на хосте». Компоненты SSH-сессий и автоматизации проверяются отдельно.\n\nЕсли роль отсутствует, нажмите «Установить агент ConsoleCrypt для автоматизации». Дождитесь проверки системы и установки. На Ubuntu 24.04 может появиться отдельный запрос на профиль AppArmor для bubblewrap. Прочитайте его до подтверждения. Он касается и других пользователей сервера.\n\nЕсли установка прервалась, повторите проверку хоста. При несовпадении контрольных сумм посмотрите, на каком этапе остановилась проверка. Не отключайте проверку пакета. Для обращения в поддержку запишите название этапа и код ошибки без паролей и ключей.\n\nКод `dependency_files_digest` означает, что установка остановилась при проверке файлов зависимостей. Сначала проверьте версию настольного клиента и соответствие пакета хосту. По этому коду нельзя сделать вывод о доступности PyPI.",
+          "en": "On desktop, open **Automation → Settings → Automation runners**. Add a runner, select the ConsoleCrypt agent for Linux and a saved SSH host. Check the name, address and account, then check the agent on the host. SSH sessions and automation are separate components.\n\nIf the automation role is missing, choose **Install the ConsoleCrypt agent for automation**. Wait for the system checks and installation. Ubuntu 24.04 may offer a separate AppArmor profile for bubblewrap. Review the prompt first because the change also affects other users on the server.\n\nIf installation was interrupted, check the host again. For a checksum mismatch, identify which verification step failed. Keep package verification enabled. For support, record the step and error code without passwords or keys.\n\nThe code `dependency_files_digest` means installation stopped during the dependency file check. First verify the desktop client version and the package selected for the host. This code alone cannot tell you whether PyPI is reachable.",
+          "es": "En el escritorio, abre **Automatización → Ajustes → Ejecutores de automatización**. Añade un ejecutor, elige el agente de ConsoleCrypt para Linux y un equipo SSH guardado. Comprueba nombre, dirección y usuario, y verifica el agente en el equipo. Las sesiones SSH y la automatización se comprueban por separado.\n\nSi falta el componente, pulsa **Instalar el agente de ConsoleCrypt para la automatización**. Espera a que termine la comprobación e instalación. Ubuntu 24.04 puede ofrecer un perfil AppArmor para bubblewrap. Lee el aviso antes de aceptarlo porque afecta a otros usuarios del servidor.\n\nSi la instalación se interrumpe, comprueba el equipo de nuevo. Si falla una suma de comprobación, identifica la etapa sin desactivar la verificación. Para soporte, anota la etapa y el código de error sin incluir contraseñas ni claves.\n\nEl código `dependency_files_digest` indica que la instalación se detuvo al verificar los archivos de dependencias. Comprueba primero la versión del cliente de escritorio y el paquete seleccionado para el host. Este código por sí solo no indica si PyPI está disponible.",
+          "zh": "在桌面端打开“自动化 → 设置 → 自动化执行器”。添加执行器，选择 Linux 版 ConsoleCrypt 代理和已保存的 SSH 主机。核对名称、地址和用户后检查主机上的代理。SSH 会话和自动化组件分别检查。\n\n若缺少自动化组件，点击“安装用于自动化的 ConsoleCrypt 代理”，等待系统检查和安装完成。Ubuntu 24.04 可能另行提示启用 bubblewrap 的 AppArmor 配置。确认前请阅读说明，此设置也会影响服务器上的其他用户。\n\n若安装中断，请重新检查主机。若校验和不匹配，请查看失败的检查步骤，保留软件包校验。联系支持时提供步骤和错误代码，切勿附上密码或密钥。\n\n出现 `dependency_files_digest` 表示安装在依赖文件校验阶段停止。请先核对桌面客户端版本和为主机选择的软件包。仅凭此代码无法判断能否访问 PyPI。"
+        }
+      },
+      {
+        "id": "runner-sync",
+        "title": {
+          "ru": "Как подключить Runner с другого устройства",
+          "en": "Connecting a runner from another device",
+          "es": "Conectar un ejecutor de otro dispositivo",
+          "zh": "连接其他设备上的执行器"
+        },
+        "body": {
+          "ru": "1. Синхронизируйте личное хранилище на обоих устройствах. В настройках Runner'ов откройте «С других устройств». В зашифрованном списке есть имя, тип Runner и ссылка на SSH-хост. В него не входят пароли, ключи и разрешения на запуск.\n\n2. Выберите «Проверить по SSH». Убедитесь, что на новом устройстве доступен тот же хост. Если записи нет, выберите сохранённый SSH-хост вручную и проверьте агент. При нескольких экземплярах выберите нужный идентификатор.\n\n3. Для работающего проверенного агента нажмите «Добавить в список Runner'ов». Так можно сохранить подключение без переустановки, даже если доступно обновление. Если служба остановлена или требует восстановления, устраните эту причину и повторите проверку. Уже добавленная пара хоста и экземпляра не дублируется.\n\n«Обновить автоматизацию» меняет компонент на сервере и может прервать активные задания. Дождитесь их завершения. При обновлении на месте сохраняются идентификатор Runner, история и расписания. После обновления проверьте агент снова.",
+          "en": "1. Sync the personal vault on both devices. In Automation runners, look under **From other devices**. The encrypted list carries the name, runner type and SSH host reference. It excludes passwords, keys and execution permissions.\n\n2. Choose **Check via SSH**. Verify that the new device can reach the same host. If no entry appears, select the saved SSH host manually and check the agent. If several instances are found, select the intended ID.\n\n3. For a verified running agent, choose **Add to runner list**. This saves the connection without reinstalling, even if an update is available. If the service is stopped or needs repair, resolve that first and check again. The same host and instance cannot be added twice.\n\n**Update automation** changes server software and can interrupt active jobs. Let jobs finish first. An in-place upgrade keeps the runner ID, job history and schedules. Check the agent again afterwards.",
+          "es": "1. Sincroniza la bóveda personal en ambos dispositivos. En Ejecutores de automatización, abre **De otros dispositivos**. La lista cifrada contiene el nombre, el tipo y la referencia al equipo SSH. No contiene contraseñas, claves ni permisos de ejecución.\n\n2. Pulsa **Verificar por SSH**. Comprueba que el equipo esté accesible desde el dispositivo nuevo. Si no aparece la entrada, selecciona manualmente el equipo SSH guardado y verifica el agente. Si hay varias instancias, elige el ID correcto.\n\n3. Para un agente activo y verificado, pulsa **Añadir a la lista de ejecutores**. Puedes guardar la conexión sin reinstalar aunque haya una actualización. Si el servicio está detenido o necesita reparación, resuélvelo y repite la verificación. El mismo equipo e instancia no se duplican.\n\n**Actualizar la automatización** modifica el componente del servidor y puede interrumpir trabajos. Espera a que terminen. La actualización en el mismo sitio conserva el ID del ejecutor, el historial y las programaciones. Vuelve a verificar el agente.",
+          "zh": "1. 在两台设备上同步个人保险库。在自动化执行器中查看“来自其他设备”。加密列表包含名称、执行器类型和 SSH 主机引用，不包含密码、密钥或执行权限。\n\n2. 点击“通过 SSH 检查”。确认新设备可以访问同一主机。若未显示条目，请手动选择保存的 SSH 主机并检查代理。若发现多个实例，请选择对应的 ID。\n\n3. 对已验证且正在运行的代理，点击“添加到运行器列表”。即使有可用更新，也能直接保存连接，无需重装。若服务停止或需要修复，请先处理再检查。同一主机上的同一实例不会重复添加。\n\n“更新自动化”会修改服务器组件，可能中断正在运行的作业。请先等待作业完成。原位更新保留执行器 ID、作业历史和计划。更新后请重新检查代理。"
+        }
+      },
+      {
+        "id": "background-jobs",
+        "title": {
+          "ru": "Как проверить задание после обрыва связи",
+          "en": "Checking a job after a disconnect",
+          "es": "Comprobar un trabajo tras una desconexión",
+          "zh": "断线后检查作业"
+        },
+        "body": {
+          "ru": "Для фоновой работы выберите серверный Runner. Проверьте проект, плейбук и цели. Сначала выполните check. Для внесения изменений отдельно подтвердите apply. Расписание создавайте на вкладке «Расписания» с доступным серверным Runner.\n\nСерверный агент продолжает принятое задание без открытого клиента. После подключения откройте «Задания», найдите запуск по плейбуку и времени, откройте вывод и подробности. Сверьте результаты по хостам и код завершения. «Повторить» на закреплённой нижней панели обновляет список. Новый запуск создавайте только после проверки результата.",
+          "en": "For background work, select a service runner. Verify the project, playbook and targets. Run check first. Confirm apply separately to make changes. Use **Schedules** with an available service runner for recurring jobs.\n\nThe service agent continues an accepted job while the client is closed. Reconnect, open **Jobs**, find the playbook and start time, and open the output and details. Check per-host results and the exit code. **Retry** on the fixed bottom bar refreshes the list. Check the original outcome before starting another job.",
+          "es": "Para trabajar en segundo plano, elige un ejecutor de servicio. Verifica proyecto, playbook y destinos. Ejecuta check primero. Confirma apply por separado para aplicar cambios. Usa **Programaciones** con un ejecutor de servicio disponible para tareas periódicas.\n\nEl agente continúa el trabajo aceptado aunque cierres el cliente. Al reconectar, abre **Tareas**, localiza el playbook por hora y consulta la salida y los detalles. Comprueba los resultados por equipo y el código de salida. **Reintentar** en la barra inferior fija actualiza la lista. Revisa el resultado antes de iniciar otro trabajo.",
+          "zh": "后台执行时选择服务端执行器，核对项目、剧本和目标。先运行 check，更改系统时单独确认 apply。定期任务请在计划页选择可用的服务端执行器。\n\n客户端关闭后，服务端代理继续已接受的作业。重连后打开“作业”，按剧本和时间找到原记录，查看输出与详情。核对各主机结果和退出码。底部固定栏的“重试”用于刷新列表。确认原作业结果后再决定是否重新运行。"
         }
       }
     ]
@@ -6374,10 +6709,10 @@ export const guideSections = [
     },
     "steps": [
       {
-        "ru": "Откройте «Настройки → Командная строка» и нажмите «Установить команды CLI». На macOS появится ссылка /usr/local/bin/consolecrypt-cli (система может спросить пароль администратора), на Windows папка bin программы добавится в PATH пользователя, на Linux появится ссылка ~/.local/bin/consolecrypt-cli.",
-        "en": "Open “Settings → Command line” and choose “Install CLI commands”. macOS gets a link /usr/local/bin/consolecrypt-cli (the system may ask for the administrator password), Windows adds the app’s bin folder to the user PATH, and Linux gets a link ~/.local/bin/consolecrypt-cli.",
-        "es": "Abrir “Configuraciones → Línea de comando” y elegir “Install comandos CLI”. macOS obtiene un enlace /usr/local/bin/consolecrypt-cli (el sistema puede pedir la contraseña de administrador), Windows añade la carpeta de bin de la aplicación al usuario PATH, y Linux obtiene un enlace ~/.local/bin/consolecrypt-cli.",
-        "zh": "打开 \" 设置 – 命令行 \" 并选择 \" 安装 CLI 命令 \" macOS 获得链接 /usr/local/bin/consolecrypt-cli(系统可以要求管理员密码), Windows 向用户 PATH 添加应用程序的 bin 文件夹, Linux 获得链接 ~/.local/bin/consolecrypt-cli."
+        "ru": "В «Настройки → CLI-утилита» установите команды CLI. Windows добавит каталог bin приложения в PATH пользователя. На macOS создаётся ссылка /usr/local/bin/consolecrypt-cli, на Linux — ~/.local/bin/consolecrypt-cli.",
+        "en": "Install CLI commands in Settings → CLI utility. Windows adds the app’s bin directory to the user PATH. The link is /usr/local/bin/consolecrypt-cli on macOS and ~/.local/bin/consolecrypt-cli on Linux.",
+        "es": "Instala los comandos desde Ajustes → Utilidad CLI. Windows añade el directorio bin de la aplicación al PATH del usuario. En macOS se crea el enlace /usr/local/bin/consolecrypt-cli y en Linux ~/.local/bin/consolecrypt-cli.",
+        "zh": "在“设置 → CLI 工具”中安装 CLI 命令。Windows 将应用的 bin 目录加入用户 PATH。macOS 创建 /usr/local/bin/consolecrypt-cli 链接，Linux 创建 ~/.local/bin/consolecrypt-cli 链接。"
       },
       {
         "ru": "Откройте новое окно терминала и выполните consolecrypt-cli --help. Есть команды для профилей, хостов, учётных данных, SSH (интерактивно или одной командой после --), туннелей, SFTP, синхронизации, устройств, резервных копий и ИИ; флаги --profile, --json и --offline.",
@@ -6401,13 +6736,19 @@ export const guideSections = [
     "image": {
       "name": "settings-cli",
       "caption": {
-        "ru": "«Настройки → Командная строка» до установки: что делает команда и кнопка «Установить команды CLI».",
-        "en": "“Settings → Command line” before installation: what the command does and the “Install CLI commands” button.",
-        "es": "“Configuración → Línea de comando” antes de la instalación: lo que hace el comando y el botón “Install CLI comandos”.",
-        "zh": "安装前的“设置 / 命令线” : 命令做什么和“ 安装 CLI 命令” 按钮 。"
+        "ru": "Проверьте путь и номер сборки установленной CLI-утилиты.",
+        "en": "Check the installed CLI path and build number.",
+        "es": "Comprueba la ruta y la compilación de la CLI.",
+        "zh": "在 1.5.6 中查看已安装的 CLI 路径和构建号。"
       },
       "width": 1440,
-      "height": 900
+      "height": 900,
+      "locales": [
+        "ru",
+        "en",
+        "es",
+        "zh"
+      ]
     },
     "links": [
       {
@@ -6418,6 +6759,76 @@ export const guideSections = [
           "es": "consolecrypt-cli comandos y banderas",
           "zh": "consolecrypt-cli 命令与参数 ↗"
         }
+      }
+    ],
+    "parts": [
+      {
+        "id": "skill",
+        "title": {
+          "ru": "Скилл cc-cli и его версия · 1.5.6",
+          "en": "The cc-cli skill and its version · 1.5.6",
+          "es": "Habilidad cc-cli y su versión · 1.5.6",
+          "zh": "cc-cli 技能及版本 · 1.5.6"
+        },
+        "body": {
+          "ru": "Откройте «Настройки → CLI-утилита». Проверьте путь и версию команды. Если доступна новая версия, переустановите CLI и откройте новый терминал. Сравните `consolecrypt-cli --version` с полной версией в «О программе».\n\nВ разделе «Скилл агента · cc-cli» выберите клиент и нажмите «Установить» или «Обновить». Версия встроенной инструкции включает номер сборки приложения. Уже установленная копия обновляется отдельно. Если вы меняли SKILL.md вручную, сравните его с `consolecrypt-cli skill show` и сохраните свои правки.",
+          "en": "Open **Settings → CLI utility** and check the command path and version. If an update is available, reinstall the CLI and open a new terminal. Compare `consolecrypt-cli --version` with the full version in **About**.\n\nOpen **Agent skill · cc-cli**, select a client and install or update the skill. The bundled guide includes the app build number. Update an installed copy separately. If you edited SKILL.md, compare it with `consolecrypt-cli skill show` and preserve your edits.",
+          "es": "Abre **Ajustes → Utilidad CLI** y comprueba la ruta y la versión. Si hay una actualización, reinstala la CLI y abre otra terminal. Compara `consolecrypt-cli --version` con la versión completa de **Acerca de**.\n\nAbre **Habilidad del agente · cc-cli**, elige el cliente e instala o actualiza la habilidad. La guía incluida lleva el número de compilación de la aplicación. La copia instalada se actualiza por separado. Si editaste SKILL.md, compáralo con `consolecrypt-cli skill show` y conserva tus cambios.",
+          "zh": "打开“设置 → CLI 工具”查看命令路径和版本。若有更新，请重新安装 CLI 并打开新的终端。将 `consolecrypt-cli --version` 的结果与“关于”中的完整版本号对照。\n\n打开“代理技能 · cc-cli”，选择客户端并安装或更新技能。随附的技能版本包含应用构建号。已安装的副本需单独更新。若手动修改过 SKILL.md，请与 `consolecrypt-cli skill show` 的内容进行比较，保留自己的更改。"
+        }
+      },
+      {
+        "id": "access",
+        "title": {
+          "ru": "Временный доступ к выбранным хостам",
+          "en": "Temporary access to selected hosts",
+          "es": "Acceso temporal a equipos concretos",
+          "zh": "临时访问指定主机"
+        },
+        "body": {
+          "ru": "В правой панели компьютера откройте «Доступ CLI». Открытая вкладка терминала не требуется. Найдите хост по имени, адресу или группе. Проверьте итоговый список, особенно при выборе папки с подгруппами. Для нового хоста сначала подтвердите его SSH-ключ и ключи промежуточных узлов.\n\nДля диагностики начните с чтения и срока 15 минут. Для каждого хоста выберите минимальные права. Чтение даёт доступ к метрикам и журналам, запись позволяет сохранять заметки и проверенные файлы, выполнение открывает операции с дополнительным подтверждением. В ограниченном режиме разрешается конкретная команда с аргументами.\n\nПроверьте срок действия, максимум 12 часов. Скопируйте публичный ID запуска для поиска результата. По окончании работы отзовите профиль. Истечение доступа не отменяет уже запущенную операцию.",
+          "en": "Open **CLI access** on the desktop sidebar. You can start without an open terminal tab. Search by name, address or group. Check the final host list, especially after adding a folder with subgroups. For new hosts, first verify the SSH host keys along the connection path.\n\nFor diagnostics, start with read access for 15 minutes. Choose the minimum permissions for each host. Read covers metrics and logs. Write adds notes and reviewed files. Execute enables actions subject to further approval. Limited access authorizes an exact command and arguments.\n\nCheck the expiry time, up to 12 hours. Keep the public run ID for looking up results. Revoke the profile when finished. Expiry does not cancel work already started.",
+          "es": "Abre **Acceso CLI** en la barra lateral del escritorio. No hace falta abrir una terminal. Busca por nombre, dirección o grupo. Revisa la lista final, especialmente tras añadir carpetas con subgrupos. Verifica primero las claves SSH del equipo y de los saltos intermedios.\n\nPara diagnosticar, empieza con lectura durante 15 minutos. Elige los permisos mínimos para cada equipo. La lectura permite consultar métricas y registros. La escritura añade notas y archivos revisados. La ejecución permite acciones que requieren confirmación adicional. El modo limitado autoriza una orden concreta con sus argumentos.\n\nComprueba el plazo, de hasta 12 horas. Conserva el ID público de ejecución para consultar el resultado. Revoca el perfil al terminar. La caducidad no cancela un trabajo ya iniciado.",
+          "zh": "在桌面端右侧打开“CLI 访问权限”，无需先打开终端。按名称、地址或分组搜索。添加含子组的文件夹后请核对最终主机列表。首次使用时先验证目标主机和跳板机的 SSH 主机密钥。\n\n诊断时建议先授予 15 分钟只读权限。分别为每台主机选择最低所需权限。读取允许查看指标和日志，写入还可保存笔记和经审核的文件，执行可申请需进一步确认的操作。受限模式仅授权指定命令及参数。\n\n检查有效期，最长为 12 小时。保留公开的运行 ID 以便查询结果。完成后撤销配置。权限到期不会取消已经启动的操作。"
+        }
+      }
+    ],
+    "images": [
+      {
+        "name": "cli-skill",
+        "caption": {
+          "ru": "В списке видно, где ещё установлена старая версия скилла. Выбор клиента не предоставляет доступ к серверам.",
+          "en": "The list identifies older installed skills. Selecting a client grants no server access.",
+          "es": "La lista muestra las versiones anteriores. Seleccionar un cliente no concede acceso a los servidores.",
+          "zh": "列表会显示仍在使用旧版技能的客户端。选择客户端不会授予服务器访问权限。"
+        },
+        "width": 1440,
+        "height": 900,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "part": "skill"
+      },
+      {
+        "name": "cli-grant",
+        "caption": {
+          "ru": "Проверьте выбранный хост, уровень доступа и срок перед выдачей разрешения.",
+          "en": "Check the selected host, permission level and duration before granting access.",
+          "es": "Comprueba equipo, permisos y duración antes de conceder acceso.",
+          "zh": "授权前核对所选主机、权限级别和有效期。"
+        },
+        "width": 1280,
+        "height": 800,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "part": "access"
       }
     ]
   },
@@ -6926,10 +7337,10 @@ export const guideSections = [
     },
     "steps": [
       {
-        "ru": "Сборка Android для RuStore обновляется через магазин. В её настройках нажмите «Открыть RuStore». Этот вариант не скачивает APK и не предлагает разрешение установки других приложений. Обычный APK со страницы загрузки остаётся отдельным каналом. Перед переходом со старой отладочной подписи на новую production-подпись сохраните резервную копию локальных данных.",
-        "en": "The RuStore Android build updates through the store. Use Open RuStore in its settings. This variant does not download APKs or request permission to install other applications. The ordinary APK on Downloads remains a separate channel. Back up local data before switching from an older debug certificate to the new production certificate.",
-        "es": "El RuStore Android construye actualizaciones a través de la tienda. Use Open RuStore en su configuración. Esta variante no descarga APKs ni solicita permiso para instalar otras aplicaciones. El APK ordinario en Descargas sigue siendo un canal separado. Retroceda los datos locales antes de cambiar de un certificado de depuración más antiguo al nuevo certificado de producción.",
-        "zh": "RuStoreAndroid通过商店构建更新. 在其设置中使用 Open RuStore. 此变体不下载APK或请求允许安装其他应用程序. 下载版的普通APK仍然是单独的频道. 在从旧调试证书切换到新生产证书之前备份本地数据 。"
+        "ru": "У прямого APK для Android новая подпись. Перед удалением старой версии сохраните зашифрованную резервную копию вне приложения и проверьте, что можете её восстановить. Установите 1.5.6 заново и восстановите данные. Если вы установили приложение из RuStore, обновите его через магазин. В настройках этой сборки нажмите «Открыть RuStore».",
+        "en": "The direct Android APK has a new signing key. Before uninstalling the old direct APK, save an encrypted backup outside the app and verify you can restore it. Install 1.5.6 and restore your data. If you installed via RuStore, update through the store. Choose Open RuStore in Settings.",
+        "es": "El APK de descarga directa para Android cambia de firma. Antes de desinstalar la versión anterior, guarda una copia de seguridad cifrada fuera de la aplicación y comprueba que puedes restaurarla. Instala la versión 1.5.6 y recupera tus datos. Si instalaste la aplicación desde RuStore, actualízala en la tienda. Pulsa «Abrir RuStore» en Ajustes.",
+        "zh": "Android 直装 APK 已更换签名。卸载旧版前，请将加密备份保存在应用之外，并确认备份可以恢复。重新安装 1.5.6 后恢复数据。通过 RuStore 安装的用户请在商店内更新。在设置中选择“打开 RuStore”。"
       },
       {
         "ru": "Отключите автоматическую проверку, если хотите проверять вручную. Нажмите «Проверить обновления» и просмотрите новую версию и описание.",
@@ -9098,10 +9509,10 @@ export const guideSections = [
           "zh": "连接本地 Docker 引擎或通过 SSH 连接"
         },
         "body": {
-          "ru": "В разделе Docker выберите этот компьютер для локального движка на Windows, macOS или Linux либо сохранённый SSH-хост для удалённого движка. Проверьте имя подключения вверху списка. В Windows для контейнеров WSL также доступен раздел WSL Containers. Вверху списка указаны версия движка, платформа и число запущенных контейнеров.",
-          "en": "In Docker, select this computer to use a local engine on Windows, macOS, or Linux, or choose a saved SSH host for a remote engine. Check the connection name above the list. On Windows, WSL Containers is also available for containers in WSL. The header shows the engine version, platform and number of running containers.",
-          "es": "En Docker, selecciona este equipo para usar el motor local de Windows, macOS o Linux, o elige un host SSH guardado para un motor remoto. Comprueba el nombre de la conexión sobre la lista. En Windows también puedes abrir WSL Containers para los contenedores en WSL. En la cabecera se muestran la versión del motor, la plataforma y el número de contenedores en ejecución.",
-          "zh": "在 Docker 中选择本机以使用 Windows、macOS 或 Linux 上的本地引擎，或选择已保存的 SSH 主机以使用远程引擎。检查列表上方的连接名称。Windows 上还可通过 WSL Containers 访问 WSL 中的容器。 列表顶部显示引擎版本、平台以及运行中的容器数量。"
+          "ru": "В разделе Docker выберите этот компьютер для локального движка на Windows, macOS или Linux либо сохранённый SSH-хост для удалённого движка. Проверьте имя подключения вверху списка. В Windows для контейнеров WSL также доступен раздел WSL Containers. Вверху списка указаны версия движка, платформа и число запущенных контейнеров.\n\nВ Windows откройте Docker → WSLc. ConsoleCrypt использует установленный wslc.exe. Поддерживаются версии 3.0.1–3.0.5 и 3.1.0 Preview. В 3.1.0 список образов обновляется после смены тега и очистки. Перед экспортом файловой системы в TAR остановите контейнер. После экспорта его можно запустить снова.",
+          "en": "In Docker, select this computer to use a local engine on Windows, macOS, or Linux, or choose a saved SSH host for a remote engine. Check the connection name above the list. On Windows, WSL Containers is also available for containers in WSL. The header shows the engine version, platform and number of running containers.\n\nOn Windows, open Docker → WSLc. ConsoleCrypt uses the installed wslc.exe and supports versions 3.0.1–3.0.5 and 3.1.0 Preview. In 3.1.0 the image list refreshes after tagging or pruning images. Stop a container before exporting its file system as a TAR archive. You can start it again after export.",
+          "es": "En Docker, selecciona este equipo para usar el motor local de Windows, macOS o Linux, o elige un host SSH guardado para un motor remoto. Comprueba el nombre de la conexión sobre la lista. En Windows también puedes abrir WSL Containers para los contenedores en WSL. En la cabecera se muestran la versión del motor, la plataforma y el número de contenedores en ejecución.\n\nEn Windows abre Docker → WSLc. ConsoleCrypt usa el ejecutable wslc.exe instalado y admite las versiones 3.0.1–3.0.5 y 3.1.0 Preview. En 3.1.0 la lista se actualiza al etiquetar o depurar imágenes. Detén el contenedor antes de exportar su sistema de archivos a TAR. Después puedes volver a iniciarlo.",
+          "zh": "在 Docker 中选择本机以使用 Windows、macOS 或 Linux 上的本地引擎，或选择已保存的 SSH 主机以使用远程引擎。检查列表上方的连接名称。Windows 上还可通过 WSL Containers 访问 WSL 中的容器。 列表顶部显示引擎版本、平台以及运行中的容器数量。\n\n在 Windows 上打开 Docker → WSLc。ConsoleCrypt 使用本机安装的 wslc.exe，支持 3.0.1–3.0.5 和 3.1.0 Preview。在 3.1.0 中，添加镜像标签或清理镜像后，客户端会刷新列表。将文件系统导出为 TAR 归档前请先停止容器，导出后可以重新启动。"
         }
       },
       {
@@ -9288,6 +9699,24 @@ export const guideSections = [
           "zh"
         ],
         "part": "deploy-kubernetes"
+      },
+      {
+        "name": "cli-review",
+        "caption": {
+          "ru": "Перед подтверждением проверьте образ и привязку 127.0.0.1:9001 → 8000/tcp.",
+          "en": "Verify the image and the 127.0.0.1:9001 → 8000/tcp binding before confirming.",
+          "es": "Verifica la imagen y la asignación 127.0.0.1:9001 → 8000/tcp antes de confirmar.",
+          "zh": "确认前核对镜像和 127.0.0.1:9001 → 8000/tcp 端口映射。"
+        },
+        "width": 1280,
+        "height": 800,
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "part": "cli-review"
       }
     ],
     "parts": [
@@ -9304,6 +9733,21 @@ export const guideSections = [
           "en": "1. In Docker, open a Linux container without persistent mounts and choose Deploy to Kubernetes. Select the context and namespace, workload name and application TCP port.\n2. Select a saved registry. Use + to save an account for Docker Hub, Harbor, GitLab, Forgejo or a compatible registry. Enter the repository and tag. Publish image pushes the existing image from the selected Docker host.\n3. To publish multiple architectures, enable building from source. For a local engine, select a project folder with a Dockerfile. For an SSH engine, enter the absolute project path on that server. Select linux/amd64, linux/arm64 or both, then build and publish. The host needs Buildx and a builder that supports the selected platforms. A phone can also start a build on an SSH host.\n4. After publication, check the image reference filled in with the tag. Enable digest pinning if you need an immutable version. For a private registry, enter an existing imagePullSecret from the same namespace.\n5. Use the template or select an AI provider. You can edit the prompt before sending it. Review the resulting YAML and startup command, confirm the image selection and run the server check. Then create the single-replica Deployment and internal ClusterIP Service.\n6. If a Pod shows ImagePullBackOff, open that Pod and its events. A Failed event usually includes the registry’s response about the tag, pull access or platform. Deployment events show ReplicaSet activity.",
           "es": "1. En Docker, abre un contenedor Linux sin volúmenes persistentes y elige Desplegar en Kubernetes. Selecciona el contexto, el espacio de nombres, el nombre de la carga y el puerto TCP de la aplicación.\n2. Selecciona un registro guardado. Usa + para guardar una cuenta de Docker Hub, Harbor, GitLab, Forgejo u otro registro compatible. Escribe el repositorio y la etiqueta. Publicar imagen envía la imagen existente desde el host Docker elegido.\n3. Para publicar varias arquitecturas, activa la compilación desde el código fuente. Para un motor local, selecciona la carpeta del proyecto con el Dockerfile. Para un motor SSH, indica la ruta absoluta del proyecto en ese servidor. Elige linux/amd64, linux/arm64 o ambas y pulsa compilar y publicar. El host necesita Buildx y un constructor compatible con las plataformas elegidas. También puedes iniciar una compilación en un host SSH desde el teléfono.\n4. Tras publicar, comprueba la referencia con etiqueta que aparece en el campo de imagen. Puedes fijar el digest si necesitas una versión inmutable. Para un registro privado, indica un imagePullSecret existente en el mismo espacio de nombres.\n5. Usa la plantilla o elige un proveedor de IA. Puedes editar la petición antes de enviarla. Revisa el YAML y el comando de inicio, confirma la imagen y ejecuta la validación en el servidor. Después crea el Deployment de una réplica y el Service interno de tipo ClusterIP.\n6. Si un Pod muestra ImagePullBackOff, abre sus eventos. Un evento Failed suele incluir la respuesta del registro sobre la etiqueta, los permisos o la plataforma. Los eventos del Deployment describen la actividad del ReplicaSet.",
           "zh": "1. 在 Docker 中打开一个未挂载持久卷的 Linux 容器，选择部署到 Kubernetes。指定上下文、命名空间、工作负载名称及应用监听的 TCP 端口。\n2. 选择已保存的镜像仓库，或点击 + 添加 Docker Hub、Harbor、GitLab、Forgejo 或其他兼容仓库的账户。输入仓库路径和标签。发布镜像会从所选 Docker 主机推送已有镜像。\n3. 如需构建多架构镜像，请启用从源码构建。本地引擎需要选择含 Dockerfile 的项目文件夹；SSH 引擎则需要输入该服务器上项目的绝对路径。选择 linux/amd64、linux/arm64 或两者，然后构建并发布。主机需要安装 Buildx，并使用支持所选平台的构建器。手机也可以在 SSH 主机上启动构建。\n4. 发布后检查自动填入的带标签镜像地址。需要固定版本时可选择按 digest 锁定。使用私有仓库时，输入同一命名空间中已有的 imagePullSecret。\n5. 使用模板或选择 AI 提供方。发送前可以补充提示词。检查生成的 YAML 和启动命令，确认镜像并运行服务器端验证，然后创建单副本 Deployment 和内部 ClusterIP Service。\n6. 如果 Pod 显示 ImagePullBackOff，请打开该 Pod 的事件。Failed 事件通常包含镜像仓库对标签、拉取权限或平台的具体响应。Deployment 的事件用于查看 ReplicaSet 的变更。"
+        }
+      },
+      {
+        "id": "cli-review",
+        "title": {
+          "ru": "Как проверить план Docker из CLI · 1.5.6",
+          "en": "Review a Docker plan from the CLI · 1.5.6",
+          "es": "Revisar un plan de Docker desde la CLI · 1.5.6",
+          "zh": "审核来自 CLI 的 Docker 计划 · 1.5.6"
+        },
+        "body": {
+          "ru": "Откройте «Доступ CLI» на компьютере, где выдали разрешение. В плане развёртывания сверьте хост, пользователя, имя контейнера и digest образа. Слева от стрелки указаны адрес и порт хоста, справа порт контейнера. В примере сервис доступен только на сервере через 127.0.0.1:9001.\n\nПри изменении портов проверьте ID исходного контейнера. Прежний контейнер останется остановленным со своим записываемым слоем, новый использует тот же образ и тома. Перед удалением проверьте, где сохранены данные. Если план неверен, отклоните его. После подтверждения проверьте результат по ID.",
+          "en": "Open **CLI access** on the computer that granted access. Verify the deployment host, account, container name and image digest. The left side of the arrow is the host address and port. The right side is the container port. The example is reachable only from the host at 127.0.0.1:9001.\n\nFor a port change, check the original container ID. The original stays stopped with its writable layer. The replacement uses the same image and volumes. Check where data lives before removing a container. Reject an incorrect plan. After approval, look up the result by ID.",
+          "es": "Abre **Acceso CLI** en el equipo que concedió el permiso. Revisa servidor, usuario, nombre del contenedor y digest de la imagen. A la izquierda de la flecha se ven la dirección y el puerto del servidor. A la derecha está el puerto del contenedor. En el ejemplo solo se accede desde el propio servidor en 127.0.0.1:9001.\n\nPara cambiar puertos, verifica el ID del contenedor original. El original queda detenido con su capa de escritura. El nuevo usa la misma imagen y los mismos volúmenes. Comprueba dónde están los datos antes de eliminar un contenedor. Rechaza los planes incorrectos. Tras aprobar, consulta el resultado por ID.",
+          "zh": "在授予权限的电脑上打开“CLI 访问权限”。核对部署主机、用户、容器名称和镜像摘要。箭头左侧是主机地址和端口，右侧是容器端口。示例服务只能从服务器本机通过 127.0.0.1:9001 访问。\n\n更改端口时核对原容器 ID。原容器会保留可写层并停止，新容器使用相同镜像和卷。删除前请确认数据的存放位置。计划有误时应拒绝。批准后按 ID 查询结果。"
         }
       }
     ]

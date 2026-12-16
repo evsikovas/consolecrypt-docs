@@ -1,6 +1,14 @@
 # Справочник ConsoleCrypt
 
-[Руководство со скриншотами](../../guide/ru.md) · [Скачать ConsoleCrypt 1.4.2](https://consolecrypt.dev/download?lang=ru)
+[Руководство со скриншотами](../../guide/ru.md) · [Скачать ConsoleCrypt 1.5.6](https://consolecrypt.dev/download?lang=ru)
+
+## 1.5.6
+
+- [Что изменилось в 1.5.6](GUIDE_1_5_6.md)
+- [Собственный агент SSH-сессий ConsoleCrypt](SSH_AGENT.md)
+- [Автоматизация и Runner · 1.5.6](AUTOMATION.md)
+- [CLI-утилита ConsoleCrypt](CLI.md)
+- [Поддержка платформ](PLATFORM_SUPPORT.md)
 
 ## Работа в приложении
 
@@ -41,6 +49,7 @@
 
 ## Архив выпусков
 
+- [ConsoleCrypt 1.5.6](RELEASE_1_5_6.md)
 - [ConsoleCrypt 1.4.2](RELEASE_1_4_2.md)
 - [ConsoleCrypt 1.3.5](RELEASE_1_3_5.md)
 - [ConsoleCrypt 1.3.1](RELEASE_1_3_1.md)
@@ -82,5 +91,6 @@
 - [ConsoleCrypt 0.1.13](RELEASE_0_1_13.md)
 - [ConsoleCrypt 0.1.10](RELEASE_0_1_10.md)
 - [ConsoleCrypt 0.1.4](RELEASE_0_1_4.md)
+- [ConsoleCrypt Sync Server 0.2.12](RELEASE_SERVER_0_2_12.md)
 - [ConsoleCrypt Sync Server 0.2.10](RELEASE_SERVER_0_2_10.md)
 - [ConsoleCrypt Sync Server 0.2.8](RELEASE_SERVER_0_2_8.md)

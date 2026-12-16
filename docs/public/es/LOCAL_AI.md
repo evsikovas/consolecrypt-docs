@@ -1,5 +1,13 @@
 # Local AI / Local AI - 1.0.0
 
+## Chat del proyecto y diagnóstico de equipos · 1.5.6
+
+En el chat del editor autoriza solo la carpeta necesaria y revisa los borradores. El historial permanece con el proyecto al cambiar de archivo. El diagnóstico con $cc-cli requiere permisos temporales. Elegir un modelo local no concede acceso.
+
+[Chat del proyecto y creación de archivos · 1.5.6](../../../guide/es.md#editor-project-chat) · [Diagnóstico desde el chat con $cc-cli · 1.5.6](../../../guide/es.md#ai-cli-chat)
+
+![La carpeta elegida limita dónde puede crear archivos este chat.](../../../assets/guide/project-ai-es.png)
+
 Referencia traducida · [Original en ruso](../LOCAL_AI.md)
 
 ## Ruso

@@ -1,5 +1,13 @@
 # Docker
 
+## Reviewing actions from chat · 1.5.6
+
+Before approval check the host, user, image and bind address. For a port change, check the original container ID and data location. Use the saved run ID to retrieve the result after a disconnect.
+
+[Review a Docker plan from the CLI · 1.5.6](../../../guide/en.md#docker-details-cli-review) · [ConsoleCrypt CLI utility](CLI.md)
+
+![Verify the image and the 127.0.0.1:9001 → 8000/tcp binding before confirming.](../../../assets/guide/cli-review-en.png)
+
 Translated reference · [Russian source](../DOCKER.md)
 
 ## Russian
@@ -190,3 +198,7 @@ Warning, and preservation will continue only after confirmation.
 Viewing and editing YAML work for projects whose containers store tags.
 compose with file paths. Older versions of compose and other tools
 No markings.
+
+## WSLc 3.1.0 Preview
+
+On Windows, ConsoleCrypt supports WSLc 3.0.1–3.0.5 and 3.1.0 Preview. The image list refreshes after tagging or pruning images. Check the distribution and context before proceeding.

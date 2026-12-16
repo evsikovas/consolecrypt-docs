@@ -1,5 +1,13 @@
 # Terminales locales de ConsoleCrypt
 
+## Dejar un proceso activo en el servidor · 1.5.6
+
+Para una tarea larga en Linux remoto, abre una sesión del agente propio de ConsoleCrypt. Dejar en segundo plano permite volver desde otro equipo. El intérprete local se ejecuta en el dispositivo actual.
+
+[Agente de sesiones SSH propio de ConsoleCrypt](SSH_AGENT.md) · [Cómo retomar una sesión y qué conserva el servidor](../../../guide/es.md#terminal-ssh-resume)
+
+![Puedes volver a abrir Ops. Archive ha terminado y puedes quitarla de la lista.](../../../assets/guide/ssh-agent-es.png)
+
 [Terminal y ajustes en ConsoleCrypt 1.4.2](TERMINAL_WORKSPACE_1_4_2.md)
 
 Referencia traducida · [Original en ruso](../LOCAL_TERMINALS.md)

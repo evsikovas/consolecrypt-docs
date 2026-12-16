@@ -975,7 +975,7 @@ KDBX欢迎:创建,开放或连接WebDAV.
 
 11. “安排 · 终端 · 标签放置”:上端或左端。 左侧是带有名称和地址的标签的列;拖动它的边缘以更改宽度或折叠到图标中. 当列显示时, 应用程序侧边栏会一直折叠,直到您展开它 。 选择保留在这个设备上 。
 
-**本章内容** [监控 SSH 会话中的主机负载](#terminal-ssh-monitoring) · [通过 SSH 管理 tmux 会话](#terminal-tmux) · [搜索、字符编码和状态栏](#terminal-session-tools) · [Android 平板和外接显示器](#terminal-android-wide) · [通过 SSH 查看服务器的 cron 计划](#terminal-cron)
+**本章内容** [监控 SSH 会话中的主机负载](#terminal-ssh-monitoring) · [通过 SSH 管理 tmux 会话](#terminal-tmux) · [搜索、字符编码和状态栏](#terminal-session-tools) · [Android 平板和外接显示器](#terminal-android-wide) · [通过 SSH 查看服务器的 cron 计划](#terminal-cron) · [ConsoleCrypt 自研 SSH 会话代理 · 1.5.6](#terminal-ssh-agent) · [重新连接与服务器保存的内容](#terminal-ssh-resume) · [任务、状态与输出权限](#terminal-ssh-tasks)
 
 <a id="terminal-ssh-monitoring"></a>
 
@@ -1030,6 +1030,58 @@ KDBX欢迎:创建,开放或连接WebDAV.
 ![reports-sync 在工作日 UTC 09:30 运行。SSH 面板中可查看命令和接下来的运行时间。](../assets/guide/terminal-cron-zh.png)
 
 reports-sync 在工作日 UTC 09:30 运行。SSH 面板中可查看命令和接下来的运行时间。
+
+<a id="terminal-ssh-agent"></a>
+
+### ConsoleCrypt 自研 SSH 会话代理 · 1.5.6
+
+如果想让构建任务在服务器上继续运行，稍后再从另一台电脑接入，请先创建代理会话。客户端断开后，Shell 及其进程仍在相应的 Linux 账户下运行。普通 SSH 标签页中已启动的进程不会自动转入代理会话。
+
+在电脑上打开右侧面板，在手机上打开当前 SSH 终端的工具菜单。代理通过 SSH 上的 Unix 套接字将客户端连接到 shell。每个 shell 只需一个伪终端 (PTY)。常规的 SSH 交互式 tmux 连接还需要为 tmux 客户端分配一个 PTY。
+
+1. 通过 SSH 连接 x86-64 或 ARM64 Linux 主机。打开“ConsoleCrypt 代理”，核对主机和用户。若只使用终端，选择“仅安装 SSH 会话”。
+
+2. 确认用户服务的启动请求。启用 linger 后，该用户的其他服务也能在注销后继续运行。卸载代理不会撤销此设置。
+
+3. 在“会话”中点击“+”并命名，在新标签页中运行命令。可先执行 `echo $$`，记下 Shell 的 PID，再点“转到后台”。
+
+![安装前核对运行服务的 Linux 账户。](../assets/guide/ssh-install-zh.png)
+
+安装前核对运行服务的 Linux 账户。
+
+![Ops 标签页已连接服务器上的进程。“转到后台”会返回普通 SSH 标签页。](../assets/guide/ssh-active-zh.png)
+
+Ops 标签页已连接服务器上的进程。“转到后台”会返回普通 SSH 标签页。
+
+<a id="terminal-ssh-resume"></a>
+
+### 重新连接与服务器保存的内容
+
+断线或重启客户端后，用同一 Linux 用户连接原主机。在“ConsoleCrypt 代理 → 会话”中刷新列表，点击运行中会话的“打开”。再次执行 `echo $$`，同一个 Shell 的 PID 会保持不变。新建会话会启动另一个 Shell。
+
+多台设备可以连接同一会话，也可各自断开。所有设备看到的是同一个进程，输入会发往同一个 Shell，请协调操作。旧版代理可能只允许一个连接。
+
+代理在主机上记录终端输出和窗口大小变化。“结束会话”会为所有设备停止进程，“从列表移除”仅隐藏已结束的条目。两种操作都会保留日志。服务器重启后，日志无法恢复已终止的进程。
+
+若输出量较大，请在“代理设置”中启用“大量输出”，下次打开会话时生效。如果服务器使用普通模式，面板会提示。更新或移除组件前请结束活动会话。移除服务后仍会保留日志。
+
+![可重新打开 Ops。Archive 已结束，可以从列表中移除。](../assets/guide/ssh-agent-zh.png)
+
+可重新打开 Ops。Archive 已结束，可以从列表中移除。
+
+<a id="terminal-ssh-tasks"></a>
+
+### 任务、状态与输出权限
+
+桌面客户端的“任务”选项卡显示代理执行的命令。要查看 Ansible 运行记录，请打开“自动化 → 任务”。
+
+在“任务”中选择记录，或点击“按 ID 查找任务”并粘贴 32 位任务 ID。检查主机、状态和退出码。若确认后连接中断，先查询原 ID 再考虑重试。
+
+每个任务可仅授权 CLI 查看状态，也可额外允许读取输出。确认前检查命令和参数，日志中可能包含应用数据。仅凭任务 ID 无法获得读取权限。
+
+![已完成的 hostname 任务和按 ID 查询结果的入口。](../assets/guide/ssh-tasks-zh.png)
+
+已完成的 hostname 任务和按 ID 查询结果的入口。
 
 [在 PowerShell 中粘贴多行文本](#local-terminals-powershell-paste)
 
@@ -1340,7 +1392,7 @@ reports 文件夹中 monthly-report.pdf 的文件菜单。旁边的 Team NAS 标
 
 2. 在项目文件树中选择文件。要运行命令，请点击文件下方的终端图标。本地项目可以选择 shell，SSH 项目的终端会连接到同一台服务器。
 
-**本章内容** [文件自动保存](#editor-editor-autosave)
+**本章内容** [文件自动保存](#editor-editor-autosave) · [项目聊天与创建文件 · 1.5.6](#editor-project-chat)
 
 <a id="editor-editor-autosave"></a>
 
@@ -1351,6 +1403,18 @@ reports 文件夹中 monthly-report.pdf 的文件菜单。旁边的 Team NAS 标
 ![文件自动保存](../assets/guide/editor-autosave-zh.png)
 
 文件自动保存
+
+<a id="editor-project-chat"></a>
+
+### 项目聊天与创建文件 · 1.5.6
+
+在编辑器中打开文件夹，进入 AI 聊天的“编辑器”页。切换文件或关闭侧栏后，已打开项目的对话仍会保留。通用聊天与项目聊天相互独立。
+
+请助手创建 README.md。选择允许当前聊天创建文件的文件夹。检查路径和草稿，解决与已有文件的冲突，再保存所需更改。可随时撤销文件夹权限。
+
+![所选文件夹限定了项目聊天可创建文件的范围。](../assets/guide/project-ai-zh.png)
+
+所选文件夹限定了项目聊天可创建文件的范围。
 
 ![项目目录中的 compose.yaml 文件和终端](../assets/guide/editor-workspace-zh.png)
 
@@ -1476,7 +1540,7 @@ reports 文件夹中 monthly-report.pdf 的文件菜单。旁边的 Team NAS 标
 
 ## 30. AI 聊天和您发送的背景
 
-您选择提供者、 上下文及随后的动作 。 模型的答案不会执行命令 。
+发送前选择提供方并检查上下文。使用 $cc-cli 诊断主机需要单独授权。
 
 1. 在“设置 – AI 提供者”中,选择“添加提供者”:选择类型、地址、模型,必要时选择API 密钥(放在金库中),然后选择“保存和测试”。 一个提供者被标记为默认值. 对于远程提供者,检查其地址和数据处理政策。
 
@@ -1491,6 +1555,24 @@ reports 文件夹中 monthly-report.pdf 的文件菜单。旁边的 Team NAS 标
 6. 聊天头的“剪辑历史”按钮列出了本场会话和保存在金库里的会话。 选择一个来继续它:消息会回到聊天中,模型会再次得到之前的转折(和以前一样隐藏数据). 对话也可以删除。
 
 7. Answers使Markdown:标题,列表,强调和代码;代码块中的命令作为有动作的牌出现. 侧边栏底部的图标显示默认答案:内置模型(芯片),本地服务器(服务器)或云API(globe);点击它打开设置. 芯片只在内置模型实际运行时为绿色:启动时为蓝色,出错后为红色,尚未运行时为灰色;开始为第一个请求.
+
+**本章内容** [在聊天中使用 $cc-cli 诊断 · 1.5.6](#ai-cli-chat)
+
+<a id="ai-cli-chat"></a>
+
+### 在聊天中使用 $cc-cli 诊断 · 1.5.6
+
+内置的轻量执行框架将聊天与 ConsoleCrypt 工具连接起来。描述任务后，AI 会选择已获授权的检查操作，并在聊天中显示结果。此流程无需在外部 AI 客户端中安装技能。
+
+在桌面端通过“CLI 访问权限”为所需主机授权。在聊天中输入 `$cc`，点击输入框上方的建议，或按 Tab 或回车补全。按 Esc 关闭建议。补全不会发送消息。
+
+可尝试 `$cc-cli 查看 staging-web 的 CPU、内存和磁盘使用情况`。核对主机列表。可用的指标、服务、日志及容器操作取决于权限。每次向外部模型发送请求前，检查提供方地址和待发送的数据。此流程中的终端输出和聊天历史保留在 ConsoleCrypt 内。
+
+可用回形针添加文件或脚本。传输前核对 SFTP 计划中的目标。运行脚本、修改服务、删除镜像和轮转日志都需核对操作及对象。若要补充信息，可编辑上一条消息或回答追问。
+
+![建议出现在输入框上方，附件和模型选择控件保持原位。](../assets/guide/cli-hint-zh.png)
+
+建议出现在输入框上方，附件和模型选择控件保持原位。
 
 > **注意**
 >
@@ -1616,7 +1698,7 @@ Linuxx64:选择并安装本地CPU模型. 下载前合成状态.
 
 ## 33. Ansible 自动化
 
-从剧本或角色创建项目、添加文件，并在运行前审阅 AI 建议。
+在库中使用剧本和角色创建 Ansible 项目。运行前选择执行器，并核对目标和更改。下图展示 1.5.6。
 
 1. 打开「自动化 → 库」。创建项目、导入 Git 仓库，或选择从 ConsoleCrypt 导出的 .ccproject 归档。加密归档需要输入导出时设置的密码。
 
@@ -1624,13 +1706,13 @@ Linuxx64:选择并安装本地CPU模型. 下载前合成状态.
 
 3. 打开任务设置，选择目标和 check 或 apply，然后验证参数。在任务列表中查看状态和结果。
 
-4. 打开「设置 → Runner 环境」，选择环境并点击查找。Windows 使用 WSL2，受支持的 Mac 使用本地 Python，远程执行则选择已保存的 SSH 主机。
+4. 在“设置 → 自动化执行器”中选择本地环境或 SSH 主机。Windows 本地执行器使用 WSL2，Linux 和支持的 Mac 使用本地 Python。
 
 5. 在手机上使用可访问的远程 Runner。若希望应用关闭后仍按时运行，请连接常驻服务器 Runner，并在「计划」选项卡中创建计划。
 
 6. 在资料库中，运行、导入和项目设置都位于顶部工具栏。启动剧本后，在任务页查看结果，或打开调度页设置周期性运行。
 
-**本章内容** [运行目标和模式](#automation-automation-targets)
+**本章内容** [运行目标和模式](#automation-automation-targets) · [项目库 · 1.5.6](#automation-projects) · [安装用于自动化的 ConsoleCrypt 代理](#automation-runner-install) · [连接其他设备上的执行器](#automation-runner-sync) · [断线后检查作业](#automation-background-jobs)
 
 <a id="automation-automation-targets"></a>
 
@@ -1641,6 +1723,68 @@ Linuxx64:选择并安装本地CPU模型. 下载前合成状态.
 ![运行目标和模式](../assets/guide/automation-targets-zh.png)
 
 运行目标和模式
+
+<a id="automation-projects"></a>
+
+### 项目库 · 1.5.6
+
+点击当前项目名旁的“+”，选择“新建项目”，输入名称并保存。即使当前项目只读，也能新建其他项目。切换前请按提示处理尚未保存的更改。
+
+迁移后若只能看到项目信息，请打开本地文件夹，或从 Git 或 .ccproject 归档恢复文件。若读取失败，请检查访问权限后重试。本机缺少文件并不代表原项目为空。
+
+要移除无法访问的条目，可打开项目右键菜单，或点击详情中的“从库中删除”。确认前核对名称。磁盘文件夹和作业历史会保留。卸载主机代理是另一项操作。
+
+![“新建项目”与新建剧本、角色和文件位于同一菜单。](../assets/guide/library-new-zh.png)
+
+“新建项目”与新建剧本、角色和文件位于同一菜单。
+
+![Edge 只有项目信息，可打开文件夹或移除条目。](../assets/guide/library-missing-zh.png)
+
+Edge 只有项目信息，可打开文件夹或移除条目。
+
+<a id="automation-runner-install"></a>
+
+### 安装用于自动化的 ConsoleCrypt 代理
+
+在桌面端打开“自动化 → 设置 → 自动化执行器”。添加执行器，选择 Linux 版 ConsoleCrypt 代理和已保存的 SSH 主机。核对名称、地址和用户后检查主机上的代理。SSH 会话和自动化组件分别检查。
+
+若缺少自动化组件，点击“安装用于自动化的 ConsoleCrypt 代理”，等待系统检查和安装完成。Ubuntu 24.04 可能另行提示启用 bubblewrap 的 AppArmor 配置。确认前请阅读说明，此设置也会影响服务器上的其他用户。
+
+若安装中断，请重新检查主机。若校验和不匹配，请查看失败的检查步骤，保留软件包校验。联系支持时提供步骤和错误代码，切勿附上密码或密钥。
+
+出现 `dependency_files_digest` 表示安装在依赖文件校验阶段停止。请先核对桌面客户端版本和为主机选择的软件包。仅凭此代码无法判断能否访问 PyPI。
+
+![Noble 已支持 SSH 会话，运行 Ansible 还需安装自动化组件。](../assets/guide/agent-install-zh.png)
+
+Noble 已支持 SSH 会话，运行 Ansible 还需安装自动化组件。
+
+<a id="automation-runner-sync"></a>
+
+### 连接其他设备上的执行器
+
+1. 在两台设备上同步个人保险库。在自动化执行器中查看“来自其他设备”。加密列表包含名称、执行器类型和 SSH 主机引用，不包含密码、密钥或执行权限。
+
+2. 点击“通过 SSH 检查”。确认新设备可以访问同一主机。若未显示条目，请手动选择保存的 SSH 主机并检查代理。若发现多个实例，请选择对应的 ID。
+
+3. 对已验证且正在运行的代理，点击“添加到运行器列表”。即使有可用更新，也能直接保存连接，无需重装。若服务停止或需要修复，请先处理再检查。同一主机上的同一实例不会重复添加。
+
+“更新自动化”会修改服务器组件，可能中断正在运行的作业。请先等待作业完成。原位更新保留执行器 ID、作业历史和计划。更新后请重新检查代理。
+
+![添加操作保存连接，更新操作会更改主机上的组件。](../assets/guide/agent-existing-zh.png)
+
+添加操作保存连接，更新操作会更改主机上的组件。
+
+<a id="automation-background-jobs"></a>
+
+### 断线后检查作业
+
+后台执行时选择服务端执行器，核对项目、剧本和目标。先运行 check，更改系统时单独确认 apply。定期任务请在计划页选择可用的服务端执行器。
+
+客户端关闭后，服务端代理继续已接受的作业。重连后打开“作业”，按剧本和时间找到原记录，查看输出与详情。核对各主机结果和退出码。底部固定栏的“重试”用于刷新列表。确认原作业结果后再决定是否重新运行。
+
+![历史记录区分成功、失败和已取消的作业。滚动时操作栏保持固定。](../assets/guide/agent-jobs-zh.png)
+
+历史记录区分成功、失败和已取消的作业。滚动时操作栏保持固定。
 
 > **注意**
 >
@@ -2033,11 +2177,39 @@ History标签:签名的添加日志,角色更改,删除和密钥旋转.
 
 控制台crypt-cli是ConsoleCrypt命令行客户端. 它与macOS,Windows和Linux的安装器同船,并使用与应用程序相同的配置图进行工作.
 
-1. 打开 " 设置 – 命令行 " 并选择 " 安装 CLI 命令 " macOS 获得链接 /usr/local/bin/consolecrypt-cli(系统可以要求管理员密码), Windows 向用户 PATH 添加应用程序的 bin 文件夹, Linux 获得链接 ~/.local/bin/consolecrypt-cli.
+1. 在“设置 → CLI 工具”中安装 CLI 命令。Windows 将应用的 bin 目录加入用户 PATH。macOS 创建 /usr/local/bin/consolecrypt-cli 链接，Linux 创建 ~/.local/bin/consolecrypt-cli 链接。
 
 2. 打开新的终端窗口并运行控制台crypt-cli--help. 对剖面图、主机、证书、SSH(互动或 -- --之后的一个命令)、隧道、SFTP、同步、设备、备份和AI、旗帜--profile、--json和--offline都有命令。
 
 3. 命令要求密码句和其他秘密本身;脚本可以在环境变量CC\_PASSPHRASE中传递,其他则在docs/public/CLI.md中传递. “删除 CLI 命令”只删除创建的内容ConsoleCrypt。
+
+**本章内容** [cc-cli 技能及版本 · 1.5.6](#cli-skill) · [临时访问指定主机](#cli-access)
+
+<a id="cli-skill"></a>
+
+### cc-cli 技能及版本 · 1.5.6
+
+打开“设置 → CLI 工具”查看命令路径和版本。若有更新，请重新安装 CLI 并打开新的终端。将 `consolecrypt-cli --version` 的结果与“关于”中的完整版本号对照。
+
+打开“代理技能 · cc-cli”，选择客户端并安装或更新技能。随附的技能版本包含应用构建号。已安装的副本需单独更新。若手动修改过 SKILL.md，请与 `consolecrypt-cli skill show` 的内容进行比较，保留自己的更改。
+
+![列表会显示仍在使用旧版技能的客户端。选择客户端不会授予服务器访问权限。](../assets/guide/cli-skill-zh.png)
+
+列表会显示仍在使用旧版技能的客户端。选择客户端不会授予服务器访问权限。
+
+<a id="cli-access"></a>
+
+### 临时访问指定主机
+
+在桌面端右侧打开“CLI 访问权限”，无需先打开终端。按名称、地址或分组搜索。添加含子组的文件夹后请核对最终主机列表。首次使用时先验证目标主机和跳板机的 SSH 主机密钥。
+
+诊断时建议先授予 15 分钟只读权限。分别为每台主机选择最低所需权限。读取允许查看指标和日志，写入还可保存笔记和经审核的文件，执行可申请需进一步确认的操作。受限模式仅授权指定命令及参数。
+
+检查有效期，最长为 12 小时。保留公开的运行 ID 以便查询结果。完成后撤销配置。权限到期不会取消已经启动的操作。
+
+![授权前核对所选主机、权限级别和有效期。](../assets/guide/cli-grant-zh.png)
+
+授权前核对所选主机、权限级别和有效期。
 
 [consolecrypt-cli 命令与参数 ↗](../docs/public/zh/CLI.md)
 
@@ -2045,9 +2217,9 @@ History标签:签名的添加日志,角色更改,删除和密钥旋转.
 >
 > 电话没有命令线 当~/.local/bin没有在Linux的PATH上时,该节会这样说;在您的 shell 设置中添加它.
 
-![安装前的“设置 / 命令线” : 命令做什么和“ 安装 CLI 命令” 按钮 。](../assets/guide/settings-cli-en.png)
+![在 1.5.6 中查看已安装的 CLI 路径和构建号。](../assets/guide/settings-cli-zh.png)
 
-安装前的“设置 / 命令线” : 命令做什么和“ 安装 CLI 命令” 按钮 。
+在 1.5.6 中查看已安装的 CLI 路径和构建号。
 
 <a name="appearance"></a>
 
@@ -2202,7 +2374,7 @@ Windows:“从屏幕捕捉中隐藏窗口”——永远不要,尽管秘密被�
 
 在Windows、macOS、Android和Linux(从0.9.14开始的DEB或RPM副本)上,“Settings – Updates”提供启动检查和人工检查。 检查本身不会安装更新 。
 
-1. RuStoreAndroid通过商店构建更新. 在其设置中使用 Open RuStore. 此变体不下载APK或请求允许安装其他应用程序. 下载版的普通APK仍然是单独的频道. 在从旧调试证书切换到新生产证书之前备份本地数据 。
+1. Android 直装 APK 已更换签名。卸载旧版前，请将加密备份保存在应用之外，并确认备份可以恢复。重新安装 1.5.6 后恢复数据。通过 RuStore 安装的用户请在商店内更新。在设置中选择“打开 RuStore”。
 
 2. 如果你喜欢人工检查,请关闭自动检查。 选择“ 检查更新” 并审查新版本和注释 。
 
@@ -2792,6 +2964,8 @@ Docker段连接到此计算机或保存的SSH主机上的引擎. 通过主机的
 
 在 Docker 中选择本机以使用 Windows、macOS 或 Linux 上的本地引擎，或选择已保存的 SSH 主机以使用远程引擎。检查列表上方的连接名称。Windows 上还可通过 WSL Containers 访问 WSL 中的容器。 列表顶部显示引擎版本、平台以及运行中的容器数量。
 
+在 Windows 上打开 Docker → WSLc。ConsoleCrypt 使用本机安装的 wslc.exe，支持 3.0.1–3.0.5 和 3.1.0 Preview。在 3.1.0 中，添加镜像标签或清理镜像后，客户端会刷新列表。将文件系统导出为 TAR 归档前请先停止容器，导出后可以重新启动。
+
 ![选择「此电脑」可打开本地 Docker 引擎。已保存的 SSH 主机单独列出。](../assets/guide/docker-local-engine-zh.png)
 
 选择「此电脑」可打开本地 Docker 引擎。已保存的 SSH 主机单独列出。
@@ -2855,7 +3029,7 @@ web-01 引擎按四类展示的磁盘占用情况。
 
 7. 一个装有标准数据库端口的容器有一个“连接到数据库”按钮。 如果已经保存了与同一路由的连接,它会立刻在数据库中打开 。 否则会出现一个带有引擎,端口和填充的路由的表单,加上环境存在时的数据库名称和用户;只有密码才存在. 已公布的端口作为普通地址保存;对于未公布的端口,在每个连接上恢复前端.
 
-**本章内容** [将容器部署到 Kubernetes](#docker-details-deploy-kubernetes)
+**本章内容** [将容器部署到 Kubernetes](#docker-details-deploy-kubernetes) · [审核来自 CLI 的 Docker 计划 · 1.5.6](#docker-details-cli-review)
 
 <a id="docker-details-deploy-kubernetes"></a>
 
@@ -2871,6 +3045,18 @@ web-01 引擎按四类展示的磁盘占用情况。
 ![从 SSH 服务器上的 /srv/shop-api 构建并发布镜像，可选择目标 Linux 平台。](../assets/guide/docker-kube-wizard-zh.png)
 
 从 SSH 服务器上的 /srv/shop-api 构建并发布镜像，可选择目标 Linux 平台。
+
+<a id="docker-details-cli-review"></a>
+
+### 审核来自 CLI 的 Docker 计划 · 1.5.6
+
+在授予权限的电脑上打开“CLI 访问权限”。核对部署主机、用户、容器名称和镜像摘要。箭头左侧是主机地址和端口，右侧是容器端口。示例服务只能从服务器本机通过 127.0.0.1:9001 访问。
+
+更改端口时核对原容器 ID。原容器会保留可写层并停止，新容器使用相同镜像和卷。删除前请确认数据的存放位置。计划有误时应拒绝。批准后按 ID 查询结果。
+
+![确认前核对镜像和 127.0.0.1:9001 → 8000/tcp 端口映射。](../assets/guide/cli-review-zh.png)
+
+确认前核对镜像和 127.0.0.1:9001 → 8000/tcp 端口映射。
 
 ![集装箱详情:港口、网络、挂载、标签和掩盖的环境秘密。](../assets/guide/docker-details-en.png)
 

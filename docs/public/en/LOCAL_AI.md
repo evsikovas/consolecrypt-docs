@@ -1,5 +1,13 @@
 # Local AI / Local AI - 1.0.0
 
+## Project chat and host diagnostics · 1.5.6
+
+In editor chat, allow file creation only in the intended folder and review drafts before saving. Conversation history stays with the open project as you change files. Grant temporary rights separately for $cc-cli diagnostics. Selecting a local model grants no host access.
+
+[Project chat and file creation · 1.5.6](../../../guide/en.md#editor-project-chat) · [Diagnostics in chat with $cc-cli · 1.5.6](../../../guide/en.md#ai-cli-chat)
+
+![The folder picker limits where this project chat can create files.](../../../assets/guide/project-ai-en.png)
+
 Translated reference · [Russian source](../LOCAL_AI.md)
 
 ## Russian

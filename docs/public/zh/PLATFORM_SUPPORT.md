@@ -1,4 +1,24 @@
-# 平台支持ConsoleCrypt 1.0.0
+# 平台支持
+
+## 1.5.6
+
+下表列出客户端功能。SSH 会话需要受支持的 Linux 主机。在手机上，从当前终端的工具中打开代理。移动端 Ansible 使用远程执行器。请在桌面端安装自动化服务。
+
+| 功能 | Windows x64 | macOS Intel / Apple Silicon | Linux x64 / ARM64 | Android / RuStore | iOS Simulator |
+| --- | --- | --- | --- | --- | --- |
+| Linux 主机上的自研 SSH 会话代理 | 支持 | 支持 | 支持 | 支持 | 支持 |
+| 项目库与作业历史 | 支持 | 支持 | 支持 | 支持 | 支持 |
+| 通过 SSH 检查远程执行器 | 支持 | 支持 | 支持 | 支持 | 支持 |
+| 从内置包安装服务端执行器 | 支持 | 支持 | 支持 | 不支持 | 不支持 |
+| 本地执行器 | WSL2 | Python | Python | 不支持 | 不支持 |
+| CLI、访问配置与 $cc-cli 补全 | 支持 | 支持 | 支持 | 不支持 | 不支持 |
+| 代理任务面板 | 支持 | 支持 | 支持 | 不支持 | 不支持 |
+
+Android 与 RuStore 使用相同的 Android 界面。iOS 归档仅供 Mac 上的模拟器使用，无法安装到 iPhone 上。功能表说明功能范围，不代表已通过真机测试。
+
+[ConsoleCrypt 自研 SSH 会话代理](SSH_AGENT.md) · [自动化与执行器 · 1.5.6](AUTOMATION.md) · [ConsoleCrypt CLI 工具](CLI.md)
+
+## 历史版本兼容性
 
 参考文档译文 · [俄文原文](../PLATFORM_SUPPORT.md)
 

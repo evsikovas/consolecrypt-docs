@@ -975,7 +975,7 @@ Una pestaña tiene una sesión terminal SSH , más conchas locales en macOS y Wi
 
 11. “Configuración → Terminal → Colocación de la pestaña”: Parte superior o izquierda. Izquierda es una columna de pestañas con nombres y direcciones; arrastre su borde para cambiar el ancho o doblarlo a iconos. Mientras que la columna se muestra, la barra lateral de la aplicación permanece doblada hasta que la despliega. La elección se mantiene en este dispositivo.
 
-**En este capítulo** [Supervisar la carga del host durante una sesión SSH](#terminal-ssh-monitoring) · [Gestionar sesiones tmux por SSH](#terminal-tmux) · [Búsqueda, codificación y barra de estado](#terminal-session-tools) · [Tabletas Android y pantallas externas](#terminal-android-wide) · [Consultar cron en un servidor SSH](#terminal-cron)
+**En este capítulo** [Supervisar la carga del host durante una sesión SSH](#terminal-ssh-monitoring) · [Gestionar sesiones tmux por SSH](#terminal-tmux) · [Búsqueda, codificación y barra de estado](#terminal-session-tools) · [Tabletas Android y pantallas externas](#terminal-android-wide) · [Consultar cron en un servidor SSH](#terminal-cron) · [Agente de sesiones SSH propio de ConsoleCrypt · 1.5.6](#terminal-ssh-agent) · [Cómo retomar una sesión y qué conserva el servidor](#terminal-ssh-resume) · [Tareas, estado y acceso a la salida](#terminal-ssh-tasks)
 
 <a id="terminal-ssh-monitoring"></a>
 
@@ -1030,6 +1030,58 @@ En Tareas del sistema, abra una entrada para ver el archivo de origen, el horari
 ![La tarea reports-sync se ejecuta a las 09:30 UTC de lunes a viernes. El panel SSH muestra el comando y las próximas ejecuciones.](../assets/guide/terminal-cron-es.png)
 
 La tarea reports-sync se ejecuta a las 09:30 UTC de lunes a viernes. El panel SSH muestra el comando y las próximas ejecuciones.
+
+<a id="terminal-ssh-agent"></a>
+
+### Agente de sesiones SSH propio de ConsoleCrypt · 1.5.6
+
+Para dejar una compilación en marcha y retomarla desde otro equipo, crea primero una sesión del agente. El intérprete y sus procesos siguen activos en la cuenta de Linux al perder la conexión. El trabajo de una pestaña SSH normal no se transfiere automáticamente.
+
+En el ordenador, abre el panel derecho. En el teléfono, usa las herramientas de la terminal SSH activa. El agente conecta el cliente al intérprete de comandos mediante un socket Unix a través de SSH. Cada intérprete necesita un pseudoterminal (PTY). Una conexión SSH interactiva típica con tmux utiliza otro PTY para el cliente de tmux.
+
+1. Conéctate por SSH a Linux x86-64 o ARM64. Abre **Agente de ConsoleCrypt** y comprueba el equipo y la cuenta. Para la terminal basta con **Instalar solo sesiones SSH**.
+
+2. Revisa la solicitud para iniciar el servicio de usuario. Activar linger permite que otros servicios de esa cuenta sigan activos al cerrar sesión. La opción se conserva al quitar el agente.
+
+3. En **Sesiones**, pulsa **+**, asigna un nombre y ejecuta la orden en la pestaña nueva. Prueba con `echo $$`, anota el PID del intérprete y pulsa **Dejar en segundo plano**.
+
+![Comprueba qué cuenta de Linux ejecutará el servicio antes de instalarlo.](../assets/guide/ssh-install-es.png)
+
+Comprueba qué cuenta de Linux ejecutará el servicio antes de instalarlo.
+
+![La pestaña Ops está conectada al proceso remoto. Dejar en segundo plano vuelve a la pestaña SSH normal.](../assets/guide/ssh-active-es.png)
+
+La pestaña Ops está conectada al proceso remoto. Dejar en segundo plano vuelve a la pestaña SSH normal.
+
+<a id="terminal-ssh-resume"></a>
+
+### Cómo retomar una sesión y qué conserva el servidor
+
+Tras una desconexión o un reinicio del cliente, vuelve al mismo equipo con el mismo usuario de Linux. Actualiza **Agente de ConsoleCrypt → Sesiones** y pulsa **Abrir** en la sesión activa. Repite `echo $$`. El mismo intérprete conserva su PID. Crear otra sesión inicia otro intérprete.
+
+Varios dispositivos pueden abrir la misma sesión y desconectarse por separado. Todos ven el mismo proceso y escriben en el mismo intérprete. Acordad quién escribe. Un agente antiguo puede admitir una sola conexión.
+
+El agente guarda en el servidor la salida y los cambios de tamaño de la terminal. **Finalizar sesión** detiene el proceso para todos. **Quitar de la lista** oculta una entrada finalizada. Ambas acciones conservan el registro. El historial no recupera un proceso tras reiniciar el servidor.
+
+Para una salida extensa, activa **Salida de gran volumen** en **Ajustes del agente** antes de volver a abrir la sesión. El panel avisa si el servidor usa el modo normal. Finaliza las sesiones antes de actualizar o eliminar el componente. Los registros se conservan al quitar el servicio.
+
+![Puedes volver a abrir Ops. Archive ha terminado y puedes quitarla de la lista.](../assets/guide/ssh-agent-es.png)
+
+Puedes volver a abrir Ops. Archive ha terminado y puedes quitarla de la lista.
+
+<a id="terminal-ssh-tasks"></a>
+
+### Tareas, estado y acceso a la salida
+
+En el cliente de escritorio, la pestaña **Tareas** muestra los comandos del agente. Para consultar una ejecución de Ansible, abre **Automatización → Tareas**.
+
+En **Tareas**, selecciona una entrada o pulsa **Buscar tarea por ID** y pega el ID de 32 caracteres. Comprueba el equipo, el estado y el código de salida. Si se perdió la conexión tras confirmar, consulta ese ID antes de repetir la operación.
+
+En cada tarea puedes permitir a la CLI consultar solo el estado o también leer la salida. Revisa la orden y los argumentos antes de confirmar. Los registros pueden incluir datos de la aplicación. El ID por sí solo no da acceso.
+
+![Tarea hostname finalizada y búsqueda de resultados por ID.](../assets/guide/ssh-tasks-es.png)
+
+Tarea hostname finalizada y búsqueda de resultados por ID.
 
 [Pegar varias líneas en PowerShell](#local-terminals-powershell-paste)
 
@@ -1340,7 +1392,7 @@ Abre una carpeta en tu equipo o en un servidor SSH. Cambia de archivo, edita có
 
 2. Selecciona un archivo en el árbol del proyecto. Para ejecutar un comando, pulsa el icono del terminal debajo del archivo. En un proyecto local puedes elegir la shell. En uno remoto, el terminal se abre en el mismo servidor SSH.
 
-**En este capítulo** [Guardado automático de archivos](#editor-editor-autosave)
+**En este capítulo** [Guardado automático de archivos](#editor-editor-autosave) · [Chat del proyecto y creación de archivos · 1.5.6](#editor-project-chat)
 
 <a id="editor-editor-autosave"></a>
 
@@ -1351,6 +1403,18 @@ Abre Ajustes → Editor, activa el guardado automático y elige cuánto tiempo e
 ![Guardado automático de archivos](../assets/guide/editor-autosave-es.png)
 
 Guardado automático de archivos
+
+<a id="editor-project-chat"></a>
+
+### Chat del proyecto y creación de archivos · 1.5.6
+
+Abre una carpeta en el editor y elige **Editor** en el chat de IA. La conversación del proyecto abierto se conserva al cambiar de archivo o cerrar el panel lateral. El chat general es independiente.
+
+Pide un README.md. Elige la carpeta donde este chat puede crear archivos. Revisa las rutas y los borradores, resuelve los conflictos con archivos existentes y guarda los cambios deseados. Puedes revocar el permiso.
+
+![La carpeta elegida limita dónde puede crear archivos este chat.](../assets/guide/project-ai-es.png)
+
+La carpeta elegida limita dónde puede crear archivos este chat.
 
 ![compose.yaml y el terminal en el directorio del proyecto](../assets/guide/editor-workspace-es.png)
 
@@ -1476,7 +1540,7 @@ Filtrar y gestionar conjuntos de snippet.
 
 ## 30. chat AI y el contexto que envía
 
-Elija el proveedor, el contexto y la acción posterior. La respuesta de un modelo no ejecuta comandos.
+Selecciona el proveedor y revisa el contexto antes de enviar. Para diagnosticar equipos con $cc-cli hacen falta permisos específicos.
 
 1. En “Configuraciones → proveedores de IA”, seleccione “Añadir proveedor”: seleccione el tipo, dirección, modelo y, si es necesario, una clave de API (que se guarda en la bóveda), luego “Save &amp;quot; prueba”. Un proveedor está marcado como el predeterminado. Para un proveedor remoto, compruebe su dirección y su política de gestión de datos.
 
@@ -1491,6 +1555,24 @@ Elija el proveedor, el contexto y la acción posterior. La respuesta de un model
 6. El botón “Historia de conversación” en el encabezado de chat enumera las conversaciones de esta sesión y las guardadas en la bóveda. Elija uno para continuarlo: los mensajes regresan al chat y el modelo recibe los giros anteriores de nuevo (con los mismos datos ocultos como antes). También se puede borrar una conversación allí.
 
 7. Respuestas render Markdown: encabezados, listas, énfasis y código; comandos en bloques de código aparecen como tarjetas con acciones. El icono en la parte inferior de la barra lateral muestra quién responde por defecto: el modelo incorporado (chip), un servidor local (servidor) o una API de nube (globe); haciendo clic en él abre Ajustes. El chip es verde sólo mientras que el modelo incorporado se ejecuta en realidad: azul mientras comienza, rojo después de un error y gris cuando no está funcionando todavía; comienza con la primera petición.
+
+**En este capítulo** [Diagnóstico desde el chat con $cc-cli · 1.5.6](#ai-cli-chat)
+
+<a id="ai-cli-chat"></a>
+
+### Diagnóstico desde el chat con $cc-cli · 1.5.6
+
+El asistente integrado conecta el chat con las herramientas de ConsoleCrypt. Describe la tarea y la IA seleccionará las comprobaciones permitidas y mostrará los resultados en el chat. No es necesario instalar la habilidad en un cliente externo.
+
+En el escritorio, concede acceso temporal a los equipos en **Acceso CLI**. Escribe `$cc` en el chat. Pulsa la sugerencia que aparece encima del campo o usa Tab o Intro para completarla. Esc la cierra. Completar el texto no envía el mensaje.
+
+Prueba `$cc-cli muestra el uso de CPU, memoria y disco en staging-web`. Revisa la lista de equipos. Las operaciones sobre métricas, servicios, registros y contenedores dependen de los permisos. En cada solicitud a un modelo externo, revisa el proveedor y los datos enviados. En este flujo la salida de terminal y el historial quedan en ConsoleCrypt.
+
+Usa el clip para adjuntar un archivo o script. Comprueba el destino en el plan SFTP. Revisa la acción y el destino antes de ejecutar scripts, cambiar servicios, eliminar imágenes o rotar registros. Puedes editar el último mensaje o contestar a la pregunta de aclaración.
+
+![La sugerencia aparece sobre el texto sin desplazar los controles de adjuntos y modelo.](../assets/guide/cli-hint-es.png)
+
+La sugerencia aparece sobre el texto sin desplazar los controles de adjuntos y modelo.
 
 > **Ten en cuenta**
 >
@@ -1616,7 +1698,7 @@ Menú de una nota: pin, recordar en una hora, desprender del objeto y eliminar.
 
 ## 33. Automatización con Ansible
 
-Crea un proyecto a partir de un playbook o un rol, añade archivos y revisa las propuestas de la IA antes de ejecutarlas.
+Crea en la biblioteca un proyecto Ansible con playbooks y roles. Elige el ejecutor y revisa destinos y cambios antes de ejecutar. Las capturas muestran la versión 1.5.6.
 
 1. Abre Automatización → Biblioteca. Crea un proyecto, importa un repositorio Git o elige un archivo .ccproject exportado desde ConsoleCrypt. Si está cifrado, introduce la contraseña de exportación.
 
@@ -1624,13 +1706,13 @@ Crea un proyecto a partir de un playbook o un rol, añade archivos y revisa las 
 
 3. Abre los parámetros de la tarea, elige los destinos y el modo check o apply y valida los parámetros. Consulta el estado y los resultados en Tareas.
 
-4. Abre Ajustes → Entornos de Runner, elige un entorno y pulsa Buscar entorno. Usa WSL2 en Windows, Python local en los Mac compatibles y un host SSH guardado para la ejecución remota.
+4. En Ajustes → Ejecutores de automatización elige un entorno local o un equipo SSH. El ejecutor local usa WSL2 en Windows y Python local en Linux y Mac compatibles.
 
 5. En el teléfono, usa un Runner remoto accesible. Para ejecutar tareas con la aplicación cerrada, conecta un Runner de servidor permanente y crea una programación en la pestaña correspondiente.
 
 6. En Biblioteca, la barra superior reúne las acciones de ejecución, importación y configuración del proyecto. Después de iniciar un playbook, abra Tareas para consultar el resultado o Programaciones para configurar una ejecución periódica.
 
-**En este capítulo** [Destinos y modo de ejecución](#automation-automation-targets)
+**En este capítulo** [Destinos y modo de ejecución](#automation-automation-targets) · [Proyectos de la biblioteca · 1.5.6](#automation-projects) · [Instalar el agente de ConsoleCrypt para la automatización](#automation-runner-install) · [Conectar un ejecutor de otro dispositivo](#automation-runner-sync) · [Comprobar un trabajo tras una desconexión](#automation-background-jobs)
 
 <a id="automation-automation-targets"></a>
 
@@ -1641,6 +1723,68 @@ En los parámetros de la tarea, elige el Runner y el playbook. Marca hosts indiv
 ![Destinos y modo de ejecución](../assets/guide/automation-targets-es.png)
 
 Destinos y modo de ejecución
+
+<a id="automation-projects"></a>
+
+### Proyectos de la biblioteca · 1.5.6
+
+Pulsa **+** junto al nombre del proyecto abierto y elige **Nuevo proyecto**. Asígnale un nombre y guárdalo. También funciona al consultar un proyecto de solo lectura. Si hay cambios pendientes, decide si quieres guardarlos antes de cambiar de proyecto.
+
+Si tras una migración solo ves los datos del proyecto, abre una carpeta local o recupera los archivos desde Git o un archivo .ccproject. Ante un error de lectura, revisa el acceso y vuelve a cargar. Que falten archivos en el dispositivo no significa que el proyecto esté vacío.
+
+Para quitar una entrada inaccesible, usa el menú contextual o **Eliminar de la biblioteca** en la ficha. Comprueba el nombre antes de confirmar. Se conservan la carpeta y el historial de trabajos. El agente del equipo se elimina por separado.
+
+![Nuevo proyecto aparece junto a las opciones para crear un playbook, un rol o un archivo.](../assets/guide/library-new-es.png)
+
+Nuevo proyecto aparece junto a las opciones para crear un playbook, un rol o un archivo.
+
+![Solo hay metadatos de Edge. Puedes abrir una carpeta o quitar la entrada.](../assets/guide/library-missing-es.png)
+
+Solo hay metadatos de Edge. Puedes abrir una carpeta o quitar la entrada.
+
+<a id="automation-runner-install"></a>
+
+### Instalar el agente de ConsoleCrypt para la automatización
+
+En el escritorio, abre **Automatización → Ajustes → Ejecutores de automatización**. Añade un ejecutor, elige el agente de ConsoleCrypt para Linux y un equipo SSH guardado. Comprueba nombre, dirección y usuario, y verifica el agente en el equipo. Las sesiones SSH y la automatización se comprueban por separado.
+
+Si falta el componente, pulsa **Instalar el agente de ConsoleCrypt para la automatización**. Espera a que termine la comprobación e instalación. Ubuntu 24.04 puede ofrecer un perfil AppArmor para bubblewrap. Lee el aviso antes de aceptarlo porque afecta a otros usuarios del servidor.
+
+Si la instalación se interrumpe, comprueba el equipo de nuevo. Si falla una suma de comprobación, identifica la etapa sin desactivar la verificación. Para soporte, anota la etapa y el código de error sin incluir contraseñas ni claves.
+
+El código `dependency_files_digest` indica que la instalación se detuvo al verificar los archivos de dependencias. Comprueba primero la versión del cliente de escritorio y el paquete seleccionado para el host. Este código por sí solo no indica si PyPI está disponible.
+
+![Noble ya admite sesiones SSH. Para Ansible aún hay que instalar el componente de automatización.](../assets/guide/agent-install-es.png)
+
+Noble ya admite sesiones SSH. Para Ansible aún hay que instalar el componente de automatización.
+
+<a id="automation-runner-sync"></a>
+
+### Conectar un ejecutor de otro dispositivo
+
+1. Sincroniza la bóveda personal en ambos dispositivos. En Ejecutores de automatización, abre **De otros dispositivos**. La lista cifrada contiene el nombre, el tipo y la referencia al equipo SSH. No contiene contraseñas, claves ni permisos de ejecución.
+
+2. Pulsa **Verificar por SSH**. Comprueba que el equipo esté accesible desde el dispositivo nuevo. Si no aparece la entrada, selecciona manualmente el equipo SSH guardado y verifica el agente. Si hay varias instancias, elige el ID correcto.
+
+3. Para un agente activo y verificado, pulsa **Añadir a la lista de ejecutores**. Puedes guardar la conexión sin reinstalar aunque haya una actualización. Si el servicio está detenido o necesita reparación, resuélvelo y repite la verificación. El mismo equipo e instancia no se duplican.
+
+**Actualizar la automatización** modifica el componente del servidor y puede interrumpir trabajos. Espera a que terminen. La actualización en el mismo sitio conserva el ID del ejecutor, el historial y las programaciones. Vuelve a verificar el agente.
+
+![Añadir guarda la conexión. Actualizar modifica el componente del servidor.](../assets/guide/agent-existing-es.png)
+
+Añadir guarda la conexión. Actualizar modifica el componente del servidor.
+
+<a id="automation-background-jobs"></a>
+
+### Comprobar un trabajo tras una desconexión
+
+Para trabajar en segundo plano, elige un ejecutor de servicio. Verifica proyecto, playbook y destinos. Ejecuta check primero. Confirma apply por separado para aplicar cambios. Usa **Programaciones** con un ejecutor de servicio disponible para tareas periódicas.
+
+El agente continúa el trabajo aceptado aunque cierres el cliente. Al reconectar, abre **Tareas**, localiza el playbook por hora y consulta la salida y los detalles. Comprueba los resultados por equipo y el código de salida. **Reintentar** en la barra inferior fija actualiza la lista. Revisa el resultado antes de iniciar otro trabajo.
+
+![El historial distingue trabajos correctos, fallidos y cancelados. La barra permanece fija al desplazarte.](../assets/guide/agent-jobs-es.png)
+
+El historial distingue trabajos correctos, fallidos y cancelados. La barra permanece fija al desplazarte.
 
 > **Ten en cuenta**
 >
@@ -2033,11 +2177,39 @@ Proveedores de seguridad e IA: limpieza de portapapeles, proveedores locales y r
 
 consolacrypt-cli es el cliente ConsoleCrypt de línea de comandos. Nave con los macOS , Windows y Linux instaladores y trabaja con los mismos perfiles que la aplicación.
 
-1. Abrir “Configuraciones → Línea de comando” y elegir “Install comandos CLI”. macOS obtiene un enlace /usr/local/bin/consolecrypt-cli (el sistema puede pedir la contraseña de administrador), Windows añade la carpeta de bin de la aplicación al usuario PATH, y Linux obtiene un enlace ~/.local/bin/consolecrypt-cli.
+1. Instala los comandos desde Ajustes → Utilidad CLI. Windows añade el directorio bin de la aplicación al PATH del usuario. En macOS se crea el enlace /usr/local/bin/consolecrypt-cli y en Linux ~/.local/bin/consolecrypt-cli.
 
 2. Abra una nueva ventana terminal y ejecute consolecrypt-cli --help . Existen comandos para perfiles, anfitriones, credenciales SSH (interactive o one command after --), túneles, SFTP , sincronización, dispositivos, backups y AI; banderas --profile , --json y --offline .
 
 3. El comando pide el passphrase y otros secretos en sí mismo; scripts pueden pasarlos en variables de entorno CC\_PASSPHRASE y los otros en docs/public/CLI.md). “Remove comandos CLI” elimina sólo lo que ConsoleCrypt creó.
+
+**En este capítulo** [Habilidad cc-cli y su versión · 1.5.6](#cli-skill) · [Acceso temporal a equipos concretos](#cli-access)
+
+<a id="cli-skill"></a>
+
+### Habilidad cc-cli y su versión · 1.5.6
+
+Abre **Ajustes → Utilidad CLI** y comprueba la ruta y la versión. Si hay una actualización, reinstala la CLI y abre otra terminal. Compara `consolecrypt-cli --version` con la versión completa de **Acerca de**.
+
+Abre **Habilidad del agente · cc-cli**, elige el cliente e instala o actualiza la habilidad. La guía incluida lleva el número de compilación de la aplicación. La copia instalada se actualiza por separado. Si editaste SKILL.md, compáralo con `consolecrypt-cli skill show` y conserva tus cambios.
+
+![La lista muestra las versiones anteriores. Seleccionar un cliente no concede acceso a los servidores.](../assets/guide/cli-skill-es.png)
+
+La lista muestra las versiones anteriores. Seleccionar un cliente no concede acceso a los servidores.
+
+<a id="cli-access"></a>
+
+### Acceso temporal a equipos concretos
+
+Abre **Acceso CLI** en la barra lateral del escritorio. No hace falta abrir una terminal. Busca por nombre, dirección o grupo. Revisa la lista final, especialmente tras añadir carpetas con subgrupos. Verifica primero las claves SSH del equipo y de los saltos intermedios.
+
+Para diagnosticar, empieza con lectura durante 15 minutos. Elige los permisos mínimos para cada equipo. La lectura permite consultar métricas y registros. La escritura añade notas y archivos revisados. La ejecución permite acciones que requieren confirmación adicional. El modo limitado autoriza una orden concreta con sus argumentos.
+
+Comprueba el plazo, de hasta 12 horas. Conserva el ID público de ejecución para consultar el resultado. Revoca el perfil al terminar. La caducidad no cancela un trabajo ya iniciado.
+
+![Comprueba equipo, permisos y duración antes de conceder acceso.](../assets/guide/cli-grant-es.png)
+
+Comprueba equipo, permisos y duración antes de conceder acceso.
 
 [consolecrypt-cli comandos y banderas](../docs/public/es/CLI.md)
 
@@ -2045,9 +2217,9 @@ consolacrypt-cli es el cliente ConsoleCrypt de línea de comandos. Nave con los 
 >
 > Los teléfonos no tienen línea de comandos. Cuando ~/.local/bin no está en PATH en Linux , la sección lo dice; añádala en la configuración de su cáscara.
 
-![“Configuración → Línea de comando” antes de la instalación: lo que hace el comando y el botón “Install CLI comandos”.](../assets/guide/settings-cli-en.png)
+![Comprueba la ruta y la compilación de la CLI.](../assets/guide/settings-cli-es.png)
 
-“Configuración → Línea de comando” antes de la instalación: lo que hace el comando y el botón “Install CLI comandos”.
+Comprueba la ruta y la compilación de la CLI.
 
 <a name="appearance"></a>
 
@@ -2202,7 +2374,7 @@ Acerca de: versión, autor y etiquetas de licencia cliente y servidor.
 
 En Windows , macOS , Android y Linux (una copia DEB o RPM, de 0.9.14), “Settings → Updates” ofrece cheques de inicio y un cheque manual. Un cheque no instala una actualización por sí mismo.
 
-1. El RuStore Android construye actualizaciones a través de la tienda. Use Open RuStore en su configuración. Esta variante no descarga APKs ni solicita permiso para instalar otras aplicaciones. El APK ordinario en Descargas sigue siendo un canal separado. Retroceda los datos locales antes de cambiar de un certificado de depuración más antiguo al nuevo certificado de producción.
+1. El APK de descarga directa para Android cambia de firma. Antes de desinstalar la versión anterior, guarda una copia de seguridad cifrada fuera de la aplicación y comprueba que puedes restaurarla. Instala la versión 1.5.6 y recupera tus datos. Si instalaste la aplicación desde RuStore, actualízala en la tienda. Pulsa «Abrir RuStore» en Ajustes.
 
 2. Apaga los cheques automáticos si prefieres los cheques manuales. Elija “Comprobar actualizaciones” y revisar la nueva versión y notas.
 
@@ -2792,6 +2964,8 @@ La sección Docker se conecta al motor en este ordenador o en un host guardado S
 
 En Docker, selecciona este equipo para usar el motor local de Windows, macOS o Linux, o elige un host SSH guardado para un motor remoto. Comprueba el nombre de la conexión sobre la lista. En Windows también puedes abrir WSL Containers para los contenedores en WSL. En la cabecera se muestran la versión del motor, la plataforma y el número de contenedores en ejecución.
 
+En Windows abre Docker → WSLc. ConsoleCrypt usa el ejecutable wslc.exe instalado y admite las versiones 3.0.1–3.0.5 y 3.1.0 Preview. En 3.1.0 la lista se actualiza al etiquetar o depurar imágenes. Detén el contenedor antes de exportar su sistema de archivos a TAR. Después puedes volver a iniciarlo.
+
 ![Este equipo abre el motor local de Docker. Los hosts SSH guardados aparecen por separado.](../assets/guide/docker-local-engine-es.png)
 
 Este equipo abre el motor local de Docker. Los hosts SSH guardados aparecen por separado.
@@ -2855,7 +3029,7 @@ Haga clic en un contenedor para abrir sus detalles a la derecha mientras mantien
 
 7. Un contenedor con un puerto de base de datos estándar tiene un botón “Conectar a la base de datos”. Si una conexión con la misma ruta ya se guarda, se abre en bases de datos a la vez. De lo contrario aparece un formulario con el motor, el puerto y la ruta llenados, más el nombre de la base de datos y el usuario cuando el entorno los tiene; sólo queda la contraseña. Un puerto publicado se guarda como una dirección ordinaria; para uno inédito, el adelante se restaura en cada conexión.
 
-**En este capítulo** [Desplegar un contenedor en Kubernetes](#docker-details-deploy-kubernetes)
+**En este capítulo** [Desplegar un contenedor en Kubernetes](#docker-details-deploy-kubernetes) · [Revisar un plan de Docker desde la CLI · 1.5.6](#docker-details-cli-review)
 
 <a id="docker-details-deploy-kubernetes"></a>
 
@@ -2871,6 +3045,18 @@ Haga clic en un contenedor para abrir sus detalles a la derecha mientras mantien
 ![Publicación desde /srv/shop-api en el servidor SSH con las plataformas Linux elegidas.](../assets/guide/docker-kube-wizard-es.png)
 
 Publicación desde /srv/shop-api en el servidor SSH con las plataformas Linux elegidas.
+
+<a id="docker-details-cli-review"></a>
+
+### Revisar un plan de Docker desde la CLI · 1.5.6
+
+Abre **Acceso CLI** en el equipo que concedió el permiso. Revisa servidor, usuario, nombre del contenedor y digest de la imagen. A la izquierda de la flecha se ven la dirección y el puerto del servidor. A la derecha está el puerto del contenedor. En el ejemplo solo se accede desde el propio servidor en 127.0.0.1:9001.
+
+Para cambiar puertos, verifica el ID del contenedor original. El original queda detenido con su capa de escritura. El nuevo usa la misma imagen y los mismos volúmenes. Comprueba dónde están los datos antes de eliminar un contenedor. Rechaza los planes incorrectos. Tras aprobar, consulta el resultado por ID.
+
+![Verifica la imagen y la asignación 127.0.0.1:9001 → 8000/tcp antes de confirmar.](../assets/guide/cli-review-es.png)
+
+Verifica la imagen y la asignación 127.0.0.1:9001 → 8000/tcp antes de confirmar.
 
 ![Detalles del contenedor: puertos, redes, monturas, etiquetas y secretos de entorno enmascarados.](../assets/guide/docker-details-en.png)
 

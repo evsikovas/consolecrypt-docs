@@ -1,5 +1,13 @@
 # Docker
 
+## Revisar operaciones desde el chat · 1.5.6
+
+Antes de aprobar revisa servidor, usuario, imagen y dirección de enlace. Para un cambio de puerto, verifica ID del contenedor y ubicación de datos. Tras desconectarte consulta el resultado con el ID original.
+
+[Revisar un plan de Docker desde la CLI · 1.5.6](../../../guide/es.md#docker-details-cli-review) · [Utilidad CLI de ConsoleCrypt](CLI.md)
+
+![Verifica la imagen y la asignación 127.0.0.1:9001 → 8000/tcp antes de confirmar.](../../../assets/guide/cli-review-es.png)
+
 Referencia traducida · [Original en ruso](../DOCKER.md)
 
 ## Ruso
@@ -190,3 +198,7 @@ Advertencia, y la preservación continuará sólo después de la confirmación.
 Ver y editar YAML trabajo para proyectos cuyos contenedores almacenan etiquetas.
 compostura con las vías de archivo. Versiones más antiguas de compostura y otras herramientas
 Sin marcas.
+
+## WSLc 3.1.0 Preview
+
+En Windows, ConsoleCrypt admite WSLc 3.0.1–3.0.5 y 3.1.0 Preview. La lista se actualiza al etiquetar o depurar imágenes. Comprueba la distribución y el contexto antes de continuar.

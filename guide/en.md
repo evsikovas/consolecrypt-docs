@@ -975,7 +975,7 @@ A tab holds a terminal session (SSH, plus local shells on macOS and Windows), or
 
 11. “Settings → Terminal → Tab placement”: Top or Left. Left is a column of tabs with names and addresses; drag its edge to change the width or fold it to icons. While the column is shown, the app sidebar stays folded until you unfold it. The choice is kept on this device.
 
-**In this chapter** [Monitor host load in an SSH session](#terminal-ssh-monitoring) · [Manage tmux sessions over SSH](#terminal-tmux) · [Search, encoding and status bar](#terminal-session-tools) · [Android tablets and external displays](#terminal-android-wide) · [Inspect a remote crontab over SSH](#terminal-cron)
+**In this chapter** [Monitor host load in an SSH session](#terminal-ssh-monitoring) · [Manage tmux sessions over SSH](#terminal-tmux) · [Search, encoding and status bar](#terminal-session-tools) · [Android tablets and external displays](#terminal-android-wide) · [Inspect a remote crontab over SSH](#terminal-cron) · [ConsoleCrypt’s own SSH session agent · 1.5.6](#terminal-ssh-agent) · [Reconnecting and understanding what the server keeps](#terminal-ssh-resume) · [Tasks, status and output access](#terminal-ssh-tasks)
 
 <a id="terminal-ssh-monitoring"></a>
 
@@ -1030,6 +1030,58 @@ In System tasks, select an entry to see its source file, schedule and command. S
 ![The reports-sync task runs at 09:30 UTC on weekdays. The SSH panel shows the command and its next runs.](../assets/guide/terminal-cron-en.png)
 
 The reports-sync task runs at 09:30 UTC on weekdays. The SSH panel shows the command and its next runs.
+
+<a id="terminal-ssh-agent"></a>
+
+### ConsoleCrypt’s own SSH session agent · 1.5.6
+
+To leave a build running on the server and return from another computer, first create an agent session. Its shell and processes keep running under your Linux account when the client disconnects. Existing work in a regular SSH tab stays in that tab.
+
+On a computer, open the right sidebar. On a phone, use the tools in the active SSH terminal. The agent connects the client to the shell through a Unix socket over SSH. Each shell needs one pseudoterminal (PTY). A typical interactive SSH connection to tmux also uses a second PTY for the tmux client.
+
+1. Connect over SSH to an x86-64 or ARM64 Linux host. Open **ConsoleCrypt agent** and check the host and account. For terminal use, choose **Install SSH sessions only**.
+
+2. Review the user service prompt. Enabling linger also lets other services of this account continue after logout. Removing the agent leaves that setting in place.
+
+3. In **Sessions**, click **+**, enter a name and run your command in the new tab. To test reconnection, run `echo $$`, note the shell PID and choose **Leave running**.
+
+![Check which Linux account will own the service before installing it.](../assets/guide/ssh-install-en.png)
+
+Check which Linux account will own the service before installing it.
+
+![The Ops tab is attached to a server process. Leave running returns to the regular SSH tab.](../assets/guide/ssh-active-en.png)
+
+The Ops tab is attached to a server process. Leave running returns to the regular SSH tab.
+
+<a id="terminal-ssh-resume"></a>
+
+### Reconnecting and understanding what the server keeps
+
+After a disconnect or client restart, reconnect to the same host as the same Linux user. Refresh **ConsoleCrypt agent → Sessions** and select **Open** on the running session. Run `echo $$` again. The same shell keeps its PID. Creating a new session starts a different shell.
+
+Several devices can open one session. Each can detach independently, but everyone sees the same process and input goes to the same shell. Coordinate who types. Older agents may accept only one connection.
+
+The agent journals terminal output and resize events on the host. **End session** stops the process for every device. **Remove from list** hides a finished entry. Both leave the journal on the server. History cannot revive a process after a server reboot.
+
+For heavy terminal output, enable **Large output** in **Agent settings** before reopening the session. The panel reports when the server uses normal output instead. End active sessions before updating or removing the component. Removing the service preserves journals.
+
+![Ops can be reopened. Archive has ended and can be removed from the list.](../assets/guide/ssh-agent-en.png)
+
+Ops can be reopened. Archive has ended and can be removed from the list.
+
+<a id="terminal-ssh-tasks"></a>
+
+### Tasks, status and output access
+
+The desktop client shows commands run by the agent in the Tasks tab. To inspect an Ansible run, open **Automation → Jobs**.
+
+In **Tasks**, select an entry or choose **Find a task by ID** and paste the 32-character ID. Check the host, state and exit code. If the connection dropped after approval, look up that ID before running anything again.
+
+For an individual task, allow CLI status checks only or also share output. Review the command and arguments before approval. Logs can contain application data. A task ID alone grants no read access.
+
+![A finished hostname task and the option to look up a result by ID.](../assets/guide/ssh-tasks-en.png)
+
+A finished hostname task and the option to look up a result by ID.
 
 [Paste multiple lines in PowerShell](#local-terminals-powershell-paste)
 
@@ -1340,7 +1392,7 @@ Open a folder on your computer or an SSH server. Switch between files, edit code
 
 2. Select a file in the project tree. To run a command, click the terminal icon below the file. Choose a shell for a local project. For an SSH project, the terminal opens on the same server.
 
-**In this chapter** [File autosave](#editor-editor-autosave)
+**In this chapter** [File autosave](#editor-editor-autosave) · [Project chat and file creation · 1.5.6](#editor-project-chat)
 
 <a id="editor-editor-autosave"></a>
 
@@ -1351,6 +1403,18 @@ Open Settings → Editor, turn on autosave and select how long to wait after the
 ![File autosave](../assets/guide/editor-autosave-en.png)
 
 File autosave
+
+<a id="editor-project-chat"></a>
+
+### Project chat and file creation · 1.5.6
+
+Open a folder in the editor and select **Editor** in AI chat. When you switch files or close the side panel, the open project keeps its conversation. General chat is separate.
+
+Ask for a README.md. Select the folder where this chat may create files. Check paths and drafts, resolve conflicts with existing files and save the changes you want. You can revoke folder access.
+
+![The folder picker limits where this project chat can create files.](../assets/guide/project-ai-en.png)
+
+The folder picker limits where this project chat can create files.
 
 ![compose.yaml and a terminal in the project directory](../assets/guide/editor-workspace-en.png)
 
@@ -1476,7 +1540,7 @@ Filtering and managing snippet sets.
 
 ## 30. AI chat and the context you send
 
-You choose the provider, context and subsequent action. A model’s answer does not execute commands.
+Select a provider and review the context before sending. Host diagnostics with $cc-cli require separate permissions.
 
 1. In “Settings → AI providers”, choose “Add provider”: pick the type, address, model and, if needed, an API key (kept in the vault), then “Save &amp; test”. One provider is marked as the default. For a remote provider, check its address and data-handling policy.
 
@@ -1491,6 +1555,24 @@ You choose the provider, context and subsequent action. A model’s answer does 
 6. The “Conversation history” button in the chat header lists this session’s conversations and those kept in the vault. Pick one to continue it: the messages come back to the chat and the model gets the earlier turns again (with the same data hidden as before). A conversation can be deleted there too.
 
 7. Answers render Markdown: headings, lists, emphasis and code; commands in code blocks appear as cards with actions. The icon at the bottom of the sidebar shows who answers by default: the built-in model (chip), a local server (server) or a cloud API (globe); clicking it opens Settings. The chip is green only while the built-in model is actually running: blue while it starts, red after an error and grey when it is not running yet; it starts with the first request.
+
+**In this chapter** [Diagnostics in chat with $cc-cli · 1.5.6](#ai-cli-chat)
+
+<a id="ai-cli-chat"></a>
+
+### Diagnostics in chat with $cc-cli · 1.5.6
+
+The built-in mini harness connects chat to ConsoleCrypt tools. Describe the task and the AI selects permitted checks and reports the results in chat. You can use this workflow without installing the skill in an external AI client.
+
+On desktop, grant temporary access to the intended hosts in **CLI access**. Type `$cc` in chat. Click the suggestion above the input or press Tab or Enter to complete it. Esc dismisses it. Completion leaves the message unsent.
+
+Try `$cc-cli show CPU, memory and disk usage on staging-web`. Check the host list. Available operations depend on the granted permissions for metrics, services, logs and containers. Review the provider address and shared data for each external model request. In this flow terminal output and chat history stay in ConsoleCrypt.
+
+Use the paperclip to attach a file or script. Check the destination in the SFTP plan before transfer. Review the action and target for script execution, service changes, image removal and log rotation. To clarify a request, edit your last message or answer the follow-up question.
+
+![The suggestion appears above the input. Attachment and model controls stay in place.](../assets/guide/cli-hint-en.png)
+
+The suggestion appears above the input. Attachment and model controls stay in place.
 
 > **Keep in mind**
 >
@@ -1616,7 +1698,7 @@ A note’s menu: pin, remind in an hour, detach from the object and delete.
 
 ## 33. Ansible automation
 
-Start a project from a playbook or a role, add files and review AI suggestions before running them.
+Build an Ansible project from playbooks and roles in the library. Choose a runner and review targets and changes before running. The screenshots show the 1.5.6.
 
 1. Open Automation → Library. Create a project, import a Git repository, or choose a .ccproject archive exported from ConsoleCrypt. For an encrypted archive, enter the password used at export.
 
@@ -1624,13 +1706,13 @@ Start a project from a playbook or a role, add files and review AI suggestions b
 
 3. Open Job settings, choose the targets and check or apply, then validate the parameters. Open Jobs for status and results.
 
-4. Open Settings → Runner environments, choose an environment and select Find environment. Use WSL2 on Windows, local Python on supported Macs and a saved SSH host for remote execution.
+4. In Settings → Automation runners, select a local environment or SSH host. Local runners use WSL2 on Windows and local Python on Linux and supported Macs.
 
 5. On a phone, use a reachable remote Runner. For schedules that continue after the app closes, connect a persistent server Runner and create a schedule on the Schedules tab.
 
 6. In Library, the header groups the run, import and project settings actions. After starting a playbook, open Jobs to check the result, or open Schedules to set up a recurring run.
 
-**In this chapter** [Targets and run mode](#automation-automation-targets)
+**In this chapter** [Targets and run mode](#automation-automation-targets) · [Library projects · 1.5.6](#automation-projects) · [Installing the ConsoleCrypt agent for automation](#automation-runner-install) · [Connecting a runner from another device](#automation-runner-sync) · [Checking a job after a disconnect](#automation-background-jobs)
 
 <a id="automation-automation-targets"></a>
 
@@ -1641,6 +1723,68 @@ In Job settings, select a Runner and a playbook. Select individual hosts or add 
 ![Targets and run mode](../assets/guide/automation-targets-en.png)
 
 Targets and run mode
+
+<a id="automation-projects"></a>
+
+### Library projects · 1.5.6
+
+Click **+** beside the open project's name and choose **New project**. Name and save it. This also works when viewing a read-only project. If the editor prompts you about unsaved changes, resolve them before switching.
+
+If a project appears with metadata only after a move, open a local folder or recover its files from Git or a .ccproject archive. For a read error, check access and retry. Missing files on this device do not mean the original project is empty.
+
+To clear a stale entry, open the project's context menu or choose **Remove from library** on its card. Verify the name before confirming. The folder and job history remain intact. Removing a host agent is a separate action.
+
+![New project appears alongside the playbook, role and file actions.](../assets/guide/library-new-en.png)
+
+New project appears alongside the playbook, role and file actions.
+
+![Only metadata is available for Edge. Open a folder or remove the entry.](../assets/guide/library-missing-en.png)
+
+Only metadata is available for Edge. Open a folder or remove the entry.
+
+<a id="automation-runner-install"></a>
+
+### Installing the ConsoleCrypt agent for automation
+
+On desktop, open **Automation → Settings → Automation runners**. Add a runner, select the ConsoleCrypt agent for Linux and a saved SSH host. Check the name, address and account, then check the agent on the host. SSH sessions and automation are separate components.
+
+If the automation role is missing, choose **Install the ConsoleCrypt agent for automation**. Wait for the system checks and installation. Ubuntu 24.04 may offer a separate AppArmor profile for bubblewrap. Review the prompt first because the change also affects other users on the server.
+
+If installation was interrupted, check the host again. For a checksum mismatch, identify which verification step failed. Keep package verification enabled. For support, record the step and error code without passwords or keys.
+
+The code `dependency_files_digest` means installation stopped during the dependency file check. First verify the desktop client version and the package selected for the host. This code alone cannot tell you whether PyPI is reachable.
+
+![Noble already supports SSH sessions. Ansible still needs the automation component.](../assets/guide/agent-install-en.png)
+
+Noble already supports SSH sessions. Ansible still needs the automation component.
+
+<a id="automation-runner-sync"></a>
+
+### Connecting a runner from another device
+
+1. Sync the personal vault on both devices. In Automation runners, look under **From other devices**. The encrypted list carries the name, runner type and SSH host reference. It excludes passwords, keys and execution permissions.
+
+2. Choose **Check via SSH**. Verify that the new device can reach the same host. If no entry appears, select the saved SSH host manually and check the agent. If several instances are found, select the intended ID.
+
+3. For a verified running agent, choose **Add to runner list**. This saves the connection without reinstalling, even if an update is available. If the service is stopped or needs repair, resolve that first and check again. The same host and instance cannot be added twice.
+
+**Update automation** changes server software and can interrupt active jobs. Let jobs finish first. An in-place upgrade keeps the runner ID, job history and schedules. Check the agent again afterwards.
+
+![Adding saves a connection. Updating changes the component on the host.](../assets/guide/agent-existing-en.png)
+
+Adding saves a connection. Updating changes the component on the host.
+
+<a id="automation-background-jobs"></a>
+
+### Checking a job after a disconnect
+
+For background work, select a service runner. Verify the project, playbook and targets. Run check first. Confirm apply separately to make changes. Use **Schedules** with an available service runner for recurring jobs.
+
+The service agent continues an accepted job while the client is closed. Reconnect, open **Jobs**, find the playbook and start time, and open the output and details. Check per-host results and the exit code. **Retry** on the fixed bottom bar refreshes the list. Check the original outcome before starting another job.
+
+![The history shows successful, failed and cancelled jobs. The action bar stays in place while you scroll.](../assets/guide/agent-jobs-en.png)
+
+The history shows successful, failed and cancelled jobs. The action bar stays in place while you scroll.
 
 > **Keep in mind**
 >
@@ -2033,11 +2177,39 @@ Security and AI providers: clipboard clearing, local and remote providers, defau
 
 consolecrypt-cli is the ConsoleCrypt command-line client. It ships with the macOS, Windows and Linux installers and works with the same profiles as the app.
 
-1. Open “Settings → Command line” and choose “Install CLI commands”. macOS gets a link /usr/local/bin/consolecrypt-cli (the system may ask for the administrator password), Windows adds the app’s bin folder to the user PATH, and Linux gets a link ~/.local/bin/consolecrypt-cli.
+1. Install CLI commands in Settings → CLI utility. Windows adds the app’s bin directory to the user PATH. The link is /usr/local/bin/consolecrypt-cli on macOS and ~/.local/bin/consolecrypt-cli on Linux.
 
 2. Open a new terminal window and run consolecrypt-cli --help. There are commands for profiles, hosts, credentials, SSH (interactive or one command after --), tunnels, SFTP, sync, devices, backups and AI; flags --profile, --json and --offline.
 
 3. The command asks for the passphrase and other secrets itself; scripts can pass them in environment variables (CC\_PASSPHRASE and the others in docs/public/CLI.md). “Remove CLI commands” removes only what ConsoleCrypt created.
+
+**In this chapter** [The cc-cli skill and its version · 1.5.6](#cli-skill) · [Temporary access to selected hosts](#cli-access)
+
+<a id="cli-skill"></a>
+
+### The cc-cli skill and its version · 1.5.6
+
+Open **Settings → CLI utility** and check the command path and version. If an update is available, reinstall the CLI and open a new terminal. Compare `consolecrypt-cli --version` with the full version in **About**.
+
+Open **Agent skill · cc-cli**, select a client and install or update the skill. The bundled guide includes the app build number. Update an installed copy separately. If you edited SKILL.md, compare it with `consolecrypt-cli skill show` and preserve your edits.
+
+![The list identifies older installed skills. Selecting a client grants no server access.](../assets/guide/cli-skill-en.png)
+
+The list identifies older installed skills. Selecting a client grants no server access.
+
+<a id="cli-access"></a>
+
+### Temporary access to selected hosts
+
+Open **CLI access** on the desktop sidebar. You can start without an open terminal tab. Search by name, address or group. Check the final host list, especially after adding a folder with subgroups. For new hosts, first verify the SSH host keys along the connection path.
+
+For diagnostics, start with read access for 15 minutes. Choose the minimum permissions for each host. Read covers metrics and logs. Write adds notes and reviewed files. Execute enables actions subject to further approval. Limited access authorizes an exact command and arguments.
+
+Check the expiry time, up to 12 hours. Keep the public run ID for looking up results. Revoke the profile when finished. Expiry does not cancel work already started.
+
+![Check the selected host, permission level and duration before granting access.](../assets/guide/cli-grant-en.png)
+
+Check the selected host, permission level and duration before granting access.
 
 [consolecrypt-cli commands and flags ↗](../docs/public/en/CLI.md)
 
@@ -2045,9 +2217,9 @@ consolecrypt-cli is the ConsoleCrypt command-line client. It ships with the macO
 >
 > Phones have no command line. When ~/.local/bin is not on PATH on Linux, the section says so; add it in your shell settings.
 
-![“Settings → Command line” before installation: what the command does and the “Install CLI commands” button.](../assets/guide/settings-cli-en.png)
+![Check the installed CLI path and build number.](../assets/guide/settings-cli-en.png)
 
-“Settings → Command line” before installation: what the command does and the “Install CLI commands” button.
+Check the installed CLI path and build number.
 
 <a name="appearance"></a>
 
@@ -2202,7 +2374,7 @@ About: version, author and the client and server license labels.
 
 On Windows, macOS, Android and Linux (a DEB or RPM copy, from 0.9.14), “Settings → Updates” offers startup checks and a manual check. A check does not install an update by itself.
 
-1. The RuStore Android build updates through the store. Use Open RuStore in its settings. This variant does not download APKs or request permission to install other applications. The ordinary APK on Downloads remains a separate channel. Back up local data before switching from an older debug certificate to the new production certificate.
+1. The direct Android APK has a new signing key. Before uninstalling the old direct APK, save an encrypted backup outside the app and verify you can restore it. Install 1.5.6 and restore your data. If you installed via RuStore, update through the store. Choose Open RuStore in Settings.
 
 2. Turn off automatic checks if you prefer manual checks. Choose “Check for updates” and review the new version and notes.
 
@@ -2792,6 +2964,8 @@ The Docker section connects to the engine on this computer or on a saved SSH hos
 
 In Docker, select this computer to use a local engine on Windows, macOS, or Linux, or choose a saved SSH host for a remote engine. Check the connection name above the list. On Windows, WSL Containers is also available for containers in WSL. The header shows the engine version, platform and number of running containers.
 
+On Windows, open Docker → WSLc. ConsoleCrypt uses the installed wslc.exe and supports versions 3.0.1–3.0.5 and 3.1.0 Preview. In 3.1.0 the image list refreshes after tagging or pruning images. Stop a container before exporting its file system as a TAR archive. You can start it again after export.
+
 ![This Computer opens the local Docker engine. Saved SSH hosts are listed separately.](../assets/guide/docker-local-engine-en.png)
 
 This Computer opens the local Docker engine. Saved SSH hosts are listed separately.
@@ -2855,7 +3029,7 @@ Click a container to open its details on the right while keeping the list in vie
 
 7. A container with a standard database port has a “Connect to database” button. If a connection with the same route is already saved, it opens in Databases at once. Otherwise a form appears with the engine, port and route filled in, plus the database name and user when the environment has them; only the password is left. A published port is saved as an ordinary address; for an unpublished one, the forward is restored on every connect.
 
-**In this chapter** [Deploy a container to Kubernetes](#docker-details-deploy-kubernetes)
+**In this chapter** [Deploy a container to Kubernetes](#docker-details-deploy-kubernetes) · [Review a Docker plan from the CLI · 1.5.6](#docker-details-cli-review)
 
 <a id="docker-details-deploy-kubernetes"></a>
 
@@ -2871,6 +3045,18 @@ Click a container to open its details on the right while keeping the list in vie
 ![Publish from /srv/shop-api on the SSH server with the target Linux platforms selected.](../assets/guide/docker-kube-wizard-en.png)
 
 Publish from /srv/shop-api on the SSH server with the target Linux platforms selected.
+
+<a id="docker-details-cli-review"></a>
+
+### Review a Docker plan from the CLI · 1.5.6
+
+Open **CLI access** on the computer that granted access. Verify the deployment host, account, container name and image digest. The left side of the arrow is the host address and port. The right side is the container port. The example is reachable only from the host at 127.0.0.1:9001.
+
+For a port change, check the original container ID. The original stays stopped with its writable layer. The replacement uses the same image and volumes. Check where data lives before removing a container. Reject an incorrect plan. After approval, look up the result by ID.
+
+![Verify the image and the 127.0.0.1:9001 → 8000/tcp binding before confirming.](../assets/guide/cli-review-en.png)
+
+Verify the image and the 127.0.0.1:9001 → 8000/tcp binding before confirming.
 
 ![Container details: ports, networks, mounts, labels and masked environment secrets.](../assets/guide/docker-details-en.png)
 

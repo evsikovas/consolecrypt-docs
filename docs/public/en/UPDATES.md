@@ -1,5 +1,15 @@
 # Updates ConsoleCrypt
 
+> The direct Android APK has a new signing key. Before uninstalling the old direct APK, save an encrypted backup outside the app and verify you can restore it. Install 1.5.6 and restore your data. If you installed via RuStore, update through the store.
+
+## Client, skill and agent versions · 1.5.6
+
+The bundled cc-cli skill follows the app build number. Update an installed copy in CLI settings. Check the host separately. Adding a running runner saves the connection without replacing the agent.
+
+[The cc-cli skill and its version · 1.5.6](../../../guide/en.md#cli-skill) · [Automation and runners · 1.5.6](AUTOMATION.md)
+
+![The list identifies older installed skills. Selecting a client grants no server access.](../../../assets/guide/cli-skill-en.png)
+
 Translated reference · [Russian source](../UPDATES.md)
 
 From version 0.1.12 on Windows, macOS and Android (on Linux - from 0.9.14, see below) in the settings there is a section **Updates**:

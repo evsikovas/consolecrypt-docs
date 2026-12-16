@@ -1,4 +1,24 @@
-# Apoyo a las plataformas ConsoleCrypt 1.0.0
+# Compatibilidad de plataformas
+
+## 1.5.6
+
+La tabla muestra funciones del cliente. Las sesiones SSH requieren un servidor Linux compatible. En el teléfono abre el agente desde las herramientas de la terminal activa. Para Ansible en el móvil usa un ejecutor remoto. Instala el servicio desde el escritorio.
+
+| Función | Windows x64 | macOS Intel / Apple Silicon | Linux x64 / ARM64 | Android / RuStore | iOS Simulator |
+| --- | --- | --- | --- | --- | --- |
+| Sesiones SSH de ConsoleCrypt en un servidor Linux | Sí | Sí | Sí | Sí | Sí |
+| Biblioteca de proyectos e historial de trabajos | Sí | Sí | Sí | Sí | Sí |
+| Verificar un ejecutor remoto por SSH | Sí | Sí | Sí | Sí | Sí |
+| Instalar el ejecutor con paquetes incluidos | Sí | Sí | Sí | No | No |
+| Ejecutor local | WSL2 | Python | Python | No | No |
+| CLI, perfiles de acceso y sugerencia $cc-cli | Sí | Sí | Sí | No | No |
+| Panel de tareas del agente | Sí | Sí | Sí | No | No |
+
+Android y RuStore comparten la interfaz Android. El archivo iOS es para el simulador de Mac y no se puede instalar en un iPhone. La tabla describe funciones y no certifica pruebas en dispositivos físicos.
+
+[Agente de sesiones SSH propio de ConsoleCrypt](SSH_AGENT.md) · [Automatización y ejecutores · 1.5.6](AUTOMATION.md) · [Utilidad CLI de ConsoleCrypt](CLI.md)
+
+## Compatibilidad de versiones anteriores
 
 Referencia traducida · [Original en ruso](../PLATFORM_SUPPORT.md)
 

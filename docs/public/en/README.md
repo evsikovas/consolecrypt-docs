@@ -1,6 +1,14 @@
 # ConsoleCrypt reference
 
-[Illustrated guide](../../../guide/en.md) · [Download ConsoleCrypt 1.4.2](https://consolecrypt.dev/download?lang=en)
+[Illustrated guide](../../../guide/en.md) · [Download ConsoleCrypt 1.5.6](https://consolecrypt.dev/download?lang=en)
+
+## 1.5.6
+
+- [Changes in 1.5.6](GUIDE_1_5_6.md)
+- [ConsoleCrypt’s own SSH session agent](SSH_AGENT.md)
+- [Automation and runners · 1.5.6](AUTOMATION.md)
+- [ConsoleCrypt CLI utility](CLI.md)
+- [Platform support](PLATFORM_SUPPORT.md)
 
 ## Using the app
 
@@ -81,7 +89,9 @@
 - [ConsoleCrypt 0.1.13](RELEASE_0_1_13.md)
 - [ConsoleCrypt 0.1.10](RELEASE_0_1_10.md)
 - [ConsoleCrypt 0.1.4](RELEASE_0_1_4.md)
+- [ConsoleCrypt Sync Server 0.2.12](RELEASE_SERVER_0_2_12.md)
 - [ConsoleCrypt Sync Server 0.2.10](../RELEASE_SERVER_0_2_10.md#english)
 - [ConsoleCrypt Sync Server 0.2.8](../RELEASE_SERVER_0_2_8.md)
 
+- [ConsoleCrypt 1.5.6](RELEASE_1_5_6.md)
 - [ConsoleCrypt 1.4.2](RELEASE_1_4_2.md)

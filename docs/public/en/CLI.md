@@ -1,59 +1,91 @@
-# Command Prompt: consolecrypt-cli
+# ConsoleCrypt CLI utility
 
-Translated reference · [Russian source](../CLI.md)
+On Windows, macOS and Linux, `consolecrypt-cli` uses the installed app’s profiles. Both clients see vault changes. Avoid editing one item in both clients simultaneously. Android and iOS do not include a separate CLI.
 
-`consolecrypt-cli` is a console client ConsoleCrypt. He's part of the installers for
-macOS, Windows and Linux (from version 0.9.14) and works with the same profiles as
-Application: Storage, keys and credentials are not copied.
+## Installation and verification
 
-## Installation
-
-**Settings → Command Prompt → “Install CLI commands”**:
-
-- ** macOS ** - link `/usr/local/bin/consolecrypt-cli` to the file inside
-  `ConsoleCrypt.app`. If the folder belongs to the system, macOS will ask for the password.
-  administrator.
-- ** Windows ** - folder `bin` of the program is added to the user's PATH.
-- ** Linux ** (DEB, RPM) - reference `~/.local/bin/consolecrypt-cli` to
-  `/opt/consolecrypt/consolecrypt-cli`. If `~/.local/bin` is not in PATH, section
-  This will tell you; add the folder to your shell settings.
-
-Open a new terminal window. "Delete CLI commands" removes only the link or
-entry in PATH created ConsoleCrypt; another file with the same name is not touched.
-There's no command line on phones.
-
-## Teams.
+In **Settings → CLI utility**, install the commands. Open a new terminal and check which copy it finds. If PATH resolves to an older copy, check directory order and the PATH repair option in Settings. Removing the commands removes the link or PATH entry the app created.
 
 ```text
-consolecrypt-cli --help                       # все команды
-consolecrypt-cli profiles                     # профили; use / rm
-consolecrypt-cli unlock-check                 # проверить разблокировку хранилища
-consolecrypt-cli host list | show | add | rm  # хосты
-consolecrypt-cli cred list | add-password | gen-key | import-key | rm
-consolecrypt-cli ssh HOST                     # интерактивная сессия
-consolecrypt-cli ssh HOST -- uptime           # выполнить команду
-consolecrypt-cli tunnel list | add | start    # пробросы портов
-consolecrypt-cli sftp ls | get | put          # файлы
-consolecrypt-cli sync now | status            # синхронизация
-consolecrypt-cli device list | code | ...     # устройства и их одобрение
-consolecrypt-cli backup ...                   # зашифрованные копии .ccbackup
-consolecrypt-cli recovery-kit                 # комплект восстановления
-consolecrypt-cli passphrase change | reset    # парольная фраза хранилища
-consolecrypt-cli ai search | ask | ...        # ИИ: поиск, вопросы, команды
+Windows     bin\consolecrypt-cli.exe   (PATH)
+macOS       /usr/local/bin/consolecrypt-cli
+Linux       ~/.local/bin/consolecrypt-cli
+
+consolecrypt-cli --version
+consolecrypt-cli --help
 ```
 
-Common flags: `--profile` (default last profile), `--json` (output)
-for scripts), `--offline` (without synchronization), `-v` (detailed log; secrets)
-They don't get into it. Password phrase and other secrets are taken from the query window
-or from environment variables for automation: `CC_PASSPHRASE`, `CC_PASSWORD`,
-`CC_SECRET`, `CC_KEY_PASSPHRASE`, `CC_SSH_PASSWORD`, `CC_RECOVERY_KEY`.
-Regular `http://` is allowed only for addresses of this computer; `--insecure-http`
-Only for a trusted local network.
+![Check the installed CLI path and build number.](../../../assets/guide/settings-cli-en.png)
 
-`consolecrypt-cli --version` shows the version of the application with which it
-It's coming. On macOS, the CLI finds profiles in the same place where the application (including in
-the folder of previous assemblies inside `~/Library/Containers`; the other folder specifies
-`--data-dir` or `CONSOLECRYPT_DATA_DIR`.
+## The cc-cli agent skill in 1.5.6
 
-The application and the CLI can work simultaneously with the same profile. Synchronization
-It reduces their changes, but the same record is better not to rule in two places at once.
+Choose the client under **Agent skill · cc-cli**. Installing instructions grants no host access. SKILL.md metadata uses the full app version including the build number. Update the installed copy separately. Compare `installed_version` with `bundled_version`.
+
+```text
+consolecrypt-cli skill status --agent codex
+consolecrypt-cli skill show
+consolecrypt-cli skill setup --agent codex --dry-run
+consolecrypt-cli skill setup --agent codex
+```
+
+Use `--project` for the project directory instead of the home directory. Without it Codex uses `~/.agents/skills/cc-cli`. A managed copy that differs from the bundled one is `outdated`. For `modified`, preserve local changes and compare with `skill show`. The installer checks SHA-256 and preserves edits. Migration removes old cc-run and cc-result guides only when they match shipped copies exactly.
+
+![The list identifies older installed skills. Selecting a client grants no server access.](../../../assets/guide/cli-skill-en.png)
+
+[The cc-cli skill and its version · 1.5.6](../../../guide/en.md#cli-skill)
+
+## Access profile and result lookup
+
+In **CLI access**, check the hosts, accounts, operations and expiry. The selected user needs the SSH session agent. Group membership is captured at grant time. You can add hosts with other rights until the original expiry. Tools running under your local account can use this profile.
+
+[Temporary access to selected hosts](../../../guide/en.md#cli-access)
+
+![Check the selected host, permission level and duration before granting access.](../../../assets/guide/cli-grant-en.png)
+
+Run the first command and substitute its profile and permitted host IDs below. Use only operations listed for that host. Replace RUN with the public run ID. If the reply was lost, use the last command to inspect the original run.
+
+```text
+consolecrypt-cli access info
+consolecrypt-cli access run resource_usage --scope PROFILE --host HOST
+consolecrypt-cli access result RUN --scope PROFILE --host HOST
+```
+
+Individual tasks support `task status ID`, `task wait ID --seconds 30` and, with output access, `task result ID`. Check the task’s own exit code. Revocation, expiry, vault locking or quitting the app ends temporary access. Processes already started may continue.
+
+[Diagnostics in chat with $cc-cli · 1.5.6](../../../guide/en.md#ai-cli-chat)
+
+[Review a Docker plan from the CLI · 1.5.6](../../../guide/en.md#docker-details-cli-review)
+
+## Other commands and profiles
+
+```text
+consolecrypt-cli profiles
+consolecrypt-cli unlock-check
+consolecrypt-cli host list
+consolecrypt-cli cred list
+consolecrypt-cli ssh HOST
+consolecrypt-cli ssh HOST -- uptime
+consolecrypt-cli tunnel list
+consolecrypt-cli sftp --help
+consolecrypt-cli sync status
+consolecrypt-cli device list
+consolecrypt-cli backup --help
+consolecrypt-cli recovery-kit --help
+consolecrypt-cli passphrase --help
+consolecrypt-cli ai --help
+```
+
+Append `--help` to a command for details. Global options include `--profile`, `--json`, `--offline` and `-v`. Choose another data directory with `--data-dir` or `CONSOLECRYPT_DATA_DIR`. Enter secrets at the prompt. Keep them out of shell history. Use a protected process environment for automation.
+
+Use HTTPS by default. The `--insecure-http` flag allows plain HTTP beyond localhost. Only enable it on a trusted test network.
+
+```text
+CC_PASSPHRASE  CC_PASSWORD  CC_SECRET
+CC_KEY_PASSPHRASE  CC_SSH_PASSWORD  CC_RECOVERY_KEY
+```
+
+## Implementation
+
+- [Skill installation and version checks](https://github.com/evsikovas/consolecrypt-client/blob/dc1ac6167da663747fc9ae7388be48db4db03107/client/rust/cc-cli/src/skill.rs)
+- [Shared build number](https://github.com/evsikovas/consolecrypt-client/blob/dc1ac6167da663747fc9ae7388be48db4db03107/client/scripts/bump-version.py)
+- [Temporary access operations](https://github.com/evsikovas/consolecrypt-client/blob/dc1ac6167da663747fc9ae7388be48db4db03107/client/rust/cc-cli/src/access.rs)

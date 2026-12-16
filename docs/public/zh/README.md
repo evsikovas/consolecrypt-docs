@@ -1,6 +1,14 @@
 # ConsoleCrypt 技术参考
 
-[图文使用指南](../../../guide/zh.md) · [下载 ConsoleCrypt 1.4.2](https://consolecrypt.dev/download?lang=zh)
+[图文使用指南](../../../guide/zh.md) · [下载 ConsoleCrypt 1.5.6](https://consolecrypt.dev/download?lang=zh)
+
+## 1.5.6
+
+- [1.5.6 的变更](GUIDE_1_5_6.md)
+- [ConsoleCrypt 自研 SSH 会话代理](SSH_AGENT.md)
+- [自动化与执行器 · 1.5.6](AUTOMATION.md)
+- [ConsoleCrypt CLI 工具](CLI.md)
+- [平台支持](PLATFORM_SUPPORT.md)
 
 ## 使用客户端
 
@@ -81,7 +89,9 @@
 - [ConsoleCrypt 0.1.13](RELEASE_0_1_13.md)
 - [ConsoleCrypt 0.1.10](RELEASE_0_1_10.md)
 - [ConsoleCrypt 0.1.4](RELEASE_0_1_4.md)
+- [ConsoleCrypt Sync Server 0.2.12](RELEASE_SERVER_0_2_12.md)
 - [ConsoleCrypt Sync Server 0.2.10](../RELEASE_SERVER_0_2_10.md#简体中文)
 - [ConsoleCrypt Sync Server 0.2.8](../RELEASE_SERVER_0_2_8.md)
 
+- [ConsoleCrypt 1.5.6](RELEASE_1_5_6.md)
 - [ConsoleCrypt 1.4.2](RELEASE_1_4_2.md)

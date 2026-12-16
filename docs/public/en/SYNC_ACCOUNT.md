@@ -1,5 +1,13 @@
 # Account and synchronization
 
+## Moving SSH runners · 1.5.6
+
+The personal vault syncs remote runner names, types and SSH host references. Verify the agent over SSH on the other device. Transfer project files using Git or .ccproject. Runner references exclude secrets and execution grants.
+
+[Connecting a runner from another device](../../../guide/en.md#automation-runner-sync) · [Automation and runners · 1.5.6](AUTOMATION.md)
+
+![Adding saves a connection. Updating changes the component on the host.](../../../assets/guide/agent-existing-en.png)
+
 Translated reference · [Russian source](../SYNC_ACCOUNT.md)
 
 ## Russian

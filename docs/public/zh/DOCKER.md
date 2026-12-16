@@ -1,5 +1,13 @@
 # Docker
 
+## 审核聊天中的操作 · 1.5.6
+
+批准前核对主机、用户、镜像和绑定地址。更改端口前检查原容器 ID 和数据位置。断线后通过原运行 ID 查询结果。
+
+[审核来自 CLI 的 Docker 计划 · 1.5.6](../../../guide/zh.md#docker-details-cli-review) · [ConsoleCrypt CLI 工具](CLI.md)
+
+![确认前核对镜像和 127.0.0.1:9001 → 8000/tcp 端口映射。](../../../assets/guide/cli-review-zh.png)
+
 参考文档译文 · [俄文原文](../DOCKER.md)
 
 ## 俄罗斯语
@@ -190,3 +198,7 @@ ClickHouse, Redis, MongoDB)有一个按钮"连接到数据库"——在行中,�
 查看和编辑YAML为集装箱储存标签的项目服务。
 以文件路径编曲 。 旧版本的作曲和其他工具
 没有标记。
+
+## WSLc 3.1.0 Preview
+
+Windows 版支持 WSLc 3.0.1–3.0.5 和 3.1.0 Preview。添加镜像标签或清理镜像后，客户端会刷新列表。操作前请确认发行版和上下文。

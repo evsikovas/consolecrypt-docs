@@ -1,5 +1,13 @@
 # ConsoleCrypt 本地终端
 
+## 在服务器上保持任务运行 · 1.5.6
+
+如需在 Linux 主机上执行耗时任务，请使用 ConsoleCrypt 自研代理创建会话，转入后台后可从其他电脑继续。普通本地 Shell 在当前设备上运行。
+
+[ConsoleCrypt 自研 SSH 会话代理](SSH_AGENT.md) · [重新连接与服务器保存的内容](../../../guide/zh.md#terminal-ssh-resume)
+
+![可重新打开 Ops。Archive 已结束，可以从列表中移除。](../../../assets/guide/ssh-agent-zh.png)
+
 [ConsoleCrypt 1.4.2 终端与设置指南](TERMINAL_WORKSPACE_1_4_2.md)
 
 参考文档译文 · [俄文原文](../LOCAL_TERMINALS.md)

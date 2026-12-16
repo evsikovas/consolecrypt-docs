@@ -1,5 +1,15 @@
 # Actualizaciones ConsoleCrypt
 
+> El APK de descarga directa para Android cambia de firma. Antes de desinstalar la versión anterior, guarda una copia de seguridad cifrada fuera de la aplicación y comprueba que puedes restaurarla. Instala la versión 1.5.6 y recupera tus datos. Si instalaste la aplicación desde RuStore, actualízala en la tienda.
+
+## Versiones del cliente, la habilidad y el agente · 1.5.6
+
+La habilidad cc-cli incluida usa la compilación de la aplicación. Actualiza la copia instalada desde los ajustes de CLI. Verifica el servidor por separado. Añadir un ejecutor activo conserva el agente instalado.
+
+[Habilidad cc-cli y su versión · 1.5.6](../../../guide/es.md#cli-skill) · [Automatización y ejecutores · 1.5.6](AUTOMATION.md)
+
+![La lista muestra las versiones anteriores. Seleccionar un cliente no concede acceso a los servidores.](../../../assets/guide/cli-skill-es.png)
+
 Referencia traducida · [Original en ruso](../UPDATES.md)
 
 De la versión 0.1.12 sobre Windows , macOS y Android (sobre Linux - a partir de 0.9.14, ver a continuación) en los ajustes hay una sección **Actualizaciones**:

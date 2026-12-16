@@ -1,4 +1,24 @@
-# Support for platforms ConsoleCrypt 1.0.0
+# Platform support
+
+## 1.5.6
+
+This table describes client capabilities. SSH sessions require a supported Linux host. On phones, open the agent in the active terminal’s tools. Use a remote runner for Ansible on mobile. Install the automation service from a desktop client.
+
+| Feature | Windows x64 | macOS Intel / Apple Silicon | Linux x64 / ARM64 | Android / RuStore | iOS Simulator |
+| --- | --- | --- | --- | --- | --- |
+| ConsoleCrypt SSH sessions on a Linux host | Yes | Yes | Yes | Yes | Yes |
+| Project library and job history | Yes | Yes | Yes | Yes | Yes |
+| Check a remote runner over SSH | Yes | Yes | Yes | Yes | Yes |
+| Install a service runner from bundled packages | Yes | Yes | Yes | No | No |
+| Local runner | WSL2 | Python | Python | No | No |
+| CLI, access profiles and $cc-cli completion | Yes | Yes | Yes | No | No |
+| Agent task panel | Yes | Yes | Yes | No | No |
+
+Android and RuStore share the Android UI. The iOS archive targets the simulator on a Mac and cannot be installed on an iPhone. The table describes feature availability and does not certify physical-device tests.
+
+[ConsoleCrypt’s own SSH session agent](SSH_AGENT.md) · [Automation and runners · 1.5.6](AUTOMATION.md) · [ConsoleCrypt CLI utility](CLI.md)
+
+## Previous version compatibility archive
 
 Translated reference · [Russian source](../PLATFORM_SUPPORT.md)
 

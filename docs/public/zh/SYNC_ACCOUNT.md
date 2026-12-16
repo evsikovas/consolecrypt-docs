@@ -1,5 +1,13 @@
 # 账户和同步
 
+## 迁移 SSH 执行器 · 1.5.6
+
+个人保险库同步远程执行器的名称、类型和 SSH 主机引用。在新设备上通过 SSH 验证代理。项目文件使用 Git 或 .ccproject 传输。列表不包含机密和执行权限。
+
+[连接其他设备上的执行器](../../../guide/zh.md#automation-runner-sync) · [自动化与执行器 · 1.5.6](AUTOMATION.md)
+
+![添加操作保存连接，更新操作会更改主机上的组件。](../../../assets/guide/agent-existing-zh.png)
+
 参考文档译文 · [俄文原文](../SYNC_ACCOUNT.md)
 
 ## 俄罗斯语

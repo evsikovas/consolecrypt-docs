@@ -1,5 +1,13 @@
 # Docker
 
+## Проверка операций из чата · 1.5.6
+
+Перед подтверждением сверьте хост, пользователя, образ и адрес публикации. При смене привязки порта проверьте исходный ID контейнера и расположение данных. Для получения результата после обрыва связи используйте сохранённый ID запуска.
+
+[Как проверить план Docker из CLI · 1.5.6](../../guide/ru.md#docker-details-cli-review) · [CLI-утилита ConsoleCrypt](CLI.md)
+
+![Перед подтверждением проверьте образ и привязку 127.0.0.1:9001 → 8000/tcp.](../../assets/guide/cli-review-ru.png)
+
 ## Русский
 
 Раздел Docker показывает контейнеры, тома и compose-проекты движка на этом
@@ -364,3 +372,7 @@ appears first and the save continues only after you confirm.
 
 Viewing and editing YAML needs containers that carry the compose labels with
 file paths; older compose versions and other tools do not set them.
+
+## WSLc 3.1.0 Preview
+
+На Windows поддерживаются WSLc 3.0.1–3.0.5 и 3.1.0 Preview. При изменении тега образа или очистке образов клиент обновляет список. Проверьте дистрибутив и контекст перед операцией.

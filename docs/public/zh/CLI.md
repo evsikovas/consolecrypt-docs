@@ -1,59 +1,91 @@
-# 命令提示: 控制台crypt- cli
+# ConsoleCrypt CLI 工具
 
-参考文档译文 · [俄文原文](../CLI.md)
+在 Windows、macOS 和 Linux 上，`consolecrypt-cli` 与已安装的应用共用配置。两者都能看到保险库的更改。请避免同时编辑同一条目。Android 和 iOS 不提供独立 CLI。
 
-`consolecrypt-cli`是一个控制台客户端ConsoleCrypt. 他是安装器的一部分
-macOS,Windows和Linux (从0.9.14版本开始),并使用与
-应用程序:存储,密钥和证书不复制.
+## 安装与验证
 
-## 安装
-
-** 安排 – 指挥提示 – “安装CLI命令”** :
-
-- **macOS** - 链接`/usr/local/bin/consolecrypt-cli`与内部文件
-  `ConsoleCrypt.app` 如果文件夹属于系统,macOS将询问密码.
-  管理员。
-- **Windows** - 程序文件夹`bin`添加到用户的PATH中.
-- ** Linux** (DEB, RPM) - 参考`~/.local/bin/consolecrypt-cli`
-  `/opt/consolecrypt/consolecrypt-cli` 如果`~/.local/bin`不在路径中, 一节
-  这将告诉你; 将文件夹添加到您的 shell 设置中 。
-
-打开新的终端窗口。 “删除 CLI 命令”只删除链接或
-在 PATH 创建的条目ConsoleCrypt 中; 其它同名文件不被触动 。
-电话上没有命令线.
-
-## 队伍.
+在“设置 → CLI 工具”中安装命令，打开新终端检查实际调用的副本。若 PATH 仍指向旧版本，请检查目录顺序以及设置中的 PATH 修复选项。移除 CLI 命令只会删除应用创建的链接或 PATH 条目。
 
 ```text
-consolecrypt-cli --help                       # все команды
-consolecrypt-cli profiles                     # профили; use / rm
-consolecrypt-cli unlock-check                 # проверить разблокировку хранилища
-consolecrypt-cli host list | show | add | rm  # хосты
-consolecrypt-cli cred list | add-password | gen-key | import-key | rm
-consolecrypt-cli ssh HOST                     # интерактивная сессия
-consolecrypt-cli ssh HOST -- uptime           # выполнить команду
-consolecrypt-cli tunnel list | add | start    # пробросы портов
-consolecrypt-cli sftp ls | get | put          # файлы
-consolecrypt-cli sync now | status            # синхронизация
-consolecrypt-cli device list | code | ...     # устройства и их одобрение
-consolecrypt-cli backup ...                   # зашифрованные копии .ccbackup
-consolecrypt-cli recovery-kit                 # комплект восстановления
-consolecrypt-cli passphrase change | reset    # парольная фраза хранилища
-consolecrypt-cli ai search | ask | ...        # ИИ: поиск, вопросы, команды
+Windows     bin\consolecrypt-cli.exe   (PATH)
+macOS       /usr/local/bin/consolecrypt-cli
+Linux       ~/.local/bin/consolecrypt-cli
+
+consolecrypt-cli --version
+consolecrypt-cli --help
 ```
 
-通用旗帜:`--profile`(默认最后配置),`--json`(输出)
-用于脚本),`--offline`(不同步),`-v`(详细日志;秘密)
-他们不进去。 密码短语和其他秘密来自查询窗口
-`CC_PASSPHRASE`,`CC_PASSWORD`,或从环境变量中获取自动化数据。
-`CC_SECRET`, `CC_KEY_PASSPHRASE`, `CC_SSH_PASSWORD`, `CC_RECOVERY_KEY`
-普通`http://`只允许用于此计算机的地址; `--insecure-http`
-仅供信任的本地网络使用.
+![在 1.5.6 中查看已安装的 CLI 路径和构建号。](../../../assets/guide/settings-cli-zh.png)
 
-`consolecrypt-cli --version` 显示它与之对应的应用程序版本
-它来了。 在macOS上,CLI在应用程序的同一位置(包括:
-`~/Library/Containers` 内的先前组件文件夹;另一个文件夹指定
-`--data-dir`或 `CONSOLECRYPT_DATA_DIR`
+## 1.5.6 中的 cc-cli 代理技能
 
-应用程序和CLI可以和相同的配置同时工作. 同步
-这减少了他们的改变,但同样的记录最好不要同时统治两个地方.
+在“代理技能 · cc-cli”中选择客户端。安装说明文件不会授予主机访问权限。SKILL.md 元数据采用应用完整版本号，含构建号。已安装的副本需单独更新。对照 `installed_version` 和 `bundled_version`。
+
+```text
+consolecrypt-cli skill status --agent codex
+consolecrypt-cli skill show
+consolecrypt-cli skill setup --agent codex --dry-run
+consolecrypt-cli skill setup --agent codex
+```
+
+使用 `--project` 可选择项目目录。默认情况下 Codex 使用 `~/.agents/skills/cc-cli`。`outdated` 表示受管理副本与内置版本不同。若状态为 `modified`，请保存本地修改并与 `skill show` 对照。安装程序验证 SHA-256 并保留用户修改。迁移仅移除与原始发行内容完全一致的 cc-run 和 cc-result。
+
+![列表会显示仍在使用旧版技能的客户端。选择客户端不会授予服务器访问权限。](../../../assets/guide/cli-skill-zh.png)
+
+[cc-cli 技能及版本 · 1.5.6](../../../guide/zh.md#cli-skill)
+
+## 访问配置与结果查询
+
+在“CLI 访问权限”中检查主机、账户、操作和期限。所选用户需安装 SSH 会话代理。授权时固定组成员。可为新增主机设置不同权限，有效期沿用原配置。同一本地账户下运行的工具可以使用此配置。
+
+[临时访问指定主机](../../../guide/zh.md#cli-access)
+
+![授权前核对所选主机、权限级别和有效期。](../../../assets/guide/cli-grant-zh.png)
+
+先运行第一条命令，再填入返回的配置 ID 和一台获准主机的 ID。仅使用该主机列出的操作。将 RUN 替换为公开运行 ID。若响应丢失，可用最后一条命令查询原运行结果。
+
+```text
+consolecrypt-cli access info
+consolecrypt-cli access run resource_usage --scope PROFILE --host HOST
+consolecrypt-cli access result RUN --scope PROFILE --host HOST
+```
+
+单项任务可使用 `task status ID`、`task wait ID --seconds 30`，以及获得输出权限后的 `task result ID`。注意检查任务自身的退出码。撤销、到期、锁定保险库或退出应用会终止临时访问。已经启动的进程可能继续运行。
+
+[在聊天中使用 $cc-cli 诊断 · 1.5.6](../../../guide/zh.md#ai-cli-chat)
+
+[审核来自 CLI 的 Docker 计划 · 1.5.6](../../../guide/zh.md#docker-details-cli-review)
+
+## 其他命令与配置
+
+```text
+consolecrypt-cli profiles
+consolecrypt-cli unlock-check
+consolecrypt-cli host list
+consolecrypt-cli cred list
+consolecrypt-cli ssh HOST
+consolecrypt-cli ssh HOST -- uptime
+consolecrypt-cli tunnel list
+consolecrypt-cli sftp --help
+consolecrypt-cli sync status
+consolecrypt-cli device list
+consolecrypt-cli backup --help
+consolecrypt-cli recovery-kit --help
+consolecrypt-cli passphrase --help
+consolecrypt-cli ai --help
+```
+
+在子命令后添加 `--help` 查看帮助。全局选项包括 `--profile`、`--json`、`--offline` 和 `-v`。可通过 `--data-dir` 或 `CONSOLECRYPT_DATA_DIR` 更改数据目录。按提示输入机密，避免写入 Shell 历史。自动化时应使用受保护的进程环境。
+
+默认使用 HTTPS。`--insecure-http` 允许在 localhost 之外使用未加密的 HTTP。仅在可信的测试网络中启用此选项。
+
+```text
+CC_PASSPHRASE  CC_PASSWORD  CC_SECRET
+CC_KEY_PASSPHRASE  CC_SSH_PASSWORD  CC_RECOVERY_KEY
+```
+
+## 实现
+
+- [技能安装与版本检查](https://github.com/evsikovas/consolecrypt-client/blob/dc1ac6167da663747fc9ae7388be48db4db03107/client/rust/cc-cli/src/skill.rs)
+- [统一构建号](https://github.com/evsikovas/consolecrypt-client/blob/dc1ac6167da663747fc9ae7388be48db4db03107/client/scripts/bump-version.py)
+- [临时访问操作](https://github.com/evsikovas/consolecrypt-client/blob/dc1ac6167da663747fc9ae7388be48db4db03107/client/rust/cc-cli/src/access.rs)

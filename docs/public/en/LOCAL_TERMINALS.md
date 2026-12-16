@@ -1,5 +1,13 @@
 # ConsoleCrypt local terminals
 
+## Keeping work running on a server · 1.5.6
+
+For a long task on a remote Linux host, open a session with ConsoleCrypt’s own agent. Use Leave running to reconnect from another computer. A regular local shell runs on your current device.
+
+[ConsoleCrypt’s own SSH session agent](SSH_AGENT.md) · [Reconnecting and understanding what the server keeps](../../../guide/en.md#terminal-ssh-resume)
+
+![Ops can be reopened. Archive has ended and can be removed from the list.](../../../assets/guide/ssh-agent-en.png)
+
 [Terminal and settings in ConsoleCrypt 1.4.2](TERMINAL_WORKSPACE_1_4_2.md)
 
 Translated reference · [Russian source](../LOCAL_TERMINALS.md)

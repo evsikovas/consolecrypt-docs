@@ -1,19 +1,22 @@
 # ConsoleCrypt — документация
 
-Руководство описывает клиент 1.4.2. [Скачать ConsoleCrypt](https://consolecrypt.dev/download?lang=ru) · [Проверки релиза](https://github.com/evsikovas/consolecrypt-client/actions/runs/47634950911)
+Руководство описывает клиент 1.5.6. [Скачать ConsoleCrypt](https://consolecrypt.dev/download?lang=ru) · [Проверки релиза](https://github.com/evsikovas/consolecrypt-client/actions/runs/49588835749)
 
-| Язык | Руководство со скриншотами | Техническая документация и выпуски |
-| --- | --- | --- |
-| Русский | [Руководство](guide/ru.md) | [Справочник](docs/public/README.md) |
-| English | [User guide](guide/en.md) | [Reference](docs/public/en/README.md) |
-| Español | [Guía de uso](guide/es.md) | [Referencia](docs/public/es/README.md) |
-| 简体中文 | [使用指南](guide/zh.md) | [技术参考](docs/public/zh/README.md) |
+| Язык | Руководство со скриншотами | Техническая документация и выпуски | Выпуск и инструкции |
+| --- | --- | --- | --- |
+| Русский | [Руководство](guide/ru.md) | [Справочник](docs/public/README.md) | [Версия 1.5.6](docs/public/GUIDE_1_5_6.md) · [Агент SSH-сессий](docs/public/SSH_AGENT.md) |
+| English | [User guide](guide/en.md) | [Reference](docs/public/en/README.md) | [1.5.6](docs/public/en/GUIDE_1_5_6.md) · [SSH session agent](docs/public/en/SSH_AGENT.md) |
+| Español | [Guía de uso](guide/es.md) | [Referencia](docs/public/es/README.md) | [1.5.6](docs/public/es/GUIDE_1_5_6.md) · [Agente de sesiones SSH](docs/public/es/SSH_AGENT.md) |
+| 简体中文 | [使用指南](guide/zh.md) | [技术参考](docs/public/zh/README.md) | [1.5.6](docs/public/zh/GUIDE_1_5_6.md) · [SSH 会话代理](docs/public/zh/SSH_AGENT.md) |
 
 ## С чего начать
 
+- [Вернуться к SSH-сессии с другого устройства](guide/ru.md#terminal-ssh-resume)
+- [Подключить установленный Runner и проверить задание](docs/public/AUTOMATION.md)
+- [Проверить версию скилла cc-cli и настроить доступ](guide/ru.md#cli-skill)
+- [Сравнить возможности на разных платформах](docs/public/PLATFORM_SUPPORT.md)
 - [Посмотреть трафик между двумя хостами с помощью TCPdump](guide/ru.md#tcpdump)
 - [Собрать образ по SSH и развернуть его в Kubernetes](guide/ru.md#docker-details-deploy-kubernetes)
-
 - [Установить приложение и создать профиль](guide/ru.md#first-start)
 - [Добавить SSH- или RDP-хост](guide/ru.md#hosts)
 - [Посмотреть нагрузку Linux-сервера](guide/ru.md#terminal-ssh-monitoring)
@@ -23,7 +26,7 @@
 
 - [Готовые выпуски клиента](https://github.com/evsikovas/consolecrypt-client/releases).
 - [Клиент: исходники и сборка](https://github.com/evsikovas/consolecrypt-client).
-- [Сервер и протокол](https://github.com/evsikovas/consolecrypt-server) · [Изменения сервера 0.2.11](https://github.com/evsikovas/consolecrypt-server/releases/tag/v0.2.11).
+- [Сервер и протокол](https://github.com/evsikovas/consolecrypt-server) · [Изменения сервера 0.2.12](https://github.com/evsikovas/consolecrypt-server/releases/tag/v0.2.12).
 - [Свой сервер в Docker и Kubernetes](docs/public/HOSTING.md).
 - Свой сервер: [справочник параметров](guide/ru.md#server-reference), [корпоративный вход — рецепты](guide/ru.md#server-idp), [параметры по способам установки](guide/ru.md#server-settings).
 - [Совместный доступ](docs/public/SHARING.md).
@@ -80,11 +83,9 @@
 - `guide/ru.md`, `guide/en.md`, `guide/es.md`, `guide/zh.md` — руководство, которое читается прямо на GitHub.
 - `assets/guide-content.js` — структурированный текст четырёх локалей.
 - `assets/guide/` — скриншоты и manifest с их происхождением/контрольными суммами.
-- `docs/public/` — инструкции, технические требования и заметки выпусков:
-  копия `docs/public` клиента и сервера, которую обновляет
-  `python3 scripts/sync-public-docs.py --client ../consolecrypt-client --server ../consolecrypt-server`
-  (`--check` только сообщает о расхождениях). Черновики заметок ещё не
-  выпущенной версии не копируются.
+- `docs/public/` — справочник на четырёх языках и заметки выпусков. Русские страницы находятся в корне, переводы в `en/`, `es/`, `zh/`. Для сравнения с исходными документами клиента и сервера используйте
+  `python3 scripts/sync-public-docs.py --client ../consolecrypt-client --server ../consolecrypt-server --check`.
+  Сверяйте изменения с каждой локализацией. Без `--check` скрипт перезапишет одноимённые русские страницы исходными материалами без локальных снимков и ссылок. Для импорта укажите отдельный существующий каталог через `--out`. Черновики будущих выпусков в импорт не входят.
 - `docs/brand/` — знак проекта.
 
 Команды в инструкциях сборки выполняются в соответствующем репозитории клиента
