@@ -1125,7 +1125,7 @@ Ctrl+K命令调色板在最小终端上仍然可用.
 
 8个开放演示标签:条形导航和标签计数.
 
-![德莫Android终点站及其专用钥匙栏.](../assets/guide/mobile-terminal-en.png)
+![德莫Android终点站及其专用钥匙栏.](../assets/guide/mobile-terminal-zh.png)
 
 德莫Android终点站及其专用钥匙栏.
 
@@ -2310,7 +2310,7 @@ Docker 和 Kubernetes 已归入“容器”文件夹。侧栏设置中可查看�
 >
 > 不要捕捉到秘密 或你的复苏套件。 本指南中的每个图像都使用演示数据. 在剪贴板被清除之前读取该剪贴板的应用程序,或者忽略提示的剪贴板管理器,可能已经保留了这个秘密.
 
-![Android:剪贴板清除时间,在背景中清除,并在演示界面中截图权限;这显示了UI,而不是在物理手机上执行.](../assets/guide/mobile-screen-capture-en.png)
+![Android:剪贴板清除时间,在背景中清除,并在演示界面中截图权限;这显示了UI,而不是在物理手机上执行.](../assets/guide/mobile-screen-capture-zh.png)
 
 Android:剪贴板清除时间,在背景中清除,并在演示界面中截图权限;这显示了UI,而不是在物理手机上执行.
 

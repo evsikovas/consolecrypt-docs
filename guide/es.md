@@ -1125,7 +1125,7 @@ Texto seleccionado en el centro de la historia de desplazamiento de la terminal 
 
 Ocho pestañas demo abiertas: navegación de tira y cuenta de pestañas.
 
-![Demo Android terminal con su barra especial.](../assets/guide/mobile-terminal-en.png)
+![Demo Android terminal con su barra especial.](../assets/guide/mobile-terminal-es.png)
 
 Demo Android terminal con su barra especial.
 
@@ -2310,7 +2310,7 @@ Si una aplicación puede bloquear la captura de pantalla depende del sistema ope
 >
 > No capture secretos revelados ni su Kit de Recuperación. Cada imagen de esta guía utiliza datos demo. Una aplicación que leyó el portapapeles antes de ser aclarada, o un gestor de portapapeles que ignora las pistas, puede haber guardado el secreto.
 
-![Android : el tiempo de limpieza del portapapeles, aclarando en el fondo y el permiso de captura de pantalla en la interfaz de demostración; esto muestra la interfaz de usuario, no la ejecución en un teléfono físico.](../assets/guide/mobile-screen-capture-en.png)
+![Android : el tiempo de limpieza del portapapeles, aclarando en el fondo y el permiso de captura de pantalla en la interfaz de demostración; esto muestra la interfaz de usuario, no la ejecución en un teléfono físico.](../assets/guide/mobile-screen-capture-es.png)
 
 Android : el tiempo de limpieza del portapapeles, aclarando en el fondo y el permiso de captura de pantalla en la interfaz de demostración; esto muestra la interfaz de usuario, no la ejecución en un teléfono físico.
 

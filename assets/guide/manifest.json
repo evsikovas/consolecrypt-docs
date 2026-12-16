@@ -10411,6 +10411,74 @@
       "generatorSha256": "8ef42fb5c09455eebd2baadc3fef48bc691851af4d6f517f801f17ae30cbbbd6",
       "captureNote": "Flutter widgets from v1.5.6 with synthetic data on Windows. The source build number differs from CI installer numbers.",
       "sha256": "b505c43abddca68988c8a3bf0432f221e991b752a1a312ed10743554ce59fa1d"
+    },
+    {
+      "name": "mobile-terminal-es",
+      "case": "mobile-terminal",
+      "locale": "es",
+      "platform": "Android widget-test rendering hosted on Windows",
+      "generator": "client/flutter/tool/mobile_preview.dart",
+      "reviewed": true,
+      "width": 824,
+      "height": 1830,
+      "sha256": "18a8dc679011f7020a27ecbb75d6e949610c3afd85c55dfbea520bb8ec46dc63",
+      "sourceRelease": "1.5.6",
+      "sourceCommit": "a3448e58d31a15352669030aa7a9769a2616ec9d",
+      "generatorCommit": "a3448e58d31a15352669030aa7a9769a2616ec9d",
+      "captureNote": "Released Flutter widgets with synthetic data, Windows test host and local font paths. Capture navigation adapted to current controls. Build labels use a dash in demo settings.",
+      "sourceVersion": "1.5.6+101090",
+      "capturedAt": "2026-12-16T12:14:45.600688+00:00"
+    },
+    {
+      "name": "mobile-terminal-zh",
+      "case": "mobile-terminal",
+      "locale": "zh",
+      "platform": "Android widget-test rendering hosted on Windows",
+      "generator": "client/flutter/tool/mobile_preview.dart",
+      "reviewed": true,
+      "width": 824,
+      "height": 1830,
+      "sha256": "21b4474d51ba3ea053dfa32c406a34e5ca5942b96bd5d69078128eb043262580",
+      "sourceRelease": "1.5.6",
+      "sourceCommit": "a3448e58d31a15352669030aa7a9769a2616ec9d",
+      "generatorCommit": "a3448e58d31a15352669030aa7a9769a2616ec9d",
+      "captureNote": "Released Flutter widgets with synthetic data, Windows test host and local font paths. Capture navigation adapted to current controls. Build labels use a dash in demo settings.",
+      "sourceVersion": "1.5.6+101090",
+      "capturedAt": "2026-12-16T12:14:48.205421+00:00"
+    },
+    {
+      "name": "mobile-screen-capture-es",
+      "case": "mobile-screen-capture",
+      "locale": "es",
+      "platform": "Android widget-test rendering hosted on Windows",
+      "generator": "client/flutter/tool/mobile_preview.dart",
+      "reviewed": true,
+      "width": 824,
+      "height": 1830,
+      "sha256": "88ba18f5d43666628c710bebb8e6691a292d4ddf1bf0a0ffd06626bc8eed722c",
+      "sourceRelease": "1.5.6",
+      "sourceCommit": "a3448e58d31a15352669030aa7a9769a2616ec9d",
+      "generatorCommit": "a3448e58d31a15352669030aa7a9769a2616ec9d",
+      "captureNote": "Released Flutter widgets with synthetic data, Windows test host and local font paths. Capture navigation adapted to current controls. Build labels use a dash in demo settings.",
+      "sourceVersion": "1.5.6+101090",
+      "capturedAt": "2026-12-16T12:14:47.271363+00:00"
+    },
+    {
+      "name": "mobile-screen-capture-zh",
+      "case": "mobile-screen-capture",
+      "locale": "zh",
+      "platform": "Android widget-test rendering hosted on Windows",
+      "generator": "client/flutter/tool/mobile_preview.dart",
+      "reviewed": true,
+      "width": 824,
+      "height": 1830,
+      "sha256": "8081ea7a920fec1add11d2976039ac407ac40f2e4e9a37db32d4441176a6bb09",
+      "sourceRelease": "1.5.6",
+      "sourceCommit": "a3448e58d31a15352669030aa7a9769a2616ec9d",
+      "generatorCommit": "a3448e58d31a15352669030aa7a9769a2616ec9d",
+      "captureNote": "Released Flutter widgets with synthetic data, Windows test host and local font paths. Capture navigation adapted to current controls. Build labels use a dash in demo settings.",
+      "sourceVersion": "1.5.6+101090",
+      "capturedAt": "2026-12-16T12:14:49.304215+00:00"
     }
   ],
   "releaseSeries": "1.5",
@@ -10427,5 +10495,5 @@
     "1.2.1+86012",
     "1.5.6+101090"
   ],
-  "updatedAt": "2026-12-16T11:59:58.180707+00:00"
+  "updatedAt": "2026-12-16T12:15:30.217694+00:00"
 }

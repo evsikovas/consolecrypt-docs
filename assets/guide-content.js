@@ -2878,7 +2878,13 @@ export const guideSections = [
         },
         "width": 824,
         "height": 1830,
-        "layout": "phone"
+        "layout": "phone",
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ]
       },
       {
         "name": "terminal-ssh-metrics",
@@ -7152,7 +7158,13 @@ export const guideSections = [
       },
       "width": 824,
       "height": 1830,
-      "layout": "phone"
+      "layout": "phone",
+      "locales": [
+        "ru",
+        "en",
+        "es",
+        "zh"
+      ]
     },
     "images": [
       {
