@@ -1065,6 +1065,8 @@ The agent journals terminal output and resize events on the host. **End session*
 
 For heavy terminal output, enable **Large output** in **Agent settings** before reopening the session. The panel reports when the server uses normal output instead. End active sessions before updating or removing the component. Removing the service preserves journals.
 
+SSH in as the same user. Run `cc-session ls` to list sessions and `cc-session attach deploy` to join deploy. A unique ID prefix also works. Press `Ctrl+]` to leave the process running. From another terminal, `cc-session detach deploy` disconnects the sole viewer. With multiple viewers, press `Ctrl+]` in the window you want to detach. Running `cc-session kill deploy` and typing `yes` ends the session for everyone.
+
 ![Ops can be reopened. Archive has ended and can be removed from the list.](../assets/guide/ssh-agent-en.png)
 
 Ops can be reopened. Archive has ended and can be removed from the list.
@@ -1079,9 +1081,17 @@ In **Tasks**, select an entry or choose **Find a task by ID** and paste the 32-c
 
 For an individual task, allow CLI status checks only or also share output. Review the command and arguments before approval. Logs can contain application data. A task ID alone grants no read access.
 
-![A finished hostname task and the option to look up a result by ID.](../assets/guide/ssh-tasks-en.png)
+Choose **Select**, mark one or more finished tasks and confirm deletion. Commands, output and attachments are removed from the host for all devices. The agent retains the ID to prevent duplicate execution. Running tasks cannot be selected.
 
-A finished hostname task and the option to look up a result by ID.
+When an update is available, wait for tasks to finish, end active sessions and click **Update agent**. Detaching leaves a session active. An installation as root links /usr/local/bin/cc-session only if that name is free. Shell profiles stay unchanged.
+
+![Update the agent, find a task by ID or select tasks.](../assets/guide/ssh-tasks-en.png)
+
+Update the agent, find a task by ID or select tasks.
+
+![Two finished tasks are selected while deploy keeps running.](../assets/guide/agent-select-en.png)
+
+Two finished tasks are selected while deploy keeps running.
 
 [Paste multiple lines in PowerShell](#local-terminals-powershell-paste)
 
@@ -1392,7 +1402,7 @@ Open a folder on your computer or an SSH server. Switch between files, edit code
 
 2. Select a file in the project tree. To run a command, click the terminal icon below the file. Choose a shell for a local project. For an SSH project, the terminal opens on the same server.
 
-**In this chapter** [File autosave](#editor-editor-autosave) · [Project chat and file creation](#editor-project-chat)
+**In this chapter** [File autosave](#editor-editor-autosave) · [Project chat and file creation](#editor-project-chat) · [Two files side by side](#editor-split) · [Git changes and branches](#editor-git) · [Large log files](#editor-logs)
 
 <a id="editor-editor-autosave"></a>
 
@@ -1412,9 +1422,49 @@ Open a folder in the editor and select **Editor** in AI chat. When you switch fi
 
 Ask for a README.md. Select the folder where this chat may create files. Check paths and drafts, resolve conflicts with existing files and save the changes you want. You can revoke folder access.
 
+Compare the AI suggestion with your previous draft before saving. If the file also changed on disk, review the three versions and choose the changes to keep. Chat displays Markdown lists and code blocks.
+
 ![The folder picker limits where this project chat can create files.](../assets/guide/project-ai-en.png)
 
 The folder picker limits where this project chat can create files.
+
+<a id="editor-split"></a>
+
+### Two files side by side
+
+Open vars.yml, then playbook.yml. In the top toolbar, open the command palette, choose **Open beside current file** and select vars.yml. Drag the divider to resize the panes. Each scrolls independently. Use the split button to view two parts of one file.
+
+The command palette, quick file picker and project search work even before you open a file. In a terminal, the same actions on the right target the active editor project. Remap shortcuts in ConsoleCrypt settings.
+
+![A playbook and its variables side by side.](../assets/guide/editor-split-en.png)
+
+A playbook and its variables side by side.
+
+<a id="editor-git"></a>
+
+### Git changes and branches
+
+Open a local or SSH repository. Save your edits and select Git. Check the branch or create one. Select a file to review the diff and click **+** to stage it. Check the staged files, enter a message and commit. Use the history tab to inspect earlier commits.
+
+**Fetch** refreshes remote branches. **Pull** fast-forwards the current branch. If the branches diverge, reconcile them first. Check the destination branch before **Push**.
+
+![The timeout in vars.yml changes from 15 to 30 seconds.](../assets/guide/editor-git-en.png)
+
+The timeout in vars.yml changes from 15 to 30 seconds.
+
+<a id="editor-logs"></a>
+
+### Large log files
+
+Select a UTF-8 text file larger than 4 MiB in a local or SFTP project and confirm read-only mode. The editor loads sections on demand, so you can read a 1–2 GB log without loading it all at once. Search covers the current section. Jump to the end and select **Follow new lines**. You can copy text but cannot save edits in this mode.
+
+![Confirm read-only mode for a large file.](../assets/guide/editor-log-open-en.png)
+
+Confirm read-only mode for a large file.
+
+![The api.log viewer and section controls.](../assets/guide/editor-log-en.png)
+
+The api.log viewer and section controls.
 
 ![compose.yaml and a terminal in the project directory](../assets/guide/editor-workspace-en.png)
 
@@ -1712,7 +1762,7 @@ Build an Ansible project from playbooks and roles in the library. Choose a runne
 
 6. In Library, the header groups the run, import and project settings actions. After starting a playbook, open Jobs to check the result, or open Schedules to set up a recurring run.
 
-**In this chapter** [Targets and run mode](#automation-automation-targets) · [Library projects](#automation-projects) · [Installing the ConsoleCrypt agent for automation](#automation-runner-install) · [Connecting a runner from another device](#automation-runner-sync) · [Checking a job after a disconnect](#automation-background-jobs)
+**In this chapter** [Targets and run mode](#automation-automation-targets) · [Library projects](#automation-projects) · [Installing the ConsoleCrypt agent for automation](#automation-runner-install) · [Connecting a runner from another device](#automation-runner-sync) · [Checking a job after a disconnect](#automation-background-jobs) · [Ansible editor](#automation-editor)
 
 <a id="automation-automation-targets"></a>
 
@@ -1785,6 +1835,16 @@ The service agent continues an accepted job while the client is closed. Reconnec
 ![The history shows successful, failed and cancelled jobs. The action bar stays in place while you scroll.](../assets/guide/agent-jobs-en.png)
 
 The history shows successful, failed and cancelled jobs. The action bar stays in place while you scroll.
+
+<a id="automation-editor"></a>
+
+### Ansible editor
+
+In the Library, open a project and select a playbook and variables file in the tree on the left. Switch tabs or use the minimap, project search, command palette and editor shortcuts. The right panel includes editor commands and Ansible actions. Save, select **Validate and run**, then check the runner and targets.
+
+![A playbook and variables in separate Library tabs.](../assets/guide/automation-editor-en.png)
+
+A playbook and variables in separate Library tabs.
 
 > **Keep in mind**
 >

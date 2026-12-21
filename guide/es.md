@@ -1065,6 +1065,8 @@ El agente guarda en el servidor la salida y los cambios de tamaño de la termina
 
 Para una salida extensa, activa **Salida de gran volumen** en **Ajustes del agente** antes de volver a abrir la sesión. El panel avisa si el servidor usa el modo normal. Finaliza las sesiones antes de actualizar o eliminar el componente. Los registros se conservan al quitar el servicio.
 
+Conéctate por SSH con el mismo usuario. Usa `cc-session ls` para listar sesiones y `cc-session attach deploy` para abrir deploy. También puedes indicar un prefijo único del ID. Pulsa `Ctrl+]` para salir sin detener el proceso. Desde otro terminal, `cc-session detach deploy` desconecta al único participante. Si hay varios, pulsa `Ctrl+]` en la ventana correspondiente. Ejecutar `cc-session kill deploy` y escribir `yes` termina la sesión para todos.
+
 ![Puedes volver a abrir Ops. Archive ha terminado y puedes quitarla de la lista.](../assets/guide/ssh-agent-es.png)
 
 Puedes volver a abrir Ops. Archive ha terminado y puedes quitarla de la lista.
@@ -1079,9 +1081,17 @@ En **Tareas**, selecciona una entrada o pulsa **Buscar tarea por ID** y pega el 
 
 En cada tarea puedes permitir a la CLI consultar solo el estado o también leer la salida. Revisa la orden y los argumentos antes de confirmar. Los registros pueden incluir datos de la aplicación. El ID por sí solo no da acceso.
 
-![Tarea hostname finalizada y búsqueda de resultados por ID.](../assets/guide/ssh-tasks-es.png)
+Pulsa **Seleccionar**, marca una o varias tareas finalizadas y confirma el borrado. Se eliminan del servidor los comandos, las salidas y los adjuntos para todos los dispositivos. El agente conserva el ID para impedir ejecuciones duplicadas. Las tareas activas no se pueden seleccionar.
 
-Tarea hostname finalizada y búsqueda de resultados por ID.
+Cuando haya una actualización, espera a que terminen las tareas, finaliza las sesiones y pulsa **Actualizar agente**. Desconectarte deja la sesión activa. La instalación como root crea el enlace /usr/local/bin/cc-session si el nombre está libre. Los perfiles del intérprete no cambian.
+
+![Actualización del agente, búsqueda por ID y selección de tareas.](../assets/guide/ssh-tasks-es.png)
+
+Actualización del agente, búsqueda por ID y selección de tareas.
+
+![Dos tareas finalizadas seleccionadas mientras deploy sigue en marcha.](../assets/guide/agent-select-es.png)
+
+Dos tareas finalizadas seleccionadas mientras deploy sigue en marcha.
 
 [Pegar varias líneas en PowerShell](#local-terminals-powershell-paste)
 
@@ -1392,7 +1402,7 @@ Abre una carpeta en tu equipo o en un servidor SSH. Cambia de archivo, edita có
 
 2. Selecciona un archivo en el árbol del proyecto. Para ejecutar un comando, pulsa el icono del terminal debajo del archivo. En un proyecto local puedes elegir la shell. En uno remoto, el terminal se abre en el mismo servidor SSH.
 
-**En este capítulo** [Guardado automático de archivos](#editor-editor-autosave) · [Chat del proyecto y creación de archivos](#editor-project-chat)
+**En este capítulo** [Guardado automático de archivos](#editor-editor-autosave) · [Chat del proyecto y creación de archivos](#editor-project-chat) · [Dos archivos en paralelo](#editor-split) · [Cambios y ramas de Git](#editor-git) · [Registros grandes](#editor-logs)
 
 <a id="editor-editor-autosave"></a>
 
@@ -1412,9 +1422,49 @@ Abre una carpeta en el editor y elige **Editor** en el chat de IA. La conversaci
 
 Pide un README.md. Elige la carpeta donde este chat puede crear archivos. Revisa las rutas y los borradores, resuelve los conflictos con archivos existentes y guarda los cambios deseados. Puedes revocar el permiso.
 
+Antes de guardar, compara la propuesta de la IA con el borrador anterior. Si el archivo también cambió en disco, revisa las tres versiones y elige qué conservar. El chat muestra listas y bloques de código Markdown.
+
 ![La carpeta elegida limita dónde puede crear archivos este chat.](../assets/guide/project-ai-es.png)
 
 La carpeta elegida limita dónde puede crear archivos este chat.
+
+<a id="editor-split"></a>
+
+### Dos archivos en paralelo
+
+Abre vars.yml y después playbook.yml. En la barra superior abre la paleta de comandos, elige **Abrir al lado del archivo actual** y selecciona vars.yml. Arrastra el separador para ajustar el ancho. Cada panel tiene su propio desplazamiento. Usa el botón de división para ver dos secciones del mismo archivo.
+
+Puedes usar la paleta, el acceso rápido a archivos y la búsqueda del proyecto sin abrir un archivo. Desde el terminal, estas acciones del panel derecho usan el proyecto activo del editor. Cambia los atajos en los ajustes de ConsoleCrypt.
+
+![El playbook y sus variables en paralelo.](../assets/guide/editor-split-es.png)
+
+El playbook y sus variables en paralelo.
+
+<a id="editor-git"></a>
+
+### Cambios y ramas de Git
+
+Abre un repositorio local o por SSH. Guarda los cambios y pulsa Git. Comprueba la rama o crea una. Selecciona un archivo, revisa las diferencias y pulsa **+** para prepararlo. Revisa la selección, escribe el mensaje y crea el commit. Consulta el historial en el mismo panel.
+
+**Fetch** actualiza las referencias remotas. **Pull** solo permite avance rápido. Si las ramas han divergido, integra los cambios primero. Comprueba la rama de destino antes de pulsar **Push**.
+
+![El tiempo de espera en vars.yml pasa de 15 a 30 segundos.](../assets/guide/editor-git-es.png)
+
+El tiempo de espera en vars.yml pasa de 15 a 30 segundos.
+
+<a id="editor-logs"></a>
+
+### Registros grandes
+
+Elige un archivo UTF-8 de más de 4 MiB en el árbol local o por SFTP y confirma la apertura en modo de solo lectura. El editor carga el contenido por partes, incluso con registros de 1–2 GB. La búsqueda se limita a la parte actual. Ve al final y activa **Seguir las líneas nuevas**. Puedes copiar texto, pero no guardar cambios.
+
+![Confirmación de apertura en modo de solo lectura.](../assets/guide/editor-log-open-es.png)
+
+Confirmación de apertura en modo de solo lectura.
+
+![El visor de api.log y los controles de navegación por secciones.](../assets/guide/editor-log-es.png)
+
+El visor de api.log y los controles de navegación por secciones.
 
 ![compose.yaml y el terminal en el directorio del proyecto](../assets/guide/editor-workspace-es.png)
 
@@ -1712,7 +1762,7 @@ Crea en la biblioteca un proyecto Ansible con playbooks y roles. Elige el ejecut
 
 6. En Biblioteca, la barra superior reúne las acciones de ejecución, importación y configuración del proyecto. Después de iniciar un playbook, abra Tareas para consultar el resultado o Programaciones para configurar una ejecución periódica.
 
-**En este capítulo** [Destinos y modo de ejecución](#automation-automation-targets) · [Proyectos de la biblioteca](#automation-projects) · [Instalar el agente de ConsoleCrypt para la automatización](#automation-runner-install) · [Conectar un ejecutor de otro dispositivo](#automation-runner-sync) · [Comprobar un trabajo tras una desconexión](#automation-background-jobs)
+**En este capítulo** [Destinos y modo de ejecución](#automation-automation-targets) · [Proyectos de la biblioteca](#automation-projects) · [Instalar el agente de ConsoleCrypt para la automatización](#automation-runner-install) · [Conectar un ejecutor de otro dispositivo](#automation-runner-sync) · [Comprobar un trabajo tras una desconexión](#automation-background-jobs) · [Editor de Ansible](#automation-editor)
 
 <a id="automation-automation-targets"></a>
 
@@ -1785,6 +1835,16 @@ El agente continúa el trabajo aceptado aunque cierres el cliente. Al reconectar
 ![El historial distingue trabajos correctos, fallidos y cancelados. La barra permanece fija al desplazarte.](../assets/guide/agent-jobs-es.png)
 
 El historial distingue trabajos correctos, fallidos y cancelados. La barra permanece fija al desplazarte.
+
+<a id="automation-editor"></a>
+
+### Editor de Ansible
+
+En la biblioteca, abre un proyecto y elige el playbook y las variables en el árbol izquierdo. Usa las pestañas, el minimapa, la búsqueda del proyecto, la paleta y los atajos del editor. El panel derecho reúne comandos del editor y acciones de Ansible. Guarda, pulsa **Validar y ejecutar** y comprueba el Runner y los destinos.
+
+![El playbook y las variables en pestañas de la biblioteca.](../assets/guide/automation-editor-es.png)
+
+El playbook y las variables en pestañas de la biblioteca.
 
 > **Ten en cuenta**
 >

@@ -1065,6 +1065,8 @@ Ops 标签页已连接服务器上的进程。“转到后台”会返回普通 
 
 若输出量较大，请在“代理设置”中启用“大量输出”，下次打开会话时生效。如果服务器使用普通模式，面板会提示。更新或移除组件前请结束活动会话。移除服务后仍会保留日志。
 
+用同一账号通过 SSH 登录。执行 `cc-session ls` 列出会话，执行 `cc-session attach deploy` 加入 deploy，也可以使用唯一的 ID 前缀。按 `Ctrl+]` 断开并保留进程。只有一个连接时，可从其他终端运行 `cc-session detach deploy`。有多个连接时，请在要断开的窗口按 `Ctrl+]`。执行 `cc-session kill deploy` 并输入 `yes` 会为所有人终止该会话。
+
 ![可重新打开 Ops。Archive 已结束，可以从列表中移除。](../assets/guide/ssh-agent-zh.png)
 
 可重新打开 Ops。Archive 已结束，可以从列表中移除。
@@ -1079,9 +1081,17 @@ Ops 标签页已连接服务器上的进程。“转到后台”会返回普通 
 
 每个任务可仅授权 CLI 查看状态，也可额外允许读取输出。确认前检查命令和参数，日志中可能包含应用数据。仅凭任务 ID 无法获得读取权限。
 
-![已完成的 hostname 任务和按 ID 查询结果的入口。](../assets/guide/ssh-tasks-zh.png)
+点击**选择**，勾选一个或多个已结束的任务并确认删除。主机上的命令、输出和附件将从所有设备的视图中消失。代理保留任务 ID 以防重复执行。无法选择运行中的任务。
 
-已完成的 hostname 任务和按 ID 查询结果的入口。
+有更新时，等待任务完成，结束活动会话，再点击**更新代理**。仅断开连接会保留活动会话。以 root 安装时，只有在名称未被占用时才会创建 /usr/local/bin/cc-session 链接。不会更改 shell 配置。
+
+![更新代理、按 ID 查找和选择任务。](../assets/guide/ssh-tasks-zh.png)
+
+更新代理、按 ID 查找和选择任务。
+
+![已选中两个已完成的任务，deploy 仍在运行。](../assets/guide/agent-select-zh.png)
+
+已选中两个已完成的任务，deploy 仍在运行。
 
 [在 PowerShell 中粘贴多行文本](#local-terminals-powershell-paste)
 
@@ -1392,7 +1402,7 @@ reports 文件夹中 monthly-report.pdf 的文件菜单。旁边的 Team NAS 标
 
 2. 在项目文件树中选择文件。要运行命令，请点击文件下方的终端图标。本地项目可以选择 shell，SSH 项目的终端会连接到同一台服务器。
 
-**本章内容** [文件自动保存](#editor-editor-autosave) · [项目聊天与创建文件](#editor-project-chat)
+**本章内容** [文件自动保存](#editor-editor-autosave) · [项目聊天与创建文件](#editor-project-chat) · [并排编辑两个文件](#editor-split) · [Git 更改和分支](#editor-git) · [大型日志文件](#editor-logs)
 
 <a id="editor-editor-autosave"></a>
 
@@ -1412,9 +1422,49 @@ reports 文件夹中 monthly-report.pdf 的文件菜单。旁边的 Team NAS 标
 
 请助手创建 README.md。选择允许当前聊天创建文件的文件夹。检查路径和草稿，解决与已有文件的冲突，再保存所需更改。可随时撤销文件夹权限。
 
+保存前，先将 AI 建议与原草稿进行比较。如果磁盘文件也已更改，请在三方合并视图中选择要保留的片段。聊天支持 Markdown 列表和代码块。
+
 ![所选文件夹限定了项目聊天可创建文件的范围。](../assets/guide/project-ai-zh.png)
 
 所选文件夹限定了项目聊天可创建文件的范围。
+
+<a id="editor-split"></a>
+
+### 并排编辑两个文件
+
+先打开 vars.yml，再打开 playbook.yml。在顶部工具栏打开命令面板，选择**在侧边打开**，再选择 vars.yml。拖动分隔线调整宽度。两侧可独立滚动。要同时查看同一文件的两处内容，请点击拆分按钮。
+
+即使尚未打开文件，也可使用命令面板、快速打开和项目搜索。在终端右侧面板使用这些命令时，操作对象是编辑器中的当前项目。可在 ConsoleCrypt 设置中修改快捷键。
+
+![并排查看剧本和变量。](../assets/guide/editor-split-zh.png)
+
+并排查看剧本和变量。
+
+<a id="editor-git"></a>
+
+### Git 更改和分支
+
+打开本地或 SSH 仓库。保存修改并点击 Git，确认当前分支或创建分支。选择文件查看差异，点击 **+** 暂存。核对暂存文件，输入提交说明并提交。在历史记录中查看以前的提交。
+
+获取操作会更新远程分支信息。拉取只支持快进。如果分支已分叉，请先整合更改。推送前请确认目标分支。
+
+![vars.yml 中的超时时间从 15 秒改为 30 秒。](../assets/guide/editor-git-zh.png)
+
+vars.yml 中的超时时间从 15 秒改为 30 秒。
+
+<a id="editor-logs"></a>
+
+### 大型日志文件
+
+从本地或 SFTP 项目树选择大于 4 MiB 的 UTF-8 文本文件，确认以只读模式打开。编辑器按需分段加载，可直接阅读 1–2 GB 的日志。搜索范围仅限当前分段。跳到末尾并开启**跟踪新行**。此模式允许复制文本，无法保存修改。
+
+![确认以只读模式打开大文件。](../assets/guide/editor-log-open-zh.png)
+
+确认以只读模式打开大文件。
+
+![分段浏览 api.log。](../assets/guide/editor-log-zh.png)
+
+分段浏览 api.log。
 
 ![项目目录中的 compose.yaml 文件和终端](../assets/guide/editor-workspace-zh.png)
 
@@ -1712,7 +1762,7 @@ Linuxx64:选择并安装本地CPU模型. 下载前合成状态.
 
 6. 在资料库中，运行、导入和项目设置都位于顶部工具栏。启动剧本后，在任务页查看结果，或打开调度页设置周期性运行。
 
-**本章内容** [运行目标和模式](#automation-automation-targets) · [项目库](#automation-projects) · [安装用于自动化的 ConsoleCrypt 代理](#automation-runner-install) · [连接其他设备上的执行器](#automation-runner-sync) · [断线后检查作业](#automation-background-jobs)
+**本章内容** [运行目标和模式](#automation-automation-targets) · [项目库](#automation-projects) · [安装用于自动化的 ConsoleCrypt 代理](#automation-runner-install) · [连接其他设备上的执行器](#automation-runner-sync) · [断线后检查作业](#automation-background-jobs) · [Ansible 编辑器](#automation-editor)
 
 <a id="automation-automation-targets"></a>
 
@@ -1785,6 +1835,16 @@ Noble 已支持 SSH 会话，运行 Ansible 还需安装自动化组件。
 ![历史记录区分成功、失败和已取消的作业。滚动时操作栏保持固定。](../assets/guide/agent-jobs-zh.png)
 
 历史记录区分成功、失败和已取消的作业。滚动时操作栏保持固定。
+
+<a id="automation-editor"></a>
+
+### Ansible 编辑器
+
+在资料库打开项目，从左侧文件树选择剧本和变量文件。可使用标签页、缩略图、项目搜索、命令面板和编辑器快捷键。右侧面板包含编辑器命令和 Ansible 操作。保存后点击验证并运行，核对 Runner 和目标主机。
+
+![在资料库的不同标签页中打开剧本和变量。](../assets/guide/automation-editor-zh.png)
+
+在资料库的不同标签页中打开剧本和变量。
 
 > **注意**
 >

@@ -151,28 +151,9 @@ GitHub 发行时使用SHA-256检查固定在剧本中.
   仅作为 SQLCipher `libsqlite3-sys` 的后端
 - 仅允许 git 源`github.com/evsikovas/consolecrypt-server`
   `cc-protocol`关于审计;
-- 自己的箱子 - `cc-*`, `publish = false`, `AGPL-3.0-only` :新模块
-  它不需要编辑许可证的例外情况,而且剧本拒绝任何其他许可证。
-  未公布的箱子。
-
-例外只自觉地:在`ignore`文件`deny.toml`中(或)
-`[[IgnoredVulns]]`),`osv-scanner.toml`中带有理事会的识别号,理由,
-(b) 期限不超过三个月。 现已通过:
-
-- SSH 和 RDP 使用 `rsa` 0.10.0，无需审计例外。发布前检查代理和所有 Runner 依赖锁定文件。
-- `RUSTSEC-2026-0543` 例外仅适用于已停止维护的 `chrono`。
-  请先测试时间戳和签名的兼容性，并在 2027 年 1 月 21 日前复核。
-- `RUSTSEC-2024-0429` (glib 0.17.10 in GTK3 插件): 本地
-  上游后港. 它的源代码, 构建连接和锁文件都受到保护
-  `client/security-backports.json`; 优化Linux - 测试是强制性的.
-  `client/native-deny.toml`中的例外不允许原始登记处版本.
-- `RUSTSEC-2026-0459``libsqlite3-sys`0.38.2): SQLite固定
-  e5bf1198被移植到内置引擎SQLite和SQLCipher. Heshi.
-  C码,信头和构建脚本也被覆盖;测试会编译现实世界的代码.
-  WAL读取并检查阴性控制. 有条件排除
-  OSV直到2026-12-09只对这个本地的后港有效.
-  允许一个注册包。 更新为0.39.1,没有单独的固定
-  SQLCipher是不够的。 详细情况:`SECURITY.md`.
+- 自有模块使用 `cc-*` 前缀、`AGPL-3.0-only` 许可证和 `publish = false`。检查程序会核对内置 RSCode 的路径、版本、两份许可证（`Apache-2.0 AND MIT`）以及应用内的声明。
+- GLib、SQLite 和 SQLCipher 依赖已包含修复。请查看 `security-exceptions.toml` 中的现行规则。临时例外需要记录原因、负责人和复查日期。
+- 更改 `client/rust/Cargo.lock` 后，请为两种架构重新构建 Runner 软件包。依次运行 `python3 client/session-agent/verify_bundle.py` 和 `python3 client/session-agent/verify_service_bundles.py`，确认运行环境、二进制文件和依赖项的校验和一致。
 
 货物通过OSV/GHSA对根图和
 原生的蝶形插件 。 工具错误或不完整的回答停止

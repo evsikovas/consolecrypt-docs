@@ -151,29 +151,9 @@ Politics `deny.toml`:
   only as a backend of SQLCipher `libsqlite3-sys`
 - git source allowed only `github.com/evsikovas/consolecrypt-server`
   `cc-protocol` on audit;
-- own crates - `cc-*`, `publish = false`, `AGPL-3.0-only`: new module
-  It does not require editing of license exceptions, and the script rejects any other licenses.
-  unpublished crate.
-
-The exception is made only consciously: in `ignore` file `deny.toml` (or
-`[[IgnoredVulns]]` in `osv-scanner.toml` with the council identifier, reason,
-the owner and the date of the review; the period is not more than three months. It has now been adopted:
-
-- SSH and RDP use `rsa` 0.10.0 without an audit exception. The agent and all
-  Runner locks are checked before release.
-- `RUSTSEC-2026-0543` covers unmaintained `chrono` only. Review by
-  2027-01-21 after testing timestamp and signature compatibility.
-- `RUSTSEC-2024-0429` (glib 0.17.10 in GTK3 plugin): local
-  upstream-backport. Its source code, build connection and lockfile are protected
-  `client/security-backports.json`; optimized Linux-test is mandatory.
-  The exception in `client/native-deny.toml` does not allow the original registry version.
-- `RUSTSEC-2026-0459` `libsqlite3-sys` 0.38.2): SQLite fix
-  e5bf1198 is ported to both built-in engines, SQLite and SQLCipher. heshi
-  C-codes, headers and build scripts are also covered; the test compiles real-world codes.
-  WAL reads and checks for negative control. Conditional exclusion
-  OSV until 2026-12-09 is valid only for this local backport.
-  Allows a registry package. Update to 0.39.1 without separate fix
-  SQLCipher is not enough. Details: `SECURITY.md`.
+- First-party crates use the `cc-*` prefix, `AGPL-3.0-only` and `publish = false`. The audit checks the vendored RSCode path, version, both licenses (`Apache-2.0 AND MIT`) and notices shipped with the application.
+- The GLib, SQLite and SQLCipher dependencies include the fixes. See `security-exceptions.toml` for the current policy. Document a reason, owner and review date for any temporary exception.
+- After changing `client/rust/Cargo.lock`, rebuild Runner bundles for both architectures. Run `python3 client/session-agent/verify_bundle.py` followed by `python3 client/session-agent/verify_service_bundles.py`. Check the runtime, binary and dependency checksums.
 
 Cargo is further verified via OSV/GHSA for both root graphs and
 Native Flutter plugins. Tool error or incomplete answer stops

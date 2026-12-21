@@ -151,29 +151,9 @@ Política `deny.toml` :
   sólo como backend de SQLCipher `libsqlite3-sys`
 - git source allowed only `github.com/evsikovas/consolecrypt-server`
   `cc-protocol` sobre auditoría;
-- propias cajas - `cc-*` , `publish = false` , `AGPL-3.0-only` : nuevo módulo
-  No requiere la edición de excepciones de licencia, y el script rechaza cualquier otra licencia.
-  Una caja inédita.
-
-La excepción se hace solamente conscientemente: en `ignore` archivo `deny.toml` (o
-`[[IgnoredVulns]]` en `osv-scanner.toml` con el identificador del consejo, razón,
-el propietario y la fecha de la revisión; el período no es más de tres meses. Se ha adoptado ahora:
-
-- SSH y RDP usan `rsa` 0.10.0 sin excepciones. El agente y las dependencias de
-  Runner se verifican antes de publicar.
-- `RUSTSEC-2026-0543` solo cubre `chrono`, que ya no recibe mantenimiento.
-  Revisar antes del 21 de enero de 2027 tras verificar las fechas y las firmas.
-- `RUSTSEC-2024-0429` (glib 0.17.10 en el plugin GTK3): local
-  en el puerto de arriba. Su código fuente, conexión de construcción y archivo de bloqueo están protegidos
-  `client/security-backports.json` ; optimizado Linux - la prueba es obligatoria.
-  La excepción en `client/native-deny.toml` no permite la versión original del registro.
-- `RUSTSEC-2026-0459` `libsqlite3-sys` 0.38.2): Corrección SQLite
-  e5bf1198 es portado a ambos motores incorporados, SQLite y SQLCipher. heshi
-  C-códigos, encabezados y scripts de construcción también están cubiertos; la prueba compila códigos del mundo real.
-  WAL lee y comprueba el control negativo. Exclusión condicional
-  OSV hasta 2026-12-09 es válido sólo para este backport local.
-  Permite un paquete de registro. Actualización a 0.39.1 sin solución separada
-  SQLCipher no es suficiente. Detalles: `SECURITY.md` .
+- Los módulos propios usan el prefijo `cc-*`, `AGPL-3.0-only` y `publish = false`. La verificación comprueba la ruta de RSCode, la versión, ambas licencias (`Apache-2.0 AND MIT`) y los avisos incluidos en la aplicación.
+- Las dependencias GLib, SQLite y SQLCipher incluyen las correcciones. Consulta la política en `security-exceptions.toml`. Para cada excepción temporal indica el motivo, el responsable y la fecha de revisión.
+- Si cambia `client/rust/Cargo.lock`, vuelve a compilar los paquetes de Runner para ambas arquitecturas. Ejecuta `python3 client/session-agent/verify_bundle.py` y después `python3 client/session-agent/verify_service_bundles.py`. Comprueba las sumas de verificación del entorno, los binarios y las dependencias.
 
 Cargo se verifica más a través de OSV/GHSA para ambos gráficos raíz y
 plugins Native Flutter. Error de la herramienta o respuesta incompleta para

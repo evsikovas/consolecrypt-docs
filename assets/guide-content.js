@@ -3015,13 +3015,13 @@ export const guideSections = [
       {
         "name": "ssh-tasks",
         "caption": {
-          "ru": "Выполненная команда hostname и поиск сохранённого результата по ID.",
-          "en": "A finished hostname task and the option to look up a result by ID.",
-          "es": "Tarea hostname finalizada y búsqueda de resultados por ID.",
-          "zh": "已完成的 hostname 任务和按 ID 查询结果的入口。"
+          "ru": "Обновление агента, поиск по ID и выбор задач.",
+          "en": "Update the agent, find a task by ID or select tasks.",
+          "es": "Actualización del agente, búsqueda por ID y selección de tareas.",
+          "zh": "更新代理、按 ID 查找和选择任务。"
         },
-        "width": 1280,
-        "height": 800,
+        "width": 1440,
+        "height": 900,
         "locales": [
           "ru",
           "en",
@@ -3029,6 +3029,24 @@ export const guideSections = [
           "zh"
         ],
         "part": "ssh-tasks"
+      },
+      {
+        "name": "agent-select",
+        "part": "ssh-tasks",
+        "caption": {
+          "ru": "Выбраны две завершённые задачи. Задание deploy продолжает работать.",
+          "en": "Two finished tasks are selected while deploy keeps running.",
+          "es": "Dos tareas finalizadas seleccionadas mientras deploy sigue en marcha.",
+          "zh": "已选中两个已完成的任务，deploy 仍在运行。"
+        },
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "width": 1440,
+        "height": 900
       }
     ],
     "image": {
@@ -3142,10 +3160,10 @@ export const guideSections = [
           "zh": "重新连接与服务器保存的内容"
         },
         "body": {
-          "ru": "После обрыва связи или перезапуска клиента откройте тот же хост под тем же пользователем Linux. В «Агент ConsoleCrypt → Сессии» обновите список и нажмите «Открыть» у работающей сессии. Снова выполните `echo $$`. У той же оболочки PID сохранится. Создание новой сессии запустит другую оболочку.\n\nНесколько устройств могут открыть одну сессию. Каждое отсоединяется отдельно, но все видят один процесс и ввод попадает в общую оболочку. Договоритесь, кто вводит команды. Старый агент может разрешать только одно подключение.\n\nАгент хранит журнал вывода и изменений размера терминала на хосте. «Завершить сессию» останавливает процесс на всех устройствах. «Убрать из списка» скрывает завершённую запись. В обоих случаях журнал остаётся. История не восстанавливает завершённый процесс после перезагрузки сервера.\n\nВ «Настройках агента» включите «Большой вывод» перед следующим подключением к сессии с длинным журналом. Если сервер выбрал обычный режим, панель сообщит об этом. Перед обновлением или удалением компонента завершите работающие сессии. Удаление службы сохраняет журналы.",
-          "en": "After a disconnect or client restart, reconnect to the same host as the same Linux user. Refresh **ConsoleCrypt agent → Sessions** and select **Open** on the running session. Run `echo $$` again. The same shell keeps its PID. Creating a new session starts a different shell.\n\nSeveral devices can open one session. Each can detach independently, but everyone sees the same process and input goes to the same shell. Coordinate who types. Older agents may accept only one connection.\n\nThe agent journals terminal output and resize events on the host. **End session** stops the process for every device. **Remove from list** hides a finished entry. Both leave the journal on the server. History cannot revive a process after a server reboot.\n\nFor heavy terminal output, enable **Large output** in **Agent settings** before reopening the session. The panel reports when the server uses normal output instead. End active sessions before updating or removing the component. Removing the service preserves journals.",
-          "es": "Tras una desconexión o un reinicio del cliente, vuelve al mismo equipo con el mismo usuario de Linux. Actualiza **Agente de ConsoleCrypt → Sesiones** y pulsa **Abrir** en la sesión activa. Repite `echo $$`. El mismo intérprete conserva su PID. Crear otra sesión inicia otro intérprete.\n\nVarios dispositivos pueden abrir la misma sesión y desconectarse por separado. Todos ven el mismo proceso y escriben en el mismo intérprete. Acordad quién escribe. Un agente antiguo puede admitir una sola conexión.\n\nEl agente guarda en el servidor la salida y los cambios de tamaño de la terminal. **Finalizar sesión** detiene el proceso para todos. **Quitar de la lista** oculta una entrada finalizada. Ambas acciones conservan el registro. El historial no recupera un proceso tras reiniciar el servidor.\n\nPara una salida extensa, activa **Salida de gran volumen** en **Ajustes del agente** antes de volver a abrir la sesión. El panel avisa si el servidor usa el modo normal. Finaliza las sesiones antes de actualizar o eliminar el componente. Los registros se conservan al quitar el servicio.",
-          "zh": "断线或重启客户端后，用同一 Linux 用户连接原主机。在“ConsoleCrypt 代理 → 会话”中刷新列表，点击运行中会话的“打开”。再次执行 `echo $$`，同一个 Shell 的 PID 会保持不变。新建会话会启动另一个 Shell。\n\n多台设备可以连接同一会话，也可各自断开。所有设备看到的是同一个进程，输入会发往同一个 Shell，请协调操作。旧版代理可能只允许一个连接。\n\n代理在主机上记录终端输出和窗口大小变化。“结束会话”会为所有设备停止进程，“从列表移除”仅隐藏已结束的条目。两种操作都会保留日志。服务器重启后，日志无法恢复已终止的进程。\n\n若输出量较大，请在“代理设置”中启用“大量输出”，下次打开会话时生效。如果服务器使用普通模式，面板会提示。更新或移除组件前请结束活动会话。移除服务后仍会保留日志。"
+          "ru": "После обрыва связи или перезапуска клиента откройте тот же хост под тем же пользователем Linux. В «Агент ConsoleCrypt → Сессии» обновите список и нажмите «Открыть» у работающей сессии. Снова выполните `echo $$`. У той же оболочки PID сохранится. Создание новой сессии запустит другую оболочку.\n\nНесколько устройств могут открыть одну сессию. Каждое отсоединяется отдельно, но все видят один процесс и ввод попадает в общую оболочку. Договоритесь, кто вводит команды. Старый агент может разрешать только одно подключение.\n\nАгент хранит журнал вывода и изменений размера терминала на хосте. «Завершить сессию» останавливает процесс на всех устройствах. «Убрать из списка» скрывает завершённую запись. В обоих случаях журнал остаётся. История не восстанавливает завершённый процесс после перезагрузки сервера.\n\nВ «Настройках агента» включите «Большой вывод» перед следующим подключением к сессии с длинным журналом. Если сервер выбрал обычный режим, панель сообщит об этом. Перед обновлением или удалением компонента завершите работающие сессии. Удаление службы сохраняет журналы.\n\nПодключитесь по SSH под тем же пользователем. Команда `cc-session ls` покажет сессии, а `cc-session attach deploy` откроет сессию deploy. Вместо имени подойдёт уникальное начало ID. Нажмите `Ctrl+]`, чтобы выйти и оставить процесс работать. Из другого терминала `cc-session detach deploy` отключит единственного подключённого пользователя. Если подключений несколько, используйте `Ctrl+]` в нужном окне. Команда `cc-session kill deploy` после ввода `yes` завершит сессию для всех.",
+          "en": "After a disconnect or client restart, reconnect to the same host as the same Linux user. Refresh **ConsoleCrypt agent → Sessions** and select **Open** on the running session. Run `echo $$` again. The same shell keeps its PID. Creating a new session starts a different shell.\n\nSeveral devices can open one session. Each can detach independently, but everyone sees the same process and input goes to the same shell. Coordinate who types. Older agents may accept only one connection.\n\nThe agent journals terminal output and resize events on the host. **End session** stops the process for every device. **Remove from list** hides a finished entry. Both leave the journal on the server. History cannot revive a process after a server reboot.\n\nFor heavy terminal output, enable **Large output** in **Agent settings** before reopening the session. The panel reports when the server uses normal output instead. End active sessions before updating or removing the component. Removing the service preserves journals.\n\nSSH in as the same user. Run `cc-session ls` to list sessions and `cc-session attach deploy` to join deploy. A unique ID prefix also works. Press `Ctrl+]` to leave the process running. From another terminal, `cc-session detach deploy` disconnects the sole viewer. With multiple viewers, press `Ctrl+]` in the window you want to detach. Running `cc-session kill deploy` and typing `yes` ends the session for everyone.",
+          "es": "Tras una desconexión o un reinicio del cliente, vuelve al mismo equipo con el mismo usuario de Linux. Actualiza **Agente de ConsoleCrypt → Sesiones** y pulsa **Abrir** en la sesión activa. Repite `echo $$`. El mismo intérprete conserva su PID. Crear otra sesión inicia otro intérprete.\n\nVarios dispositivos pueden abrir la misma sesión y desconectarse por separado. Todos ven el mismo proceso y escriben en el mismo intérprete. Acordad quién escribe. Un agente antiguo puede admitir una sola conexión.\n\nEl agente guarda en el servidor la salida y los cambios de tamaño de la terminal. **Finalizar sesión** detiene el proceso para todos. **Quitar de la lista** oculta una entrada finalizada. Ambas acciones conservan el registro. El historial no recupera un proceso tras reiniciar el servidor.\n\nPara una salida extensa, activa **Salida de gran volumen** en **Ajustes del agente** antes de volver a abrir la sesión. El panel avisa si el servidor usa el modo normal. Finaliza las sesiones antes de actualizar o eliminar el componente. Los registros se conservan al quitar el servicio.\n\nConéctate por SSH con el mismo usuario. Usa `cc-session ls` para listar sesiones y `cc-session attach deploy` para abrir deploy. También puedes indicar un prefijo único del ID. Pulsa `Ctrl+]` para salir sin detener el proceso. Desde otro terminal, `cc-session detach deploy` desconecta al único participante. Si hay varios, pulsa `Ctrl+]` en la ventana correspondiente. Ejecutar `cc-session kill deploy` y escribir `yes` termina la sesión para todos.",
+          "zh": "断线或重启客户端后，用同一 Linux 用户连接原主机。在“ConsoleCrypt 代理 → 会话”中刷新列表，点击运行中会话的“打开”。再次执行 `echo $$`，同一个 Shell 的 PID 会保持不变。新建会话会启动另一个 Shell。\n\n多台设备可以连接同一会话，也可各自断开。所有设备看到的是同一个进程，输入会发往同一个 Shell，请协调操作。旧版代理可能只允许一个连接。\n\n代理在主机上记录终端输出和窗口大小变化。“结束会话”会为所有设备停止进程，“从列表移除”仅隐藏已结束的条目。两种操作都会保留日志。服务器重启后，日志无法恢复已终止的进程。\n\n若输出量较大，请在“代理设置”中启用“大量输出”，下次打开会话时生效。如果服务器使用普通模式，面板会提示。更新或移除组件前请结束活动会话。移除服务后仍会保留日志。\n\n用同一账号通过 SSH 登录。执行 `cc-session ls` 列出会话，执行 `cc-session attach deploy` 加入 deploy，也可以使用唯一的 ID 前缀。按 `Ctrl+]` 断开并保留进程。只有一个连接时，可从其他终端运行 `cc-session detach deploy`。有多个连接时，请在要断开的窗口按 `Ctrl+]`。执行 `cc-session kill deploy` 并输入 `yes` 会为所有人终止该会话。"
         }
       },
       {
@@ -3157,10 +3175,10 @@ export const guideSections = [
           "zh": "任务、状态与输出权限"
         },
         "body": {
-          "ru": "Управление задачами агента доступно в настольном клиенте. Эта вкладка показывает команды агента. Запуски Ansible находятся в разделе «Автоматизация → Задания».\n\nНа вкладке «Задачи» выберите запись или нажмите «Найти задачу по ID» и вставьте 32-символьный идентификатор. Проверьте хост, состояние и код завершения. Если после подтверждения связь прервалась, проверьте этот ID до повторного запуска.\n\nДля отдельной задачи можно разрешить CLI только проверку статуса или дополнительно чтение вывода. Проверьте команду и аргументы до подтверждения. Журнал может содержать данные приложения. Передача ID сама по себе не даёт прав на чтение.",
-          "en": "The desktop client shows commands run by the agent in the Tasks tab. To inspect an Ansible run, open **Automation → Jobs**.\n\nIn **Tasks**, select an entry or choose **Find a task by ID** and paste the 32-character ID. Check the host, state and exit code. If the connection dropped after approval, look up that ID before running anything again.\n\nFor an individual task, allow CLI status checks only or also share output. Review the command and arguments before approval. Logs can contain application data. A task ID alone grants no read access.",
-          "es": "En el cliente de escritorio, la pestaña **Tareas** muestra los comandos del agente. Para consultar una ejecución de Ansible, abre **Automatización → Tareas**.\n\nEn **Tareas**, selecciona una entrada o pulsa **Buscar tarea por ID** y pega el ID de 32 caracteres. Comprueba el equipo, el estado y el código de salida. Si se perdió la conexión tras confirmar, consulta ese ID antes de repetir la operación.\n\nEn cada tarea puedes permitir a la CLI consultar solo el estado o también leer la salida. Revisa la orden y los argumentos antes de confirmar. Los registros pueden incluir datos de la aplicación. El ID por sí solo no da acceso.",
-          "zh": "桌面客户端的“任务”选项卡显示代理执行的命令。要查看 Ansible 运行记录，请打开“自动化 → 任务”。\n\n在“任务”中选择记录，或点击“按 ID 查找任务”并粘贴 32 位任务 ID。检查主机、状态和退出码。若确认后连接中断，先查询原 ID 再考虑重试。\n\n每个任务可仅授权 CLI 查看状态，也可额外允许读取输出。确认前检查命令和参数，日志中可能包含应用数据。仅凭任务 ID 无法获得读取权限。"
+          "ru": "Управление задачами агента доступно в настольном клиенте. Эта вкладка показывает команды агента. Запуски Ansible находятся в разделе «Автоматизация → Задания».\n\nНа вкладке «Задачи» выберите запись или нажмите «Найти задачу по ID» и вставьте 32-символьный идентификатор. Проверьте хост, состояние и код завершения. Если после подтверждения связь прервалась, проверьте этот ID до повторного запуска.\n\nДля отдельной задачи можно разрешить CLI только проверку статуса или дополнительно чтение вывода. Проверьте команду и аргументы до подтверждения. Журнал может содержать данные приложения. Передача ID сама по себе не даёт прав на чтение.\n\nЧтобы удалить результаты, нажмите **Выбрать**, отметьте одну или несколько завершённых задач и подтвердите удаление. Команды, вывод и вложения исчезнут с хоста для всех устройств. Служебный ID останется для защиты от повторного запуска. Работающие задачи выбрать нельзя.\n\nЕсли доступно обновление, дождитесь завершения задач и завершите сессии, затем нажмите **Обновить агент**. Простого отсоединения недостаточно. При установке от root агент создаёт ссылку /usr/local/bin/cc-session, только если имя свободно. Профили оболочки не меняются.",
+          "en": "The desktop client shows commands run by the agent in the Tasks tab. To inspect an Ansible run, open **Automation → Jobs**.\n\nIn **Tasks**, select an entry or choose **Find a task by ID** and paste the 32-character ID. Check the host, state and exit code. If the connection dropped after approval, look up that ID before running anything again.\n\nFor an individual task, allow CLI status checks only or also share output. Review the command and arguments before approval. Logs can contain application data. A task ID alone grants no read access.\n\nChoose **Select**, mark one or more finished tasks and confirm deletion. Commands, output and attachments are removed from the host for all devices. The agent retains the ID to prevent duplicate execution. Running tasks cannot be selected.\n\nWhen an update is available, wait for tasks to finish, end active sessions and click **Update agent**. Detaching leaves a session active. An installation as root links /usr/local/bin/cc-session only if that name is free. Shell profiles stay unchanged.",
+          "es": "En el cliente de escritorio, la pestaña **Tareas** muestra los comandos del agente. Para consultar una ejecución de Ansible, abre **Automatización → Tareas**.\n\nEn **Tareas**, selecciona una entrada o pulsa **Buscar tarea por ID** y pega el ID de 32 caracteres. Comprueba el equipo, el estado y el código de salida. Si se perdió la conexión tras confirmar, consulta ese ID antes de repetir la operación.\n\nEn cada tarea puedes permitir a la CLI consultar solo el estado o también leer la salida. Revisa la orden y los argumentos antes de confirmar. Los registros pueden incluir datos de la aplicación. El ID por sí solo no da acceso.\n\nPulsa **Seleccionar**, marca una o varias tareas finalizadas y confirma el borrado. Se eliminan del servidor los comandos, las salidas y los adjuntos para todos los dispositivos. El agente conserva el ID para impedir ejecuciones duplicadas. Las tareas activas no se pueden seleccionar.\n\nCuando haya una actualización, espera a que terminen las tareas, finaliza las sesiones y pulsa **Actualizar agente**. Desconectarte deja la sesión activa. La instalación como root crea el enlace /usr/local/bin/cc-session si el nombre está libre. Los perfiles del intérprete no cambian.",
+          "zh": "桌面客户端的“任务”选项卡显示代理执行的命令。要查看 Ansible 运行记录，请打开“自动化 → 任务”。\n\n在“任务”中选择记录，或点击“按 ID 查找任务”并粘贴 32 位任务 ID。检查主机、状态和退出码。若确认后连接中断，先查询原 ID 再考虑重试。\n\n每个任务可仅授权 CLI 查看状态，也可额外允许读取输出。确认前检查命令和参数，日志中可能包含应用数据。仅凭任务 ID 无法获得读取权限。\n\n点击**选择**，勾选一个或多个已结束的任务并确认删除。主机上的命令、输出和附件将从所有设备的视图中消失。代理保留任务 ID 以防重复执行。无法选择运行中的任务。\n\n有更新时，等待任务完成，结束活动会话，再点击**更新代理**。仅断开连接会保留活动会话。以 root 安装时，只有在名称未被占用时才会创建 /usr/local/bin/cc-session 链接。不会更改 shell 配置。"
         }
       }
     ],
@@ -4170,8 +4188,8 @@ export const guideSections = [
           "es": "compose.yaml y el terminal en el directorio del proyecto",
           "zh": "项目目录中的 compose.yaml 文件和终端"
         },
-        "width": 1250,
-        "height": 800,
+        "width": 1440,
+        "height": 880,
         "locales": [
           "ru",
           "en",
@@ -4214,6 +4232,78 @@ export const guideSections = [
           "zh"
         ],
         "part": "project-chat"
+      },
+      {
+        "name": "editor-split",
+        "part": "split",
+        "caption": {
+          "ru": "Плейбук и его переменные открыты рядом.",
+          "en": "A playbook and its variables side by side.",
+          "es": "El playbook y sus variables en paralelo.",
+          "zh": "并排查看剧本和变量。"
+        },
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "width": 1440,
+        "height": 880
+      },
+      {
+        "name": "editor-git",
+        "part": "git",
+        "caption": {
+          "ru": "В vars.yml таймаут изменился с 15 до 30 секунд.",
+          "en": "The timeout in vars.yml changes from 15 to 30 seconds.",
+          "es": "El tiempo de espera en vars.yml pasa de 15 a 30 segundos.",
+          "zh": "vars.yml 中的超时时间从 15 秒改为 30 秒。"
+        },
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "width": 1200,
+        "height": 760
+      },
+      {
+        "name": "editor-log-open",
+        "part": "logs",
+        "caption": {
+          "ru": "Подтверждение открытия большого файла для чтения.",
+          "en": "Confirm read-only mode for a large file.",
+          "es": "Confirmación de apertura en modo de solo lectura.",
+          "zh": "确认以只读模式打开大文件。"
+        },
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "width": 1440,
+        "height": 880
+      },
+      {
+        "name": "editor-log",
+        "part": "logs",
+        "caption": {
+          "ru": "Журнал api.log и переход между частями файла.",
+          "en": "The api.log viewer and section controls.",
+          "es": "El visor de api.log y los controles de navegación por secciones.",
+          "zh": "分段浏览 api.log。"
+        },
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "width": 1440,
+        "height": 880
       }
     ],
     "parts": [
@@ -4241,10 +4331,55 @@ export const guideSections = [
           "zh": "项目聊天与创建文件"
         },
         "body": {
-          "ru": "Откройте папку в редакторе и выберите вкладку «Редактор» в ИИ-чате. Переключение файлов и закрытие боковой панели сохраняют переписку открытого проекта. Общий чат ведётся отдельно.\n\nПопросите создать README.md. Выберите папку, где разрешено создавать файлы для этого чата. Проверьте пути и каждый черновик, устраните конфликты с существующими файлами и сохраните нужные изменения. Разрешение на папку можно отозвать.",
-          "en": "Open a folder in the editor and select **Editor** in AI chat. When you switch files or close the side panel, the open project keeps its conversation. General chat is separate.\n\nAsk for a README.md. Select the folder where this chat may create files. Check paths and drafts, resolve conflicts with existing files and save the changes you want. You can revoke folder access.",
-          "es": "Abre una carpeta en el editor y elige **Editor** en el chat de IA. La conversación del proyecto abierto se conserva al cambiar de archivo o cerrar el panel lateral. El chat general es independiente.\n\nPide un README.md. Elige la carpeta donde este chat puede crear archivos. Revisa las rutas y los borradores, resuelve los conflictos con archivos existentes y guarda los cambios deseados. Puedes revocar el permiso.",
-          "zh": "在编辑器中打开文件夹，进入 AI 聊天的“编辑器”页。切换文件或关闭侧栏后，已打开项目的对话仍会保留。通用聊天与项目聊天相互独立。\n\n请助手创建 README.md。选择允许当前聊天创建文件的文件夹。检查路径和草稿，解决与已有文件的冲突，再保存所需更改。可随时撤销文件夹权限。"
+          "ru": "Откройте папку в редакторе и выберите вкладку «Редактор» в ИИ-чате. Переключение файлов и закрытие боковой панели сохраняют переписку открытого проекта. Общий чат ведётся отдельно.\n\nПопросите создать README.md. Выберите папку, где разрешено создавать файлы для этого чата. Проверьте пути и каждый черновик, устраните конфликты с существующими файлами и сохраните нужные изменения. Разрешение на папку можно отозвать.\n\nСравните предложение ИИ с черновиком до сохранения. Если файл за это время изменился на диске, просмотрите три версии и выберите нужные фрагменты. В чате поддерживаются списки и блоки кода Markdown.",
+          "en": "Open a folder in the editor and select **Editor** in AI chat. When you switch files or close the side panel, the open project keeps its conversation. General chat is separate.\n\nAsk for a README.md. Select the folder where this chat may create files. Check paths and drafts, resolve conflicts with existing files and save the changes you want. You can revoke folder access.\n\nCompare the AI suggestion with your previous draft before saving. If the file also changed on disk, review the three versions and choose the changes to keep. Chat displays Markdown lists and code blocks.",
+          "es": "Abre una carpeta en el editor y elige **Editor** en el chat de IA. La conversación del proyecto abierto se conserva al cambiar de archivo o cerrar el panel lateral. El chat general es independiente.\n\nPide un README.md. Elige la carpeta donde este chat puede crear archivos. Revisa las rutas y los borradores, resuelve los conflictos con archivos existentes y guarda los cambios deseados. Puedes revocar el permiso.\n\nAntes de guardar, compara la propuesta de la IA con el borrador anterior. Si el archivo también cambió en disco, revisa las tres versiones y elige qué conservar. El chat muestra listas y bloques de código Markdown.",
+          "zh": "在编辑器中打开文件夹，进入 AI 聊天的“编辑器”页。切换文件或关闭侧栏后，已打开项目的对话仍会保留。通用聊天与项目聊天相互独立。\n\n请助手创建 README.md。选择允许当前聊天创建文件的文件夹。检查路径和草稿，解决与已有文件的冲突，再保存所需更改。可随时撤销文件夹权限。\n\n保存前，先将 AI 建议与原草稿进行比较。如果磁盘文件也已更改，请在三方合并视图中选择要保留的片段。聊天支持 Markdown 列表和代码块。"
+        }
+      },
+      {
+        "id": "split",
+        "title": {
+          "ru": "Два файла рядом",
+          "en": "Two files side by side",
+          "es": "Dos archivos en paralelo",
+          "zh": "并排编辑两个文件"
+        },
+        "body": {
+          "ru": "Откройте vars.yml, затем playbook.yml. В верхней панели откройте палитру команд, выберите **Открыть рядом с текущим файлом** и укажите vars.yml. Перетяните разделитель, чтобы настроить ширину. У каждой панели своя прокрутка. Для двух участков одного файла используйте кнопку разделения.\n\nПалитра, быстрый переход к файлу и поиск по проекту доступны и без открытого документа. Из терминала эти команды на правой панели работают с активным проектом. Сочетания клавиш можно изменить в настройках ConsoleCrypt.",
+          "en": "Open vars.yml, then playbook.yml. In the top toolbar, open the command palette, choose **Open beside current file** and select vars.yml. Drag the divider to resize the panes. Each scrolls independently. Use the split button to view two parts of one file.\n\nThe command palette, quick file picker and project search work even before you open a file. In a terminal, the same actions on the right target the active editor project. Remap shortcuts in ConsoleCrypt settings.",
+          "es": "Abre vars.yml y después playbook.yml. En la barra superior abre la paleta de comandos, elige **Abrir al lado del archivo actual** y selecciona vars.yml. Arrastra el separador para ajustar el ancho. Cada panel tiene su propio desplazamiento. Usa el botón de división para ver dos secciones del mismo archivo.\n\nPuedes usar la paleta, el acceso rápido a archivos y la búsqueda del proyecto sin abrir un archivo. Desde el terminal, estas acciones del panel derecho usan el proyecto activo del editor. Cambia los atajos en los ajustes de ConsoleCrypt.",
+          "zh": "先打开 vars.yml，再打开 playbook.yml。在顶部工具栏打开命令面板，选择**在侧边打开**，再选择 vars.yml。拖动分隔线调整宽度。两侧可独立滚动。要同时查看同一文件的两处内容，请点击拆分按钮。\n\n即使尚未打开文件，也可使用命令面板、快速打开和项目搜索。在终端右侧面板使用这些命令时，操作对象是编辑器中的当前项目。可在 ConsoleCrypt 设置中修改快捷键。"
+        }
+      },
+      {
+        "id": "git",
+        "title": {
+          "ru": "Изменения и ветки Git",
+          "en": "Git changes and branches",
+          "es": "Cambios y ramas de Git",
+          "zh": "Git 更改和分支"
+        },
+        "body": {
+          "ru": "Откройте локальный репозиторий или папку по SSH. Сохраните правки и нажмите значок Git. Проверьте текущую ветку, при необходимости создайте новую. Выберите файл, сравните строки и нажмите **+**, чтобы добавить файл в индекс. Проверьте состав коммита, введите сообщение и создайте коммит. История доступна в той же панели.\n\n**Fetch** обновляет сведения об удалённых ветках. **Pull** принимает изменения с перемоткой вперёд. Если ветки разошлись, сначала согласуйте изменения. Перед **Push** проверьте ветку назначения.",
+          "en": "Open a local or SSH repository. Save your edits and select Git. Check the branch or create one. Select a file to review the diff and click **+** to stage it. Check the staged files, enter a message and commit. Use the history tab to inspect earlier commits.\n\n**Fetch** refreshes remote branches. **Pull** fast-forwards the current branch. If the branches diverge, reconcile them first. Check the destination branch before **Push**.",
+          "es": "Abre un repositorio local o por SSH. Guarda los cambios y pulsa Git. Comprueba la rama o crea una. Selecciona un archivo, revisa las diferencias y pulsa **+** para prepararlo. Revisa la selección, escribe el mensaje y crea el commit. Consulta el historial en el mismo panel.\n\n**Fetch** actualiza las referencias remotas. **Pull** solo permite avance rápido. Si las ramas han divergido, integra los cambios primero. Comprueba la rama de destino antes de pulsar **Push**.",
+          "zh": "打开本地或 SSH 仓库。保存修改并点击 Git，确认当前分支或创建分支。选择文件查看差异，点击 **+** 暂存。核对暂存文件，输入提交说明并提交。在历史记录中查看以前的提交。\n\n获取操作会更新远程分支信息。拉取只支持快进。如果分支已分叉，请先整合更改。推送前请确认目标分支。"
+        }
+      },
+      {
+        "id": "logs",
+        "title": {
+          "ru": "Большие журналы",
+          "en": "Large log files",
+          "es": "Registros grandes",
+          "zh": "大型日志文件"
+        },
+        "body": {
+          "ru": "Выберите в дереве проекта текстовый файл UTF-8 размером больше 4 МиБ на диске или по SFTP. Подтвердите открытие для чтения. Редактор загружает файл частями, поэтому журнал на 1–2 ГБ можно читать без загрузки целиком. Поиск работает в текущей части. Перейдите в конец и включите **Следить за новыми строками**. В этом режиме можно копировать текст, но нельзя сохранять правки.",
+          "en": "Select a UTF-8 text file larger than 4 MiB in a local or SFTP project and confirm read-only mode. The editor loads sections on demand, so you can read a 1–2 GB log without loading it all at once. Search covers the current section. Jump to the end and select **Follow new lines**. You can copy text but cannot save edits in this mode.",
+          "es": "Elige un archivo UTF-8 de más de 4 MiB en el árbol local o por SFTP y confirma la apertura en modo de solo lectura. El editor carga el contenido por partes, incluso con registros de 1–2 GB. La búsqueda se limita a la parte actual. Ve al final y activa **Seguir las líneas nuevas**. Puedes copiar texto, pero no guardar cambios.",
+          "zh": "从本地或 SFTP 项目树选择大于 4 MiB 的 UTF-8 文本文件，确认以只读模式打开。编辑器按需分段加载，可直接阅读 1–2 GB 的日志。搜索范围仅限当前分段。跳到末尾并开启**跟踪新行**。此模式允许复制文本，无法保存修改。"
         }
       }
     ]
@@ -5160,7 +5295,7 @@ export const guideSections = [
           "zh": "在资料库中选择项目和剧本，然后点击运行按钮。"
         },
         "width": 1440,
-        "height": 1000,
+        "height": 900,
         "locales": [
           "ru",
           "en",
@@ -5292,6 +5427,24 @@ export const guideSections = [
           "zh"
         ],
         "part": "background-jobs"
+      },
+      {
+        "name": "automation-editor",
+        "part": "editor",
+        "caption": {
+          "ru": "Плейбук и переменные на отдельных вкладках библиотеки.",
+          "en": "A playbook and variables in separate Library tabs.",
+          "es": "El playbook y las variables en pestañas de la biblioteca.",
+          "zh": "在资料库的不同标签页中打开剧本和变量。"
+        },
+        "locales": [
+          "ru",
+          "en",
+          "es",
+          "zh"
+        ],
+        "width": 1440,
+        "height": 900
       }
     ],
     "parts": [
@@ -5368,6 +5521,21 @@ export const guideSections = [
           "en": "For background work, select a service runner. Verify the project, playbook and targets. Run check first. Confirm apply separately to make changes. Use **Schedules** with an available service runner for recurring jobs.\n\nThe service agent continues an accepted job while the client is closed. Reconnect, open **Jobs**, find the playbook and start time, and open the output and details. Check per-host results and the exit code. **Retry** on the fixed bottom bar refreshes the list. Check the original outcome before starting another job.",
           "es": "Para trabajar en segundo plano, elige un ejecutor de servicio. Verifica proyecto, playbook y destinos. Ejecuta check primero. Confirma apply por separado para aplicar cambios. Usa **Programaciones** con un ejecutor de servicio disponible para tareas periódicas.\n\nEl agente continúa el trabajo aceptado aunque cierres el cliente. Al reconectar, abre **Tareas**, localiza el playbook por hora y consulta la salida y los detalles. Comprueba los resultados por equipo y el código de salida. **Reintentar** en la barra inferior fija actualiza la lista. Revisa el resultado antes de iniciar otro trabajo.",
           "zh": "后台执行时选择服务端执行器，核对项目、剧本和目标。先运行 check，更改系统时单独确认 apply。定期任务请在计划页选择可用的服务端执行器。\n\n客户端关闭后，服务端代理继续已接受的作业。重连后打开“作业”，按剧本和时间找到原记录，查看输出与详情。核对各主机结果和退出码。底部固定栏的“重试”用于刷新列表。确认原作业结果后再决定是否重新运行。"
+        }
+      },
+      {
+        "id": "editor",
+        "title": {
+          "ru": "Редактор Ansible",
+          "en": "Ansible editor",
+          "es": "Editor de Ansible",
+          "zh": "Ansible 编辑器"
+        },
+        "body": {
+          "ru": "В библиотеке откройте проект и выберите плейбук и файл переменных в дереве слева. Переключайтесь между вкладками, используйте миникарту, поиск по проекту, палитру и сочетания клавиш редактора. На правой панели доступны команды редактора и действия Ansible. Сохраните изменения, затем выберите **Проверить и запустить** и проверьте Runner и цели.",
+          "en": "In the Library, open a project and select a playbook and variables file in the tree on the left. Switch tabs or use the minimap, project search, command palette and editor shortcuts. The right panel includes editor commands and Ansible actions. Save, select **Validate and run**, then check the runner and targets.",
+          "es": "En la biblioteca, abre un proyecto y elige el playbook y las variables en el árbol izquierdo. Usa las pestañas, el minimapa, la búsqueda del proyecto, la paleta y los atajos del editor. El panel derecho reúne comandos del editor y acciones de Ansible. Guarda, pulsa **Validar y ejecutar** y comprueba el Runner y los destinos.",
+          "zh": "在资料库打开项目，从左侧文件树选择剧本和变量文件。可使用标签页、缩略图、项目搜索、命令面板和编辑器快捷键。右侧面板包含编辑器命令和 Ansible 操作。保存后点击验证并运行，核对 Runner 和目标主机。"
         }
       }
     ]
